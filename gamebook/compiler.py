@@ -1,5 +1,5 @@
 """Build one ordered index for checking, exporting and playing."""
-from collections import defaultdict
+from collections import defaultdict, deque
 from dataclasses import asdict, dataclass, field
 import json
 import os
@@ -21,14 +21,31 @@ class Book:
 
 
 def walk(seeds, edges):
-    seen = set()
-    stack = list(seeds)
-    while stack:
-        node = stack.pop()
-        if node not in seen:
-            seen.add(node)
-            stack.extend(edges.get(node, ()))
-    return seen
+    distance = dict.fromkeys(seeds, 0)
+    queue = deque(distance)
+    while queue:
+        node = queue.popleft()
+        for target in edges.get(node, ()):
+            if target not in distance:
+                distance[target] = distance[node] + 1
+                queue.append(target)
+    return distance
+
+
+def ending_report(book):
+    passages = book.passages.values()
+    endings = {p.id for p in passages if p.ending}
+    edges = {p.id: {c.target for c in p.choices} for p in passages}
+    distance = walk([book.start], edges)
+    shortest = min((distance[e] for e in endings if e in distance), default="none yet")
+    yield (f"{len(endings)} terminal passages in {len({p.scene for p in passages if p.ending})} scenes; "
+           f"{sum(bool(targets & endings) for targets in edges.values())} passages link directly to an ending.")
+    yield (f"Shortest distance to a reachable ending (choice selections): {shortest}. "
+           f"Unmarked passages without choices: {sum(not p.ending and not p.choices for p in passages)}. "
+           "Links only; Adventure Sheet conditions are not evaluated.")
+    for p in passages:
+        if p.ending:
+            yield f"Ending: {p.id} ({p.file}:{p.line})"
 
 
 def diagnose(book, expected, findings):
@@ -36,7 +53,7 @@ def diagnose(book, expected, findings):
     reverse = defaultdict(set)
     exits = set()
     if book.start not in book.passages:
-        findings.append(Finding("error", "scenes/S01.md", 1, book.start, "Missing start"))
+        findings.append(Finding("error", f"scenes/{book.start.split('_')[0]}.md", 1, book.start, "Missing start"))
     for p in book.passages.values():
         def report(severity, line, msg):
             findings.append(Finding(severity, p.file, line, p.id, msg))
@@ -60,8 +77,8 @@ def diagnose(book, expected, findings):
                 report("info", c.line, f"Unwritten continuation: {expected}")
             else:
                 report("error", c.line, f"Broken target: {c.target}")
-    reachable = walk([book.start], edges) & book.passages.keys()
-    trapped = reachable - walk(exits, reverse)
+    reachable = walk([book.start], edges).keys() & book.passages.keys()
+    trapped = reachable - walk(exits, reverse).keys()
     for p in book.passages.values():
         if p.id not in reachable:
             findings.append(Finding("warning", p.file, p.line, p.id, "Unreachable by links"))
@@ -101,16 +118,23 @@ def compile_book(folder):
             for sid in extras:
                 findings.append(Finding("warning", f"scenes/{sid}.md", 1, "", "Written scene absent from outline"))
             order = [s for s in plan if s in files] + extras
-    next_no = 1
-    while f"S{next_no:02}" in files:
-        next_no += 1
-    next_sid = f"S{next_no:02}"
-    gap = any(int(s[1:]) > next_no for s in files)
-    if gap:
-        findings.append(Finding("warning", f"scenes/{next_sid}.md", 1, "", "Gap before later written scenes"))
     expected = None
-    if not gap and next_no > 1 and (not plan or plan[:next_no] == [*order, next_sid]):
-        expected = next_sid + "_start"
+    if plan:
+        book.start = plan[0] + "_start"
+        missing = next((i for i, sid in enumerate(plan) if sid not in files), len(plan))
+        if any(sid in files for sid in plan[missing:]):
+            findings.append(Finding("warning", f"scenes/{plan[missing]}.md", 1, "", "Gap before later written scenes"))
+        elif 0 < missing < len(plan):
+            expected = plan[missing] + "_start"
+    else:
+        next_no = 1
+        while f"S{next_no:02}" in files:
+            next_no += 1
+        next_sid = f"S{next_no:02}"
+        if any(int(s[1:]) > next_no for s in files):
+            findings.append(Finding("warning", f"scenes/{next_sid}.md", 1, "", "Gap before later written scenes"))
+        elif next_no > 1:
+            expected = next_sid + "_start"
     for sid in order:
         filename = f"scenes/{sid}.md"
         raw = files[sid].read_bytes()

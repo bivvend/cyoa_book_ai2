@@ -1,6 +1,6 @@
-# Three scenes at Wyrm’s Tooth
+# Adventure generator
 
-Plan a whole gamebook, then write just its first three scenes. Each scene is one manuscript call, not one call per passage. Each saved manuscript supplies two independent extractions: a prose note and a Pydantic-validated memory index. Only the outline and memory use structured responses. No player or automatic rewrite step is included.
+Plan a whole gamebook, then generate through any chosen scene or the entire outline. Each scene is one manuscript call, not one call per passage. Each saved manuscript supplies two independent extractions: a prose note and a Pydantic-validated memory index. Only the outline and memory use structured responses.
 
 ## Play or check an existing manuscript offline
 
@@ -51,7 +51,27 @@ python main.py --adventure tooth --until S03
 python -m unittest discover -s tests
 ```
 
-Omitting `--until` means S03. A fresh opening needs 11 generation requests: plot and outline, then manuscript, note and memory for each of three scenes. Repeating it costs none. S02 is also a valid stopping point. Use one generating process per adventure.
+Ordinary generation stops after the first three outlined scenes (or fewer for a shorter book). Use `--until` for an inclusive stop in outline order, or explicitly request the final scene with `--complete` (alias: `--until all`). For example:
+
+```powershell
+python main.py --adventure "Glass Harbour" --until outline
+python main.py --adventure "Glass Harbour" --until S06
+python main.py --adventure "Glass Harbour" --complete
+```
+
+The name selects an independent adventure directory. For your own story, put a UTF-8 brief at `adventures/Glass Harbour/brief.md` before the first command; otherwise the example brief is copied. Choose a scene ID from your outline. A fresh run uses two planning requests plus three per written scene. Resuming skips completed work. Use one generating process per adventure.
+
+## Wyrm's Tooth: try S04 before finishing
+
+```powershell
+python main.py --adventure tooth --until S04
+python main.py --adventure tooth --check
+python main.py --adventure tooth --play
+```
+
+With the existing opening intact, the first command needs only three generation requests: S04, its note and its memory. Read S04 before deciding to continue. Was the risk tempting and recognisable on the route that faced it? Does the surviving route read naturally? No deaths in S04 is a valid outcome.
+
+When ready, run `python main.py --adventure tooth --complete`. The final scene resolves the objective instead of promising another scene. Generation retains the manuscript and reports graph findings for human review; it never repairs it. A standalone **The End** closes an individual passage with no choices, not its scene. The offline check counts all endings (not deaths), ignoring conditions; it does not judge fairness or literary quality.
 
 ## Existing adventures and manual edits
 

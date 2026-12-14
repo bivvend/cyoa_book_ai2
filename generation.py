@@ -37,13 +37,15 @@ def parse_outline(value):
     if not isinstance(data, dict) or set(data) != {"scenes"}:
         raise ValueError("Outline must contain only a scenes array")
     scenes = data["scenes"]
-    if not isinstance(scenes, list) or len(scenes) < 4:
-        raise ValueError("Outline needs at least four scenes")
+    if not isinstance(scenes, list) or not scenes:
+        raise ValueError("Outline needs at least one scene")
+    seen = set()
     for number, scene in enumerate(scenes, 1):
         if (not isinstance(scene, dict) or set(scene) != {"id", "title", "description"}
                 or not all(isinstance(v, str) and v.strip() for v in scene.values())
-                or scene["id"] != f"S{number:02d}"):
-            raise ValueError(f"Invalid outline entry for S{number:02d}")
+                or not re.fullmatch(r"S[0-9]+", scene["id"]) or scene["id"] in seen):
+            raise ValueError(f"Invalid or duplicate scene ID at outline entry {number}")
+        seen.add(scene["id"])
     return scenes
 
 
@@ -58,6 +60,11 @@ def writer_input(folder, scene_id, mode):
     index = next(i for i, scene in enumerate(scenes) if scene["id"] == scene_id)
     inputs = [("brief", read(folder / "brief.md")), ("plot", read(folder / "plot.md")),
               ("outline", outline), ("current_scene", json.dumps(scenes[index], ensure_ascii=False))]
+    if index + 1 < len(scenes):
+        handover = "Intermediate scene: keep at least one viable route onwards to " + scenes[index + 1]["id"] + "_start."
+    else:
+        handover = "Final scene: resolve the central objective and show the consequences of the reader's actions. Resolve every remaining route with a genuine ending. Do not link to another scene."
+    inputs.extend([("adventure_name", folder.name), ("handover", handover)])
     for i, scene in enumerate(scenes[:index]):
         sid = scene["id"]
         prose = "scenes" if mode == "full" or i == index - 1 else "scene_notes"
@@ -68,13 +75,26 @@ def writer_input(folder, scene_id, mode):
     return blocks(inputs)
 
 
+def selected(ids, until):
+    if until == "outline":
+        return []
+    if until == "all":
+        return ids
+    if until is None:
+        return ids[:3]
+    if until not in ids:
+        last = ids[-1] if ids else "none"
+        raise ValueError(f"{until} is outside the outline (last scene: {last})")
+    return ids[:ids.index(until) + 1]
+
+
 def run(root, adventure, until, model, author, *, context_mode="compact", memory_only=False,
         refresh_memory=None, rates=None):
-    if (not re.fullmatch(r"[\w-]+(?:\.[\w-]+)*", adventure)
+    if (not re.fullmatch(r"[\w-]+(?:[ .][\w-]+)*", adventure)
             or PureWindowsPath(adventure).is_reserved()):
         raise ValueError("Use a simple adventure directory name, such as tooth")
-    stages = ["outline", "S01", "S02", "S03"]
-    limit = stages.index(until)
+    if until not in (None, "all", "outline") and not re.fullmatch(r"S[0-9]+", until):
+        raise ValueError("Use --until outline, all, or an outlined scene ID such as S04")
     folder = root / "adventures" / adventure
     usage = Usage(folder, model, context_mode, rates or {})
 
@@ -143,25 +163,29 @@ def run(root, adventure, until, model, author, *, context_mode="compact", memory
 
     try:
         if memory_only or refresh_memory:
+            written = sorted((p.stem for p in (folder / "scenes").glob("*.md")
+                              if re.fullmatch(r"S[0-9]+", p.stem)), key=lambda sid: int(sid[1:]))
+            outline_path = folder / "outline.json"
+            itinerary = [s["id"] for s in parse_outline(read(outline_path))] if outline_path.exists() else written
+            written = [sid for sid in itinerary if sid in written] + [sid for sid in written if sid not in itinerary]
             if refresh_memory:
-                if refresh_memory not in stages[1:]:
-                    raise ValueError("Refresh requires S01, S02 or S03")
+                if refresh_memory not in written:
+                    raise ValueError("Refresh requires an existing manuscript scene ID")
                 extract(refresh_memory, refresh=True)
-                later = [sid for sid in stages[1:] if sid > refresh_memory
-                         and (folder / "scenes" / f"{sid}.md").exists()]
+                later = written[written.index(refresh_memory) + 1:]
                 print("Later scenes for human review: " + (", ".join(later) or "none"))
             else:
                 if not (folder / "scenes").is_dir():
                     raise ValueError(f"No existing manuscript directory: {folder / 'scenes'}")
-                for sid in stages[1:limit + 1]:
-                    if (folder / "scenes" / f"{sid}.md").exists():
+                for sid in selected(written if until in (None, "all") else itinerary, until or "all"):
+                    if sid in written:
                         extract(sid)
             return
 
         brief = folder / "brief.md"
         if not brief.exists():
             save(brief, read(root / "example_brief.md"))
-        plan = [("brief", read(brief))]
+        plan = [("adventure_name", adventure), ("brief", read(brief))]
         for kind, filename in [("plot", "plot.md"), ("outline", "outline.json")]:
             path = folder / filename
             if path.exists():
@@ -173,12 +197,20 @@ def run(root, adventure, until, model, author, *, context_mode="compact", memory
                 save(path, value)
                 print(f"Saved {path}")
             plan.append((kind, value))
-        for scene in parse_outline(read(folder / "outline.json"))[:limit]:
-            sid = scene["id"]
+        scenes = parse_outline(value)
+        ids = [s["id"] for s in scenes]
+        requested = selected(ids, until)
+        for sid in requested:
             path = folder / "scenes" / f"{sid}.md"
             if not path.exists():
                 save(path, request("scene", writer_input(folder, sid, context_mode), sid))
                 print(f"Saved {path}")
             extract(sid)
+        if requested == ids:
+            from gamebook.compiler import compile_book
+            _, findings = compile_book(folder)
+            for finding in findings:
+                print(f"Manuscript review: {finding}")
     finally:
         usage.report()
+

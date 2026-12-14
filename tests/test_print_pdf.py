@@ -33,10 +33,10 @@ class PrintTests(unittest.TestCase):
             manuscript = ("## S01_start\r\n“Look,” she says.\r\nHere is *rain* and **wind**.\r\n\r\n"
                           "- If you know the way, take the path. -> S01_road\r\n"
                           f"- {long_choice} -> S01_road\r\n\r\n"
+                          "## S01_home\nThe house is still.\n\n**The End**\n\n"
                           "## S01_road\n" + "You count the stones by the river. " * 500 +
                           "\n\nSet down the last stone.\n- Return to the ferry. -> S01_start\n"
-                          "- Go home. -> S01_home\n- Walk on. -> S02_start\n"
-                          "## S01_home\nThe house is still.\n\n**The End**")
+                          "- Go home. -> S01_home\n- Walk on. -> S02_start\n")
             source = scenes / "S01.md"
             source.write_bytes(manuscript.encode())
             book, findings = compile_book(folder)

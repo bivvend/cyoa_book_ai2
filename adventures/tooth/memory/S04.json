@@ -1,0 +1,148 @@
+{
+  "entries": [
+    {
+      "source_passage": "S04_start",
+      "category": "location",
+      "description": "The hall’s mosaic depicts a dragon curled around a mountain village: snow fills the surrounding valleys, but roofs inside its bronze-coloured tail are bare. Tiny bearded figures offer dishes at its muzzle; none carries a weapon. Warm water runs along both walls. A doorway beneath joined hands leads left, a broken lattice opens right, and a root-hung archway leads onward.",
+      "name": "Hall of Welcome"
+    },
+    {
+      "source_passage": "S04_mosaic",
+      "category": "knowledge",
+      "description": "Studying the mosaic reveals dwarves fleeing through snow, then offering a dragon a bowl and a key before it follows them through a mountain gate without chain or collar. Other figures sleep beneath its wing. A second inscription, in letters ancestral to the common tongue, reads: “AZHUR, KEEPER OF THE DEEP HEARTH. OUR GUEST IN WINTER. OUR FRIEND AT TABLE.” The word “guest” is repeated beneath the offered bowl. Record knowledge of “Azhur’s name and the welcome”; this names the depicted dragon without meeting it.",
+      "name": "Azhur’s name and the welcome"
+    },
+    {
+      "source_passage": "S04_table",
+      "category": "knowledge",
+      "description": "Examining the feast mosaic shows dwarves dining beside the dragon, a child on its forefoot, and another offering round red fruit, perhaps an apple; bowls contain the same fruit. Its eye is amber glass with a crack. Beyond the feast, old grey repair slabs cut straight through the original border, indicating deliberate removal of a later picture. What that picture showed cannot be determined.",
+      "name": "Feast mosaic and removed picture"
+    },
+    {
+      "source_passage": "S04_guest_room",
+      "category": "object",
+      "description": "Examining the room beneath the joined hands reveals two small silver cups upside down on a tray. Both have broad feet and interlaced-branch decoration; one has a dent near the rim, but neither is split. Together they should fetch about twelve silver pieces from an honest buyer. Seeing them recalls Venn’s blue jar. Examination alone does not add them to the reader’s possessions.",
+      "name": "Two silver cups available to take"
+    },
+    {
+      "source_passage": "S04_guest_room",
+      "category": "knowledge",
+      "description": "Behind the table in the room beneath the joined hands, a wall carving shows a solemn dwarf pouring drink into a shallow basin while an apparently impatient dragon lowers its head to receive it.",
+      "name": "Dragon receiving a drink"
+    },
+    {
+      "source_passage": "S04_take_cups",
+      "category": "event",
+      "description": "Choosing to take the cups adds “two silver guest-cups” to the Adventure Sheet, worth approximately twelve silver pieces together. They feel strangely warm despite lying untouched. They can be secured beneath the belt without a satchel. Their removal leaves two clean circles on the tray; nothing else of value remains in the cupboard.",
+      "name": "Acquiring the silver guest-cups"
+    },
+    {
+      "source_passage": "S04_garden",
+      "category": "location",
+      "description": "Passing through the broken lattice reaches a windowless garden with living ferns, pale vines, ceiling roots, and a lion-faced water spout. The lamp flame stays steady. Soil gives off warmth, strongest near narrow bronze strips between the beds, and tiny white flowers turn away from the lamp. A leaf-above-cup carving marks a low doorway; a removable cover beside the basin conceals its overflow channel.",
+      "name": "Warm windowless garden"
+    },
+    {
+      "source_passage": "S04_clasp",
+      "category": "object",
+      "description": "Investigating the glitter beside the garden bench reveals a working cloak clasp: two silver leaves around a small yellow stone, with one leaf bent. It is still attached to crumbling wool, with no bones beneath it; the suggestion that someone left a cloak expecting to return remains an inference. If the stone is sound, the clasp might fetch eight silver pieces. The reader can keep it or lay it on the bench.",
+      "name": "Silver leaf-clasp found in the garden"
+    },
+    {
+      "source_passage": "S04_take_clasp",
+      "category": "event",
+      "description": "Choosing to keep the clasp adds a “silver leaf-clasp with a yellow stone” to the Adventure Sheet, with an estimated value of eight silver pieces. It is fastened inside the reader’s clothing so it cannot easily fall.",
+      "name": "Acquiring the silver leaf-clasp"
+    },
+    {
+      "source_passage": "S04_overflow",
+      "category": "knowledge",
+      "description": "Lifting the garden overflow cover reveals a narrow watercourse with flood-height sides and a ledge just wide enough for a crouching dwarf. Air comes up the channel; falling water sounds as though it is beneath the entrance hall. Repeated pictures of a workman raking leaves from a grating identify a maintenance passage rather than merely a drain. Record “garden watercourse”: it leads downhill towards the entrance side of the sanctuary, but its endpoint has not been explored. The cover is replaced without entering.",
+      "name": "garden watercourse"
+    },
+    {
+      "source_passage": "S04_storeroom",
+      "category": "location",
+      "description": "The garden’s leaf-marked doorway leads to a storeroom containing empty jars labelled with pictures of seeds, pruning hooks and cord. A low coffer is trapped beneath a fallen stone beam, whose remaining support is a narrow upright slab. Dust lies at their contact point. The partly open coffer contains visible silver rims and dark shapes that may be coins, not yet acquired. A slender tool could reach some loose contents, but dragging the coffer free would disturb the support.",
+      "name": "Coffer beneath an unstable stone beam"
+    },
+    {
+      "source_passage": "S04_draw_coins",
+      "category": "event",
+      "description": "Using the sword from outside the beam’s shadow retrieves “two dwarven silver discs.” Each is broad and thick, stamped with a mountain on one face and a sheaf of grain on the other, and worth about two village silver pieces: approximately four silver pieces together. They are added to the Adventure Sheet and can be carried back to the garden on a continuing route.",
+      "name": "Recovering two dwarven silver discs"
+    },
+    {
+      "source_passage": "S04_draw_coins",
+      "category": "knowledge",
+      "description": "A further attempt with the sword catches something heavier, rocks the coffer and sends dust from the upright slab. Withdrawing stops the disturbance, but the coffer has shifted closer to the slab. Further probing would now work directly against the beam’s support.",
+      "name": "Worsened coffer instability"
+    },
+    {
+      "source_passage": "S04_beneath_beam",
+      "category": "event",
+      "description": "On the terminal branch reached by crawling beneath the beam, the reader briefly grasps coins, then drops them when their shoulder catches the raised coffer lid. The supporting slab tilts and the beam falls, pinning the reader between stone and coffer with the burning lamp out of reach. The scene ends after unanswered calls; it does not establish this as an event for the surviving protagonist, and the handful of coins is not retained.",
+      "name": "Terminal entrapment beneath the beam"
+    },
+    {
+      "source_passage": "S04_garden_return",
+      "category": "knowledge",
+      "description": "The silver leaf-clasp and silver discs cannot be collected again if already taken. Returning to the garden does not replenish either find.",
+      "name": "Garden valuables cannot be collected twice"
+    },
+    {
+      "source_passage": "S04_hall",
+      "category": "knowledge",
+      "description": "In the hall, warm air moves through at long intervals and stirs roots above the farther arch; between draughts the air is almost still. The double doors remain a way back, while the root-hung arch leads farther into the sanctuary. Cups previously left behind can still be taken from this return hub.",
+      "name": "Hall draughts and available return routes"
+    },
+    {
+      "source_passage": "S04_far_arch",
+      "category": "location",
+      "description": "Beyond the root-hung arch is a shallow porch overlooking a dry pool, with benches and a partly root-covered tablet depicting a dwarf with a chisel and another carrying tiles. Beyond the pool, the passage divides around a thick wall. A bronze plate stamped with a key marks the left opening; faint regular ticking, too deep and measured to be dripping water, comes from the right.",
+      "name": "Dry pool and divided passage"
+    },
+    {
+      "source_passage": "S04_far_arch",
+      "category": "event",
+      "description": "At the dry pool, a narrow line of red light briefly appears in a groove along its edge, then fades before the reader can bring the lamp closer. Its source is not identified.",
+      "name": "Brief red light at the pool"
+    },
+    {
+      "source_passage": "S04_tablet",
+      "category": "knowledge",
+      "description": "Moving the roots aside reveals a workman’s record in the same two scripts as the hall inscription. Its materials list includes “six measures of blue stone.” The dedication reads: “Set in the fourth winter of Azhur’s sheltering. Let our children remember who opened the warm ways.” This historical claim is learned from the tablet.",
+      "name": "Fourth winter dedication"
+    },
+    {
+      "source_passage": "S04_tablet",
+      "category": "knowledge",
+      "description": "A later hand has chiselled a single line through “sheltering” in the tablet’s dedication, splitting two letters but leaving the word readable. No replacement word was added. The tablet is firmly mortared into the wall, so it was struck in place. The reader leaves the dedication visible beneath loosely replaced roots.",
+      "name": "Defacement of “sheltering”"
+    },
+    {
+      "source_passage": "S04_pool",
+      "category": "knowledge",
+      "description": "Waiting beside the dry pool reveals that the right-hand ticking occurs in little clusters separated by silence, accompanied by faint vibration in the stone rim. A returning warm draught passes over the pool towards the hall while a low rush sounds from deeper in the mountain, briefly masking the ticking. The sounds seem to come from different directions here; neither source is identified.",
+      "name": "Clustered ticking and separate deeper rush"
+    },
+    {
+      "source_passage": "S04_pool",
+      "category": "object",
+      "description": "While listening at the pool, the reader checks the lamp: enough oil remains to go farther, but not enough to sit listening all night. No exact remaining duration is given.",
+      "name": "Limited remaining lamp oil"
+    },
+    {
+      "source_passage": "S04_depart",
+      "category": "knowledge",
+      "description": "Walking around the pool reveals a child’s handprint beside a larger, broad-fingered, square handprint in old mortar, both nearly polished away. Beneath the crooked bronze key-plate on the left are rows of small stone doors with remnants of name-slots. On the right, ticking travels through narrow wall openings at ear height.",
+      "name": "Handprints and passage details"
+    },
+    {
+      "source_passage": "S04_depart",
+      "category": "event",
+      "description": "Before entering the passages beyond the Hall of Welcome towards S05_start, the reader feels a tremor strong enough to shake a thread of dust from the crooked key-plate. The ticking falters once, then resumes. The cause of the tremor and its connection, if any, to the ticking remain unresolved.",
+      "name": "Tremor interrupts the ticking"
+    }
+  ]
+}

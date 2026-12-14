@@ -31,8 +31,10 @@ class ScriptedAuthor:
     def __init__(self):
         self.script = list(SCRIPT)
         self.calls = []
+        self.instructions = []
 
     def generate(self, model, instructions, prompt, *, structured, on_poll=None):
+        self.instructions.append(instructions)
         self.calls.append((prompt, structured))
         item = self.script.pop(0)
         if isinstance(item, Exception):
@@ -105,7 +107,7 @@ class GenerationTests(unittest.TestCase):
 
     def test_invalid_outline_not_cached(self):
         self.author.script[1] = '{"scenes":[]}'
-        with self.assertRaisesRegex(ValueError, "four scenes"):
+        with self.assertRaisesRegex(ValueError, "at least one scene"):
             self.generate()
         self.assertTrue((self.folder / "plot.md").exists())
         self.assertFalse((self.folder / "outline.json").exists())
@@ -177,3 +179,111 @@ class GenerationTests(unittest.TestCase):
         self.assertIsNone(estimate(rows[0], {"input": 3, "output": 5}))
         self.assertIsNone(rows[1]["cached_input_tokens"])
         self.assertIsNone(rows[1]["estimated_cost"])
+
+    def test_named_adventure_stop_resume_and_finish(self):
+        import main
+        from unittest.mock import patch
+        name = "Glass Harbour"
+        folder = self.root / "adventures" / name
+        self.author.script.extend(["Fourth", "Fourth note", EMPTY, "Final", "Final note", EMPTY])
+        def invoke(*args):
+            with patch.object(main, "__file__", str(self.root / "main.py")), patch("ai.Author", return_value=self.author), patch("sys.argv", ["main.py", "--adventure", name, *args]), redirect_stdout(io.StringIO()):
+                main.main()
+
+        invoke("--until", "S04")
+        self.assertTrue((folder / "memory/S04.json").exists())
+        self.assertFalse((folder / "scenes/S05.md").exists())
+        self.assertIn("S05_start", self.author.calls[11][0])
+        self.assertIn(name, self.author.calls[0][0])
+        invoke()
+        self.assertEqual(len(self.author.calls), 14)
+        invoke("--complete")
+        self.assertIn("Final scene:", self.author.calls[14][0])
+        invoke("--until", "all")
+        self.assertEqual(len(self.author.calls), 17)
+        self.assertFalse(self.folder.exists())
+        (folder / "memory/S05.json").unlink()
+        self.author.script.extend([EMPTY, "Updated note", EMPTY])
+        invoke("--memory-only")
+        invoke("--refresh-memory", "S04")
+        self.assertEqual(len(self.author.calls), 20)
+        with self.assertRaisesRegex(ValueError, "last scene: S05"):
+            run(self.root, name, "S06", "fake-model", self.author)
+
+    def test_staged_jeopardy_and_ordered_completion(self):
+        from gamebook.compiler import compile_book, ending_report
+        from gamebook.player import play
+
+        ids = ["S01", "S02", "S03", "S04", "S17"]
+        self.author.script[1] = json.dumps({"scenes": [
+            {"id": sid, "title": sid, "description": "A situation"} for sid in ids]})
+        for i in range(3):
+            self.author.script[2 + 3*i] = f"## {ids[i]}_start\n- Continue. -> {ids[i+1]}_start"
+        self.generate()
+        book, findings = compile_book(self.folder)
+        self.assertIn("none yet", " ".join(ending_report(book)))
+        self.assertEqual(book.continuations, ["S04_start"])
+        originals = {p: p.read_bytes() for p in self.folder.rglob("*")
+                     if p.is_file() and p.name != "usage.jsonl"}
+
+        fourth = ("## S04_start\nThe cracked support shifts.\n- Reach under it. -> S04_fall\n"
+                  "- Step back. -> S04_safe\n## S04_fall\nYou pocket the silver buckle. The roof falls.\n"
+                  "**The End**\n## S04_safe\nClear air.\n- Walk out. -> S17_start")
+        note = "Everyone saw the cracked support; the silver buckle belongs only to the terminal branch."
+        memory = json.dumps({"entries": [
+            dict(name="Support", category="knowledge", description="Shared warning: cracked support.",
+                 source_passage="S04_start"),
+            dict(name="Buckle", category="object", description="Terminal only; unavailable later.",
+                 source_passage="S04_fall")]})
+        self.author.script = [fourth, note, memory]
+        self.generate("S04")
+        self.assertEqual(len(self.author.calls), 14)
+        self.assertFalse((self.folder / "scenes/S17.md").exists())
+        self.assertEqual(originals, {p: p.read_bytes() for p in originals})
+        self.assertIn("S17_start", self.author.calls[11][0])
+        self.assertIn("fatal and unsuccessful branches", self.author.instructions[11])
+        for i in (12, 13):
+            self.assertIn("terminal branch", self.author.instructions[i])
+            self.assertIn(fourth, self.author.calls[i][0])
+        self.assertIn("terminal-only", self.author.instructions[11])
+        book, findings = compile_book(self.folder)
+        self.assertFalse([f for f in findings if f.severity == "error"])
+        self.assertEqual(book.continuations, ["S17_start"])
+        for options, terminal in [("1111q", True), ("11121q", False)]:
+            output = []
+            play(book, self.folder, ask=lambda _, it=iter(options): next(it), show=output.append)
+            self.assertEqual("The roof falls." in " ".join(output), terminal)
+            self.assertEqual("current manuscript ends here" in " ".join(output), not terminal)
+
+        final = ("## S17_start\n- Keep it. -> S17_keep\n- Return it. -> S17_return\n"
+                 "## S17_keep\nYou lose your friend.\n**The End**\n## S17_return\nShe smiles.\n**The End**")
+        self.author.script = [final, "Final note", EMPTY]
+        self.generate("all", context_mode="full")
+        prompt = self.author.calls[14][0]
+        for text in [fourth, "Shared warning", "Terminal only", "central objective"]:
+            self.assertIn(text, prompt)
+        self.assertNotIn("S18_start", prompt)
+        self.generate("all")
+        self.assertEqual(len(self.author.calls), 17)
+        book, findings = compile_book(self.folder)
+        self.assertFalse(findings)
+        report = " ".join(ending_report(book))
+        self.assertIn("3 terminal passages in 2 scenes; 2 passages link directly", report)
+        self.assertIn("(choice selections): 4", report)
+        path = self.folder / "scenes/S17.md"
+        dangling = final.replace("She smiles.\n**The End**", "She smiles.\n- Next. -> S18_start")
+        path.write_bytes(dangling.encode())
+        with redirect_stdout(io.StringIO()) as log:
+            run(self.root, "tooth", "all", "fake", self.author)
+        self.assertIn("Broken target: S18_start", log.getvalue())
+        self.assertEqual(path.read_bytes(), dangling.encode())
+
+    def test_complete_conflicts_before_client_creation(self):
+        import main
+        from contextlib import redirect_stderr
+        from unittest.mock import patch
+        for args in [["--until", "S04"], ["--play"], ["--memory-only"]]:
+            with patch("sys.argv", ["main.py", "--adventure", "tooth", "--complete", *args]), \
+                    patch("ai.Author") as author, redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                main.main()
+            author.assert_not_called()

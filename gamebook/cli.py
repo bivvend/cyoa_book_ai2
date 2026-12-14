@@ -1,12 +1,12 @@
 import re
 from pathlib import PureWindowsPath
 
-from .compiler import compile_book, export
+from .compiler import compile_book, ending_report, export
 from .player import play
 
 
 def offline(root, name, action, debug=False, seed=47):
-    if not re.fullmatch(r"[\w-]+(?:\.[\w-]+)*", name) or PureWindowsPath(name).is_reserved():
+    if not re.fullmatch(r"[\w-]+(?:[ .][\w-]+)*", name) or PureWindowsPath(name).is_reserved():
         raise ValueError("Use a simple adventure directory name")
     folder = root / "adventures" / name
     book, findings = compile_book(folder)
@@ -19,6 +19,9 @@ def offline(root, name, action, debug=False, seed=47):
         print(f"{len(book.scenes)} scenes, {len(passages)} passages, {len(choices)} choices, "
               f"{sum(p.ending for p in passages)} endings, "
               f"{sum(c.target not in book.passages for c in choices)} unresolved links (including continuations).")
+    if action == "check":
+        for line in ending_report(book):
+            print(line)
     if errors:
         raise ValueError("Fix manuscript errors before playing or exporting.")
     if action == "play":
