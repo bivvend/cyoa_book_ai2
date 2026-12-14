@@ -1,0 +1,110 @@
+# Three scenes at Wyrm’s Tooth
+
+Plan a whole gamebook, then write just its first three scenes. Each scene is one manuscript call, not one call per passage. Each saved manuscript supplies two independent extractions: a prose note and a Pydantic-validated memory index. Only the outline and memory use structured responses. No player or automatic rewrite step is included.
+
+## Play or check an existing manuscript offline
+
+From the project directory in PowerShell, run:
+
+```powershell
+python main.py --adventure tooth --play
+python main.py --adventure tooth --play --debug
+python main.py --adventure tooth --check
+python main.py --adventure tooth --compile
+python main.py --adventure tooth --graph
+```
+
+These commands need only Python: no SDK, configuration, API key or network. Play rereads the scene Markdown on launch, not a cached build. Choose by number; the reader decides which conditions apply. **B** retraces your actual route without changing notes. **N** shows the Adventure Sheet and lets you append or replace Markdown (finish with a line containing only a period). **S** saves, **L** loads, **R** restarts after confirmation, and **Q** quits. Save before quitting to keep your position. At an unwritten continuation your place saves automatically; after you add the destination, accept resume to enter it directly.
+
+For Tooth, progress and notes live in `adventures/tooth/saves/progress.json` and `saves/sheet.md` under the same adventure. Check writes nothing and reports structural links only, not whether a reader satisfies a condition. Compile and graph atomically write `adventures/tooth/build/gamebook.json` and `adventures/tooth/build/gamebook.dot` respectively, without changing saves. In JSON format version 2, source fragments group prose by paragraph instead of emitting a record for every blank line. Each fragment records its starting source line; concatenating the raw fields still reproduces the exact manuscript. DOT needs no Graphviz installation.
+
+## Playable print edition
+
+Install the optional PDF dependency once, then export offline from the current Markdown:
+
+```powershell
+python -m pip install "PyMuPDF>=1.24"
+python main.py --adventure tooth --pdf --seed 47
+```
+
+Open `adventures/tooth/build/gamebook.pdf`, or print it at actual size on 6 ? 9 inch paper. The cover counts as page 1. Each choice links to the same physical page number it prints. The seed (default 47) shuffles passages, not choices; the opening always starts on page 2. The same manuscript and seed give the same mapping with the same renderer. Editing prose can change pagination. Manuscripts, saves and the other exports are not modified. The print layout handles manuscript paragraphs and inline bold/italic, not arbitrary Markdown extensions.
+
+## Windows PowerShell (generation)
+
+From this project directory, with Python 3.10+ installed:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+$secret = Read-Host 'OpenAI API key' -AsSecureString
+$env:OPENAI_API_KEY = [System.Net.NetworkCredential]::new('', $secret).Password
+Remove-Variable secret
+```
+
+To change the model, edit `OPENAI_MODEL` in [config.py](./config.py). Use a model supporting Responses API background mode and structured outputs. Each generation request prints its initial status, then polls the same response every 15 seconds while queued or in progress. The final status is printed too. The key is needed only for live generation. Close the shell or run `Remove-Item Env:OPENAI_API_KEY` when done.
+
+```powershell
+python main.py --adventure tooth --until outline
+python main.py --adventure tooth --until S01
+python main.py --adventure tooth --until S03
+python -m unittest discover -s tests
+```
+
+Omitting `--until` means S03. A fresh opening needs 11 generation requests: plot and outline, then manuscript, note and memory for each of three scenes. Repeating it costs none. S02 is also a valid stopping point. Use one generating process per adventure.
+
+## Existing adventures and manual edits
+
+```powershell
+python main.py --adventure tooth --memory-only
+python main.py --adventure tooth --until S03 --context-mode compact
+python main.py --adventure tooth --until S03 --context-mode full
+python main.py --adventure tooth --refresh-memory S01
+```
+
+For the existing Phase 1 Tooth opening, start with the first command. It uses live calls only for missing notes and memory, writes no fiction, and skips absent scenes. Normal generation also backfills automatically. To start a different adventure with a custom brief, create `adventures/<name>/brief.md` in UTF-8 first. Otherwise the generator copies the [editable example](./example_brief.md). Author instructions live in [prompts](./prompts).
+
+Every adventure keeps its original brief, plot, outline and playable `scenes/Sxx.md`. Legacy `summaries/` are never read or changed. New `scene_notes/Sxx.md` and `memory/Sxx.json` each describe only the matching manuscript. Rerun after an interruption to generate only missing outputs. After a manual manuscript edit, refresh its two derived files explicitly. Refresh validates both new responses before replacing either; it reports later scenes for human review rather than rewriting them.
+
+## Comparing S03
+
+Compact (default) supplies older independent notes plus the last complete scene. Full supplies all earlier manuscripts verbatim instead. Both supply the same brief, plot, outline, current scene description and source-labelled earlier memory. S02 has identical history in either mode. Changing modes never overwrites an existing manuscript. If full exceeds the model context, retry explicitly in compact mode; nothing is silently shortened.
+
+Generate the common opening once, then use **two new directories**. This PowerShell recipe also works if the original already contains S03: it copies only the shared inputs, not S03, logs or legacy summaries.
+
+```powershell
+python main.py --adventure tooth --until S02
+if ($LASTEXITCODE -ne 0) { throw "Common opening is incomplete" }
+$copies = 'tooth-compact', 'tooth-full'
+foreach ($name in $copies) {
+    if (Test-Path "adventures/$name") { throw "Choose a new destination: $name" }
+}
+foreach ($name in $copies) {
+    $dest = New-Item -ItemType Directory -Path "adventures/$name" -ErrorAction Stop
+    foreach ($file in 'brief.md','plot.md','outline.json') {
+        Copy-Item "adventures/tooth/$file" $dest -ErrorAction Stop
+    }
+    foreach ($dir in 'scenes','scene_notes','memory') {
+        $sub = New-Item -ItemType Directory -Path "$dest/$dir" -ErrorAction Stop
+        $ext = if ($dir -eq 'memory') { 'json' } else { 'md' }
+        foreach ($id in 'S01','S02') {
+            Copy-Item "adventures/tooth/$dir/$id.$ext" $sub -ErrorAction Stop
+        }
+    }
+    if (Test-Path "$dest/scenes/S03.md") { throw "S03 must be absent" }
+}
+python main.py --adventure tooth-compact --until S03 --context-mode compact
+python main.py --adventure tooth-full --until S03 --context-mode full
+```
+
+## Usage and estimates
+
+Each adventure appends request metadata to `usage.jsonl`: UTC time, stage, scene, mode, model, status and reported token counts. Background status polls are labelled separately; only generation rows carry token usage. The run summary separates planning, scene writing and extraction. Compare **scene writing** between the two S03 runs. Unknown counts and costs are not treated as zero.
+
+Optionally set `MODEL_RATES` in [config.py](./config.py) with the exact model ID as key and a dictionary of `currency`, `input`, `cached_input`, and `output` prices per million tokens. Estimates charge uncached input at the input rate, cached input at its own rate, and output at the output rate. No prices are fetched or assumed.
+
+## Verification and reading trial
+
+After installing dependencies, run `python -m unittest discover -s tests -v`. Tests use a scripted client and temporary adventures, not a key or live API. They verify request counts, context assembly, legacy backfill, interruption, refresh, polling and usage accounting. They do not establish that a model will obey a conditional choice.
+
+Read both S03 versions blind. Try a shrine route and a straight-to-the-inn route. Check who could know about the caravan, what Dorrin actually promised, and whether S02 taught a signal or supplied a sketch. Record the first implausible moment, strongest delayed payoff, which version you would keep reading and the extra input cost. If no earlier choice gets a chance to matter, call the comparison inconclusive.

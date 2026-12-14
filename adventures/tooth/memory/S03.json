@@ -1,0 +1,226 @@
+{
+  "entries": [
+    {
+      "source_passage": "S03_start",
+      "category": "event",
+      "description": "Pell lends you a leather helmet, a lit mine lamp, a tinderbox and a thirty-foot rope, all added to your Adventure Sheet without spending money. The lamp has oil for several hours; keep it upright and turn down the wick if it smokes. Pell advises testing your own knots.",
+      "name": "Borrowed mining supplies"
+    },
+    {
+      "source_passage": "S03_start",
+      "category": "event",
+      "description": "The knocking ceases as you pass beneath the first beam. The tunnel smells of wet stone, tallow and something like struck flint; a mule refuses to move despite its handler offering oats.",
+      "name": "Entrance disturbances"
+    },
+    {
+      "source_passage": "S03_sound_ground",
+      "category": "knowledge",
+      "description": "At the right-hand drain, you see an extinguished wall lamp and a dead rat. Lowering your lamp makes its flame shrink and acquire a blue edge. Pell raises your wrist and warns that bad air settles there: do not crawl in, however close the far end looks.",
+      "name": "Foul drain warning"
+    },
+    {
+      "source_passage": "S03_sound_ground",
+      "category": "character",
+      "description": "Tavin is at the rescue station behind a rough plank barrier, pressing a cloth beneath his bandaged ear. Three faint taps, a pause, then two more come through the rock.",
+      "name": "Tavin at the rescue station"
+    },
+    {
+      "source_passage": "S03_answer_signal",
+      "category": "event",
+      "description": "If you already know the miners’ signal, you strike a roof-bolt with three slow blows, a pause, then two. Pell stops the hammering, and the same pattern answers after several breaths. Tavin places it down by the drain; Pell declares that a man is alive and praises you for waiting for the answer.",
+      "name": "Answering a known signal"
+    },
+    {
+      "source_passage": "S03_ask_signal",
+      "category": "knowledge",
+      "description": "Asking Pell teaches the miners’ signal: three slow blows, a pause, then two. He demonstrates it against a roof-bolt, stops the other work and receives the same pattern back. He calls it the trapped-man’s call: give it once and listen, because constant hammering hides the answer. Record knowing the signal. Tavin says this is where he heard the man before, down by the drain.",
+      "name": "Learning the miners’ signal"
+    },
+    {
+      "source_passage": "S03_routes",
+      "category": "location",
+      "description": "A narrow shelf along the left wall crosses the east-heading fall towards a square pillar carved with overlapping leaves. Pell says it should take your weight, but warns not to touch hanging timber or shout, and to get behind the pillar if anything moves.",
+      "name": "Shelf route across the fall"
+    },
+    {
+      "source_passage": "S03_routes",
+      "category": "location",
+      "description": "A dry inspection crawlway enters above the foul drain in the direction of the tapping. Pell says it has a draught and may reach the trapped person, but is too tight for him.",
+      "name": "Inspection crawlway route"
+    },
+    {
+      "source_passage": "S03_routes",
+      "category": "location",
+      "description": "Tavin identifies a boarded opening as an old ore chute whose top was opened while you were entering. He says it emerges below the carved work and has sound lining but no ladder. Pell offers to tend your rope from above, warning that you would probably have to leave it tied there.",
+      "name": "Old ore chute option"
+    },
+    {
+      "source_passage": "S03_crawlway",
+      "category": "character",
+      "description": "After a dozen cramped yards through the dry, warm, draughty crawlway, you find a man beyond a split timber. He confirms the name Harl by nodding when asked. A wedge-shaped slab pins his left boot, with a fallen timber resting across the slab and a short iron bar beside him. He warns, “My foot. Don’t pull.” On seeing the lamp, he says, “Thought you were another light.”",
+      "name": "Finding Harl"
+    },
+    {
+      "source_passage": "S03_harl",
+      "category": "knowledge",
+      "description": "Careful inspection establishes that the timber’s upper end is loose, the roof above is bare unbroken rock, and the slab fell from a shallow wall socket. Raising its near edge a hand’s breadth should free Harl’s boot. Harl can move his toes and advises using the iron bar while packing support beneath the slab as it rises.",
+      "name": "Assessing Harl’s trapped foot"
+    },
+    {
+      "source_passage": "S03_harl",
+      "category": "knowledge",
+      "description": "In the conversation while inspecting his trapped foot, Harl looks towards the fallen stone and says he saw it take Osen: “All of it. He didn’t have time.” This is Harl’s report, not your own inspection of Osen.",
+      "name": "Harl’s account of Osen"
+    },
+    {
+      "source_passage": "S03_harl",
+      "category": "event",
+      "description": "You give Harl a little water during the examination; some remains in your flask. You may use Well Fed strength to lift and pack the slab, spend time building a stone crib, or leave him the flask and fetch rescuers.",
+      "name": "Rescue resources and choices"
+    },
+    {
+      "source_passage": "S03_strong_rescue",
+      "category": "event",
+      "description": "Using the iron bar and your Well Fed strength lets you raise the slab while Harl packs fragments underneath, freeing his foot. Cross off Well Fed because the effort spends that reserve. His boot is crushed at the toe, but he can move the foot.",
+      "name": "Strength-based rescue"
+    },
+    {
+      "source_passage": "S03_patient_rescue",
+      "category": "event",
+      "description": "Carefully levering the slab a finger’s breadth at a time and packing tested flat stones frees Harl without the stated Well Fed expenditure. Much of an hour passes. One fragment cracks during the work, but the slab settles; Harl can move his freed foot despite the crushed boot toe.",
+      "name": "Patient stone-crib rescue"
+    },
+    {
+      "source_passage": "S03_harl_freed",
+      "category": "knowledge",
+      "description": "After being freed, Harl says Osen’s pick went straight through bronze set into the wall behind rock before the collapse. He reports a sound “like a kettle drawing breath,” hot air that knocked Osen’s cap off, red shining through the crack, and something breathing on the other side. Harl insists it was not wind, citing his experience with draughts. This account is learned in the post-rescue conversation.",
+      "name": "Harl’s account of the broken bronze"
+    },
+    {
+      "source_passage": "S03_harl_freed",
+      "category": "event",
+      "description": "Harl cannot stand but can crawl. You signal Pell, receive an answer and call that Harl is coming and Osen lies beneath the fall. You wait until Pell confirms they have hold of Harl before returning. Record Harl rescued.",
+      "name": "Harl rescued"
+    },
+    {
+      "source_passage": "S03_mark_harl",
+      "category": "event",
+      "description": "If you fetch skilled help rather than attempt the lift, you give Harl a little water and scratch a broad arrow into the crawlway wall with your knife, retaining your lamp. Harl specifies “the upper crawlway,” not the foul drain. You describe the slab, loose timber and iron bar to Pell, who sends a thin, wiry miner with wedges. Record Harl located, not Harl rescued.",
+      "name": "Marking Harl’s position"
+    },
+    {
+      "source_passage": "S03_mark_harl",
+      "category": "knowledge",
+      "description": "Before you leave to fetch help, Harl says Osen is dead under the big fall and asks you to tell Pell not to risk men digging for him tonight. You promise to tell Pell. This branch does not provide Harl’s account of the broken bronze.",
+      "name": "Promise to carry Harl’s warning"
+    },
+    {
+      "source_passage": "S03_leave_water",
+      "category": "event",
+      "description": "Choosing to leave water transfers your water flask and all remaining water to Harl; cross off water flask. He tells you Osen lies dead beneath the main fall. You scratch an arrow into the crawlway wall and return to describe the pinned foot to Pell, who arranges wedges, a short bar and a wiry miner. Record Harl located.",
+      "name": "Leaving Harl the water flask"
+    },
+    {
+      "source_passage": "S03_rescue_return",
+      "category": "event",
+      "description": "Pell sends word to the entrance that one man is alive and no one is to begin digging for Osen. With Harl rescued, Harl is already under a blanket; with Harl located, a rescuer soon reports reaching him and Pell stations a man to relay tools and messages. Pell tells you that you have done what you promised and they can manage while you look beyond the fall.",
+      "name": "Rescue station after finding Harl"
+    },
+    {
+      "source_passage": "S03_harl_report",
+      "category": "knowledge",
+      "description": "If you have Harl rescued and choose to relay his account, Pell hears about the pick breaking bronze, hot air and red light. Pell says old metal runs throughout the mountain and is usually left alone; ore has been thin, and Osen thought a pocket lay behind the wall. This explanation comes from this conversation with Pell.",
+      "name": "Pell’s explanation of Osen’s digging"
+    },
+    {
+      "source_passage": "S03_harl_report",
+      "category": "event",
+      "description": "After hearing Harl’s account, Pell orders Tavin: “No more cutting old bronze. Not a nail’s worth. If the lower headings grow hot, clear them.” Tavin heads towards the entrance. Record Pell warned. Pell asks to know what the metal served before someone else takes a pick to it.",
+      "name": "Warning Pell through Harl’s account"
+    },
+    {
+      "source_passage": "S03_routes_after_rescue",
+      "category": "location",
+      "description": "After the rescue visit, both the shelf and ore chute remain available. Nearby movement shakes dust between the broken props beneath the shelf. The chute’s lining looks sound, but a rope secured above cannot be recovered from below.",
+      "name": "Onward routes remain hazardous"
+    },
+    {
+      "source_passage": "S03_shelf",
+      "category": "knowledge",
+      "description": "Halfway across the shelf, a broken prop hangs over the path. Passing beneath requires removing your helmet and crawling; the shelf beyond slopes behind the carved pillar. The broader route over loose rubble looks quicker, but rocks visibly shift there. You can instead retreat to use the chute.",
+      "name": "Hanging prop obstacle"
+    },
+    {
+      "source_passage": "S03_under_prop",
+      "category": "event",
+      "description": "Crawling beneath the prop with your helmet pushed ahead gets you behind the pillar. Grit falls, but nothing heavier follows. You put the helmet back on and see that the pillar stands on pavement older than the mine.",
+      "name": "Reaching the ancient pavement"
+    },
+    {
+      "source_passage": "S03_bronze",
+      "category": "knowledge",
+      "description": "Beyond the shelf, you can inspect a bronze channel as thick as your wrist inside a wall breached by miners. It is not a pipe: the split exposes a solid core with hair-fine grooves. One end has a bright fresh notch, with a pick beneath it. You inspect without touching.",
+      "name": "Pick-damaged bronze channel"
+    },
+    {
+      "source_passage": "S03_bronze",
+      "category": "knowledge",
+      "description": "The intact bronze dries the stone around it with heat, while frost feathers the metal a few inches beyond the break. The scene indicates that something has ceased to pass between the severed ends, without identifying it. Other channels descend through fitted pavement holes and converge towards darkness beyond a carved doorway.",
+      "name": "Heat, frost and converging channels"
+    },
+    {
+      "source_passage": "S03_bronze",
+      "category": "event",
+      "description": "A heavy knock travels through the pillar and is felt through your boot soles while the lamp flame scarcely moves.",
+      "name": "Knock through the pillar"
+    },
+    {
+      "source_passage": "S03_warn_pell",
+      "category": "event",
+      "description": "Calling your direct bronze discovery across the fall tells Pell that a pick cut it and one side is hot while the other freezes. You say it cannot be mended with anything here; Pell says not to try. Record Pell warned if not already recorded. He orders every piece of old metal left where it lies and sends that instruction to the lower headings.",
+      "name": "Warning Pell from the broken channel"
+    },
+    {
+      "source_passage": "S03_doorway",
+      "category": "location",
+      "description": "The ancient doorway has empty bronze hinge sockets stained green, a threshold worn by many feet, and small bearded figures holding bowls to their breasts. A short dwarven stair descends beyond it, with warm water passing beneath the lowest step. Your lamp inspection finds no cord across the opening or loose masonry above it.",
+      "name": "Carved doorway and descending stair"
+    },
+    {
+      "source_passage": "S03_chute",
+      "category": "event",
+      "description": "Taking the chute requires tying your rope around a sound crossbeam with Pell’s help and testing the knot under your full weight. Pell points out a right-hand ledge at the bottom. After descending to it, cross off thirty-foot rope: it remains secured above and cannot be taken onward. A low passage lined with a green bronze band leads away.",
+      "name": "Rope left at the ore chute"
+    },
+    {
+      "source_passage": "S03_service_passage",
+      "category": "knowledge",
+      "description": "On the chute route, the bronze band radiates warmth and passes through a collar carved with angular characters recognized from dwarven work. A maintenance opening exposes a solid grooved core, with neither running water nor a hollow for smoke. You see a faint red gleam slip along a groove and fade.",
+      "name": "Working bronze in the service passage"
+    },
+    {
+      "source_passage": "S03_service_passage",
+      "category": "event",
+      "description": "A deep knock travels through the service-passage wall before you hear it in the air. Three shallow steps at the passage’s end lead through an arch to the foot of a broader stair.",
+      "name": "Knock through the service passage"
+    },
+    {
+      "source_passage": "S03_landing",
+      "category": "location",
+      "description": "A dark-stone square landing joins the broad stair from the workings and the low service arch. Partly open double doors stand ahead beneath interlacing carved branches. Warm water has polished a shallow floor channel leading to a bronze grille. Beyond the doors, a long, low rush repeatedly gives way to silence.",
+      "name": "Landing at the ancient doors"
+    },
+    {
+      "source_passage": "S03_sketch",
+      "category": "knowledge",
+      "description": "If you possess Bren’s mine sketch and compare it here, its east heading ends short of the landing. A dotted line farther downslope marks the settling cistern; behind it are the foot of the breathing stairs. The ancient rooms are absent. A narrow overflow cut towards the cistern matches the warm channel at your feet, suggesting—not confirming—a possible alternative return towards workings Bren knew. You retain the sketch.",
+      "name": "Possible return route on Bren’s mine sketch"
+    },
+    {
+      "source_passage": "S03_listen",
+      "category": "knowledge",
+      "description": "Listening beside the doors reveals warm rushes of air at long intervals, strong enough to stir a hanging thread of pale root. Between them you hear water falling into water, but no answering footstep. Lamplight shows a coloured-stone floor with little houses beneath a mountain and something vast curving above them, not yet fully visible. The air ahead smells of green leaves.",
+      "name": "Breathing warmth and hall imagery"
+    }
+  ]
+}

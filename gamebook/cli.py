@@ -1,0 +1,31 @@
+import re
+from pathlib import PureWindowsPath
+
+from .compiler import compile_book, export
+from .player import play
+
+
+def offline(root, name, action, debug=False, seed=47):
+    if not re.fullmatch(r"[\w-]+(?:\.[\w-]+)*", name) or PureWindowsPath(name).is_reserved():
+        raise ValueError("Use a simple adventure directory name")
+    folder = root / "adventures" / name
+    book, findings = compile_book(folder)
+    errors = any(f.severity == "error" for f in findings)
+    if action != "play" or debug or errors:
+        for finding in findings:
+            print(finding)
+        passages = book.passages.values()
+        choices = [c for p in passages for c in p.choices]
+        print(f"{len(book.scenes)} scenes, {len(passages)} passages, {len(choices)} choices, "
+              f"{sum(p.ending for p in passages)} endings, "
+              f"{sum(c.target not in book.passages for c in choices)} unresolved links (including continuations).")
+    if errors:
+        raise ValueError("Fix manuscript errors before playing or exporting.")
+    if action == "play":
+        play(book, folder, debug)
+    elif action == "pdf":
+        from .print_pdf import export_pdf
+        path, starts = export_pdf(book, folder, seed)
+        print(f"{path} ({len(starts)} destinations; seed {seed})")
+    elif action != "check":
+        print(export(book, folder, graph=action == "graph"))

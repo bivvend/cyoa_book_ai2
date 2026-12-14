@@ -1,0 +1,5 @@
+Read the supplied manuscript scene. Extract a selective index of facts and possibilities worth remembering several scenes later. Include significant people, objects, discoveries, deadlines, promises, warnings, consequences, recurring imagery and clues that might otherwise be overlooked. Use the exact source passage heading ID without Markdown markers. Keep exact quantities, wording, signal patterns and keyword spelling where relevant.
+
+In plain English, say how a reader could acquire, learn, lose or use something. Distinguish seeing from acquiring, hearing a claim from confirming it, and meeting someone from learning their name. Preserve uncertainty. If a fact is revealed in one conversation, say which. Do not declare it universally known. Separate independently obtainable discoveries. Where an object changes hands, record the event without changing previous entries. Never invent a payoff, assume a particular playthrough or import facts from an unwritten scene. Return an empty list if there is nothing significant to add.
+
+Return entries in manuscript passage order. Keep independent sources separate even when they share a name.

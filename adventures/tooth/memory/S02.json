@@ -1,0 +1,244 @@
+{
+  "entries": [
+    {
+      "source_passage": "S02_start",
+      "category": "character",
+      "description": "The woman running the counter introduces herself as Hessa. She directs you to hang your wet cloak on a peg rather than over the fire; you do so.",
+      "name": "Hessa"
+    },
+    {
+      "source_passage": "S02_hearth",
+      "category": "knowledge",
+      "description": "By listening beside the hearth, you can hear miners dispute whether poor ore reflects the mountain running poor or misconduct by the steward who weighs the sacks. A woman explicitly denies that Pell is stealing lead; the argument does not establish wrongdoing.",
+      "name": "Poor ore and suspicions about Pell"
+    },
+    {
+      "source_passage": "S02_hessa",
+      "category": "knowledge",
+      "description": "Hessa offers a full bowl, bread and a place by the fire until morning for six coppers, or a smaller bowl and half the bread for four. Beds are full of men from outlying cottages, and she says nobody wants the high path tonight. In this conversation you tell her you need twenty silver and show her the abbey’s letter, which she looks at without asking to read.",
+      "name": "Hessa’s prices and knowledge of your need"
+    },
+    {
+      "source_passage": "S02_supper",
+      "category": "object",
+      "description": "Hessa identifies the grey-bearded man as Bren and says his mine drawings cost two coppers each. You can see a charcoal drawing of galleries, shafts and annotations, with a corner torn away from its cloth backing. Seeing it does not give you ownership. With only six coppers, buying it requires choosing the smaller supper.",
+      "name": "Bren’s mine sketch for sale"
+    },
+    {
+      "source_passage": "S02_full_supper",
+      "category": "keyword",
+      "description": "Choosing the full supper spends all six copper pieces and grants Well Fed. The meal restores strength and stops your hands trembling; this route does not acquire Bren’s sketch.",
+      "name": "Well Fed"
+    },
+    {
+      "source_passage": "S02_full_supper",
+      "category": "character",
+      "description": "During the full-supper conversation, Bren says he worked underground for thirty-eight years. Asked whether the galleries have changed, he answers, “The new ones have.”",
+      "name": "Bren’s mining experience"
+    },
+    {
+      "source_passage": "S02_buy_sketch",
+      "category": "event",
+      "description": "On this choice, you pay Hessa four coppers for the smaller supper and Bren two for the drawing, spending all six copper pieces. Bren hands over Bren’s mine sketch and warns not to fold across the charcoal because it will rub.",
+      "name": "Buying Bren’s mine sketch"
+    },
+    {
+      "source_passage": "S02_small_supper",
+      "category": "event",
+      "description": "Choosing only the smaller supper spends four copper pieces and leaves two copper pieces. You can then offer to help repair Bren’s sketch or rest without helping.",
+      "name": "Keeping two coppers"
+    },
+    {
+      "source_passage": "S02_small_supper",
+      "category": "knowledge",
+      "description": "You can observe Bren struggling to flatten the torn cloth backing with stiff, swollen fingers. He says the drawing itself is sound. A pot of flour paste beside him provides an opportunity to help repair it.",
+      "name": "Opportunity to mend the sketch"
+    },
+    {
+      "source_passage": "S02_mend_sketch",
+      "category": "event",
+      "description": "If you help mend the backing with flour paste, warm water and Bren’s old linen, he gives you Bren’s mine sketch in payment, valuing the work at two coppers. You retain your two copper pieces. He then offers to explain the drawing.",
+      "name": "Earning Bren’s mine sketch"
+    },
+    {
+      "source_passage": "S02_bren",
+      "category": "location",
+      "description": "When Bren explains the sketch, he identifies the cart gallery, the lower winding shaft and the breathing stairs. He says the stairs carry air from the high slope to the lower workings and can be used by a person without a cart. They have low lintels and many steps; their bottom opens behind the settling cistern, where a grating makes younger miners mistake the route for a dead end. Bren has not climbed them for twelve years and warns that the drawing cannot guarantee sound stairs.",
+      "name": "Breathing stairs"
+    },
+    {
+      "source_passage": "S02_bren",
+      "category": "knowledge",
+      "description": "In the sketch explanation, Bren demonstrates the miners’ signal: three slow blows, a pause, then two. He says this is the call if you are trapped: give it, then listen rather than hammering continuously. Record knowledge of the miners’ signal.",
+      "name": "miners’ signal: three slow blows, a pause, then two"
+    },
+    {
+      "source_passage": "S02_collapse",
+      "category": "event",
+      "description": "An injured young miner reports to the broad man he calls Pell; Pell addresses him as Tavin. Tavin says the whole end of the east heading has collapsed, Dain has been brought out with a broken leg, and Harl and Osen were farther in. Asked whether the roof is still moving, he says it was when he left. These are Tavin’s reports, not yet your direct observations of the collapse.",
+      "name": "Tavin’s collapse report"
+    },
+    {
+      "source_passage": "S02_collapse",
+      "category": "knowledge",
+      "description": "Tavin reports seeing a door, pillars and carved stone beyond the fall by lamplight. He displays a rope whose last foot is blackened, curled and brittle, saying it came back that way after being lowered where the floor broke. The cause is not established.",
+      "name": "Carved doorway and blackened rope"
+    },
+    {
+      "source_passage": "S02_missing",
+      "category": "knowledge",
+      "description": "If you ask about the missing men, Tavin says neither was beyond the carved door when he last saw them: Osen was at the face, and Harl went after him as the first stones fell. Afterwards he heard a man calling down towards the old drain, then slow knocking, “Like someone driving a post. Only bigger.” He could no longer distinguish the calling once the knocking began.",
+      "name": "Last reported positions of Harl and Osen"
+    },
+    {
+      "source_passage": "S02_missing",
+      "category": "knowledge",
+      "description": "After the questions about Harl and Osen, Pell orders anyone returning underground to stay on this side of the broken props until he says otherwise.",
+      "name": "Pell’s broken-props restriction"
+    },
+    {
+      "source_passage": "S02_rope",
+      "category": "event",
+      "description": "If you examine the rope, Tavin lets you take it temporarily. You find the unburnt portion wet and gritty, the blackened end smelling of singed hemp rather than lamp oil, and no hook or weight attached. You return it to Tavin rather than keeping it.",
+      "name": "Examining and returning the scorched rope"
+    },
+    {
+      "source_passage": "S02_rope",
+      "category": "knowledge",
+      "description": "During the rope examination, Tavin says he could not see what lay below: “Red on the stone, once. Then dark.” He says they did not see the rope catch fire. A woman responds, “Never carry a red light out of the mountain.” Her warning does not confirm what caused the scorching.",
+      "name": "Red light warning"
+    },
+    {
+      "source_passage": "S02_volunteers",
+      "category": "event",
+      "description": "Pell calls for helpers at the entrance with blankets, poles and rope-tending skills, plus two people willing to go as far as the fall. Hessa sends the boot-rack girl for spare blankets. One miner refuses to go underground a second time that night, and Pell does not press him.",
+      "name": "Rescue preparations"
+    },
+    {
+      "source_passage": "S02_volunteers",
+      "category": "knowledge",
+      "description": "During the rescue preparations, Bren says, “When the deep one turns, the roofs remember.” Another miner counters that the roof has had forty winters of bad timber. Neither explanation of the collapse is confirmed.",
+      "name": "The deep one and the roofs"
+    },
+    {
+      "source_passage": "S02_volunteers",
+      "category": "character",
+      "description": "The elderly traveller from beneath the stairs approaches you, not Pell, and introduces himself as Orven. He wears a silver ring on his right hand and offers payment for a task that he says has just become possible.",
+      "name": "Meeting Orven"
+    },
+    {
+      "source_passage": "S02_rescue_first",
+      "category": "knowledge",
+      "description": "If you insist the missing men come first, Orven agrees and says a rescue search may pass something he has spent years trying to recover, if the fall opened the place he suspects. He offers four silver now and thirty on your return. You recall the blue jar costs twenty silver and is two days down the road.",
+      "name": "Rescue-first discussion and medicine journey"
+    },
+    {
+      "source_passage": "S02_offer",
+      "category": "object",
+      "description": "In his offer conversation, Orven describes the Hearthstone as a red jewel in a bronze setting, large enough to require both hands to cup it. He says it rests on a pedestal in a shrine below the old workings. This is his description and claimed location; you have not seen the jewel.",
+      "name": "The Hearthstone"
+    },
+    {
+      "source_passage": "S02_offer",
+      "category": "knowledge",
+      "description": "Orven offers four silver pieces before you enter the mine and thirty more when you place the Hearthstone in his hands; anything else you find is yours. He says he cannot persuade anyone here to go. You tell him you need twenty silver for medicine. He lays out four silver pieces but keeps them on his side of the table, so hearing the offer alone does not acquire them.",
+      "name": "Orven’s proposed bargain"
+    },
+    {
+      "source_passage": "S02_history",
+      "category": "knowledge",
+      "description": "If asked about ownership, Orven claims his human household entrusted possessions to the mountain, that dwarves accepted human guests, and that he is the last household member interested in recovery. He claims to have accounts, descriptions and a copy of the setting’s inscription, and offers to show Pell if Pell wishes. He says the repository—correcting himself to “shrine”—has been abandoned for centuries. This conversation does not verify his ownership or the absence of living keepers.",
+      "name": "Orven’s claim to the Hearthstone"
+    },
+    {
+      "source_passage": "S02_value",
+      "category": "knowledge",
+      "description": "If pressed about the jewel’s value, Orven says he has paid for old books, translations and weeks of lodging while miners unknowingly worked towards the place he sought. He says thirty-four silver is not a small sum to him but does not explain any expected gain beyond recovering what he came for. He turns his ring while answering.",
+      "name": "Orven’s research and evasive valuation"
+    },
+    {
+      "source_passage": "S02_carving",
+      "category": "knowledge",
+      "description": "This conversation is available only if you examined the hollow-breasted carving in the village shrine. You describe a winged creature beneath the mountain and three recesses in its breast. Orven says similar carvings occur throughout the northern ranges, suggests it held an ornament, and allows only “Perhaps” when asked about the Hearthstone. His fingers close around his cup, he lifts it without removing its cover, and his answers become less precise; no connection is confirmed.",
+      "name": "Possible connection to the hollow-breasted carving"
+    },
+    {
+      "source_passage": "S02_dangers",
+      "category": "knowledge",
+      "description": "Asked about underground dangers, Orven names old masonry, water, vermin and magical wards. He says the sanctuary’s keepers protected it and that some protections may survive. His statement “I know of no living guardian” reports the limit of his knowledge, not proof that none exists.",
+      "name": "Orven’s account of underground dangers"
+    },
+    {
+      "source_passage": "S02_dangers",
+      "category": "object",
+      "description": "Orven shows, but does not yet give you, a rubbing from an old survey depicting angular letters and a bronze frame. He says the Hearthstone’s setting should bear these marks, which can distinguish it from another red stone. He translates the main words as “The Deep Hearth, entrusted to the keeping of stone.” He says the remaining lines name attendants and offices and offers to write the translation below.",
+      "name": "Seeing Orven’s rubbing"
+    },
+    {
+      "source_passage": "S02_dangers",
+      "category": "knowledge",
+      "description": "Orven gives a specific warning: if you find a door blackened across its whole face with a hand-shaped hollow in the centre, do not put your hand into it, do not try to open it with iron, and leave it closed. He presents this warning as certain.",
+      "name": "Blackened door with a hand-shaped hollow"
+    },
+    {
+      "source_passage": "S02_equipment",
+      "category": "event",
+      "description": "If you ask for equipment as well as the advance, Orven gives you an empty canvas satchel with sound seams, a flap and a wooden toggle. Add the satchel immediately; the four silver pieces still remain on his side of the table. He says Pell can lend a mine lamp, but no lamp is handed over here. You state in this conversation that your pack is lost and you lack rope, tinder and food for a long search.",
+      "name": "Acquiring an empty canvas satchel"
+    },
+    {
+      "source_passage": "S02_decision",
+      "category": "knowledge",
+      "description": "Hessa warns that Pell is leaving and, seeing Orven’s silver, tells you, “Don’t promise him your bones as well.” You must choose whether to accept the Hearthstone bargain or refuse it and volunteer for the rescue; Orven has offered no safe route to the jewel.",
+      "name": "Departure pressure and Hessa’s bargain warning"
+    },
+    {
+      "source_passage": "S02_accept",
+      "category": "event",
+      "description": "If you accept, you take four silver pieces and repeat the agreed terms: the Hearthstone in its bronze setting for thirty more on delivery, with other finds yours. Orven agrees. The remaining thirty silver is promised, not yet acquired.",
+      "name": "Accepting Orven’s bargain and advance"
+    },
+    {
+      "source_passage": "S02_accept",
+      "category": "event",
+      "description": "After you accept, Orven writes a short translation beneath the rubbing and gives you the sheet. Add Orven’s rubbing and keep it dry. He says he will wait here.",
+      "name": "Acquiring Orven’s rubbing"
+    },
+    {
+      "source_passage": "S02_refuse",
+      "category": "event",
+      "description": "If you refuse, you decline to promise recovery of property whose ownership you consider unproven. Orven gathers his coins and says he will remain here if you reconsider. You acquire neither silver nor the rubbing. If he already gave you the canvas satchel, you keep it.",
+      "name": "Refusing Orven’s bargain"
+    },
+    {
+      "source_passage": "S02_pell_paid",
+      "category": "knowledge",
+      "description": "On the paid route, Pell says he has no authority beyond his workings but requires you to obey him within them; you agree. If you hear Harl or Osen, you must set aside Orven’s errand until you have told the rescuers where. He warns not to drag a trapped man by his arms, not to pull timber merely because it looks loose, and to return if grit starts running from the roof.",
+      "name": "Pell’s instructions on the paid route"
+    },
+    {
+      "source_passage": "S02_pell_paid",
+      "category": "event",
+      "description": "Before you leave on the paid route, Hessa gives you a stoppered earthen water flask and asks you to bring the flask back if you can. She says your cloak is dry enough to take.",
+      "name": "Hessa’s water flask on the paid route"
+    },
+    {
+      "source_passage": "S02_pell_unpaid",
+      "category": "knowledge",
+      "description": "On the unpaid rescue route, you tell Pell you have never worked underground. He says he cannot offer a wage worth the risk. He tells you Harl has a wife and Osen’s mother lives with him; bringing either man out would be remembered by people who are not rich. This is not a promise of money.",
+      "name": "Pell’s unpaid rescue conversation"
+    },
+    {
+      "source_passage": "S02_pell_unpaid",
+      "category": "event",
+      "description": "On the unpaid route, Hessa puts a stoppered earthen water flask into your hand and tells you to start by bringing yourself back. Add a water flask. Pell offers to show you where sound ground ends.",
+      "name": "Hessa’s water flask on the unpaid route"
+    },
+    {
+      "source_passage": "S02_mine_road",
+      "category": "event",
+      "description": "At the mine sheds you see an injured man having his leg splinted beneath the weighing awning; the passage does not name him. Warm air comes from the workings. At the entrance, faint knocking travels through the stone twice, but it is too muffled to count the blows, so you cannot confirm it as the miners’ signal.",
+      "name": "Arrival at the mine and uncountable knocking"
+    }
+  ]
+}

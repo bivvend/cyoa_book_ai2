@@ -1,0 +1,54 @@
+{
+  "scenes": [
+    {
+      "id": "S01",
+      "description": "You reach Wyrm’s Tooth alone in a snowstorm, barely able to afford supper. Among its struggling shops and snowbound streets, you discover that your sister’s medicine costs twenty silver and will remain available only until the third evening; curious warmth and half-forgotten carvings hint at the mountain’s secret.",
+      "title": "A Village Beneath the Fang"
+    },
+    {
+      "id": "S02",
+      "description": "You find warmth at the inn, where hospitality, miners’ grievances and Old Bren’s knowledge reward an unhurried evening. News of a collapse interrupts the uneasy peace, and Master Orven offers enough silver to save your sister if you retrieve a jewel he calls the Hearthstone.",
+      "title": "The Stranger’s Bargain"
+    },
+    {
+      "id": "S03",
+      "description": "You enter workings shaken by a fresh collapse, where frightened rescuers guard the boundary between familiar dangers and ancient stonework. Unstable supports, missing miners and a severed bronze conduit offer opportunities to earn trust and discover what disturbed the depths.",
+      "title": "The Broken Workings"
+    },
+    {
+      "id": "S04",
+      "description": "You explore a dwarven sanctuary warmed by hidden channels, where accessible treasures might answer your need without Orven’s reward. Mosaics name Azhur, Keeper of the Deep Hearth, and depict a dragon welcomed as a guest rather than conquered as an enemy.",
+      "title": "The Halls of Welcome"
+    },
+    {
+      "id": "S05",
+      "description": "You investigate abandoned wardens’ chambers and a hall that carries sounds through stone. Records of betrayal, a hollow-breasted dragon relief and two answering rhythms reveal the truth: the mountain’s warmth and the red jewel belong to a living captive.",
+      "title": "The Mountain’s Two Rhythms"
+    },
+    {
+      "id": "S06",
+      "description": "You approach the pulsing Hearthstone above a steaming cleft, with damaged wards making their dangers visible. Its bronze cradle connects to the broken conduit, and disturbing it brings a vast, questioning voice from below.",
+      "title": "The Heart in the Shrine"
+    },
+    {
+      "id": "S07",
+      "description": "You face Azhur in a cavern of broken pillars, its wounded breast and ancient restraints confirming the sanctuary’s history. Your discoveries shape a dangerous negotiation over its heart, the village’s safety and a reward sufficient for your sister’s medicine.",
+      "title": "The Prisoner Beneath the Mountain"
+    },
+    {
+      "id": "S08",
+      "description": "You contend with a mountain whose failing enchantments answer what happens to the heart. Surging water, cooling passages and unstable masonry turn earlier observations, practical ingenuity and restraint over treasure into meaningful advantages.",
+      "title": "The Mountain Answers"
+    },
+    {
+      "id": "S09",
+      "description": "You return to an employer eager to settle his bargain before anyone examines it closely. Evidence and village loyalties can challenge Orven’s concealed plan to consume the heart for renewed youth, while your sister’s deadline gives his silver uncomfortable weight.",
+      "title": "Silver Beside the Fire"
+    },
+    {
+      "id": "S10",
+      "description": "You reckon with the medicine’s price and the remaining journey to the abbey. Your return may carry rescue, compromised success, unresolved captivity or loss, while the mountain’s warmth—or its silence—makes the consequences of your expedition unmistakable.",
+      "title": "What You Carry Home"
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "entries": [
+    {
+      "source_passage": "S01_start",
+      "category": "object",
+      "description": "You begin with six copper pieces, a sword at your hip, a sheathed knife, and the abbey’s letter beneath your shirt. The letter is damp at the edges but readable; everything else was lost downriver with your pack.",
+      "name": "Surviving possessions"
+    },
+    {
+      "source_passage": "S01_start",
+      "category": "character",
+      "description": "Your younger sister is ill in an abbey bed two days down the mountain road. She could still recognise you when you left. Brother Ansel named fireleaf as a medicine his garden cannot supply and Venn at Wyrm’s Tooth as a merchant who may have it.",
+      "name": "Sister’s illness and Ansel’s lead"
+    },
+    {
+      "source_passage": "S01_start",
+      "category": "location",
+      "description": "Venn’s shop can be found by the sign “VENN — PROVISIONS, SALT, LAMP OIL.” A stone shrine offers shelter nearby, and a door farther uphill has a sign shaped like a bent pickaxe.",
+      "name": "Village destinations"
+    },
+    {
+      "source_passage": "S01_shop",
+      "category": "object",
+      "description": "After reading the abbey’s letter, Venn brings a palm-sized blue-glazed jar from a locked cupboard. A leather thong secures its lid, and painted leaves beneath the glaze resemble tongues of flame. He identifies it as fireleaf and asks twenty silver pieces. You see the jar but do not acquire it here.",
+      "name": "Venn’s fireleaf jar"
+    },
+    {
+      "source_passage": "S01_shop",
+      "category": "knowledge",
+      "description": "In the shop conversation, Venn says the abbey’s letter specifies that your sister needs the whole course, “Not a spoonful.” He refuses to divide it.",
+      "name": "Whole course required"
+    },
+    {
+      "source_passage": "S01_price",
+      "category": "knowledge",
+      "description": "If you ask for a lower price, Venn says he pays seventeen silver for the fireleaf in autumn, plus road toll and losses from broken jars. He will not sell it for your six coppers, but will accept “Silver, gold, sound jewellery” or something he can sell instead of coin.",
+      "name": "Price refusal and saleable payment"
+    },
+    {
+      "source_passage": "S01_price",
+      "category": "event",
+      "description": "On the price-negotiation route, Venn gives you a paper bearing the price, his name, and “held through third evening.” He counts the present evening as the first, charges nothing to hold the jar, and leaves your six coppers with you. You keep the written promise with the abbey’s letter. He says he will join a caravan trying the south road after the hold expires, if it gets through.",
+      "name": "Written hold obtained through negotiation"
+    },
+    {
+      "source_passage": "S01_price",
+      "category": "knowledge",
+      "description": "After the price conversation, you reckon that you have two days to find twenty silver and then a two-day journey back to the abbey. Brother Ansel’s letter makes no promise that your sister has even that long.",
+      "name": "Medicine’s urgent travel constraint"
+    },
+    {
+      "source_passage": "S01_deadline",
+      "category": "knowledge",
+      "description": "If you ask about the deadline, Venn says he can hold the medicine “Through the third evening, counting tonight as the first.” After that he intends to leave with the southbound caravan, if the road allows it. He accepts silver or things readily worth silver, such as a good clasp or cut stone, but not a promise of spring wages.",
+      "name": "Deadline and acceptable collateral"
+    },
+    {
+      "source_passage": "S01_deadline",
+      "category": "event",
+      "description": "On the deadline-question route, you explain the river loss and show Venn your six coppers. He tells you to keep them and gives you a written undertaking specifying the jar, price, and third evening. You fold it inside the abbey’s letter.",
+      "name": "Written hold obtained by asking the deadline"
+    },
+    {
+      "source_passage": "S01_medicine",
+      "category": "knowledge",
+      "description": "If you ask how to recognise the medicine, Venn opens the jar enough to show thin, rust-red leaves packed beneath waxed cloth. Their sharp scent suggests pepper, resin, and orange peel. He says sound fireleaf is “Red along the veins. Not brown all through”; a damp-straw smell means someone has sold you hedge leaves. Comparing the contents with Brother Ansel’s description confirms that the leaves, scent, and quantity agree. Venn then closes the jar; you have inspected, not bought, it.",
+      "name": "Fireleaf identification and inspection"
+    },
+    {
+      "source_passage": "S01_medicine",
+      "category": "knowledge",
+      "description": "During the medicine-inspection conversation, Venn warns you to keep the fireleaf dry and leave preparation to the brothers: “Don’t let anyone persuade you to brew it strong for the journey.”",
+      "name": "Fireleaf handling warning"
+    },
+    {
+      "source_passage": "S01_medicine",
+      "category": "event",
+      "description": "If you have not already obtained Venn’s written promise, he supplies it after the medicine inspection: twenty silver pieces, payable in coin or saleable valuables, with the jar held through the third evening, counting tonight as the first. No deposit is required. You put the paper beside the abbey’s letter.",
+      "name": "Written hold obtained after inspection"
+    },
+    {
+      "source_passage": "S01_square",
+      "category": "location",
+      "description": "The inn is named THE CROOKED PICK. A track climbs past the shrine toward the mine; while you stand in the square, a gust from that direction feels unexpectedly warm.",
+      "name": "Crooked Pick and warmth from the mine"
+    },
+    {
+      "source_passage": "S01_shrine",
+      "category": "knowledge",
+      "description": "An elderly woman in the shrine explains that the names cut, scratched, or tucked into its walls commemorate “Those who don’t come home,” whether or not a body is recovered. Many names have small pickaxe-like marks beside them, and a few have dates. Meeting her here does not yet reveal her name.",
+      "name": "Shrine memorial names"
+    },
+    {
+      "source_passage": "S01_shrine",
+      "category": "object",
+      "description": "Above the shrine candles, a worn carving depicts a winged creature curled beneath a pointed mountain, its long tail enclosing small square buildings. A hollow in its breast has rough, pale stone unlike the nearly smooth remainder of the carving.",
+      "name": "Winged creature’s hollow breast"
+    },
+    {
+      "source_passage": "S01_carving",
+      "category": "knowledge",
+      "description": "If you examine the carving with the shrine woman, you see that its breast hollow is deliberate rather than damage, with three small, evenly spaced recesses along the lower edge, as though for a fitting. She only guesses that coloured glass once occupied it and says it was gone before her grandmother’s time.",
+      "name": "Three recesses in the breast hollow"
+    },
+    {
+      "source_passage": "S01_carving",
+      "category": "knowledge",
+      "description": "In the carving conversation, the woman says some connect the village’s name to the creature, while others connect it only to the peak. Her father called the carving the “Old Hearth” and touched it before entering the mine, despite laughing at anyone who caught him doing so.",
+      "name": "Old Hearth"
+    },
+    {
+      "source_passage": "S01_carving",
+      "category": "knowledge",
+      "description": "The shrine woman passes on the old saying “Never carry a red light out of the mountain.” Asked what it means, she admits she does not know.",
+      "name": "Red-light warning"
+    },
+    {
+      "source_passage": "S01_shrine_woman",
+      "category": "character",
+      "description": "If you help clean the shrine and ask about the village, the elderly woman introduces herself as Mara. Her husband and two brothers are among the memorial names; she also has a daughter with six children.",
+      "name": "Mara"
+    },
+    {
+      "source_passage": "S01_shrine_woman",
+      "category": "knowledge",
+      "description": "During the cleaning conversation, Mara says there is no paid work at the shrine and recommends Venn for medicine: “Sharp tongue, honest weights.” This is her assessment of him.",
+      "name": "Mara’s work answer and recommendation"
+    },
+    {
+      "source_passage": "S01_shrine_woman",
+      "category": "knowledge",
+      "description": "Before you leave the cleaning conversation, Mara warns that warm water runs down from the mine workings and freezes unexpectedly underfoot.",
+      "name": "Warm runoff and hidden ice"
+    },
+    {
+      "source_passage": "S01_mine_yard",
+      "category": "location",
+      "description": "On the mine road, water flows beneath cloudy ice and faint mist rises through breaks. At the yard, a broad timbered entrance is lit, while a smaller doorway higher up is blocked by crossed poles and bears angular letters unlike village signs.",
+      "name": "Mine entrances and steaming runoff"
+    },
+    {
+      "source_passage": "S01_mine_yard",
+      "category": "character",
+      "description": "At the mine yard, you meet a woman in a leather apron binding a pick handle. On learning that you have never worked underground, she refuses you work that night. Her name is not learned in this initial exchange.",
+      "name": "Woman at the mine yard"
+    },
+    {
+      "source_passage": "S01_mine_work",
+      "category": "knowledge",
+      "description": "If you press the mine-yard woman for work, she explains that underground workers must recognise load-bearing props and passages that gather bad air. She suggests returning at first light for possible above-ground sorting: four coppers for the day, if the steward agrees. This is not a guaranteed job, and the wages cannot meet the twenty-silver fireleaf need in time.",
+      "name": "Possible sorting work at first light"
+    },
+    {
+      "source_passage": "S01_mine_work",
+      "category": "knowledge",
+      "description": "After hearing that you need twenty silver for fireleaf, the mine-yard woman directs you to ask Hessa at the Crooked Pick for a place near the fire and to say “Dorrin says you’re wet through.” This supplies Dorrin’s name and Hessa’s name without your having met Hessa yet.",
+      "name": "Dorrin’s referral to Hessa"
+    },
+    {
+      "source_passage": "S01_upper_door",
+      "category": "knowledge",
+      "description": "If you ask about the upper entrance, the mine-yard woman calls it old workings and identifies its letters as Dwarven, like those on half the oldest stones in the village. The barrier’s board reads “KEEP OUT — UNSOUND.” She stresses that its warmth does not make the roof sound.",
+      "name": "Dwarven old workings and unsound roof"
+    },
+    {
+      "source_passage": "S01_upper_door",
+      "category": "knowledge",
+      "description": "Approaching without crossing the upper entrance’s barrier reveals that snow does not cling to its threshold, a little fern grows just inside, and warm air emerges into the storm. The woman says it has always been warm and is used to dry gloves. The source of the heat remains unexplained; you leave the barrier undisturbed.",
+      "name": "Warmth and green fern at the abandoned doorway"
+    },
+    {
+      "source_passage": "S01_inn_door",
+      "category": "event",
+      "description": "At the Crooked Pick’s entrance, you check that both the abbey’s letter and Venn’s undertaking are safe beneath your shirt. You still have six coppers and have not yet paid for food or lodging, acquired the fireleaf, or entered the common room.",
+      "name": "Papers and money at the inn threshold"
+    }
+  ]
+}

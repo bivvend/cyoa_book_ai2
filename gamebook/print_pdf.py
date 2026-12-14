@@ -1,0 +1,208 @@
+"""Typeset the compiled graph locally using MuPDF's embedded serif font family."""
+from dataclasses import dataclass
+from html import escape
+import io
+import os
+import random
+import re
+import tempfile
+from pathlib import Path
+
+import pymupdf as pdf
+
+
+PAGE = pdf.Rect(0, 0, 432, 648)
+LEFT, RIGHT, TOP, BOTTOM = 45, 387, 62, 585
+CSS = """
+body, p { margin: 0; font-family: serif; font-size: 11.5pt; line-height: 1.3; color: #242322 }
+.indent { text-indent: 11.5pt }
+.choice { color: #493326 }
+.cover { font-size: 30pt; font-weight: bold }
+.heading { font-size: 20pt; font-weight: bold }
+.running, .folio { font-size: 9pt; text-align: center; color: #54504b }
+"""
+
+
+@dataclass
+class Block:
+    html: str
+    target: str = ""
+    gap: int = 0
+    rule: bool = False
+
+
+def inline(text):
+    text = escape(text, quote=False)
+    for marker, tag in [("***", "bi"), ("**", "b"), ("*", "i"),
+                        ("___", "bi"), ("__", "b"), ("_", "i")]:
+        delimiter = re.escape(marker)
+        pattern = delimiter + r"(?=\S)(.+?)(?<=\S)" + delimiter
+        if marker.startswith("_"):
+            pattern = r"(?<!\w)" + pattern + r"(?!\w)"
+        opening, closing = ("<b><i>", "</i></b>") if tag == "bi" else (f"<{tag}>", f"</{tag}>")
+        text = re.sub(pattern, lambda m: opening + m[1] + closing, text)
+    return text
+
+
+def prose(markdown):
+    blocks = []
+    lines = []
+    blanks = 0
+
+    def finish():
+        nonlocal blanks
+        if lines:
+            cls = "indent" if blocks else "first"
+            blocks.append(Block(f'<p class="{cls}">{inline(" ".join(lines))}</p>',
+                                gap=8 if blanks > 1 and blocks else 0))
+            lines.clear()
+            blanks = 0
+
+    for line in markdown.splitlines():
+        if not line.strip():
+            finish()
+            blanks += 1
+        else:
+            if re.match(r"^\s*[-*+]\s+", line):
+                finish()
+            lines.append(line.strip())
+    finish()
+    return blocks
+
+
+def turn(label, target, refs, first):
+    page = refs.get(target, 2)
+    return Block(f'<p class="choice">{inline(label)}&nbsp;Turn&nbsp;to&nbsp;page&nbsp;{page}.</p>',
+                 target, 14 if first else 5, first)
+
+
+def sections(book, order, refs):
+    yield None, [Block(f'<p class="cover">{escape(book.title)}</p>', gap=95),
+                 Block("<p>Keep an Adventure Sheet for your money, possessions, knowledge and keywords. "
+                       "Choose the options that apply to you and follow their page references.</p>", gap=24),
+                 turn("Begin the adventure.", book.start, refs, True)]
+    first_in_scene = {}
+    for p in book.passages.values():
+        first_in_scene.setdefault(p.scene, p.id)
+    for scene in book.scenes:
+        entry = scene.id + "_start"
+        if entry in book.passages:
+            first_in_scene[scene.id] = entry
+    preambles = {first_in_scene[s.id]: s.preamble for s in book.scenes if s.id in first_in_scene}
+    for pid in order:
+        p = book.passages[pid]
+        preamble = preambles.get(pid, "")
+        preamble = re.sub(r"(?m)^#\s+(?:" + re.escape(p.scene) + r"\s+[—–-]\s+)?", "", preamble)
+        blocks = prose(preamble) + prose(p.body)
+        blocks.extend(turn(c.label, c.target, refs, i == 0) for i, c in enumerate(p.choices))
+        yield pid, blocks
+    for target in book.continuations:
+        yield target, [Block('<p class="heading">End of this instalment</p>'),
+                       Block("<p>The next scene has not yet been written. Keep your Adventure Sheet "
+                             "if you wish to continue when it is ready.</p>", gap=12),
+                       turn("Begin again.", book.start, refs, True)]
+
+
+def layout(book, order, refs, writer=None):
+    starts, links, rules = {}, [], []
+    page = 0
+    device = None
+
+    def small(text, y, cls):
+        story = pdf.Story(f'<p class="{cls}">{escape(text)}</p>', user_css=CSS)
+        story.place(pdf.Rect(LEFT, y, RIGHT, y + 32))
+        story.draw(device)
+
+    def new_page():
+        nonlocal page, device
+        page += 1
+        if writer:
+            device = writer.begin_page(PAGE)
+            if page > 1:
+                small(book.title, 25, "running")
+            small(str(page), 615, "folio")
+
+    def end_page(continued=False):
+        if writer:
+            if continued:
+                small(f"Continued on page {page + 1}.", 590, "running")
+            writer.end_page()
+
+    for pid, blocks in sections(book, order, refs):
+        new_page()
+        if pid is not None:
+            starts[pid] = page
+        y = TOP
+        stories = [pdf.Story(b.html, user_css=CSS) for b in blocks]
+        # place() previews a block without consuming it; draw() advances its cursor.
+        heights = [s.place(pdf.Rect(LEFT, TOP, RIGHT, BOTTOM))[1][3] - TOP for s in stories]
+        for i, (block, story) in enumerate(zip(blocks, stories)):
+            required = heights[i] + block.gap
+            if i + 1 < len(blocks) and blocks[i+1].rule:
+                together = required + blocks[i+1].gap + heights[i+1]
+                all_choices = required + sum(h + b.gap for h, b in zip(heights[i+1:], blocks[i+1:]))
+                if all_choices <= BOTTOM - TOP:
+                    required = all_choices
+                elif together <= BOTTOM - TOP:
+                    required = together
+            if y > TOP and y + required > BOTTOM:
+                end_page(True)
+                new_page()
+                y = TOP
+            y += block.gap
+            if block.rule:
+                rules.append((page, y - 7))
+            while True:
+                more, rect = story.place(pdf.Rect(LEFT, y, RIGHT, BOTTOM))
+                if rect[3] <= y and more:
+                    raise ValueError("PDF layout could not fit a line at the selected type size")
+                story.draw(device)
+                if block.target:
+                    links.append((page, rect, block.target))
+                y = rect[3]
+                if not more:
+                    break
+                end_page(True)
+                new_page()
+                y = TOP
+        end_page()
+    return starts, links, rules
+
+
+def export_pdf(book, folder, seed):
+    order = sorted(set(book.passages) - {book.start})
+    random.Random(seed).shuffle(order)
+    order.insert(0, book.start)
+    refs = {}
+    for _ in range(12):
+        starts, _, _ = layout(book, order, refs)
+        if starts == refs:
+            break
+        refs = starts
+    else:
+        raise ValueError("PDF page references did not stabilise")
+    stream = io.BytesIO()
+    writer = pdf.DocumentWriter(stream)
+    starts, links, rules = layout(book, order, refs, writer)
+    writer.close()
+    if starts != refs:
+        raise ValueError("Final PDF layout differs from measured page references")
+
+    path = folder / "build" / "gamebook.pdf"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        temporary = Path(tmp.name)
+    try:
+        with pdf.open(stream=stream.getvalue(), filetype="pdf") as document:
+            for page, y in rules:
+                document[page-1].draw_line((LEFT, y), (RIGHT, y), color=(.48, .32, .21), width=.9)
+            for page, rect, target in links:
+                document[page-1].insert_link({"kind": pdf.LINK_GOTO, "from": pdf.Rect(rect),
+                                              "page": starts[target]-1, "to": pdf.Point(0, 0)})
+            document.set_metadata({"title": book.title})
+            document.subset_fonts()
+            document.save(temporary, garbage=4, deflate=True)
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return path, starts
