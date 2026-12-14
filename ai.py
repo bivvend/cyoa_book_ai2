@@ -48,6 +48,10 @@ class Author:
             options = {}
             if structured == "outline":
                 options = {"text": {"format": OUTLINE}}
+            elif structured == "front":
+                from front_matter import front_schema
+                options = {"text": {"format": {"type": "json_schema", "strict": True,
+                           "name": "front_matter", "schema": front_schema()}}}
             elif structured == "placements":
                 fields = ("passage_id", "reason", "prompt")
                 item = {"type": "object", "properties": {k: {"type": "string"} for k in fields},

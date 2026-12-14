@@ -1,0 +1,1 @@
+Dramatic painted full-colour paperback cover, portrait composition. Keep the focal subject in the middle or lower field, with calm space above for locally composed lettering. Artwork only; no letters, logos, frame, watermark, spine or book mock-up.

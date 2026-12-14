@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nOriginal monochrome pen-and-ink illustration for a British fantasy paperback, with fine assured lines, varied line weight, solid blacks and restrained cross-hatching on white paper. Landscape composition, clear silhouettes, paperback-scale detail and breathing room at the edges; no lettering, captions or frame. Reader’s-eye view across the counter of a poorly stocked mountain provisioner’s shop. Venn, a narrow man in a patched fur waistcoat, holds a small glazed medicine jar between his work-worn hands. Its lid is secured with a leather thong; a simple curling-leaf motif decorates the glaze. An unfolded letter lies on the counter, its surface angled away without readable marks. Onion bundles, folded wool and widely spaced containers occupy the shelves behind him. Warm interior lamplight picks out the little jar and Venn’s sober, attentive face against the dark cupboard. Make the medicine seem precious through its small scale and careful handling, not through magical effects.",
+  "output_format": "png",
+  "n": 1
+}

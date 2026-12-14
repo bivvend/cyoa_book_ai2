@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nOriginal monochrome pen-and-ink illustration for a British fantasy paperback, with fine assured lines, varied line weight, solid blacks and restrained cross-hatching on white paper. Landscape composition, clear silhouettes, paperback-scale detail and breathing room at the edges; no lettering, captions or frame. Reader’s-eye oblique view down across an ancient dwarven floor mosaic illuminated by a small horn-paned mine lamp at the lower edge. The mosaic depicts a great dragon with folded wings sheltering tiny blanket-wrapped figures beneath one wing. Near its lowered head, three unarmed dwarves offer a bowl and a key; a further pictorial panel shows the uncollared dragon following dwarves through a mountain gate. Render everything clearly as worn tessellated artwork set into the pavement, never as living figures. Cracked bronze-toned scales become varied ink textures in monochrome. Concentrate the lamplight on the offered bowl and the dragon’s receptive head, letting the immense wing recede into darkness. Keep all inscription bands outside the composition.",
+  "output_format": "png",
+  "n": 1
+}

@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nOriginal monochrome pen-and-ink illustration for a British fantasy paperback, with fine assured lines, varied line weight, solid blacks and restrained cross-hatching on white paper. Landscape composition, clear silhouettes, paperback-scale detail and breathing room at the edges; no lettering, captions or frame. Reader’s-eye view seated beside Old Bren at a rough table near an inn hearth. Bren is a grey-bearded retired miner with stiff, swollen knuckles and worn working clothes. He leans over a charcoal mine sketch, resting one blunt fingernail along its loosely suggested branching lines while holding a wooden-handled awl in his other hand. Show no precise map geometry or readable annotations. A repaired boot and an empty bowl sit nearby. Firelight illuminates his hands, beard and the curled edge of the paper; other patrons recede into broad shadow. Compose the scene around the intimate triangle of Bren’s face, his pointing hand and the sketch, conveying absorbed practical instruction rather than mysterious prophecy.",
+  "output_format": "png",
+  "n": 1
+}

@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nOriginal monochrome pen-and-ink illustration for a British fantasy paperback, with fine assured lines, varied line weight, solid blacks and restrained cross-hatching on white paper. Landscape composition, clear silhouettes, paperback-scale detail and breathing room at the edges; no lettering, captions or frame. Reader’s-eye view from the entrance of an ancient underground storeroom. A heavy fallen stone ceiling beam forms a threatening diagonal above a low coffer with its lid partly open. One end of the beam has broken from its wall socket; the other balances on a narrow upright stone slab immediately beside the coffer. A small drift of dust lies below the contact point. Lamplight from beside the viewer catches only a few silver rims and indistinct dark discs inside the opening. Empty jars stand in orderly rows along the side wall, with fragments of corroded tools beneath them. Make the precarious beam and its slender support visually dominant, with the modest glint below as a secondary lure. No person beneath the beam, no falling masonry and no exposed treasure beyond what the lid reveals.",
+  "output_format": "png",
+  "n": 1
+}

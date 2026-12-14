@@ -1,0 +1,1 @@
+Black ink line drawing on white paper. Keep spare opening-specific ornament in the extreme edges and corner vignettes. Leave the centre white. No grey wash, parchment, text, numbers, grids, boxes or rules.

@@ -76,11 +76,23 @@ def turn(label, target, refs, first):
                  target, 14 if first else 5, first)
 
 
-def sections(book, order, refs):
-    yield None, [Block(f'<p class="cover">{escape(book.title)}</p>', gap=95),
-                 Block("<p>Keep an Adventure Sheet for your money, possessions, knowledge and keywords. "
-                       "Choose the options that apply to you and follow their page references.</p>", gap=24),
-                 turn("Begin the adventure.", book.start, refs, True)]
+def sections(book, order, refs, front=None):
+    if front:
+        yield "@cover", []
+        blocks = [Block(f'<p class="heading">{escape(front.plan["title"])}</p>'),
+                  Block(f'<p><i>{escape(front.plan["hook"])}</i></p>', gap=12)]
+        instructions = prose(front.how)
+        instructions[0].gap = 12
+        blocks.extend(instructions)
+        for label, target in [("Adventure Sheet &mdash; page", "@sheet"), ("Begin on page", book.start)]:
+            blocks.append(Block(f'<p class="choice">{label}&nbsp;{refs.get(target, 1)}.</p>', target, 10))
+        yield "@intro", blocks
+        yield "@sheet", []
+    else:
+        yield None, [Block(f'<p class="cover">{escape(book.title)}</p>', gap=95),
+                     Block("<p>Keep an Adventure Sheet for your money, possessions, knowledge and keywords. "
+                           "Choose the options that apply to you and follow their page references.</p>", gap=24),
+                     turn("Begin the adventure.", book.start, refs, True)]
     first_in_scene = {}
     for p in book.passages.values():
         first_in_scene.setdefault(p.scene, p.id)
@@ -103,7 +115,7 @@ def sections(book, order, refs):
                        turn("Begin again.", book.start, refs, True)]
 
 
-def layout(book, order, refs, writer=None, art=None):
+def layout(book, order, refs, writer=None, art=None, front=None):
     pictures = []
     starts, links, rules = {}, [], []
     page = 0
@@ -111,7 +123,9 @@ def layout(book, order, refs, writer=None, art=None):
 
     def small(text, y, cls):
         story = pdf.Story(f'<p class="{cls}">{escape(text)}</p>', user_css=CSS)
-        story.place(pdf.Rect(LEFT, y, RIGHT, y + 32))
+        more, _ = story.place(pdf.Rect(LEFT, y, RIGHT, y + 32))
+        if more and front:
+            raise ValueError("Running title overflows: set a shorter running_title in the front plan")
         story.draw(device)
 
     def new_page():
@@ -119,8 +133,10 @@ def layout(book, order, refs, writer=None, art=None):
         page += 1
         if writer:
             device = writer.begin_page(PAGE)
+            if front and pid in ("@cover", "@sheet"):
+                return
             if page > 1:
-                small(book.title, 25, "running")
+                small((front.plan.get("running_title") or front.plan["title"]) if front else book.title, 25, "running")
             small(str(page), 615, "folio")
 
     def end_page(continued=False):
@@ -129,7 +145,7 @@ def layout(book, order, refs, writer=None, art=None):
                 small(f"Continued on page {page + 1}.", 590, "running")
             writer.end_page()
 
-    for pid, blocks in sections(book, order, refs):
+    for pid, blocks in sections(book, order, refs, front):
         new_page()
         if pid is not None:
             starts[pid] = page
@@ -181,13 +197,13 @@ def layout(book, order, refs, writer=None, art=None):
     return starts, links, rules, pictures
 
 
-def export_pdf(book, folder, seed, *, art=None):
+def export_pdf(book, folder, seed, *, art=None, front=None):
     order = sorted(set(book.passages) - {book.start})
     random.Random(seed).shuffle(order)
     order.insert(0, book.start)
     refs = {}
     for _ in range(12):
-        starts, _, _, _ = layout(book, order, refs, art=art)
+        starts, _, _, _ = layout(book, order, refs, art=art, front=front)
         if starts == refs:
             break
         refs = starts
@@ -195,17 +211,22 @@ def export_pdf(book, folder, seed, *, art=None):
         raise ValueError("PDF page references did not stabilise")
     stream = io.BytesIO()
     writer = pdf.DocumentWriter(stream)
-    starts, links, rules, pictures = layout(book, order, refs, writer, art)
+    starts, links, rules, pictures = layout(book, order, refs, writer, art, front)
     writer.close()
     if starts != refs:
         raise ValueError("Final PDF layout differs from measured page references")
 
-    path = folder / "build" / ("gamebook-illustrated.pdf" if art is not None else "gamebook.pdf")
+    edition = "gamebook" + ("-illustrated" if art is not None else "") + ("-front" if front else "")
+    path = folder / "build" / (edition + ".pdf")
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
         temporary = Path(tmp.name)
     try:
         with pdf.open(stream=stream.getvalue(), filetype="pdf") as document:
+            if front:
+                with pdf.open(front.cover) as cover:
+                    document[starts["@cover"]-1].show_pdf_page(PAGE, cover, 0)
+                document[starts["@sheet"]-1].insert_image(PAGE, filename=str(front.sheet))
             for page, rect, image in pictures:
                 document[page-1].insert_image(rect, filename=str(image))
             for page, y in rules:
@@ -213,7 +234,7 @@ def export_pdf(book, folder, seed, *, art=None):
             for page, rect, target in links:
                 document[page-1].insert_link({"kind": pdf.LINK_GOTO, "from": pdf.Rect(rect),
                                               "page": starts[target]-1, "to": pdf.Point(0, 0)})
-            document.set_metadata({"title": book.title})
+            document.set_metadata({"title": front.plan["title"] if front else book.title})
             document.subset_fonts()
             document.save(temporary, garbage=4, deflate=True)
         os.replace(temporary, path)

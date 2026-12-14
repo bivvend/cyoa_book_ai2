@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1024x1536",
+  "quality": "medium",
+  "prompt": "Black ink line drawing on white paper. Keep spare opening-specific ornament in the extreme edges and corner vignettes. Leave the centre white. No grey wash, parchment, text, numbers, grids, boxes or rules.\n\nCreate a spacious, print-friendly adventure sheet with the supplied writing areas and starting entries. Use clear headings, generous ruled lines and ample space for additions and crossings-out. Give equipment and possessions the largest area. Keep copper and silver in separate boxes. Leave all unfilled areas blank. Confine text-free ornament to the outer margins: wind-driven snow, a crooked fang-like mountain ridge and a few small village roofs with warmly glowing windows. Use fine monochrome linework, light enough not to compete with handwriting. No lettering within the artwork, figures, creatures, hidden chambers or objects from later discoveries.",
+  "output_format": "png",
+  "n": 1
+}

@@ -11,8 +11,12 @@ def adventure_folder(root, name):
     return root / "adventures" / name
 
 
-def offline(root, name, action, debug=False, seed=47, illustrated=False):
+def offline(root, name, action, debug=False, seed=47, illustrated=False, front_matter=False):
     folder = adventure_folder(root, name)
+    if action == "export-sheet":
+        from .front_pages import compose
+        compose(root, folder, sheet_only=True)
+        return
     book, findings = compile_book(folder)
     errors = any(f.severity == "error" for f in findings)
     if action != "play" or debug or errors:
@@ -36,7 +40,11 @@ def offline(root, name, action, debug=False, seed=47, illustrated=False):
         if illustrated:
             from illustrations import pdf_art
             art = pdf_art(root, folder, book)
-        path, starts = export_pdf(book, folder, seed, art=art)
+        front = None
+        if front_matter:
+            from .front_pages import compose
+            front = compose(root, folder)
+        path, starts = export_pdf(book, folder, seed, art=art, front=front)
         print(f"{path} ({len(starts)} destinations; seed {seed})")
     elif action != "check":
         print(export(book, folder, graph=action == "graph"))

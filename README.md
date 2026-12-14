@@ -29,6 +29,23 @@ python main.py --adventure tooth --pdf --seed 47
 
 Open `adventures/tooth/build/gamebook.pdf`, or print it at actual size on 6 ? 9 inch paper. The cover counts as page 1. Each choice links to the same physical page number it prints. The seed (default 47) shuffles passages, not choices; the opening always starts on page 2. The same manuscript and seed give the same mapping with the same renderer. Editing prose can change pagination. Manuscripts, saves and the other exports are not modified. The print layout handles manuscript paragraphs and inline bold/italic, not arbitrary Markdown extensions.
 
+## Cover, introduction and printable Adventure Sheet
+
+Front matter is optional and independent of interior pictures. Install the generation and PDF dependencies below. To plan, inspect, generate both pictures and publish:
+
+```powershell
+python main.py --adventure tooth --plan-front
+notepad adventures/tooth/front_matter/plan.json
+notepad adventures/tooth/front_matter/how_to_play.md
+python main.py --adventure tooth --generate-front-art
+python main.py --adventure tooth --pdf --illustrated --front-matter
+```
+
+- **Plan (normally one text request):** The planner reads the whole opening, plot, outline, brief and passage-labelled examples of written mechanics. Review the hook, title, two art prompts, starting entries and space allocation before paying for art. In particular, a price is not cash on hand, and a conditional reward is not starting equipment. Use `--plan-front --title "My exact title"` to override the display title without renaming the adventure. An existing plan is reused, and that title override alone costs nothing. Edit the optional `subtitle`, `byline` and `running_title` in the plan. Leave a byline blank unless supplied by the author. Edit instructions only in `how_to_play.md`.
+- **Artwork (normally two image requests):** To proof just one, use `--generate-front-art --only cover` or `--only sheet`. An interrupted run reuses the saved picture. The planner and independent art styles are editable in [front_plan.md](./prompts/front_plan.md), [front_cover.md](./prompts/art_styles/front_cover.md) and [front_sheet.md](./prompts/art_styles/front_sheet.md). The portrait settings in [config.py](./config.py) are copied into new plans. Changed art prompts, style text or settings mark a version stale; to replace explicitly use e.g. `--generate-front-art --only cover --regenerate`. Versioned images and exact requests stay in `front_matter/assets/cover/` and `front_matter/assets/sheet/`. To supply your own PNG, place `cover_art.png` or `sheet_art.png` directly in `front_matter/`; local overrides take precedence and are never overwritten.
+- **Publish offline:** Run the last command again after edits. No API calls are made for typesetting, sheet composition or print. Missing or stale art gives a warning and a clean typographic fallback. Outputs under `build/`: `cover.pdf`, `adventure-sheet.png` (6 ? 9 inches, 300 ppi), `adventure-sheet.pdf` (centred at actual size for home printing) and `gamebook-illustrated-front.pdf`. Omit `--illustrated` for `gamebook-front.pdf` without interior pictures; earlier editions are untouched.
+- **Reprint just the sheet:** `python main.py --adventure tooth --export-sheet`. Edit `areas` for section labels, relative weights and starting entries (one entry per line). Change `sheet_paper` from `A4` to `Letter` if desired. Print at actual size. If headings or entries overflow, shorten them or reduce the number of sections rather than sacrificing handwriting space.
+
 ## Optional illustrations: plan, proof, then print
 
 Install the generation dependencies below (including Pillow for image validation) and the PDF dependency above. Only planning and explicitly generating art need the API key. An illustrated export works offline even with an incomplete set of pictures.

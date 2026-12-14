@@ -12,7 +12,7 @@ def main():
     actions.add_argument("--complete", action="store_true", help="generate through the final outlined scene")
     actions.add_argument("--memory-only", action="store_true", help="backfill existing scenes only")
     actions.add_argument("--refresh-memory", metavar="SCENE")
-    for name in ("plan-art", "generate-art"):
+    for name in ("plan-art", "generate-art", "plan-front", "generate-front-art"):
         actions.add_argument("--" + name, dest="art", action="store_const", const=name)
     parser.add_argument("--count", type=int)
     parser.add_argument("--style")
@@ -20,18 +20,28 @@ def main():
     parser.add_argument("--limit", type=int)
     parser.add_argument("--only", metavar="PASSAGE")
     parser.add_argument("--regenerate", action="store_true")
+    parser.add_argument("--front-matter", action="store_true")
+    parser.add_argument("--title", help="use this exact display title when planning front matter")
     parser.add_argument("--illustrated", action="store_true")
-    for name in ("check", "compile", "play", "graph", "pdf"):
+    for name in ("check", "compile", "play", "graph", "pdf", "export-sheet"):
         actions.add_argument("--" + name, dest="offline", action="store_const", const=name)
     parser.add_argument("--debug", action="store_true", help="show player source locations")
     parser.add_argument("--seed", type=int, help="PDF passage shuffle seed (default: 47)")
     args = parser.parse_args()
+    if args.front_matter and args.offline != "pdf":
+        parser.error("--front-matter requires --pdf")
+    if args.title is not None and args.art != "plan-front":
+        parser.error("--title requires --plan-front")
+    if args.art == "generate-front-art" and args.only not in (None, "cover", "sheet"):
+        parser.error("front artwork --only must be cover or sheet")
     if args.illustrated and args.offline != "pdf":
         parser.error("--illustrated requires --pdf")
     if (args.style or args.count is not None or args.replan) and args.art != "plan-art":
         parser.error("--count, --style and --replan require --plan-art")
-    if (args.only or args.limit is not None or args.regenerate) and args.art != "generate-art":
+    if (args.only or args.regenerate) and args.art not in ("generate-art", "generate-front-art"):
         parser.error("--only, --limit and --regenerate require --generate-art")
+    if args.limit is not None and args.art != "generate-art":
+        parser.error("--limit requires --generate-art")
     if args.regenerate and not args.only:
         parser.error("--regenerate requires --only PASSAGE")
     if args.art and (args.until or args.context_mode):
@@ -46,13 +56,17 @@ def main():
         parser.error("offline actions do not take generation options")
     try:
         root = Path(__file__).resolve().parent
+        if args.art in ("plan-front", "generate-front-art"):
+            from front_matter import front_command
+            front_command(root, args)
+            return
         if args.art:
             from illustrations import art_command
             art_command(root, args)
             return
         if args.offline:
             from gamebook.cli import offline
-            offline(root, args.adventure, args.offline, args.debug, args.seed if args.seed is not None else 47, args.illustrated)
+            offline(root, args.adventure, args.offline, args.debug, args.seed if args.seed is not None else 47, args.illustrated, args.front_matter)
             return
         from ai import Author
         from config import MODEL_RATES, OPENAI_MODEL

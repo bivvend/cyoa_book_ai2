@@ -1,0 +1,53 @@
+{
+  "areas": [
+    {
+      "entries": [
+        "Sword",
+        "Knife",
+        "Sodden cloak",
+        "Abbey’s letter"
+      ],
+      "weight": 6,
+      "name": "Equipment and possessions"
+    },
+    {
+      "entries": [
+        "6"
+      ],
+      "weight": 1,
+      "name": "Copper pieces"
+    },
+    {
+      "entries": [],
+      "weight": 1,
+      "name": "Silver pieces"
+    },
+    {
+      "entries": [],
+      "weight": 2,
+      "name": "Conditions and recorded events"
+    },
+    {
+      "entries": [],
+      "weight": 4,
+      "name": "Clues, promises and places"
+    }
+  ],
+  "hook": "You reach Wyrm’s Tooth with snow in your boots and six coppers to your name. Your sister lies feverish two days down the mountain road. Somewhere beyond these shuttered windows, a merchant may hold the medicine she needs.",
+  "sheet_prompt": "Create a spacious, print-friendly adventure sheet with the supplied writing areas and starting entries. Use clear headings, generous ruled lines and ample space for additions and crossings-out. Give equipment and possessions the largest area. Keep copper and silver in separate boxes. Leave all unfilled areas blank. Confine text-free ornament to the outer margins: wind-driven snow, a crooked fang-like mountain ridge and a few small village roofs with warmly glowing windows. Use fine monochrome linework, light enough not to compete with handwriting. No lettering within the artwork, figures, creatures, hidden chambers or objects from later discoveries.",
+  "title": "Wyrm’s Tooth",
+  "subtitle": "A Solo Fantasy Gamebook",
+  "cover_prompt": "Portrait-format, text-free classic fantasy cover illustration. A lone traveller shelters beside a snow-choked village well, one hand protecting a damp folded letter beneath a weather-beaten cloak. A sheathed sword hangs at their hip; they carry no pack. Beyond the narrow street, poor stone cottages show a handful of warm yellow windows. Above their roofs, a crooked, fang-like white mountain peak briefly emerges through storm clouds. Wind-driven snow links foreground and distance. Emphasise exhaustion, precarious shelter and quiet resolve through cold blue-grey shadows contrasted with restrained amber light. Keep the scene grounded in a traditional medieval fantasy world. No lettering, dragon imagery, supernatural revelations, treasure or underground scenes.",
+  "byline": "",
+  "running_title": "",
+  "sheet_paper": "A4",
+  "image": {
+    "model": "gpt-image-2.5-flare",
+    "size": "1024x1536",
+    "quality": "medium"
+  },
+  "styles": {
+    "cover": "front_cover",
+    "sheet": "front_sheet"
+  }
+}

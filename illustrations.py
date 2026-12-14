@@ -176,6 +176,28 @@ def asset(directory, request):
     return None, "stale artwork" if versions else "missing artwork"
 
 
+def generate_version(directory, request, author, usage, stage, scene=None):
+    directory.mkdir(parents=True, exist_ok=True)
+    numbers = [int(v.name[1:].split("-")[0]) for v in directory.glob("v[0-9]*-*")]
+    version = directory / f"v{max(numbers, default=0)+1:06}-{signature(request)}"
+    try:
+        reply = author.image(request)
+        data = base64.b64decode(reply.text, validate=True)
+        inspect_image(data)
+        # Same-volume directory rename publishes image and exact request together.
+        with tempfile.TemporaryDirectory(dir=directory) as tmp:
+            bundle = Path(tmp) / "bundle"
+            bundle.mkdir()
+            (bundle / "image.png").write_bytes(data)
+            (bundle / "request.json").write_text(encoded(request), encoding="utf-8")
+            bundle.rename(version)
+    except Exception as exc:
+        usage.record(stage, scene, "error")
+        raise RuntimeError(f"{directory.name}: image attempt may have incurred a charge; stopped without retry ({exc})") from exc
+    usage.record(stage, scene, "completed", reply)
+    return version / "image.png"
+
+
 def generate_art(root, folder, book, author, *, limit=None, only=None, regenerate=False):
     from PIL import Image  # Check the decoder before spending.
     from usage import Usage
@@ -209,27 +231,10 @@ def generate_art(root, folder, book, author, *, limit=None, only=None, regenerat
                 continue
             if limit is not None and spent >= limit:
                 continue
-            directory.mkdir(parents=True, exist_ok=True)
-            numbers = [int(v.name[1:].split("-")[0]) for v in directory.glob("v[0-9]*-*")]
-            version = directory / f"v{max(numbers, default=0)+1:06}-{signature(request)}"
             spent += 1
-            try:
-                reply = author.image(request)
-                data = base64.b64decode(reply.text, validate=True)
-                inspect_image(data)
-                # Same-volume directory rename publishes image and exact request together.
-                with tempfile.TemporaryDirectory(dir=directory) as tmp:
-                    bundle = Path(tmp) / "bundle"
-                    bundle.mkdir()
-                    (bundle / "image.png").write_bytes(data)
-                    (bundle / "request.json").write_text(encoded(request), encoding="utf-8")
-                    bundle.rename(version)
-            except Exception as exc:
-                usage.record("art_image", book.passages[pid].scene, "error")
-                raise RuntimeError(f"{pid}: image attempt may have incurred a charge; stopped without retry ({exc})") from exc
-            usage.record("art_image", book.passages[pid].scene, "completed", reply)
+            path = generate_version(directory, request, author, usage, "art_image", book.passages[pid].scene)
             generated += 1
-            print("Saved", version / "image.png")
+            print("Saved", path)
     finally:
         print(f"Images: {generated} generated, {reused} reused, {spent} attempted.")
 

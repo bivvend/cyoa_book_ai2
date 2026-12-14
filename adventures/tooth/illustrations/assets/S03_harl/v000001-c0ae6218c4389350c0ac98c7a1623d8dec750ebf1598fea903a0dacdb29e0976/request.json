@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nOriginal monochrome pen-and-ink illustration for a British fantasy paperback, with fine assured lines, varied line weight, solid blacks and restrained cross-hatching on white paper. Landscape composition, clear silhouettes, paperback-scale detail and breathing room at the edges; no lettering, captions or frame. Reader’s-eye view kneeling inside a cramped mine recess beside Harl, an exhausted miner in dusty work clothes with a battered left boot. Harl lies half on his side, his foot pinned beneath a wedge-shaped stone slab. A fallen timber rests across the slab, with its upper end visibly loose among rubble; the low rock roof above is intact. A short iron bar lies within reach beside him. A small horn-paned mine lamp placed on the ground casts a concentrated pool of light over his strained face and the trapped boot. His open hand gestures towards the bar as he looks towards the viewer. Use the low viewpoint and enclosing rock to convey urgency without showing a rescue already accomplished or any other person.",
+  "output_format": "png",
+  "n": 1
+}

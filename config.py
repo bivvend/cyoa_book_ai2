@@ -8,3 +8,5 @@ MODEL_RATES = {}
 ART_COUNT = 4
 ART_STYLE = "pen_ink"
 ART_IMAGE = {"model": "gpt-image-2.5-flare", "size": "1536x1024", "quality": "medium"}
+
+FRONT_IMAGE = {**ART_IMAGE, "size": "1024x1536"}
