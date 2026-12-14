@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nOriginal monochrome pen-and-ink illustration for a British fantasy paperback: fine assured lines, varied line weight, solid blacks and restrained cross-hatching on white paper. Landscape composition, clear silhouettes, paperback-scale detail, breathing room at the edges; no lettering or frame. Reader’s-eye view from a seat opposite Orven in a crowded miners’ inn. Orven is an elderly traveller in a weather-stained scholar’s cloak, with a fine silver ring on his right hand. He sits beneath the stairs, regarding the viewer with composed attention rather than menace. Four silver coins lie in a neat row on his side of the rough wooden table, beside a small purse and a covered cup. Firelight catches the coins, ring and lined face; the underside of the staircase forms a dark canopy behind him. Miners in work clothes remain softly suggested in the background. Keep the coins and Orven’s watchful face the two linked centres of attention. Do not depict the jewel he describes.",
+  "output_format": "png",
+  "n": 1
+}

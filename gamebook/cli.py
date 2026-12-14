@@ -5,10 +5,14 @@ from .compiler import compile_book, ending_report, export
 from .player import play
 
 
-def offline(root, name, action, debug=False, seed=47):
+def adventure_folder(root, name):
     if not re.fullmatch(r"[\w-]+(?:[ .][\w-]+)*", name) or PureWindowsPath(name).is_reserved():
         raise ValueError("Use a simple adventure directory name")
-    folder = root / "adventures" / name
+    return root / "adventures" / name
+
+
+def offline(root, name, action, debug=False, seed=47, illustrated=False):
+    folder = adventure_folder(root, name)
     book, findings = compile_book(folder)
     errors = any(f.severity == "error" for f in findings)
     if action != "play" or debug or errors:
@@ -28,7 +32,11 @@ def offline(root, name, action, debug=False, seed=47):
         play(book, folder, debug)
     elif action == "pdf":
         from .print_pdf import export_pdf
-        path, starts = export_pdf(book, folder, seed)
+        art = None
+        if illustrated:
+            from illustrations import pdf_art
+            art = pdf_art(root, folder, book)
+        path, starts = export_pdf(book, folder, seed, art=art)
         print(f"{path} ({len(starts)} destinations; seed {seed})")
     elif action != "check":
         print(export(book, folder, graph=action == "graph"))

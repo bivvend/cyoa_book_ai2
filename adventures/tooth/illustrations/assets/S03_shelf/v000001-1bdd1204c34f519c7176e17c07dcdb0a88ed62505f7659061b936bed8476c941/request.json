@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nOriginal monochrome pen-and-ink illustration for a British fantasy paperback: fine assured lines, varied line weight, solid blacks and restrained cross-hatching on white paper. Landscape composition, clear silhouettes, paperback-scale detail, breathing room at the edges; no lettering or frame. Reader’s-eye view while stopped halfway along a narrow rock shelf inside a recently collapsed mine. One hand holds a small horn-paned mine lamp low beside the rough wall. Immediately ahead, a broken timber prop leans across the shelf, leaving only a low crawling gap beneath it. Dust rests along its upper edge and a few grains fall into the darkness. Below the shelf, loose angular rubble and snapped supports descend steeply out of the lamplight. Beyond the obstructing prop, the shelf slopes towards the shelter of an ancient carved stone pillar. Compose the threatening timber as a strong diagonal, with the lamp revealing the cramped gap and the safe-looking pillar beyond. No other people or creatures.",
+  "output_format": "png",
+  "n": 1
+}

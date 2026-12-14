@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nOriginal monochrome pen-and-ink illustration for a British fantasy paperback: fine assured lines, varied line weight, solid blacks and restrained cross-hatching on white paper. Landscape composition, clear silhouettes, paperback-scale detail, breathing room at the edges; no lettering or frame. Reader’s-eye view from behind a snow-banked village well into a narrow mountain street at night. Low, snow-laden roofs crowd beneath a crooked white peak shaped like a fang, momentarily visible through torn storm clouds. A provisioner’s shuttered shop has a thin bar of light beneath its door; a small stone shrine opens onto the street nearby, and farther uphill an inn’s windows glow. Wind drives snow diagonally across the foreground. Make the distant white peak the focal point, framed by dark roofs and the well’s heavy silhouette. No visible protagonist.",
+  "output_format": "png",
+  "n": 1
+}

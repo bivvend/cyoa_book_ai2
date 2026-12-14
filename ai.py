@@ -1,6 +1,7 @@
 """The only module that talks to OpenAI. Import the SDK only on a cache miss."""
 
 from dataclasses import dataclass
+import re
 from time import sleep
 
 
@@ -47,6 +48,13 @@ class Author:
             options = {}
             if structured == "outline":
                 options = {"text": {"format": OUTLINE}}
+            elif structured == "placements":
+                fields = ("passage_id", "reason", "prompt")
+                item = {"type": "object", "properties": {k: {"type": "string"} for k in fields},
+                        "required": list(fields), "additionalProperties": False}
+                options = {"text": {"format": {"type": "json_schema", "strict": True, "name": "placements",
+                           "schema": {"type": "object", "properties": {"placements": {"type": "array", "items": item}},
+                                      "required": ["placements"], "additionalProperties": False}}}}
             elif structured == "memory":
                 from memory import SceneMemory
                 options = {"text": {"format": {
@@ -80,3 +88,23 @@ class Author:
                      getattr(usage, "total_tokens", None), getattr(usage, "input_tokens", None),
                      getattr(getattr(usage, "input_tokens_details", None), "cached_tokens", None),
                      getattr(usage, "output_tokens", None))
+
+    def image(self, request):
+        from openai import OpenAI, OpenAIError
+
+        try:
+            if self.client is None:
+                self.client = OpenAI(max_retries=0)
+            result = self.client.images.generate(**request)
+        except OpenAIError as exc:
+            # Report identifiers, not the raw server body (which can echo user input).
+            details = [type(exc).__name__]
+            for key in ("status_code", "code", "param", "request_id"):
+                value = str(getattr(exc, key, "") or "")
+                if re.fullmatch(r"[A-Za-z0-9_.-]{1,128}", value) and not value.startswith("sk-"):
+                    details.append(f"{key}={value}")
+            raise RuntimeError(f"Image request failed ({', '.join(details)}); not retried") from None
+        usage = result.usage
+        return Reply(result.data[0].b64_json if result.data else "", tokens=getattr(usage, "total_tokens", None),
+                     input_tokens=getattr(usage, "input_tokens", None), output_tokens=getattr(usage, "output_tokens", None),
+                     cached_input_tokens=getattr(getattr(usage, "input_tokens_details", None), "cached_tokens", None))

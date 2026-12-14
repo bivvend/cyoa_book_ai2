@@ -1,0 +1,1 @@
+Original muted watercolour on textured ivory paper. Let transparent washes, restrained earth colours and soft edges carry the atmosphere. Keep a single readable silhouette and a landscape composition. No lettering, watermark, caption or frame.

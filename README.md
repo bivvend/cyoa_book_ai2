@@ -29,6 +29,25 @@ python main.py --adventure tooth --pdf --seed 47
 
 Open `adventures/tooth/build/gamebook.pdf`, or print it at actual size on 6 ? 9 inch paper. The cover counts as page 1. Each choice links to the same physical page number it prints. The seed (default 47) shuffles passages, not choices; the opening always starts on page 2. The same manuscript and seed give the same mapping with the same renderer. Editing prose can change pagination. Manuscripts, saves and the other exports are not modified. The print layout handles manuscript paragraphs and inline bold/italic, not arbitrary Markdown extensions.
 
+## Optional illustrations: plan, proof, then print
+
+Install the generation dependencies below (including Pillow for image validation) and the PDF dependency above. Only planning and explicitly generating art need the API key. An illustrated export works offline even with an incomplete set of pictures.
+
+```powershell
+python main.py --adventure tooth --plan-art --count 4 --style pen_ink
+notepad adventures/tooth/illustrations/plan.json
+python main.py --adventure tooth --generate-art --limit 1
+python main.py --adventure tooth --pdf --illustrated
+python main.py --adventure tooth --generate-art
+python main.py --adventure tooth --pdf --illustrated
+```
+
+1. **Plan:** One text request normally selects up to four written passages across the book, not four per route. For oversized input the planner uses the full plot, available scene notes and complete ID index to shortlist, then receives the shortlisted passages verbatim. If even that context is too large, planning stops; nothing is silently truncated.
+2. **Edit:** In the plan, change a subject (`prompt`) or move a placement to another written `passage_id`. Each ID must be unique. The editorial `reason` is not sent to the image API. [config.py](./config.py) sets the default count, style, text model and image settings (including landscape size and quality). New plans record these defaults; edit the saved plan to change its image settings. Presets: [pen and ink](./prompts/art_styles/pen_ink.md) and [muted watercolour](./prompts/art_styles/muted_watercolour.md). Consistent descriptive wording helps but cannot guarantee identical faces or spoiler-free illustrations: review prompts before spending.
+3. **Proof:** The proof command spends at most one image request. Inspect the printed PNG path or open `adventures/tooth/build/gamebook-illustrated.pdf`. Missing or stale pictures are omitted without placeholders. `--pdf` alone still writes the separate plain edition. Both use the same optional `--seed`; page references are recomputed per edition.
+4. **Finish or extend:** Repeating a complete plan or image run spends nothing. Later use `--plan-art --count 12` to retain existing placements and request the remaining slots. If there are too few suitable passages, the unfilled slots are reported. Lowering the count below the retained placements requires editing the plan or adding `--replan` to explicitly replace the selection. Previous program-written plan revisions are archived under `illustrations/history/`. No plan change deletes images.
+5. **Revise one paid picture:** After editing its subject, style or settings, use `--generate-art --only S01_square --regenerate` (substitute a selected ID). Otherwise stale/corrupt assets are flagged, not automatically repurchased. Each version in `illustrations/assets/<passage_id>/` contains its PNG and exact image request. Image generation never automatically retries an ambiguous failure; inspect the reported error before rerunning. Use one process per adventure. Token usage is logged when reported, without assuming image prices.
+
 ## Windows PowerShell (generation)
 
 From this project directory, with Python 3.10+ installed:

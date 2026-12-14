@@ -14,8 +14,8 @@ import pymupdf as pdf
 PAGE = pdf.Rect(0, 0, 432, 648)
 LEFT, RIGHT, TOP, BOTTOM = 45, 387, 62, 585
 CSS = """
-body, p { margin: 0; font-family: serif; font-size: 11.5pt; line-height: 1.3; color: #242322 }
-.indent { text-indent: 11.5pt }
+body, p { margin: 0; font-family: serif; font-size: 11pt; line-height: 1.3; color: #242322 }
+.indent { text-indent: 11pt }
 .choice { color: #493326 }
 .cover { font-size: 30pt; font-weight: bold }
 .heading { font-size: 20pt; font-weight: bold }
@@ -103,7 +103,8 @@ def sections(book, order, refs):
                        turn("Begin again.", book.start, refs, True)]
 
 
-def layout(book, order, refs, writer=None):
+def layout(book, order, refs, writer=None, art=None):
+    pictures = []
     starts, links, rules = {}, [], []
     page = 0
     device = None
@@ -136,8 +137,19 @@ def layout(book, order, refs, writer=None):
         stories = [pdf.Story(b.html, user_css=CSS) for b in blocks]
         # place() previews a block without consuming it; draw() advances its cursor.
         heights = [s.place(pdf.Rect(LEFT, TOP, RIGHT, BOTTOM))[1][3] - TOP for s in stories]
+        picture = (art or {}).get(pid)
+        if picture:
+            path, (width, height) = picture
+            # A wider plate than the prose column, with room below for opening lines.
+            scale = min((PAGE.width - 36) / width, 338 / height)
+            w, h = width * scale, height * scale
+            x = (PAGE.width - w) / 2
+            pictures.append((page, pdf.Rect(x, y, x + w, y + h), path))
+            y += h + 14
         for i, (block, story) in enumerate(zip(blocks, stories)):
             required = heights[i] + block.gap
+            if picture and i+1 < len(blocks) and blocks[i+1].html.endswith("<b>The End</b></p>"):
+                required += heights[i+1] + blocks[i+1].gap
             if i + 1 < len(blocks) and blocks[i+1].rule:
                 together = required + blocks[i+1].gap + heights[i+1]
                 all_choices = required + sum(h + b.gap for h, b in zip(heights[i+1:], blocks[i+1:]))
@@ -145,7 +157,7 @@ def layout(book, order, refs, writer=None):
                     required = all_choices
                 elif together <= BOTTOM - TOP:
                     required = together
-            if y > TOP and y + required > BOTTOM:
+            if y > TOP and y + required > BOTTOM and not (picture and i == 0 and not block.target):
                 end_page(True)
                 new_page()
                 y = TOP
@@ -166,16 +178,16 @@ def layout(book, order, refs, writer=None):
                 new_page()
                 y = TOP
         end_page()
-    return starts, links, rules
+    return starts, links, rules, pictures
 
 
-def export_pdf(book, folder, seed):
+def export_pdf(book, folder, seed, *, art=None):
     order = sorted(set(book.passages) - {book.start})
     random.Random(seed).shuffle(order)
     order.insert(0, book.start)
     refs = {}
     for _ in range(12):
-        starts, _, _ = layout(book, order, refs)
+        starts, _, _, _ = layout(book, order, refs, art=art)
         if starts == refs:
             break
         refs = starts
@@ -183,17 +195,19 @@ def export_pdf(book, folder, seed):
         raise ValueError("PDF page references did not stabilise")
     stream = io.BytesIO()
     writer = pdf.DocumentWriter(stream)
-    starts, links, rules = layout(book, order, refs, writer)
+    starts, links, rules, pictures = layout(book, order, refs, writer, art)
     writer.close()
     if starts != refs:
         raise ValueError("Final PDF layout differs from measured page references")
 
-    path = folder / "build" / "gamebook.pdf"
+    path = folder / "build" / ("gamebook-illustrated.pdf" if art is not None else "gamebook.pdf")
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
         temporary = Path(tmp.name)
     try:
         with pdf.open(stream=stream.getvalue(), filetype="pdf") as document:
+            for page, rect, image in pictures:
+                document[page-1].insert_image(rect, filename=str(image))
             for page, y in rules:
                 document[page-1].draw_line((LEFT, y), (RIGHT, y), color=(.48, .32, .21), width=.9)
             for page, rect, target in links:

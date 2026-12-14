@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nOriginal monochrome pen-and-ink illustration for a British fantasy paperback: fine assured lines, varied line weight, solid blacks and restrained cross-hatching on white paper. Landscape composition, clear silhouettes, paperback-scale detail, breathing room at the edges; no lettering or frame. Reader’s-eye view into an ancient underground garden through the broken edge of a stone lattice. There are no windows or daylight. Light from a small horn-paned mine lamp held at the lower edge reveals ferns crowding shallow stone beds, pale climbing vines and thick roots descending through cracks in the ceiling. Narrow bronze strips divide the beds. A lion-faced stone spout trickles into a mineral-encrusted basin, its falling water and pale rim forming the focal point. A stone bench stands among the plants, with only a tiny unidentified glint in the soil nearby. In the background, a low doorway bears a simple carved leaf above a cup; beside the basin an intact stone cover has a small lifting hole. Keep the garden lush but enclosed, its delicate foliage emerging from deep black recesses. No exposed treasure or hidden passages.",
+  "output_format": "png",
+  "n": 1
+}

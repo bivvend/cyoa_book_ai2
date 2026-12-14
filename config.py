@@ -3,3 +3,8 @@ OPENAI_MODEL = "gpt-6.1-sol"
 # Optional prices per million tokens, keyed by exact model ID.
 # Example shape: {"your-model": {"currency": "USD", "input": ..., "cached_input": ..., "output": ...}}
 MODEL_RATES = {}
+
+# Illustration planning uses OPENAI_MODEL. Image settings are copied into each new plan.
+ART_COUNT = 4
+ART_STYLE = "pen_ink"
+ART_IMAGE = {"model": "gpt-image-2.5-flare", "size": "1536x1024", "quality": "medium"}
