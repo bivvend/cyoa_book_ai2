@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view from beside a low stone mine shelter on a snowy mountainside as an immense dragon launches from a high fissure. Vaulrath has dark overlapping scales, a horned head and enormous wings spreading across the pale winter sky; he bears no luminous bands. Snow and broken stone pour from the cleft below the marks of his claws. In the lower distance, the small intact stone houses of Wyrm’s Tooth cluster around an inn, with tiny villagers emerging into the lane wrapped in blankets. A shelter wall anchors the foreground and its roof sheds loose snow in the wing-driven wind. Keep the dragon airborne above the village rather than descending towards it. No fire, rider or handheld equipment. Original monochrome British fantasy paperback pen-and-ink illustration, fine assured lines, varied weight, bold black wing shapes, carefully spaced cross-hatching and generous white snow. Landscape composition, monumental silhouette, breathing room. No lettering, captions, watermark or frame.",
+  "output_format": "png",
+  "n": 1
+}

@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye combat at a narrow underground stair opening onto a pillared landing. Orven, an elderly human scholar with a white beard, good travelling robes, delicate hands and a heavy silver ring on his right forefinger, advances with surprising confidence. He wields a wooden staff with a silver ferrule. A brilliant white magical impact has just burst against the pillar beside the viewer, spraying hot stone chips, while Orven brings the staff forward for his next strike. His robe is gathered clear of the wet floor and his footing is firm. An unadorned sword edge enters the lower foreground. Faint mineral light reveals the steps behind him and fresh black scorch scars on the wall. Do not show a tablet, purse or outcome. Original monochrome British fantasy paperback pen-and-ink illustration, assured dynamic lines, varied weight, strong blacks, white-paper flash and spaced cross-hatching. Landscape composition, clear focal figure, breathing room. No lettering, captions, watermark or frame.",
+  "output_format": "png",
+  "n": 1
+}

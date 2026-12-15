@@ -1,0 +1,196 @@
+{
+  "entries": [
+    {
+      "source_passage": "S11_start",
+      "category": "knowledge",
+      "description": "On returning to the forge, you have not heard Orven’s voice since leaving the inn; he is still expecting his heirloom somewhere above. The route through the crystal garden and upper halls leads back to the mine, while a cooler draught comes from the opening beside the spring.",
+      "name": "Orven waiting above; alternative draught"
+    },
+    {
+      "source_passage": "S11_forge",
+      "category": "object",
+      "description": "At the forge you may eat carried provisions, crossing off each one eaten to recover 4 ENDURANCE, up to your initial score. If Forge chest opened is not recorded, you may take 2 provisions of preserved dwarf waybread from the wax-sealed chest and record Forge chest opened. The chest supplies nothing further.",
+      "name": "Forge provisions"
+    },
+    {
+      "source_passage": "S11_forge",
+      "category": "object",
+      "description": "The sheltered rack offers one forge hammer and one miner’s iron pick. You may take either tool only if you lack it and have not already taken that tool from this rack. Both are ordinary tools and weapons granting no combat bonus.",
+      "name": "Limited forge tools"
+    },
+    {
+      "source_passage": "S11_sleep",
+      "category": "event",
+      "description": "If Rested at the forge is not already recorded, sleeping here restores 6 ENDURANCE, up to your initial score, and records Rested at the forge. This recovery is available only once. Hours pass, giving Orven more time; the recorded rest removes the later opportunity to approach his stair unseen.",
+      "name": "Rested at the forge"
+    },
+    {
+      "source_passage": "S11_anvil",
+      "category": "knowledge",
+      "description": "If you bring Sapphire Name-tablet, intact to the anvil, its panel explains how the frame fits the rectangular hollow. Record The tablet’s binding can be broken by smashing its silver frame on the forge anvil with a hammer or pick. Every joined corner must be broken; the sapphire itself need not shatter. The deeper-cut warning reads: Do not stand within reach of the captive when the last joint parts.",
+      "name": "Binding-breaking instructions and warning"
+    },
+    {
+      "source_passage": "S11_anvil",
+      "category": "knowledge",
+      "description": "The forge is beyond Vaulrath’s reach, but breaking the binding can endanger those above. If you have Vaulrath’s oath: spare the village and wait for warning, he has promised time to reach the workings and warn the miners. Without that oath or Vaulrath slain, breaking the frame releases a living dragon who has not promised to spare Wyrm’s Tooth. Any command spoken through the tablet ends with the binding.",
+      "name": "Conditions of releasing Vaulrath"
+    },
+    {
+      "source_passage": "S11_break",
+      "category": "event",
+      "description": "With the intact tablet and a forge hammer or miner’s iron pick, you may break every frame joint on the anvil. Cross off Sapphire Name-tablet, intact and record Name-tablet binding broken. You may separately choose to keep and record Unbound sapphire tablet and broken silver frame. Their sale value is unknown and they do not count as silver crowns. The tool remains usable.",
+      "name": "Breaking the Name-tablet binding"
+    },
+    {
+      "source_passage": "S11_break",
+      "category": "event",
+      "description": "Breaking the frame ends Keeper of Vaulrath and Vaulrath commanded to wait without harming anyone until your return if recorded; cross them off, and the cold around your wrist disappears. If Promised Vaulrath release is recorded, record Promise to Vaulrath fulfilled.",
+      "name": "Bond ended and release promise fulfilled"
+    },
+    {
+      "source_passage": "S11_broken_dead",
+      "category": "event",
+      "description": "Only if Vaulrath slain was already recorded, breaking the binding produces a thin note that fades without an echo and no answering movement from below. You may still leave through the upper halls or the mountainside passage.",
+      "name": "Binding broken after Vaulrath’s death"
+    },
+    {
+      "source_passage": "S11_broken_oath",
+      "category": "event",
+      "description": "If Vaulrath lives and you hold Vaulrath’s oath: spare the village and wait for warning, breaking the frame is followed by a long breath from below and faint trembling. His promise to wait leaves you the task of reaching the people above and explaining why they must abandon their deepest workings. Either the mine route or the mountainside route remains available.",
+      "name": "Released Vaulrath awaiting warning"
+    },
+    {
+      "source_passage": "S11_broken_unpledged",
+      "category": "event",
+      "description": "If Vaulrath lives and has given no oath, releasing him is followed by a deep concussion, scraping stone and a roar through the vents and watercourses. The forge remains intact, but air now moves steadily towards the deeper chambers. Vaulrath is free and no longer yours to command; what he will do remains unresolved.",
+      "name": "Vaulrath released without an oath"
+    },
+    {
+      "source_passage": "S11_upper_halls",
+      "category": "character",
+      "description": "On the upper-halls route, you see Master Orven guarding the narrow stair towards the mine despite the broken stairs. Fresh black scars mark the wall beside him, one still smoking. If neither Rested at the forge nor Orven confronted is recorded, you may remain hidden and look for a way past; either record instead leads to facing him.",
+      "name": "Orven at the mine stair"
+    },
+    {
+      "source_passage": "S11_unseen",
+      "category": "location",
+      "description": "If you reach Orven without Rested at the forge or Orven confronted recorded, you can discover a narrow service way behind the last row of pillars that rejoins the stair above him. His attention is on the depths, leaving this route at his back overlooked. You may slip past, speak to him, or withdraw.",
+      "name": "Unwatched service way behind Orven"
+    },
+    {
+      "source_passage": "S11_slip_past",
+      "category": "event",
+      "description": "Choosing the hidden service way lets you pass Orven without speaking and record Passed Orven unseen. You continue to the mine and village at S12_start without giving him an account here.",
+      "name": "Passed Orven unseen"
+    },
+    {
+      "source_passage": "S11_meeting",
+      "category": "event",
+      "description": "Meeting Orven at the stair records Orven confronted. His right hand is now steady, and he blocks the stair with his staff. In this conversation he says he expected a report at the inn and claims the old passages proved sound once someone had found the way. You may report the intact tablet, its broken binding, or your return without it, according to what you carry or have recorded.",
+      "name": "Orven confronted"
+    },
+    {
+      "source_passage": "S11_intact",
+      "category": "knowledge",
+      "description": "When shown that you carry the wrapped intact tablet, Orven calls it the Hearth and says Fifty crowns remain due. He puts a purse within reach and offers to let you count it before handing over the object; no exchange occurs yet. You also see a fresh blackened handprint on the wall beyond him.",
+      "name": "Orven’s offer and fresh handprint"
+    },
+    {
+      "source_passage": "S11_truth",
+      "category": "knowledge",
+      "description": "If you question Orven about the captive dragon before surrendering the intact tablet, he says the dwarves used it for garden heat and warm floors, and argues it could prevent a war, end a siege, or ensure a promise is kept. These are his claims and justifications in this conversation, not confirmation of a particular intended target. The purse remains available, and you may still refuse or withdraw.",
+      "name": "Orven’s defence of using the captive"
+    },
+    {
+      "source_passage": "S11_payment",
+      "category": "event",
+      "description": "Completing the bargain gives you 50 silver crowns in exchange for the intact tablet. Cross off Sapphire Name-tablet, intact and record Delivered the Name-tablet to Orven. The 50 crowns are the outstanding payment, not an additional sixty crowns. Orven takes the tablet only after you step back, then lets you climb past; you hear him descending into the deeper halls as you leave towards S12_start.",
+      "name": "Tablet delivered for outstanding payment"
+    },
+    {
+      "source_passage": "S11_payment",
+      "category": "knowledge",
+      "description": "If you are Keeper of Vaulrath when you hand the tablet to Orven, transferring the object does not break your bond. Keep Keeper of Vaulrath and your command recorded; the blue mark beneath your skin remains cold.",
+      "name": "Keeper bond survives transfer to Orven"
+    },
+    {
+      "source_passage": "S11_empty_report",
+      "category": "knowledge",
+      "description": "If you have neither the intact tablet nor Name-tablet binding broken, you can tell Orven you returned without it. After you admit the route is not impassable, he concludes you chose to return. His hand rests on the silver ring at his forefinger while he waits for your explanation.",
+      "name": "Reporting a return without the tablet"
+    },
+    {
+      "source_passage": "S11_abandon_report",
+      "category": "event",
+      "description": "If you tell Orven you are abandoning the search, he lets you pass and says to keep the ten-crown advance. Record Left Orven seeking the tablet. You receive no further payment, retain only money you still possess, and have not prevented him from going below. This route continues to S12_start.",
+      "name": "Leaving Orven to seek the tablet"
+    },
+    {
+      "source_passage": "S11_expose",
+      "category": "event",
+      "description": "On the return-without-tablet route, you may tell Orven that the tablet holds Vaulrath captive, compare his intention to King Durn’s, and threaten to warn the people above so they can close the opening. Orven dismisses their ability to judge or stop him and blocks the stair with a faintly glowing staff ferrule. You must choose whether to stand and fight or retreat; the threatened warning has not yet been delivered.",
+      "name": "Threatening to expose Orven"
+    },
+    {
+      "source_passage": "S11_broken_report",
+      "category": "character",
+      "description": "If you tell Orven the silver frame is broken and the binding ended, he searches your belongings with his eyes and murmurs All those years. His staff ferrule brightens and the damp stone gives off a sharp smell. You may hold your ground and fight or retreat; his words suggest a long investment without explaining its history.",
+      "name": "Orven’s reaction to the broken binding"
+    },
+    {
+      "source_passage": "S11_refusal",
+      "category": "event",
+      "description": "If you refuse to surrender the intact tablet, Orven steps down, invokes the advance and equipment he supplied, and denies that retrieving the prize makes it yours. His staff leaves a smoking point on the stair. You may defend the tablet, accept payment after all, or retreat.",
+      "name": "Refusing Orven the intact tablet"
+    },
+    {
+      "source_passage": "S11_fight",
+      "category": "character",
+      "description": "If the confrontation becomes combat, ORVEN, SEEKER OF THE NAME has SKILL 10 / ENDURANCE 12; use his remaining ENDURANCE if already fought. Brannoc’s Sword grants no bonus against him because his enchantments do not make him a creature sustained by binding magic. At the beginning of any round, you may test SKILL instead of attacking to escape. Failure costs 2 ENDURANCE and ends the round without an additional attack against you.",
+      "name": "Fighting or escaping Orven"
+    },
+    {
+      "source_passage": "S11_escape",
+      "category": "event",
+      "description": "Successfully escaping combat returns you towards the forge. Note Orven’s remaining ENDURANCE, since he retains wounds in a later fight, and record Orven confronted if necessary. He follows only to the bend, calls I can wait, and does not enter the forge. The upper route remains guarded, but the cold-air passage offers another way out.",
+      "name": "Orven waits after an escape"
+    },
+    {
+      "source_passage": "S11_victory",
+      "category": "event",
+      "description": "Only after defeating Orven, record Orven defeated and take the purse containing 50 silver crowns from his robe. This reward can be taken only once. Victory opens the guarded stair towards S12_start, while returning to the forge or seeking the mountainside exit remains possible.",
+      "name": "Orven defeated and purse taken"
+    },
+    {
+      "source_passage": "S11_victory",
+      "category": "knowledge",
+      "description": "Searching the defeated Orven reveals a folded paper beside his purse. Beneath calculations and copied runes, it lists a border keep, a lord’s name, and the exact words demonstration from the air, followed by a command prepared in careful common letters. The keep, lord, and command are not quoted or named. The paper provides evidence that restoring an heirloom to a shelf was not his purpose; taking the paper is not stated.",
+      "name": "Orven’s written plans"
+    },
+    {
+      "source_passage": "S11_victory",
+      "category": "object",
+      "description": "After defeating Orven, you leave his staff where it fell. Its power answered to his preparations, not yours; the scene does not award it as usable equipment.",
+      "name": "Orven’s staff left behind"
+    },
+    {
+      "source_passage": "S11_retreat",
+      "category": "location",
+      "description": "Choosing to retreat from Orven lets you reach the forge without a blow following. It does not clear the upper stair: returning that way may bring another confrontation. The cold draught beside the spring indicates another mountain opening, and you may investigate it or use any remaining forge supplies.",
+      "name": "Retreat leaves the stair unresolved"
+    },
+    {
+      "source_passage": "S11_fresh_air",
+      "category": "location",
+      "description": "Following the passage beside the spring reveals a fork: a fallen slab blocks the left branch, while the right admits grey light. Record Forge escape route if new; if already recorded, your scratched mark points towards the open branch. The passage can be walked without crawling and reaches a sheltered ledge above the village. A snow-covered path with low retaining walls descends left. This route avoids Orven’s stair, the bridge and the records room. You may return to the forge before committing to the descent.",
+      "name": "Forge escape route"
+    },
+    {
+      "source_passage": "S11_ledge",
+      "category": "event",
+      "description": "Stepping out onto the ledge and taking the retaining-wall path records Left by the forge escape route and continues towards the village at S12_start. You see smoke streaming almost flat from the chimneys and a lantern moving near the mine mouth. You have not yet reached the houses or delivered your account.",
+      "name": "Leaving by the forge escape route"
+    }
+  ]
+}

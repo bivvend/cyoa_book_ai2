@@ -1,0 +1,136 @@
+{
+  "entries": [
+    {
+      "source_passage": "S05_start",
+      "category": "character",
+      "description": "At the former lamp room, you can encounter an unnamed goblin sheltering behind an overturned stool with a long knife. His patched coat has a scorched-through elbow, and he guards a brass key. You can pass without entering; merely seeing him does not reveal his name or acquire the key.",
+      "name": "Goblin in the lamp room"
+    },
+    {
+      "source_passage": "S05_doorway",
+      "category": "character",
+      "description": "By keeping your hands clear of your sword, speaking from the doorway, and stepping back to show nobody follows, you can learn that the goblin calls himself Nib. He lifts his knife off the stool but keeps it in hand.",
+      "name": "Learning Nib’s name peacefully"
+    },
+    {
+      "source_passage": "S05_food",
+      "category": "event",
+      "description": "If you have a provision, you can leave it on the threshold for the goblin and cross off 1 provision when he takes and eats it. He lowers his knife, introduces himself as Nib, and allows questions about his key and the people he fears. This gift leads to S05_agreement.",
+      "name": "Giving Nib food"
+    },
+    {
+      "source_passage": "S05_bell",
+      "category": "event",
+      "description": "If you carry the Foreman’s Bell, you can show it without ringing it and explain that you helped its injured owner reach the village after the collapse. The goblin recognizes it as a 'Pit bell,' introduces himself as Nib, puts his knife beside the pot, and lets you approach. You keep the Foreman’s Bell; this route leads to S05_agreement.",
+      "name": "Showing the Foreman’s Bell"
+    },
+    {
+      "source_passage": "S05_bell",
+      "category": "knowledge",
+      "description": "In the bell conversation, Nib says he initially mistook you for one of the captain’s hired blades and thought the captain might send a tall person if Nib would flee from goblins. Asked whether this is his captain, Nib answers, 'Not now.'",
+      "name": "Nib’s fear of his former captain"
+    },
+    {
+      "source_passage": "S05_bargain",
+      "category": "knowledge",
+      "description": "In the information bargain, Nib says his key opens a door farther on leading to 'A high way,' which might suit you better than the big stairs. Its bow is shaped like a square lamp with a flame inside it. This conversation offers information about the key but does not yet give it to you.",
+      "name": "Key to the high way"
+    },
+    {
+      "source_passage": "S05_bargain",
+      "category": "event",
+      "description": "Nib offers the key on condition that you leave his refuge undisturbed and conceal its occupant: 'If anyone asks, the lamps are broken and the room’s empty.' You can promise and proceed to S05_agreement, decline and leave without the key, or demand it without conditions.",
+      "name": "Nib’s secrecy bargain"
+    },
+    {
+      "source_passage": "S05_agreement",
+      "category": "knowledge",
+      "description": "In the agreement conversation, Nib says he once went through the high door and heard something walking on the big stairs below: 'Iron feet, slow as you like.' He did not go to look, so the walker’s identity is unconfirmed.",
+      "name": "Iron feet on the stairs"
+    },
+    {
+      "source_passage": "S05_agreement",
+      "category": "event",
+      "description": "On reaching agreement through the bargain, food, or bell route, Nib puts his key on the stool for you. Record Brass Gallery Key. He remains in his refuge and does not accompany you.",
+      "name": "Receiving the Brass Gallery Key"
+    },
+    {
+      "source_passage": "S05_agreement",
+      "category": "location",
+      "description": "In the agreement conversation, Nib explains that before the broad steps descend towards a ceremonial stair, a narrow turning leads to a brass-bound door bearing the same lamp device as the key. The door leads to an inspection gallery overlooking the lower halls. He warns that the gallery is 'Not all sound' and says to watch the roof for failing old stone.",
+      "name": "Inspection gallery route and roof warning"
+    },
+    {
+      "source_passage": "S05_agreement",
+      "category": "knowledge",
+      "description": "In the agreement conversation, Nib says he found the key while his captain’s followers searched every wall and hole for blue writing. He describes their employer as an old man with a white beard, good robes, and silver on the bottom of his stick; this makes you think of Orven’s claim by the inn fire that age makes broken stairs troublesome. Nib says the man met the captain above, before the snow got thick, and requested blue writing 'still in its silver.' Record Nib’s account: Orven paid goblin raiders to seek blue writing in silver before the collapse. This remains Nib’s account, not independently confirmed evidence.",
+      "name": "Nib’s account: Orven paid goblin raiders to seek blue writing in silver before the collapse"
+    },
+    {
+      "source_passage": "S05_agreement",
+      "category": "knowledge",
+      "description": "In the agreement conversation, Nib says the captain expected more silver where the requested writing came from. Nib then heard the deep furnace—'No fire ought to breathe like that'—and deserted, taking the key so the others could not follow him through the high door.",
+      "name": "Deep furnace and Nib’s desertion"
+    },
+    {
+      "source_passage": "S05_agreement",
+      "category": "event",
+      "description": "After giving you the key and his account, Nib offers you the dry recess to sleep in while he listens for anyone approaching. You may accept the rest or leave immediately.",
+      "name": "Offer of rest in Nib’s refuge"
+    },
+    {
+      "source_passage": "S05_rest",
+      "category": "event",
+      "description": "If you accept Nib’s offer and sleep in the refuge, recover 6 ENDURANCE up to your initial score and record Rested in Nib’s refuge. This recovery is available only once. There is no spare food to take; Nib has scraped the pot clean.",
+      "name": "Rested in Nib’s refuge"
+    },
+    {
+      "source_passage": "S05_farewell",
+      "category": "event",
+      "description": "When leaving peacefully after the agreement, with or without resting, Nib asks you not to tell his former companions that you saw him. You explicitly promise, 'I won’t.'",
+      "name": "Promise to conceal Nib"
+    },
+    {
+      "source_passage": "S05_farewell",
+      "category": "location",
+      "description": "On the peaceful farewell route, you see the narrow turning on the right before the broad steps and the brass-bound door at its end, bearing the lamp device Nib described. The alternative route down the broad steps towards the ceremonial stair remains open.",
+      "name": "Gallery door seen after farewell"
+    },
+    {
+      "source_passage": "S05_demand",
+      "category": "event",
+      "description": "If you demand the key, the goblin hides it inside his coat and raises his knife. He does not block the outside passage, so you can still leave. Taking the key by force requires entering the cramped room across the stool and within knife reach.",
+      "name": "Demanding the key"
+    },
+    {
+      "source_passage": "S05_fight",
+      "category": "character",
+      "description": "Forcing entry starts combat with NIB THE DESERTER - SKILL 7 / ENDURANCE 7. At the beginning of any round, you may test your SKILL to attempt escape instead of attacking. A failed escape costs 2 ENDURANCE and ends the round without an additional attack against you. Defeating him permits a search; successfully escaping leads to retreat.",
+      "name": "NIB THE DESERTER"
+    },
+    {
+      "source_passage": "S05_victory",
+      "category": "event",
+      "description": "Only if you defeat Nib, you can search his coat and take the key, recording Brass Gallery Key. Its square bow bears a lamp. The room yields no provisions or other worthwhile loot. This route continues to S06_start; it does not provide Nib’s agreement conversation or its discoveries.",
+      "name": "Taking the Brass Gallery Key after combat"
+    },
+    {
+      "source_passage": "S05_victory",
+      "category": "location",
+      "description": "After defeating Nib and leaving the room, you can see a narrow turning before the broad descending steps. It ends at a brass-bound door marked with a lamp matching the key.",
+      "name": "Gallery door seen after combat"
+    },
+    {
+      "source_passage": "S05_escape",
+      "category": "event",
+      "description": "If you successfully escape combat, Nib shuts and barricades the lamp-room door and does not pursue. You can retreat to the water chamber with its warm channel beneath a grating, where each provision you choose to eat is crossed off and restores 4 ENDURANCE, up to your initial score. Returning to the lamp room gains nothing; you later pass its barricaded door and continue towards S06_start.",
+      "name": "Escape, barricade, and recovery opportunity"
+    },
+    {
+      "source_passage": "S05_leave",
+      "category": "location",
+      "description": "If you leave Nib alone or withdraw without agreement, he closes his door without following or obstructing you. Farther on, you can see a shut brass-bound door down a narrow right-hand turning, with a little lamp on its lock plate. Straight ahead, broad steps descend beneath a carved arch, and warm air rises from below. This route does not itself grant the key or explain what lies behind the door.",
+      "name": "Routes seen when leaving without agreement"
+    }
+  ]
+}

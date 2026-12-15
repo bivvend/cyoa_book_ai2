@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nA quiet reader’s-eye conversation at the doorway of an ancient dwarven guardroom. Brannoc, a short, broad undead dwarf captain in aged mail and a helmet, stands with his narrow sword lowered. Sparse grey beard strands cling beneath the helmet; his withered face has dark gaps beneath its cheek guards. A faint unearthly glow shows through a split in his mail. His fingers tighten around the sword grip while he turns his face towards a distant carved wall, his posture weighed down by shame. In the background, a great open book rests on a sloping stone desk beneath simplified reliefs of dwarves and a folded-wing dragon. Warm lantern light catches his hand and ruined profile; the ceremonial stair behind him is black. No readable writing. Original monochrome British fantasy paperback pen-and-ink illustration, fine assured lines, varied weight, solid blacks and controlled cross-hatching on white paper. Landscape composition, restrained detail, breathing room. No lettering, captions, watermark or frame.",
+  "output_format": "png",
+  "n": 1
+}

@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nA vast dragon revelation seen from a reader’s-eye viewpoint near the entrance of an enormous underground cavern. Vaulrath, an immense dragon with overlapping dark scales, a horned head and great wings folded tightly along his back, lies across the distant cavern like a rocky ridge. One pale luminous eye has opened and looks directly towards the viewer. Bands of supernatural light encircle his throat and body and disappear into the floor. In the middle distance, a rectangular sapphire tablet stands in a broad silver frame with two curled feet upon a low pillar; fine luminous threads connect its frame to the dragon’s bonds. Low light rising through cracks in the floor defines the enormous head and the small pillar, leaving the upper cavern black. No treasure or other intruders need be visible. Original monochrome British fantasy paperback pen-and-ink illustration, assured fine lines, varied weight, solid blacks and spaced cross-hatching on white paper. Landscape composition, monumental scale, breathing room. No readable markings, lettering, captions, watermark or frame.",
+  "output_format": "png",
+  "n": 1
+}

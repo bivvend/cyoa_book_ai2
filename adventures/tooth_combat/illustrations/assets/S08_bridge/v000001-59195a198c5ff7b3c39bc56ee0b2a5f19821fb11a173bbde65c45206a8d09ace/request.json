@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view from a stone landing across a deep underground cleft. A narrow bridge of stone slabs hangs from iron roof rods; several rods have snapped, leaving the tread visibly tilted to one side over black emptiness. On the near landing, three bronze bell cups hang in descending sizes. Beneath them is a worn relief of workers crossing behind a foreman holding a handbell, shown as incidental carving rather than a readable diagram. An open wall slot exposes a toothed wheel and heavy locking bars that are not engaged. A stout iron staple stands at waist height. At one edge, an intact stair descends beneath a square arch decorated with a hammer and flame. Far across the bridge, a doorway holds a faint pale glow. Show no crossing in progress, rope or handheld bell. Original monochrome British fantasy paperback pen-and-ink illustration, assured fine lines, varied weight, solid blacks and spaced cross-hatching. Landscape composition, strong depth, breathing room. No lettering, captions, watermark or frame.",
+  "output_format": "png",
+  "n": 1
+}

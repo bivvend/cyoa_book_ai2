@@ -1,0 +1,148 @@
+{
+  "entries": [
+    {
+      "source_passage": "S06_start",
+      "category": "location",
+      "description": "The brass-bound door has no handle on this side and requires the Brass Gallery Key to open the upper route. Broad steps provide an alternative route towards a measured iron footfall below. Warm air seeps beneath the door, whose lock plate bears a little lamp.",
+      "name": "Upper door and broad stair"
+    },
+    {
+      "source_passage": "S06_start",
+      "category": "knowledge",
+      "description": "Before continuing, you may eat provisions here. Cross off each provision eaten and recover 4 ENDURANCE, up to your initial score.",
+      "name": "Provision opportunity at the divided passage"
+    },
+    {
+      "source_passage": "S06_gallery",
+      "category": "location",
+      "description": "Unlocking the upper door does not consume the Brass Gallery Key. The gallery's level outer walkway beside the parapet leads to far steps, offering another route towards the doorway below without using the broad stair.",
+      "name": "Safe outer gallery route"
+    },
+    {
+      "source_passage": "S06_gallery",
+      "category": "object",
+      "description": "A silver-clasped purse lies beside a dead dwarf beneath an unstable tilted ceiling slab. Seeing it does not acquire it. The offered approach requires stout rope anchored to an iron maintenance ring near the door; reaching the purse means leaving the sound outer walkway. Falling grit warns that the slab is unstable.",
+      "name": "Purse beneath the tilted slab"
+    },
+    {
+      "source_passage": "S06_purse",
+      "category": "event",
+      "description": "If you approach using stout rope anchored to the ring, you retrieve the purse and escape onto the sound walkway as the slab shifts. Opening the purse yields 12 silver crowns, bearing a mountain and a sheaf of barley; add them to your Adventure Sheet.",
+      "name": "Recovering the twelve silver crowns"
+    },
+    {
+      "source_passage": "S06_purse",
+      "category": "object",
+      "description": "After retrieving the purse, the slab traps your stout rope. Cross off stout rope unless recovered. You may abandon it and continue along the outer walkway. Trying to free it requires reaching beneath the shifting stone and levering its edge up, with no room to pull clear if it falls.",
+      "name": "Trapped stout rope"
+    },
+    {
+      "source_passage": "S06_roof_fall",
+      "category": "event",
+      "description": "Choosing to reach beneath the slab to recover the rope causes the slab, broken floor and remaining roof to collapse. This is a terminal ending, not a successful rope recovery or an event on the continuing gallery route.",
+      "name": "Fatal rope-recovery branch"
+    },
+    {
+      "source_passage": "S06_gallery_end",
+      "category": "location",
+      "description": "Following the sound outer walkway reaches a narrow stair cut into the mountain. An opening allows you to see a helmeted dwarf with a hollow beneath his cheek guard guarding a doorway under a faded banner, but this route does not introduce his name. Your stair bypasses him and reaches a service door barred on your side. Lifting the bar grants entry to a room with shelves, reading tables, coloured wall figures and a second door towards the guarded stair, continuing to S07_start.",
+      "name": "Service-door bypass of the watch"
+    },
+    {
+      "source_passage": "S06_stair",
+      "category": "character",
+      "description": "On the broad stair, a visibly decayed dwarf warrior raises his sword and orders you to hold at the third step, marked by three shallow lines. He introduces himself as Brannoc, captain of this watch, and says, “No hand passes to the weapon below without answer.” He challenges you with “What shall stone shelter?” A previously recorded Stone shelters the guest permits the countersign route.",
+      "name": "Brannoc and the watch challenge"
+    },
+    {
+      "source_passage": "S06_explain",
+      "category": "knowledge",
+      "description": "If you explain that people are working above, Brannoc says they must be warned away. Asked for access to the records, he says, “Words are kept there” and “So are the names of those who trusted words.” He still requires an answer or withdrawal and does not step beyond the doorway; this exchange presents his duty as fixing him there.",
+      "name": "Brannoc's warning about the workers and records"
+    },
+    {
+      "source_passage": "S06_weapon",
+      "category": "knowledge",
+      "description": "If asked what weapon he guards, Brannoc calls it “That which should never have been made a weapon.” Asked why he guards it, he answers, “Because I helped.” He refuses further explanation while you stand outside the welcome. These are admissions in this conversation, not independent confirmation of the weapon's nature.",
+      "name": "Brannoc's admission of complicity"
+    },
+    {
+      "source_passage": "S06_countersign",
+      "category": "event",
+      "description": "Answering “Stone shelters the guest” makes Brannoc turn his sword away and admit you past the three lines. He replies, “And the guest brings no harm beneath the stone,” and says, “Someone remembers.” Record Brannoc grants passage.",
+      "name": "Brannoc grants passage"
+    },
+    {
+      "source_passage": "S06_countersign",
+      "category": "knowledge",
+      "description": "After admission by countersign, you can see a blue glimmer between Brannoc's ribs through his broken mail. It brightens when he moves and fades when he stands still.",
+      "name": "Blue light within Brannoc"
+    },
+    {
+      "source_passage": "S06_borrow",
+      "category": "object",
+      "description": "If you ask to borrow Brannoc's sword after gaining welcome, you see its narrow blade and untarnished silver-inlaid fuller, but do not acquire it. He says it was made “to cut the work of binding, and the servants raised by it,” admits it served his king when he should have refused, and refuses to lend it while his watch endures. He also confirms in this conversation that the lower halls are not empty.",
+      "name": "Refused loan and claimed purpose of Brannoc's sword"
+    },
+    {
+      "source_passage": "S06_guest_records",
+      "category": "knowledge",
+      "description": "On the welcomed route, Brannoc permits examination of the records and directs you to read both sources: “The later account is on the wall” and “The earlier promises are in the book beneath it.” A band of coloured carving sits above a heavy volume held open on a sloping stone desk by fixed bronze fingers. He resumes watching the stair rather than you.",
+      "name": "Brannoc's directions to the two accounts"
+    },
+    {
+      "source_passage": "S06_withdraw",
+      "category": "location",
+      "description": "Withdrawing above the three lines allows you to leave without Brannoc pursuing. From the landing you may try the gallery if you have the Brass Gallery Key, return to his challenge, or retrace your steps to the workers' shrine to seek an answer. Stone hands offering bowls and doorways for laden travellers suggest a tradition of welcome.",
+      "name": "Withdrawal and search for a countersign"
+    },
+    {
+      "source_passage": "S06_withdraw",
+      "category": "knowledge",
+      "description": "At the upper landing after withdrawal, you may eat provisions, crossing off each one eaten and recovering 4 ENDURANCE, up to your initial score.",
+      "name": "Provision opportunity after withdrawal"
+    },
+    {
+      "source_passage": "S06_seek_answer",
+      "category": "knowledge",
+      "description": "Returning to the workers' shrine and inspecting the smaller letters beside its doorway reveals an inscription in an old form of the common tongue: “To those who keep the doors: when the watch asks what stone shall shelter, answer—Stone shelters the guest.” Record Stone shelters the guest if not already recorded. Beneath it, a traveller holds a weapon across open palms while the opposing guard keeps his spear upright. You then return to Brannoc and can give the answer.",
+      "name": "Countersign recovered at the workers' shrine"
+    },
+    {
+      "source_passage": "S06_return_watch",
+      "category": "event",
+      "description": "Returning directly to the watch finds Brannoc still at his boundary asking for your answer. You may use Stone shelters the guest only if it has been recorded, withdraw again, or force the passage; returning alone does not reveal the countersign.",
+      "name": "Returning to the unanswered challenge"
+    },
+    {
+      "source_passage": "S06_fight",
+      "category": "character",
+      "description": "Forcing the passage begins normal combat against BRANNOC, OATHBOUND CAPTAIN - SKILL 8 / ENDURANCE 9. Blue light tightens through his mail as he blocks the doorway. Defeating him opens the victory route; no victory is assumed.",
+      "name": "Combat with Brannoc"
+    },
+    {
+      "source_passage": "S06_fight",
+      "category": "knowledge",
+      "description": "From the beginning of the second round of combat with Brannoc, you may test SKILL instead of attacking to attempt escape. Failure costs 2 ENDURANCE and ends the round without an additional attack against you. On successful escape, note his remaining ENDURANCE: he retains that score if fought again, but round counting begins afresh.",
+      "name": "Escape rules and persistent combat damage"
+    },
+    {
+      "source_passage": "S06_escape",
+      "category": "event",
+      "description": "If you successfully escape combat, Brannoc follows one step beyond the third line and then abruptly stops. He does not pursue up the stair and calls, “Answer. Or do not return.” You can return to the withdrawal options rather than being forced to resume combat.",
+      "name": "Brannoc's pursuit boundary"
+    },
+    {
+      "source_passage": "S06_victory",
+      "category": "event",
+      "description": "Only if you defeat Brannoc does his blue light part and his mail settle around his bones. Nothing rises while you wait. Record Brannoc defeated. The guardroom and its wall carvings and open book become accessible, continuing to S07_start; this is not a terminal branch.",
+      "name": "Conditional defeat of the watchkeeper"
+    },
+    {
+      "source_passage": "S06_victory",
+      "category": "object",
+      "description": "After defeating Brannoc, you lift his sword from the threshold and record Brannoc’s Sword. It adds 1 to your combat total against creatures made of stone or sustained by binding magic, including a stone warder or a bound dragon. It gives no bonus against other living creatures, changes combat total rather than SKILL, and cannot be combined with another weapon bonus in a fight. Cross it off if lost or surrendered. This acquisition is available on the continuing victory route, unlike the refused loan.",
+      "name": "Acquiring Brannoc’s Sword"
+    }
+  ]
+}

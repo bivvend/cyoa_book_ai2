@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view along a narrow ancient stone inspection gallery overlooking a dark pillared hall. A low parapet borders the sound outer walkway. Against the inner wall, a tilted ceiling slab hangs above the skeletal remains of a dwarf in a leather coat, with buckled boots and one arm stretched into the open. A small silver-clasped purse lies beside the exposed fingers. Fine grit falls through a shaft of lantern light onto the coat. Keep the dangerous slab, reaching arm and purse in one clear diagonal, with the intact walkway visibly separate beside them. An iron maintenance ring is fixed near the foreground doorway. No rope is deployed and no hand reaches for the purse. Original monochrome British fantasy paperback pen-and-ink illustration, fine varied lines, strong black depths and carefully spaced cross-hatching. Landscape composition, one strong focal point, breathing room, legible at paperback size. No lettering, captions, watermark or frame.",
+  "output_format": "png",
+  "n": 1
+}

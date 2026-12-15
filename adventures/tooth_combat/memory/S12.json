@@ -1,0 +1,274 @@
+{
+  "entries": [
+    {
+      "source_passage": "S12_start",
+      "category": "knowledge",
+      "description": "The road south can take you home in three days if you leave soon and the weather holds. Having recorded Left by the forge escape route determines whether you descend along the retaining wall rather than emerge through the mine entrance.",
+      "name": "Road home and exit route"
+    },
+    {
+      "source_passage": "S12_mountainside",
+      "category": "location",
+      "description": "On the forge-escape descent, the retaining-wall steps join a traverse above the mine shelter. Beside it is a narrow rock opening marked with three short chipped lines; a worn bell handle hangs from a broken thong inside. Seeing this opening does not itself identify its purpose or give you a bell.",
+      "name": "Three-line opening above the shelter"
+    },
+    {
+      "source_passage": "S12_mine_mouth",
+      "category": "knowledge",
+      "description": "If you emerge through the mine entrance, a miner identifies the narrow opening beside it as a speaking shaft that carries sound through the upper workings better than shouting. It has a broken thong inside and three short lines chipped above its mouth.",
+      "name": "Speaking shaft identified by a miner"
+    },
+    {
+      "source_passage": "S12_slope",
+      "category": "event",
+      "description": "Edda meets you outside the shelter and asks how many more are coming. A possible vibration in the retaining stones is explicitly uncertain: it might be your trembling. Vaulrath slain takes precedence over the release branches; otherwise, Name-tablet binding broken leads to a warning opportunity if you have Vaulrath’s oath: spare the village and wait for warning, or to an uncontrolled emergence without that oath.",
+      "name": "Conditions governing the mountain's response"
+    },
+    {
+      "source_passage": "S12_sworn_warning",
+      "category": "event",
+      "description": "On the oath route, you tell Edda that the deep workings must close, that the dragon is free, and that he has promised time for evacuation. She orders the men out without their tools. Carrying the Foreman’s Bell lets you choose three slow strokes through the speaking shaft; otherwise you can call the miners back while she sends a runner to the houses.",
+      "name": "Giving the promised warning"
+    },
+    {
+      "source_passage": "S12_bell_warning",
+      "category": "event",
+      "description": "If you carry the Foreman’s Bell and choose the shaft warning, you strike it three times with its mouth close to the opening, leaving a long silence between each stroke. Miners answer and emerge without tools, and Edda sends the first men to wake the houses. Record Upper workings cleared. With Vaulrath’s oath: spare the village and wait for warning this leads to his sworn departure; without it, it leads to fire at the mine.",
+      "name": "Three-stroke withdrawal signal"
+    },
+    {
+      "source_passage": "S12_called_warning",
+      "category": "event",
+      "description": "On the sworn-warning route, shouting into the entrance while Edda repeats the evacuation cry brings the miners out. Edda counts them twice and says, “All here.” Record Upper workings cleared before watching Vaulrath's departure.",
+      "name": "Clearing the workings by shouting"
+    },
+    {
+      "source_passage": "S12_sworn_departure",
+      "category": "event",
+      "description": "After the promised warning, Vaulrath breaks out through a high cleft, circles Wyrm’s Tooth without descending, and flies towards the high crags beyond the ridge. Record Vaulrath departed under oath. Edda then asks for your account from the beginning.",
+      "name": "Vaulrath honors the warning oath"
+    },
+    {
+      "source_passage": "S12_unbridled",
+      "category": "event",
+      "description": "If the Name-tablet binding is broken while Vaulrath lives and you lack his warning oath, he begins breaking out while people remain near the entrance and voices can still be heard in the upper workings. You can use the Foreman’s Bell if carried, stay to shout the workers out while Edda leads those outside downhill, or run to warn the houses. These are alternatives, not completed rescues.",
+      "name": "Unpledged emergence and competing warnings"
+    },
+    {
+      "source_passage": "S12_unpledged_rescue",
+      "category": "event",
+      "description": "Choosing to stay at the mine and shout the workers out clears the upper workings before Vaulrath attacks. Record Upper workings cleared, then drag the last miner behind the retaining wall.",
+      "name": "Rescuing the workers without an oath"
+    },
+    {
+      "source_passage": "S12_fire_at_the_mine",
+      "category": "event",
+      "description": "After clearing the workers on an unpledged route, you shelter with Edda and the miners while Vaulrath burns and tears apart the mine entrance and ignites the shelter. He then burns the granary before leaving towards the high crags. No one from the upper workings is missing, and the neighbouring houses can be saved by bucket work, but the grain intended to last until spring is lost. Record Village granary burned.",
+      "name": "Workers saved but winter grain burned"
+    },
+    {
+      "source_passage": "S12_village_warning",
+      "category": "event",
+      "description": "Choosing to run to the houses lets you and Mere get people away from the granary and into shelter before Vaulrath's fire reaches the lane. The mine and shelter burn without the upper workers first being cleared. Edda returns, but some workers do not. Record Village granary burned and Miners lost at the entrance. This route continues to the village account.",
+      "name": "Village warning at the cost of miners"
+    },
+    {
+      "source_passage": "S12_still_mountain",
+      "category": "event",
+      "description": "On the still-mountain route, Edda brings you into the shelter and forbids further descent that night until more is known. People ask after Dain and wonder whether the lower face can ever be worked again; these voices do not establish Dain's condition or a future mining outcome.",
+      "name": "Edda suspends descent"
+    },
+    {
+      "source_passage": "S12_village",
+      "category": "knowledge",
+      "description": "At Mere's long table, you tell Halla and the gathered villagers about the dragon, the name entrusted in peace, the silver that turned it into a chain, and Orven's involvement. Halla asks for the tablet's exact whereabouts. The next account depends on whether it was delivered to Orven, remains intact with you, has had its binding broken, or remains below the mountain.",
+      "name": "Public account at the inn"
+    },
+    {
+      "source_passage": "S12_orven_has_it",
+      "category": "knowledge",
+      "description": "If you previously recorded Delivered the Name-tablet to Orven, you tell the villagers about fifty crowns counted upon the stair. This conversation recounts that bargain; it does not award another payment. Halla says Orven will come back through the village, but your reply makes clear that his return is not certain.",
+      "name": "Explaining the completed sale"
+    },
+    {
+      "source_passage": "S12_dead_sale",
+      "category": "event",
+      "description": "If Orven has the tablet and Vaulrath was slain, you describe the dragon's death and the blue bands remaining on his body. You know of no use Orven can make of the inheritance; this is not a claim that the tablet has no other possible power. The villagers block the entrance with stone and a barred timber gate. Record Deep workings closed; the dead dragon will not rise at Orven's command.",
+      "name": "Orven's purchase after Vaulrath's death"
+    },
+    {
+      "source_passage": "S12_orven_departure",
+      "category": "event",
+      "description": "If Orven has the tablet and Vaulrath lives, the villagers pack to leave. Before the last household leaves, you see Vaulrath rise with blue light around his throat and a small upright figure between his shoulders, then fly south-east. Record Village abandoned before Orven’s departure. If you are Keeper of Vaulrath, the wrist mark tightens: selling the tablet has not ended your bond.",
+      "name": "Evacuation after selling the living dragon's tablet"
+    },
+    {
+      "source_passage": "S12_your_tablet",
+      "category": "knowledge",
+      "description": "If you show the intact tablet while Vaulrath lives, Halla warns that carrying it away does not free him. You explain the forge anvil and joined corners. If Forge escape route is not already recorded, Halla draws the retaining wall, ledge, and a cleft once used by her grandmother's goats in hearth ash; you identify this as the outlet of the cool-air passage beside the forge spring and record Forge escape route.",
+      "name": "Halla's route back to the forge"
+    },
+    {
+      "source_passage": "S12_your_tablet",
+      "category": "event",
+      "description": "With the intact tablet and Vaulrath alive, the inn conversation offers four alternatives: return alone to break the binding, use the tablet to obtain money, entrust it unused to Halla, or carry it home without another command. None of these choices is accomplished merely by showing the tablet.",
+      "name": "Choices for the living dragon's tablet"
+    },
+    {
+      "source_passage": "S12_last_return",
+      "category": "object",
+      "description": "On a return to break the frame, if you carry neither a forge hammer nor a miner’s iron pick, Halla lends you an ordinary smith’s hammer before you leave. Record smith’s hammer; it gives no combat bonus. You leave your pack at the inn and reach the forge through the retaining-wall cleft and cold passage.",
+      "name": "Borrowing a hammer for the final return"
+    },
+    {
+      "source_passage": "S12_last_return",
+      "category": "event",
+      "description": "At the forge, fitting the frame into the anvil hollow and striking the joined corners breaks the binding. Cross off Sapphire Name-tablet, intact and record Name-tablet binding broken. You may retain Unbound sapphire tablet and broken silver frame, but they are not silver crowns. If recorded, cross off Keeper of Vaulrath and Vaulrath commanded to wait without harming anyone until your return. If Promised Vaulrath release was recorded, record Promise to Vaulrath fulfilled.",
+      "name": "Breaking the frame on the final return"
+    },
+    {
+      "source_passage": "S12_return_warning",
+      "category": "event",
+      "description": "If Vaulrath lives and you possess his warning oath after breaking the frame on the return trip, you can hurry back through the cold passage and call Edda from the inn. She has gathered miners to recall anyone near the workings, and the route returns to S12_sworn_warning to give the promised warning.",
+      "name": "Warning after the final return"
+    },
+    {
+      "source_passage": "S12_late_release",
+      "category": "event",
+      "description": "If you release the living Vaulrath on the return trip without his oath, you shelter behind the forge screen during his escape. He strikes the mine entrance and granary, but Mere and Halla, already informed by your account, have evacuated the slope and nearby houses. Nobody is trapped beneath the burning shelter. Record Upper workings cleared and Village granary burned, then continue to the account of the broken binding.",
+      "name": "Late release after the villagers were informed"
+    },
+    {
+      "source_passage": "S12_take_power",
+      "category": "object",
+      "description": "If you choose to use the intact tablet for money, you command Vaulrath to bring fifty silver crowns from his hoard to the empty ledge, harm no person or beast, and remain clear of the houses. Add 50 silver crowns only on this route. This is a single taking, not a repeatable payment.",
+      "name": "One-time taking of fifty silver crowns"
+    },
+    {
+      "source_passage": "S12_take_power",
+      "category": "event",
+      "description": "Using the tablet for the payment makes you Keeper of Vaulrath if you are not already: a cold blue line closes around your wrist and sinks beneath the skin. After receiving the money, you command him to return beneath the mountain and harm no one unless you command otherwise; he obeys.",
+      "name": "Becoming keeper through the payment command"
+    },
+    {
+      "source_passage": "S12_keeper_departure",
+      "category": "event",
+      "description": "After you obtain the hoard payment, the villagers believe you can make Vaulrath obey, but Halla asks whether you will always be near enough to give the right command. The deep workings close while the mountain remains warm and the wrist mark cold. Record Deep workings closed; the tablet and keeper bond remain with you.",
+      "name": "Leaving with command rather than release"
+    },
+    {
+      "source_passage": "S12_halla_custody",
+      "category": "event",
+      "description": "If you entrust the intact tablet to Halla, she has you wrap it and places it in a small iron-bound chest. She promises not to speak through it and says neither will anyone who takes her counsel. Cross off Sapphire Name-tablet, intact and record Name-tablet entrusted to Halla. Any existing Keeper of Vaulrath bond and recorded command remain: surrendering the object does not break the silver. The villagers bar the lower workings; record Deep workings closed.",
+      "name": "Transfer of the tablet to Halla"
+    },
+    {
+      "source_passage": "S12_carry_chain",
+      "category": "event",
+      "description": "If you choose to carry the intact tablet away without another command, the villagers close the deep workings but Vaulrath remains captive beneath their feet. Record Deep workings closed. Promised Vaulrath release remains unfulfilled if recorded, and an existing Keeper of Vaulrath mark remains. You leave with the wrapped tablet in your pack.",
+      "name": "Carrying away the living dragon's chain"
+    },
+    {
+      "source_passage": "S12_dead_relic",
+      "category": "knowledge",
+      "description": "If you show Halla the intact tablet after Vaulrath's death, you explain that blue bands still lay across his body. She asks whether the chain must survive its prisoner. You may return by the mountainside passage to break the frame, give her the intact relic to lock away, or keep it wrapped in your pack.",
+      "name": "Choices for the dead dragon's relic"
+    },
+    {
+      "source_passage": "S12_carry_dead_relic",
+      "category": "world_fact",
+      "description": "If you retain the intact tablet after Vaulrath's death, the lower workings close and the ancient channels lose their remaining warmth. Whatever power remains in the sapphire cannot restore Vaulrath's life. If you have Brannoc grants passage and have not recorded Brannoc defeated, this route recalls the blue light between his ribs and establishes that the binding and his watch remain unended. Record Deep workings closed.",
+      "name": "Keeping the dead dragon's binding intact"
+    },
+    {
+      "source_passage": "S12_tablet_below",
+      "category": "knowledge",
+      "description": "If the tablet remains below, you describe the blue stone on its low pillar and the route to it to Halla and Mere. A dead Vaulrath leads to closure of the cooling mine. With Vaulrath alive, Orven defeated permits sealing the captive below; without that record, you must warn that Orven is still beneath the mountain.",
+      "name": "Accounting for the tablet left on its pillar"
+    },
+    {
+      "source_passage": "S12_unfinished_pursuit",
+      "category": "event",
+      "description": "If the living dragon's tablet remains below and Orven was not defeated, you warn that he may already have reached it. By morning the villagers evacuate towards shepherds' cottages lower in the valley. You then see blue light flare in the high cleft and Vaulrath rise with something small between his shoulders, carrying his new master towards the southern hills. Record Village abandoned before Orven’s departure.",
+      "name": "Evacuation while Orven reaches the tablet"
+    },
+    {
+      "source_passage": "S12_sealed_prison",
+      "category": "event",
+      "description": "If Vaulrath lives, the tablet remains on its pillar, and Orven was defeated, the miners bury the exposed passage behind broken timbers and loose rock. Record Deep workings closed. You tell Halla where the tablet remains; she points out that Vaulrath is still beneath it. Sealing the passage does not break the binding or free him.",
+      "name": "Sealing the captive below"
+    },
+    {
+      "source_passage": "S12_broken_account",
+      "category": "knowledge",
+      "description": "In the account of breaking the binding, Halla specifically asks whether every joined corner broke, and you answer, “Every one.” The route then separates closure of the dead dragon's cooling mountain from the consequences of freeing the living dragon.",
+      "name": "Confirmation that every joined corner broke"
+    },
+    {
+      "source_passage": "S12_cold_mountain",
+      "category": "event",
+      "description": "On this route after Vaulrath's death, the miners close the deep ways beneath the black stone; record Deep workings closed. By morning frost forms around the outer lintel, and the drainage water no longer steams. Whether workable iron exists above the black stone remains unknown.",
+      "name": "The mountain cools after Vaulrath's death"
+    },
+    {
+      "source_passage": "S12_cold_mountain",
+      "category": "event",
+      "description": "If Name-tablet binding broken is recorded and Brannoc was not defeated, the captain's watch ends beneath the mountain: no light holds his bones upright now. This consequence is conditional on the binding having been broken.",
+      "name": "Ending Brannoc's watch"
+    },
+    {
+      "source_passage": "S12_freed_mountain",
+      "category": "event",
+      "description": "After the living Vaulrath is freed, the villagers agree that no pick will strike below the black stone and begin closing the lower approach. Record Deep workings closed. The broken frame can never again be used to command him.",
+      "name": "Closing the workings after liberation"
+    },
+    {
+      "source_passage": "S12_freed_mountain",
+      "category": "object",
+      "description": "If Vaulrath departed under oath is recorded, Halla asks you to repeat his terms and nails a written board beside the mine-owner's tally: “no deep workings, no taking his warmth.” This is not restoration of the old compact. If Village granary burned is recorded instead, there is no board that morning; villagers salvage charred grain, and understanding Vaulrath's anger does not replace their winter food.",
+      "name": "The terms board or the salvaged grain"
+    },
+    {
+      "source_passage": "S12_departure",
+      "category": "event",
+      "description": "Before departure, Mere gives you hot barley broth and bread without naming a price. Recover 6 ENDURANCE up to your initial score. This meal is available only once and gives no supplies to carry.",
+      "name": "Mere's departure meal"
+    },
+    {
+      "source_passage": "S12_departure",
+      "category": "event",
+      "description": "If you still carry the Foreman’s Bell, Bessa finds you at the door and you return it to her hands; cross off Foreman’s Bell. In that conversation she says Dain is sleeping and the healer expects him to keep his leg. This is a report of the healer's expectation, not confirmation of his eventual recovery.",
+      "name": "Returning the bell and hearing Dain's prognosis"
+    },
+    {
+      "source_passage": "S12_departure",
+      "category": "knowledge",
+      "description": "Forty silver crowns will settle your sister's debt. Count only crowns actually recorded: neither the intact tablet nor the unbound sapphire and broken frame count as money. No buyer here can convert them to crowns before departure, and there is no time to seek one before the assize. At least 40 silver crowns leads to the paid-debt ending; fewer leads to the shortfall ending.",
+      "name": "Forty-crown requirement before the assize"
+    },
+    {
+      "source_passage": "S12_home_with_silver",
+      "category": "event",
+      "description": "This terminal ending is available with at least 40 silver crowns. You travel south for three days without spending crowns on lodging and reach home before the assize. Paying the clerk requires crossing off 40 silver crowns and cancels your sister's obligation. If any payment is in old dwarven coins, the creditor objects, but the clerk weighs and accepts their silver. Your sister receives the cancelled bond and puts it beneath the hearthstone at dusk.",
+      "name": "Ending: the sister's debt paid"
+    },
+    {
+      "source_passage": "S12_home_with_silver",
+      "category": "event",
+      "description": "Within the paid-debt ending, being Keeper of Vaulrath still leaves the cold mark beneath your sleeve, and retaining the intact tablet without becoming keeper still brings the wrapped chain into your home. If Village granary burned or Miners lost at the entrance is recorded, you tell your sister about Wyrm’s Tooth before nightfall rather than letting the payment replace the full account. These are terminal consequences, not events on a continuing route.",
+      "name": "Ending: unresolved bonds and the whole account"
+    },
+    {
+      "source_passage": "S12_home_without_enough",
+      "category": "event",
+      "description": "This terminal ending is available with fewer than 40 silver crowns. After three days you reach home before the assize, but the creditor refuses a lesser payment and the clerk returns your coins. Your sister signs away the cottage, which passes to the creditor, and her term of service begins at dusk. An intact tablet cannot be valued there before the bond falls due; showing the unbound sapphire and broken frame does not obtain a postponement without assay or buyer.",
+      "name": "Ending: insufficient silver at the assize"
+    },
+    {
+      "source_passage": "S12_home_without_enough",
+      "category": "event",
+      "description": "Only in the insufficient-silver ending, you give your sister all remaining crowns while helping her pack; cross off all remaining silver crowns. At the creditor's gate she asks you to find proper work and write, and you promise her letters. After she goes inside, you head towards town seeking work for a traveller with a sword. This promise and transfer occur on a terminal branch.",
+      "name": "Ending: remaining coins and promised letters"
+    }
+  ]
+}

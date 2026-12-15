@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye close view of a bare hand holding a single palm-wide scale above a shallow ancient water channel. The scale curves from a thick root to a thin smooth rim, its dark metallic-looking outer surface ridged like hammered metal, with one rubbed-smooth patch near its root. A hooded lantern rests on the dry stone walkway, throwing a sharp white highlight along the scale. Behind the hand, warm water streams through an iron grating encrusted with pale mineral fingers; a carved stone handrail recedes into darkness. Keep the scale the strong focal point. Show no animal or imagined reflection of one. Original monochrome British fantasy paperback pen-and-ink illustration, fine assured line work, varied weights, solid blacks, white paper and carefully spaced cross-hatching. Landscape composition with breathing room, readable at paperback size. No lettering, captions, watermark or frame.",
+  "output_format": "png",
+  "n": 1
+}

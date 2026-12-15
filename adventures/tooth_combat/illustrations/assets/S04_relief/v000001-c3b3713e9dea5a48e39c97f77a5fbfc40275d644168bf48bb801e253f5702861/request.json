@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view of a damaged coloured-stone relief inside an ancient dwarven workers’ shrine, rendered entirely in monochrome. A small hooded lantern at the lower edge casts raking light across a carved company of dwarves beneath a great scaled, winged creature whose head has been deliberately hacked away. One dwarf raises a rectangular tablet in a broad metal frame; fine carved chains run from it around the surviving base of the creature’s neck. Another dwarf hides his face against his arm. Make the damaged neck and chain-bearing tablet the focal point, with a dry offering basin partly visible below. No readable inscriptions. Original monochrome pen-and-ink illustration for a British fantasy paperback: assured fine lines, varied line weight, solid blacks, carefully spaced cross-hatching and white-paper highlights. Landscape composition, clear silhouettes, detail legible at paperback size, breathing room at the edges. No lettering, captions, watermark or frame.",
+  "output_format": "png",
+  "n": 1
+}

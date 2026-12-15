@@ -1,0 +1,190 @@
+{
+  "entries": [
+    {
+      "source_passage": "S10_start",
+      "category": "character",
+      "description": "In the cavern, the reader encounters Vaulrath, a huge living dragon restrained by blue bands around his throat and body that descend into the floor. Blue threads connect those bands to a sapphire tablet in a silver frame on a low pillar. Seeing the tablet does not acquire it.",
+      "name": "Vaulrath and the tablet"
+    },
+    {
+      "source_passage": "S10_observe",
+      "category": "location",
+      "description": "Examining the cavern reveals a dark fissure above the hoard, with cold moisture around its edges. There may be open air beyond, but no human could reach it from the cavern floor.",
+      "name": "High fissure"
+    },
+    {
+      "source_passage": "S10_observe",
+      "category": "knowledge",
+      "description": "Examining the cavern reveals three blackened shapes, including a helmet outline and an iron shield folded around remains. Vaulrath warns that the dead intruders did not look carefully. His bands confine him but do not prevent him from biting or breathing fire.",
+      "name": "The binding does not make Vaulrath harmless"
+    },
+    {
+      "source_passage": "S10_speak",
+      "category": "knowledge",
+      "description": "In this conversation, the protagonist tells Vaulrath that Master Orven called the tablet an heirloom and offered sixty silver crowns, ten paid already. After hearing about the sister, the assize and the journey required before it, Vaulrath suggests Orven deliberately chose someone who could not afford to question him. This is Vaulrath’s interpretation of Orven’s motives.",
+      "name": "Orven’s commission and Vaulrath’s suspicion"
+    },
+    {
+      "source_passage": "S10_reach",
+      "category": "knowledge",
+      "description": "Approaching the pillar reveals lettering in the sapphire that is neither dwarf-rune nor a script the protagonist recognises; its strokes seem to continue beneath the stone. Before the reader touches it, Vaulrath claims the tablet contains his name and that this is what Orven wants.",
+      "name": "The name inside the sapphire"
+    },
+    {
+      "source_passage": "S10_name",
+      "category": "knowledge",
+      "description": "In the explanation available here, Vaulrath says the sapphire holds the name he gave in trust and the silver turns it into a chain. Lifting the tablet fully wakes the work. While holding it, a bearer can reach him with a spoken command; the first command makes that person its keeper, bound to the work until the silver is broken. Carrying it without commanding him is possible. Vaulrath claims Orven sent the protagonist to handle it first, leaving himself the easy part.",
+      "name": "How the Name-tablet binds its keeper"
+    },
+    {
+      "source_passage": "S10_name",
+      "category": "knowledge",
+      "description": "The reader can inspect the almost-hidden joined seams beneath the worked leaves at each corner of the frame. Vaulrath explains that the forge above was made to mend such work and that its anvil can also destroy it: lay the frame in the hollow on the anvil’s face and break the silver at the joined corners with a hammer or pick, without needing to break the sapphire. Record “The tablet’s binding can be broken by smashing its silver frame on the forge anvil with a hammer or pick”.",
+      "name": "The tablet’s binding can be broken by smashing its silver frame on the forge anvil with a hammer or pick"
+    },
+    {
+      "source_passage": "S10_village",
+      "category": "knowledge",
+      "description": "When asked about the miners, Vaulrath objects that they have been taking the mountain apart over his head. He says he too was trying to eat when the first bargain was made, remembers roofs now reduced to rubble and the smell of autumn cattle, and does not regard the deaths of those responsible as settling his grievance. This conversation establishes his continuing anger, not a promise to spare the present villagers.",
+      "name": "Vaulrath’s grievance against the settlement"
+    },
+    {
+      "source_passage": "S10_bargain",
+      "category": "event",
+      "description": "Vaulrath offers fifty crowns from the silver beside his foreleg in exchange for carrying the tablet to the forge and breaking its frame: “Take the fifty and nothing more.” The narration establishes that fifty crowns would pay the debt and leave something for the journey. Hearing the offer neither acquires the coins nor secures an oath protecting the village.",
+      "name": "Vaulrath’s offer of fifty crowns"
+    },
+    {
+      "source_passage": "S10_compact",
+      "category": "knowledge",
+      "description": "If the reader recorded “Compact of Ash”, they can tell Vaulrath that the records say he gave his name so both parties could swear truly, the king used it against him, and “There was no breach of compact by the wyrm.” Vaulrath is surprised those last words survived and says he thought they would have been scraped away. He then agrees to hear the reader’s terms; no oath or payment is acquired here.",
+      "name": "Compact of Ash acknowledged"
+    },
+    {
+      "source_passage": "S10_carving",
+      "category": "knowledge",
+      "description": "If the reader recorded “Tablet carving: blue stone in silver, with chains around a winged creature’s throat”, they can describe the workers’ shrine: Vaulrath’s head was cut away, the tablet remained, and some dwarves hid their faces. Vaulrath speculates that the carvers may have hoped someone else would do what they did not. He invites terms, but this does not itself secure an oath.",
+      "name": "The shrine carving discussed with Vaulrath"
+    },
+    {
+      "source_passage": "S10_oath",
+      "category": "event",
+      "description": "By negotiating here, the reader can obtain “Vaulrath’s oath: spare the village and wait for warning”, sworn by the Compact of Ash. At release he promises to remain in the cavern long enough for the protagonist to reach the upper workings and warn people, then leave through the high cleft. He will not burn or strike the occupied village, its people or their beasts, nor hunt those who leave peaceably. He requires the villagers to close the ways beneath the black stone: “No more picks. No more taking my warmth.” The oath is obtained before the choice to accept payment, refuse payment or leave the tablet untouched.",
+      "name": "Vaulrath’s oath: spare the village and wait for warning"
+    },
+    {
+      "source_passage": "S10_accept_bargain",
+      "category": "event",
+      "description": "Accepting the bargain commits the protagonist to breaking the frame on the forge anvil. Vaulrath clears access to the spilled silver, and the protagonist counts and takes exactly 50 silver crowns. This is a one-time payment for breaking the frame; record “Promised Vaulrath release”. Reaching this passage does not by itself establish that the village-protecting oath was obtained.",
+      "name": "Paid promise to release Vaulrath"
+    },
+    {
+      "source_passage": "S10_accept_bargain",
+      "category": "object",
+      "description": "After accepting payment, the protagonist lifts the warm, heavy silver frame from the pillar, making every blue band flare. Acquire “Sapphire Name-tablet, intact”. The protagonist speaks no command, so this acquisition does not make them keeper.",
+      "name": "Sapphire Name-tablet, intact"
+    },
+    {
+      "source_passage": "S10_release_unpaid",
+      "category": "event",
+      "description": "On the unpaid release route, the protagonist promises to break the frame, refuses Vaulrath’s silver and lifts the tablet from its pillar. Record “Promised Vaulrath release” and acquire “Sapphire Name-tablet, intact”. No silver is received and no command is spoken.",
+      "name": "Unpaid promise and tablet acquisition"
+    },
+    {
+      "source_passage": "S10_depart_release",
+      "category": "knowledge",
+      "description": "While leaving on a release route, the protagonist protects the intact frame with folded cloak wool. Vaulrath warns, “Break every joined corner. Not merely the first.” Nothing has yet been freed: blue light still connects the carried tablet to the chamber. The route continues towards the forge at S11_start.",
+      "name": "Every joined corner must be broken"
+    },
+    {
+      "source_passage": "S10_depart_release",
+      "category": "event",
+      "description": "If the reader obtained “Vaulrath’s oath: spare the village and wait for warning”, Vaulrath confirms that he remembers the terms and tells the protagonist to ensure the deep ways are closed. Without that oath, he instead says, “Tell those above to keep clear of my going.” That warning is not the village-protecting promise.",
+      "name": "Conditional departure warning"
+    },
+    {
+      "source_passage": "S10_take_employer",
+      "category": "event",
+      "description": "Choosing to fetch the tablet for Orven acquires “Sapphire Name-tablet, intact”. Lifting it lights the lettering and sharply tightens Vaulrath’s bands. The protagonist speaks no command, takes no silver from the hoard and protects the frame with folded wool before continuing to S11_start. Vaulrath calls after them, “Ask your employer ... why an heirloom needs a prisoner.”",
+      "name": "Tablet taken for Orven without a command"
+    },
+    {
+      "source_passage": "S10_power_warning",
+      "category": "knowledge",
+      "description": "When the protagonist considers keeping the tablet’s power, Vaulrath warns that the first command makes the bearer keeper and breaking the frame is the only end to that bond. He suggests commands involving transport, killing the sister’s creditor, cattle and gold, but these are temptations rather than actions taken or rewards acquired. He warns, “Do not mistake obedience for forgiveness.” At this point the protagonist has not touched the silver.",
+      "name": "Warning against becoming keeper"
+    },
+    {
+      "source_passage": "S10_command",
+      "category": "event",
+      "description": "Choosing to command Vaulrath makes the protagonist lift the tablet and say, “Remain in this cavern. Harm no one until I return.” A blue line closes around the protagonist’s wrist and sinks beneath the skin, leaving it cold. Acquire “Sapphire Name-tablet, intact” and record “Keeper of Vaulrath” and “Vaulrath commanded to wait without harming anyone until your return”. Vaulrath obeys but remains hateful. No hoard silver is taken, and the route continues to S11_start.",
+      "name": "Keeper of Vaulrath"
+    },
+    {
+      "source_passage": "S10_leave",
+      "category": "event",
+      "description": "Choosing to leave without taking the tablet records “Name-tablet left on its pillar”. The protagonist carries neither the tablet nor payment from Vaulrath, and his freedom has not been secured. Vaulrath warns, “Others will come.” The protagonist can continue towards the forge and S11_start; this departure does not undo an oath learned earlier on the route.",
+      "name": "Name-tablet left on its pillar"
+    },
+    {
+      "source_passage": "S10_challenge",
+      "category": "knowledge",
+      "description": "Drawing a weapon reveals the limits of Vaulrath’s confinement: he cannot follow beyond the doorway, but his head can sweep from wall to wall inside the chamber. An attacker must cross that reach, with no room for a cautious exchange. The reader can still lower the weapon and speak, or retreat without attacking.",
+      "name": "The doorway marks Vaulrath’s reach"
+    },
+    {
+      "source_passage": "S10_fight",
+      "category": "character",
+      "description": "If the reader attacks, fight VAULRATH THE BOUND WYRM with SKILL 12 / ENDURANCE 18 using normal combat rules. His throat and breast have thinner scales, and the bands limit his movement without making the fight safe. Combat does not establish his defeat unless the reader actually wins.",
+      "name": "VAULRATH THE BOUND WYRM - SKILL 12 / ENDURANCE 18"
+    },
+    {
+      "source_passage": "S10_fight",
+      "category": "object",
+      "description": "If wielded against the bound dragon, Brannoc’s Sword adds 1 to the combat total. It does not increase SKILL and cannot be combined with another weapon bonus.",
+      "name": "Brannoc’s Sword"
+    },
+    {
+      "source_passage": "S10_fight",
+      "category": "knowledge",
+      "description": "At the beginning of any combat round against Vaulrath, the reader may test SKILL instead of attacking to attempt escape. Failure costs 2 ENDURANCE and ends the round, with no additional attack against the protagonist. A successful escape leads to S10_escape.",
+      "name": "Escape attempt during the dragon fight"
+    },
+    {
+      "source_passage": "S10_escape",
+      "category": "event",
+      "description": "After successfully escaping combat, record “Vaulrath angered”. The protagonist reaches the passage beyond the raised slab; no flame follows. The tablet remains on its pillar and nothing has been taken from the hoard. Retain Vaulrath’s remaining ENDURANCE for any later confrontation. He warns, “You will not have a second welcome.” This surviving route continues to S11_start.",
+      "name": "Vaulrath angered"
+    },
+    {
+      "source_passage": "S10_victory",
+      "category": "event",
+      "description": "Only if the reader defeats Vaulrath in combat does he die here and the reader record “Vaulrath slain”. The warm wind stops, but the blue bands remain dimly across his body and connected to the tablet. This is a continuing victory route, not an outcome shared by routes where he survives.",
+      "name": "Vaulrath slain"
+    },
+    {
+      "source_passage": "S10_victory",
+      "category": "object",
+      "description": "After defeating Vaulrath, the reader may choose to take a portable share of the hoard worth 100 silver crowns. This optional reward is available only here and only once; taking more would make the mountain journey impractical. Taking the silver does not automatically take the tablet.",
+      "name": "Optional 100 silver crowns from the hoard"
+    },
+    {
+      "source_passage": "S10_dead_tablet",
+      "category": "event",
+      "description": "On the victory route, choosing to lift the tablet acquires “Sapphire Name-tablet, intact”. Blue light pulses through the lettering and the bands on Vaulrath’s corpse, but he does not move. His death has ended his obedience without unmaking the binding. The protagonist secures the tablet and can continue to S11_start.",
+      "name": "Tablet acquired after Vaulrath’s death"
+    },
+    {
+      "source_passage": "S10_dead_tablet",
+      "category": "knowledge",
+      "description": "Taking the tablet after defeating Vaulrath independently reveals the joined frame corners beneath the silver leaves. A hammer or pick could break these joints on the forge anvil without shattering the sapphire. Record “The tablet’s binding can be broken by smashing its silver frame on the forge anvil with a hammer or pick”, if not already recorded.",
+      "name": "The tablet’s binding can be broken by smashing its silver frame on the forge anvil with a hammer or pick"
+    },
+    {
+      "source_passage": "S10_dead_leave",
+      "category": "event",
+      "description": "If the reader leaves the tablet after defeating Vaulrath, record “Name-tablet left on its pillar”. The tablet remains above the dead dragon while the protagonist returns towards the forge and S11_start. The passage is cooling, although warm water still flows through the ancient channels carrying away the remaining heat.",
+      "name": "Tablet left after Vaulrath’s death"
+    }
+  ]
+}

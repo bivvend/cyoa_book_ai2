@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye close view over an ancient forge anvil at the instant a tablet’s silver binding frame comes apart. The rectangular sapphire slab lies supported in a specially cut hollow, its stone face intact and its markings indistinct. Worked silver leaves are flattened around the corners; the final joined seam has opened beneath the latest blow. Two bare forearms enter the composition, one steadying the loosened frame while the striking hand and tool remain outside the crop. The last pale supernatural glimmer fades along the anvil face. Behind, a low ribbed stone ceiling, banked hearth ash and a spring basin are suggested in deep shadow. Concentrate on the broken silver joint and the intact dark stone, with no dragon or distant consequences visible. Original monochrome British fantasy paperback pen-and-ink illustration, fine assured lines, varied weights, solid blacks and carefully spaced cross-hatching. Landscape composition, one strong focal point, breathing room, readable at paperback size. No lettering, captions, watermark or frame.",
+  "output_format": "png",
+  "n": 1
+}

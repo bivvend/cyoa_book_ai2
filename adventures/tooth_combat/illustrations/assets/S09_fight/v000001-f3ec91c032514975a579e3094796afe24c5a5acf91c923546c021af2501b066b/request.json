@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye close combat in a narrow ancient stone passage. A massive grey stone warder shaped like a broad-shouldered dwarf, twice human height, reaches across the passage with fingers thick enough to encircle a person’s waist. Its grasp has just missed the viewer and struck the wall, scattering sparks and stone chips. An unadorned sword blade cuts diagonally into the foreground without making a visible wound. Thin supernatural light picks out the joints of the warder’s hand and its shallow eyeless face. A dark slab door remains closed behind its body; faint luminous mineral veins illuminate the surrounding rock. Keep the warder intact enough to suit either an initial or renewed attack, with no defeated body or treasure. Original monochrome British fantasy paperback pen-and-ink illustration, dynamic assured lines, varied weight, solid blacks and controlled cross-hatching. Landscape composition, clear action and silhouettes, breathing room, readable when reduced. No lettering, captions, watermark or frame.",
+  "output_format": "png",
+  "n": 1
+}

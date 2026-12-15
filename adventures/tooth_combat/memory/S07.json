@@ -1,0 +1,136 @@
+{
+  "entries": [
+    {
+      "source_passage": "S07_start",
+      "category": "location",
+      "description": "The windowless records room contains a coloured carved account above an enormous open bilingual book, written in dwarf-runes and readable old common tongue. Bronze fingers hold the pages flat. A water gutter runs towards an opening beneath a low arch, and warm air moves a loose page.",
+      "name": "Records room"
+    },
+    {
+      "source_passage": "S07_wall",
+      "category": "knowledge",
+      "description": "Studying the carvings identifies Vaulrath as a dragon and shows a crowned dwarf holding a blue tablet whose silver frame has two curled feet; its markings resemble Orven’s drawing. Blue lines bind the dragon’s throat while dishes, drinking vessels and a bowed armoured captain indicate a peaceful meeting rather than a battle. The inscription names King Durn as the binder and explicitly says Vaulrath came in truce. This discovery permits recording “Vaulrath: dragon bound beneath the mountain by the silver-framed name-tablet”. Seeing the carved tablet does not acquire the actual object.",
+      "name": "Vaulrath’s binding depicted"
+    },
+    {
+      "source_passage": "S07_wall",
+      "category": "knowledge",
+      "description": "The final carved panels show water channels beside the captive dragon carrying away steaming water, while dwarves benefit from glass-covered warm fields, forges and snow-free streets. Studying them reveals the captive as the source of the mountain’s warmth; the long draughts and movements through the floors may also come from him.",
+      "name": "A living furnace beneath the halls"
+    },
+    {
+      "source_passage": "S07_compact",
+      "category": "knowledge",
+      "description": "Reading the open book reveals the Compact of Ash between Vaulrath of the High Crags and the households beneath the Tooth. Each autumn the dwarves must leave cattle and a measured portion of their harvest at the Ash Ledge; Vaulrath must spare their people, beasts, dwellings and protected travellers. Neither party may bring armed followers to the tribute. An addition states, “The guest gives his name freely, that both parties may swear truly.” The reader may record “Compact of Ash” if not already recorded.",
+      "name": "Compact of Ash"
+    },
+    {
+      "source_passage": "S07_compact",
+      "category": "knowledge",
+      "description": "A later entry says the king’s artificers set Vaulrath’s freely given name in sapphire enclosed in worked silver, using it to hold him beneath the halls and compel his obedience. A legible struck-through sentence reads, “There was no breach of compact by the wyrm.” A final direction orders preservation of the earlier oath beside the binding account. Reading this independently reveals the betrayal and identifies Orven’s desired tablet as the instrument of captivity, permitting the record “Vaulrath: dragon bound beneath the mountain by the silver-framed name-tablet”.",
+      "name": "The book’s account of the betrayal"
+    },
+    {
+      "source_passage": "S07_compact",
+      "category": "object",
+      "description": "The open book remains beneath its bronze fingers after reading. Its brittle parchment would not survive being folded into the pack, so learning its contents does not mean acquiring the book.",
+      "name": "Unportable compact book"
+    },
+    {
+      "source_passage": "S07_consider",
+      "category": "knowledge",
+      "description": "Considering the commission recalls Orven’s offer of sixty crowns for an heirloom: he wants the blue stone intact and still in its silver, but has not explained its purpose. The records make that requested condition significant; his family’s claimed possession began with the betrayal.",
+      "name": "Orven’s commission"
+    },
+    {
+      "source_passage": "S07_consider",
+      "category": "knowledge",
+      "description": "There are five days until the assize, and the road home requires three. Discovering the truth beneath the mountain has not itself provided money towards the protagonist’s sister’s freedom.",
+      "name": "Assize deadline and return journey"
+    },
+    {
+      "source_passage": "S07_consider",
+      "category": "location",
+      "description": "Beyond the gutter, a low doorway leads to descending steps. Its air smells of wet stone and comes warm against the face, then still. The reader can continue below without yet deciding what to do with the tablet.",
+      "name": "Route beneath the records room"
+    },
+    {
+      "source_passage": "S07_captain",
+      "category": "knowledge",
+      "description": "If “Brannoc grants passage” is recorded, the reader can question Brannoc about the betrayal. In this conversation he confirms that Vaulrath kept the compact and the king bound him. He recalls carrying tribute and laying down spears; Vaulrath folded his wings to reassure young servants and mistook the raised tablet for a cup. Brannoc admits, “I held the door,” and says he later pretended that was his only part.",
+      "name": "Brannoc’s eyewitness admission"
+    },
+    {
+      "source_passage": "S07_captain",
+      "category": "character",
+      "description": "During the optional betrayal conversation, Brannoc keeps his sword lowered, and blue light is visible through a split in his mail. The scene does not explain that light.",
+      "name": "Blue light beneath Brannoc’s mail"
+    },
+    {
+      "source_passage": "S07_watch",
+      "category": "knowledge",
+      "description": "Asked why he still guards the passage, Brannoc says he will not transfer the king’s power to another claimant. He reports turning away thieves, men with soldiers waiting above, and a dwarf carrying a little crown wrapped in velvet; each invoked the old wrong to justify taking its reward. This is Brannoc’s account of those encounters.",
+      "name": "Brannoc’s reasons for keeping watch"
+    },
+    {
+      "source_passage": "S07_watch",
+      "category": "knowledge",
+      "description": "In the conversation about his watch, Brannoc says Vaulrath can speak for himself and urges the reader to let him do so if reached. He does not settle what would justify the protagonist taking the tablet.",
+      "name": "Let Vaulrath speak"
+    },
+    {
+      "source_passage": "S07_chain",
+      "category": "knowledge",
+      "description": "If asked whether carrying the tablet out will free Vaulrath, Brannoc explicitly answers no: “The silver holds the work. The name gives it purchase.” He says its bearer carries a power that should not have been made, but refuses to describe commands or teach its use, directing the reader to seek better counsel below. This conversation permits recording “Moving the tablet does not end Vaulrath’s binding”.",
+      "name": "Moving the tablet does not end Vaulrath’s binding"
+    },
+    {
+      "source_passage": "S07_employer",
+      "category": "knowledge",
+      "description": "This reflection is available if “Nib’s account: Orven paid goblin raiders to seek blue writing in silver before the collapse” is recorded. Taken alongside the records, Nib’s account places Orven’s search before the collapse and says he hired raiders for it. Orven’s claim that age made broken stairs troublesome was not a claim that he knew no other approaches or had hired no previous searchers. His belief in a lawful claim remains only a possibility, and his knowledge of the tablet’s purpose is not confirmed here.",
+      "name": "Reassessing Orven through Nib’s account"
+    },
+    {
+      "source_passage": "S07_employer",
+      "category": "object",
+      "description": "On the Nib-account reflection route, the protagonist notes having Orven’s advance while not yet having delivered the object he wants. No amount for the advance is given here.",
+      "name": "Orven’s advance and undelivered tablet"
+    },
+    {
+      "source_passage": "S07_last_households",
+      "category": "knowledge",
+      "description": "Searching the shelves reveals an inscribed wooden board ordering the lower ways closed by consent of the remaining households: “No child shall inherit service at the silver desk. No hearth shall be fed by the captive’s warmth.” Family names and departure marks follow. This record shows the households chose to leave sound halls rather than continue benefiting from the binding, without freeing the captive.",
+      "name": "Departure of the last households"
+    },
+    {
+      "source_passage": "S07_last_households",
+      "category": "knowledge",
+      "description": "The departure board’s final instruction is “Leave the watch its charge. Cut no road through the black wall.” The reader can learn and remember this warning by examining the shelves; the passage does not explain the black wall.",
+      "name": "The black wall warning"
+    },
+    {
+      "source_passage": "S07_last_households",
+      "category": "object",
+      "description": "Searching the shelves yields no hidden treasury: only small clay seals, rotted cord and volumes too fragile to lift. The reader leaves the departure record in place; nothing here can be carried away without damage.",
+      "name": "Records left behind"
+    },
+    {
+      "source_passage": "S07_ready",
+      "category": "knowledge",
+      "description": "Before descending, the reader is reminded that none of the records establishes what centuries of captivity have done to Vaulrath. Finding a speaking creature, dangerous magic or the treasure Orven said could be kept remains prospective, not an acquisition or confirmed encounter.",
+      "name": "Vaulrath’s present condition remains unknown"
+    },
+    {
+      "source_passage": "S07_ready",
+      "category": "event",
+      "description": "Before leaving, the reader may eat provisions. Each provision eaten must be crossed off and restores 4 ENDURANCE, up to the initial score. This opportunity does not establish that any provisions are owned or consumed.",
+      "name": "Provision recovery before descent"
+    },
+    {
+      "source_passage": "S07_depart",
+      "category": "location",
+      "description": "Descending towards S08_start, the reader follows the gutter until it passes through a grating. Pale branching crystals bead with warm moisture, and the passage opens into darkness scattered with gleams. A long draught passes over the reader’s shoulder and stirs the hanging drops; no source is confirmed here.",
+      "name": "Crystal-lit descent"
+    }
+  ]
+}

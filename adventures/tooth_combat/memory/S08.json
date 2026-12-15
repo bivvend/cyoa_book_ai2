@@ -1,0 +1,148 @@
+{
+  "entries": [
+    {
+      "source_passage": "S08_start",
+      "category": "location",
+      "description": "A garden of waist-high crystal trees follows warm-water channels. Across the water, rusted-shut iron shears lie beneath a stone bench, below a nearly mineral-covered leaf carving; the shears are seen, not offered for collection. The air draws towards the deeper dark, and every hanging drop leans that way.",
+      "name": "Crystal garden"
+    },
+    {
+      "source_passage": "S08_garden",
+      "category": "knowledge",
+      "description": "Exploring the beds reveals almost colourless crystals threaded with green, drops that ring clear notes, and old sluices for directing warm water. One channel still runs beneath a crystal arch. A little stone tree bears carved fruit; its lowest branch is worn smooth and warm. The passage identifies this as a place dwarves brought children.",
+      "name": "The garden's tending and children"
+    },
+    {
+      "source_passage": "S08_bridge",
+      "category": "knowledge",
+      "description": "The suspended stone bridge has broken supporting rods and sways in warm draughts. Beside it are three bronze bell cups, each smaller than the last. A relief depicts a foreman holding a handbell with three marks radiating from it; another figure's striker is missing. An exposed toothed wheel connects to locking bars that currently fail to find their sockets. A reader carrying the Foreman’s Bell can try three slow strokes from the landing.",
+      "name": "Bridge bell mechanism"
+    },
+    {
+      "source_passage": "S08_bridge",
+      "category": "location",
+      "description": "A waist-high iron staple offers an anchor for stout rope when crossing the unstable bridge. Alternatively, stairs beneath a hammer-and-flame arch offer a longer descent with a stone handrail and no visibly broken treads. Running across instead requires a SKILL test.",
+      "name": "Alternative bridge routes"
+    },
+    {
+      "source_passage": "S08_bell",
+      "category": "event",
+      "description": "If the reader carries the Foreman’s Bell, called Dain’s bell here, sounding three slow strokes with spaces between them makes the cups answer in sequence and then sing together. The wheel turns, locking bars enter their sockets, and the bridge becomes level and still. Record Bridge secured. The reader keeps the Foreman’s Bell and can cross to the red-lit doorway.",
+      "name": "Bridge secured"
+    },
+    {
+      "source_passage": "S08_rope",
+      "category": "event",
+      "description": "With stout rope, the reader can double it through the wall staple, secure a loop around their waist, and cross slowly. At the far landing the rope can be pulled back through the staple; it remains sound despite scraping. The reader retains the stout rope, but the bridge remains unsecured.",
+      "name": "Rope-assisted crossing"
+    },
+    {
+      "source_passage": "S08_run_success",
+      "category": "event",
+      "description": "Succeeding at the running route's SKILL test allows the reader to reach the far landing. The bridge then strikes the wall and loses an edge fragment. It remains unsecured.",
+      "name": "Successful running crossing"
+    },
+    {
+      "source_passage": "S08_run_failure",
+      "category": "event",
+      "description": "Failing the running route's SKILL test costs 4 ENDURANCE and the hooded lantern, including its oil, which falls into the cleft. The reader survives by catching a suspension rod and retreats to the starting landing. Weak green mineral light reveals the handrail, allowing continuation by the forge stair.",
+      "name": "Failed crossing and lantern loss"
+    },
+    {
+      "source_passage": "S08_far_landing",
+      "category": "location",
+      "description": "From the far landing, a dry passage slopes towards the forge's red glow. A window reveals water falling into a dark pool and escaping beneath a low stone bridge, with another stair descending there. This confirms that the longer stair route rejoins the way to the forge.",
+      "name": "Routes converge below the bridge"
+    },
+    {
+      "source_passage": "S08_forge_stair",
+      "category": "location",
+      "description": "The forge stair can be followed by weak green mineral light and a continuous handrail, without needing a lantern. It passes a small waterfall, crosses its outflow on a low stone bridge, and ends below the broken bridge's far landing, at a passage leading to the forge.",
+      "name": "Forge stair"
+    },
+    {
+      "source_passage": "S08_forge",
+      "category": "location",
+      "description": "The forge contains an anvil on black rock, an inscribed diagram panel, a sheltered rack holding a hammer and iron pick, a spring basin, a dry sleeping recess, and a wax-sealed chest. These are visible here; supplies and tools require inspecting the chest and rack. A broad eastern passage leads towards a soot-darkened lintel, while a narrow opening beside the spring draws cool air.",
+      "name": "Forge chamber and exploration choices"
+    },
+    {
+      "source_passage": "S08_forge",
+      "category": "world_fact",
+      "description": "Although the forge hearth looks dark and its bellows do not move, red light shows beneath the banked ash. Heat rises through vents from deeper in the mountain.",
+      "name": "Heat from below"
+    },
+    {
+      "source_passage": "S08_binding_work",
+      "category": "knowledge",
+      "description": "Examining the forge panel reveals the blue tablet on curled silver feet, with lines linking its frame to a dragon's neck and limbs. The inscription, in dwarf-runes and the old common tongue, says: “The name gives purchase. The silver holds the work.” This discovery comes from inspecting the panel.",
+      "name": "Name and silver binding"
+    },
+    {
+      "source_passage": "S08_binding_work",
+      "category": "knowledge",
+      "description": "The panel instructs the reader to lay the tablet's frame on this forge anvil and break the silver at its joined corners with a hammer or pick. The sapphire need not be broken. A rectangular hollow in the anvil supports the tablet without putting its blue face against the iron. Record The tablet’s binding can be broken by smashing its silver frame on the forge anvil with a hammer or pick. Reading this does not itself break the binding or supply the tablet.",
+      "name": "How to break the tablet's binding"
+    },
+    {
+      "source_passage": "S08_binding_work",
+      "category": "knowledge",
+      "description": "The panel's most deeply cut line warns: “Do not stand within reach of the captive when the last joint parts.” The instructions explain how to end captivity but make no promise about the prisoner's subsequent behaviour.",
+      "name": "Warning about releasing the captive"
+    },
+    {
+      "source_passage": "S08_supplies",
+      "category": "object",
+      "description": "The chest's dark wax seal bears a sheaf of barley. Its inscription reads: “For those who must remain after the doors are closed.”",
+      "name": "Forge chest seal and dedication"
+    },
+    {
+      "source_passage": "S08_supplies",
+      "category": "event",
+      "description": "If the forge chest has not already been opened, the reader can break its seal and take 2 provisions of preserved dwarf waybread in waxed cloth. Record Forge chest opened. Each provision restores 4 ENDURANCE when eaten between encounters. The chest supplies nothing more on later visits.",
+      "name": "One-time forge provisions"
+    },
+    {
+      "source_passage": "S08_supplies",
+      "category": "object",
+      "description": "Inspecting the sheltered rack allows the reader to take a forge hammer if they do not already carry it, and a miner’s iron pick if they lack one. Only one of each is available. Both are ordinary tools and weapons and neither grants a combat bonus.",
+      "name": "Forge hammer and miner’s iron pick"
+    },
+    {
+      "source_passage": "S08_fresh_air",
+      "category": "knowledge",
+      "description": "Following the cold-air passage beside the spring reveals a fork: the left branch is blocked by a fallen slab, while the right leads towards grey light and a mountain ledge. A narrow path with old retaining stones descends towards the village, visible below and to the left through the storm. The passage is wide enough to use without crawling and avoids both the bridge and the stairs above the records room. Record Forge escape route. The reader returns to the forge after scratching a fresh mark beside the open branch; discovering the route does not mean leaving by it.",
+      "name": "Forge escape route"
+    },
+    {
+      "source_passage": "S08_rest_choice",
+      "category": "knowledge",
+      "description": "The spring provides drinkable water, and the warm, sheltered sleeping recess makes a night's rest possible. Sleeping uses hours before morning: Orven expects a search tonight, and a long silence may bring him looking. Rest also leaves less time for delays on the road home; no exact hour or confirmed response from Orven is given.",
+      "name": "Rest and Orven's expectations"
+    },
+    {
+      "source_passage": "S08_rest_choice",
+      "category": "event",
+      "description": "At the forge bench, the reader may eat carried provisions, crossing off each one eaten and recovering 4 ENDURANCE per provision, up to the initial score. Sleeping recovery is available only if Rested at the forge has not already been recorded.",
+      "name": "Eating and repeat-rest limits"
+    },
+    {
+      "source_passage": "S08_sleep",
+      "category": "event",
+      "description": "Choosing to sleep for the first time at the forge restores 6 ENDURANCE, up to the initial score, and requires recording Rested at the forge. This recovery cannot be gained again. The sleep is deep and long, but the chamber provides no way to establish the hour; the village may already be stirring when the reader wakes.",
+      "name": "Rested at the forge"
+    },
+    {
+      "source_passage": "S08_sleep",
+      "category": "event",
+      "description": "During sleep at the forge, the reader wakes once to a deep sound passing through the stone bench, too slow to be falling stone. Water in the basin trembles and then stills. The cause is not identified.",
+      "name": "Deep vibration during sleep"
+    },
+    {
+      "source_passage": "S08_depart",
+      "category": "location",
+      "description": "The broad eastern passage leads beneath a tall, soot-obscured inscribed lintel towards Vaulrath. Before stepping onto the close-fitted paving beyond, the reader sees a massive shoulder, arm, and bowed head in a recess beside a door. No breath disturbs the dust at its feet, but its identity and nature are not established. The next opportunity is to examine the threshold from the current position; the forge remains behind.",
+      "name": "Threshold towards Vaulrath"
+    }
+  ]
+}

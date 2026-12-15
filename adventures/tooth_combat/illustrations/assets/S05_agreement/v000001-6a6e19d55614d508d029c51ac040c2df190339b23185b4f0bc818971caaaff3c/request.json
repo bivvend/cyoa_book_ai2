@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nAn intimate reader’s-eye view inside an abandoned dwarven lamp room occupied by Nib, a thin goblin with long fingers, a patched coat hanging from narrow shoulders and one sleeve scorched through at the elbow. Nib sits beside a tiny fire burning in an ancient stone oil trough, pushing a brass key onto a stool between himself and the viewer. The key’s square bow has a simple lamp-shaped ornament, not lettering. His expression is wary but intent on conversation. Clay lamps fill shallow wall niches; a broken cooking pot contains thin root soup, and pebbles hold the edge of a torn blanket in a dry sleeping recess. Firelight concentrates on Nib’s face, fingers and offered key. No other companion is present. Original monochrome British fantasy paperback pen-and-ink illustration, assured fine lines, varied weights, solid blacks and spaced cross-hatching on white paper. Landscape composition, clear focal point, breathing room, detail readable when reduced. No lettering, captions, watermark or frame.",
+  "output_format": "png",
+  "n": 1
+}

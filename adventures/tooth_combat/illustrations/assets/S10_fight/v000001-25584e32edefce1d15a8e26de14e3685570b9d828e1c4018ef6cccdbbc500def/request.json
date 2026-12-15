@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye battle beneath an immense bound dragon inside a cavern. Vaulrath has overlapping dark scales, a horned head, a scar beneath his jaw and great folded wings. His head has lashed sideways and struck the rock close to the viewer, throwing sharp stone splinters across the foreground. Taut luminous bands arrest the sweep of his neck and stretch down into the floor. His jaws are open and the interior of his throat glows as he draws breath, but no blast of fire has yet emerged. A small unadorned sword blade rises at the lower edge, emphasising its inadequacy beside the dragon’s teeth. Frame low and close, with the head dominating one side and the straining bonds sweeping across the other. Show no injury or outcome. Original monochrome British fantasy paperback pen-and-ink illustration, energetic assured line work, varied weight, solid blacks, white-paper light and controlled cross-hatching. Landscape composition, clear silhouettes and breathing room. No lettering, captions, watermark or frame.",
+  "output_format": "png",
+  "n": 1
+}

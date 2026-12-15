@@ -1,0 +1,106 @@
+{
+  "entries": [
+    {
+      "source_passage": "S04_start",
+      "category": "location",
+      "description": "The pillared hall connects a counting room on the left, a shrine up steps on the right, and a deeper passage beside the water channel. Its frieze shows bearded faces, barley and laden mules, suggesting these were working halls.",
+      "name": "Pillared hall"
+    },
+    {
+      "source_passage": "S04_counting",
+      "category": "object",
+      "description": "The counting room contains bone and red-clay counting pieces, a balance and iron weights, but no coin in the trays. A parchment account book lies beneath fallen plaster on the stone table and can be examined without lifting it.",
+      "name": "Counting room and account book"
+    },
+    {
+      "source_passage": "S04_accounts",
+      "category": "knowledge",
+      "description": "Examining the account book reveals entries in dwarven script and an old form of the common tongue. The final dated entry is in midwinter. Instructions say “Winter stores issued in full,” “Upper doors to be closed after the last household,” and “Tools remaining below to be cleaned and laid dry.” These records and the ordered tools suggest a planned departure rather than a rout; the cause is not established.",
+      "name": "Evidence of an orderly departure"
+    },
+    {
+      "source_passage": "S04_accounts",
+      "category": "keyword",
+      "description": "The final writing in the account book reads “All tallies settled under the Compact of Ash.” Examining it allows the reader to record Compact of Ash, but reveals only the name, not its terms. The lower leaves are swollen together and would tear if separated; their exposed edges show more figures.",
+      "name": "Compact of Ash"
+    },
+    {
+      "source_passage": "S04_tools",
+      "category": "object",
+      "description": "Examining the tool store shows that the apparently serviceable handles have rotted to powder inside. The iron pick heads are heavy and rust-clogged; there is no sound, handled tool worth taking. Chisels, whetstones and even the pieces of a broken shovel were carefully put away.",
+      "name": "Ordered but unusable tools"
+    },
+    {
+      "source_passage": "S04_tools",
+      "category": "keyword",
+      "description": "Beside the tool store's inner door is a scratched drawing of a house with five short figures outside; the smallest has enormous boots. Beneath it, in common letters, is Bori. This reveals a written name, not a person met or a confirmed identification of any figure.",
+      "name": "Bori"
+    },
+    {
+      "source_passage": "S04_shrine",
+      "category": "location",
+      "description": "The workers' shrine has doorway figures offering a bowl and loaf, their faces worn smooth by touch. Niches hold humble offerings, including a tiny clay mule missing one ear; there is no gold on the altar. A coloured relief depicts dwarves beneath wings, one raising a blue rectangle edged in silver. The creature's head has deliberately been struck away, though dust has softened the scars.",
+      "name": "Workers' shrine and damaged relief"
+    },
+    {
+      "source_passage": "S04_relief",
+      "category": "knowledge",
+      "description": "Studying the relief with sideways lantern light reveals a long, scaled, winged creature with hooked foreclaws. Tiny interlocking links run from the blue tablet around its neck. Some dwarves appear distressed: one raises both hands towards the tablet-bearer, another hides his face against his arm. The reader can record “Tablet carving: blue stone in silver, with chains around a winged creature’s throat”. No inscription explains the scene.",
+      "name": "Tablet carving: blue stone in silver, with chains around a winged creature’s throat"
+    },
+    {
+      "source_passage": "S04_relief",
+      "category": "knowledge",
+      "description": "On examining the relief, the protagonist finds the depicted tablet uncomfortably similar to the object Orven described. Orven called his object an inheritance and said nothing about this imagery. The resemblance raises a possibility; it does not confirm that the objects are identical.",
+      "name": "Possible connection to Orven's inheritance"
+    },
+    {
+      "source_passage": "S04_welcome",
+      "category": "keyword",
+      "description": "Reading the shrine inscription independently supplies the phrase “Stone shelters the guest”. It addresses “those who keep the doors” and instructs them to give that answer when the watch asks what stone shall shelter. Beneath it, a traveller offers a weapon across both open palms opposite a helmeted dwarf whose spear is upright, not levelled. If the reader previously heard Halla translate the inn's lintel, they can recognize the same words; this inscription additionally establishes their use as an answer to a watch.",
+      "name": "Stone shelters the guest"
+    },
+    {
+      "source_passage": "S04_hall",
+      "category": "knowledge",
+      "description": "Returning to the hall reveals a broad, shallow groove polished across the floor towards the deeper passage, interpreted as wear from frequent cart traffic. The old rooms remain available for further exploration before proceeding; nothing found here requires forcing a door or disturbing the walls.",
+      "name": "Cart-worn route deeper into the mountain"
+    },
+    {
+      "source_passage": "S04_watercourse",
+      "category": "location",
+      "description": "Following the watercourse reaches a chamber where warm water wells through a grating and flows back towards the hall. A dry walkway with a stone handrail reaches a narrow stair. Here the air moves deeper into the passage, stops, then returns warmer and faintly bitter. A green-glinting dark object is visible at the grating, but seeing it here does not acquire or identify it.",
+      "name": "Warm-water chamber"
+    },
+    {
+      "source_passage": "S04_scale",
+      "category": "object",
+      "description": "Examining the object at the grating involves lifting it free and identifying a palm-broad scale: green-black, ridged like hammered metal outside, dull and fibrous beneath, with a thick root and thin unbroken rim. Near the root is a patch rubbed smooth as though by prolonged contact with stone. The reader may keep it and record “green-black scale”; otherwise it is set on the dry ledge beside the grating. A reader who already has it cannot collect another here. Its creature of origin is not identified.",
+      "name": "green-black scale"
+    },
+    {
+      "source_passage": "S04_current",
+      "category": "knowledge",
+      "description": "Watching through two cycles confirms the pattern: air draws away, pauses, then returns in a long, warm draught, while water flows steadily out towards the distant mine. During the second warm draught, the handrail trembles and the water briefly quivers. The passage infers a much larger space beyond the walls and a slow, powerful cause, without identifying it. The reader can record “Warm currents: air moves in long, alternating draughts while the water flows steadily out”.",
+      "name": "Warm currents: air moves in long, alternating draughts while the water flows steadily out"
+    },
+    {
+      "source_passage": "S04_current",
+      "category": "event",
+      "description": "After watching the currents, the reader hears a scrape followed by a distinct clink from above the narrow stair. Nothing appears when the lantern is raised; the source remains unseen.",
+      "name": "Scrape followed by a distinct clink"
+    },
+    {
+      "source_passage": "S04_stair",
+      "category": "knowledge",
+      "description": "Approaching the stair reveals fresh crumbs that look like oatcake and a small damp footprint with long toes beside the lowest tread. Woodsmoke, singed cloth and cooking smells come from above. These are signs of current habitation, but no inhabitant is seen or identified and no challenge is issued. The short, sound stair leads to a dry passage with niches, some still holding clay lamps; returning to explore the old rooms remains possible.",
+      "name": "Signs of a living inhabitant"
+    },
+    {
+      "source_passage": "S04_lamplight",
+      "category": "event",
+      "description": "Climbing the stair reveals smoke venting towards a narrow ceiling crack and firelight under a slightly open door beyond a turn. Something moves across the light, and a hurried scrape sounds as though a stool has been dragged away from the entrance. The protagonist stops with sword sheathed; whoever is beyond the door remains unseen and unnamed. Approaching the doorway continues to S05_start.",
+      "name": "Occupied firelit doorway"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view along a narrow path through an underground crystal garden tended long ago by dwarves. Waist-high translucent crystal trees rise from shallow stone beds divided by warm-water channels and tiny encrusted sluices. Droplets hang from delicate branching points, catching the light of a hooded lantern partly visible at the lower edge. At the focal point stands a small carved stone fruit tree, its lowest branch polished smooth by many hands. A plain stone bench sits beyond the water, with rusted shears underneath. Use a few bright branching silhouettes against deep cavern black, leaving distant beds suggested rather than densely detailed. No people or creatures. Original monochrome British fantasy paperback pen-and-ink illustration, fine assured line work, varied weights, solid blacks, carefully spaced cross-hatching and white-paper highlights. Landscape composition, breathing room, legible at paperback size. No lettering, captions, watermark or frame.",
+  "output_format": "png",
+  "n": 1
+}

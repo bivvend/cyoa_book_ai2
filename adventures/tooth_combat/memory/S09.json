@@ -1,0 +1,94 @@
+{
+  "entries": [
+    {
+      "source_passage": "S09_start",
+      "category": "location",
+      "description": "A pale paving strip separates the rough workshop stones from the giant stone keeper and the door it guards. Its warning reads: “Beyond this line, the keeper’s leave.” Deep chips and an enormous handprint scar the floor beyond it. The soot-darkened forge lintel can be examined without crossing the boundary.",
+      "name": "Keeper’s pale boundary"
+    },
+    {
+      "source_passage": "S09_start",
+      "category": "knowledge",
+      "description": "Before opening the door, a reader can observe that it is a single dark slab without handle or keyhole. Warm air whispers out beneath it, then draws back again.",
+      "name": "Breathing draught beneath the door"
+    },
+    {
+      "source_passage": "S09_lintel",
+      "category": "knowledge",
+      "description": "Rubbing soot from the safely accessible lintel reveals dwarf-runes with an old common translation: “Let the last keeper stand while the name is held.” and “Let no hand pass without leave.” This inscription introduces the unexplained condition concerning the held name.",
+      "name": "Last keeper inscription"
+    },
+    {
+      "source_passage": "S09_lintel",
+      "category": "knowledge",
+      "description": "Examining and cleaning the lintel teaches the dismissal: “The watch is ended. Return to the mountain.” Record “Warder’s dismissal: The watch is ended. Return to the mountain.” The inscription instructs the speaker to stand outside the pale boundary; it says the keeper will open the way and take its rest. A carving shows a dwarf raising an empty palm. No seal or offering is demanded.",
+      "name": "Warder’s dismissal"
+    },
+    {
+      "source_passage": "S09_call",
+      "category": "character",
+      "description": "Calling to the keeper from outside the line makes it lift its head, briefly show blue threads in its eyeless hollows, and say “Leave.” Whether this demands permission or orders withdrawal is unclear. It raises its palm towards the boundary but does not approach.",
+      "name": "Keeper’s ambiguous warning"
+    },
+    {
+      "source_passage": "S09_approach",
+      "category": "event",
+      "description": "Crossing the pale line makes the keeper block the door and say “Without leave, no passage.” After the first step across, it raises its hand slowly enough to allow withdrawal; fighting is not yet compulsory.",
+      "name": "Crossing without leave"
+    },
+    {
+      "source_passage": "S09_withdraw",
+      "category": "knowledge",
+      "description": "Stepping back onto the rough stones stops the keeper’s threatened strike. It returns to its recess without pursuing, establishing that the pale line limits its charge. The lintel remains reachable from safety.",
+      "name": "Safe withdrawal from the keeper"
+    },
+    {
+      "source_passage": "S09_fight",
+      "category": "character",
+      "description": "Forcing passage requires fighting the STONE WARDER, SKILL 9 / ENDURANCE 9. On repeat fights, use its remaining ENDURANCE rather than restoring its starting score. If wielded, Brannoc’s Sword adds 1 to the combat total against it; this does not increase SKILL and cannot combine with another weapon bonus.",
+      "name": "Stone Warder combat"
+    },
+    {
+      "source_passage": "S09_fight",
+      "category": "knowledge",
+      "description": "At the beginning of any combat round, the reader may test SKILL instead of attacking to escape. Failure costs 2 ENDURANCE and ends the round without an additional enemy attack. Successful escape leads back across the pale line; note the warder’s remaining ENDURANCE because its damage persists.",
+      "name": "Escape attempt and persistent warder damage"
+    },
+    {
+      "source_passage": "S09_escape",
+      "category": "event",
+      "description": "After a successful combat escape, the keeper’s hand strikes just short of the retreating reader, its fingers spread over the old handprint. It withdraws beyond the pale strip with the inflicted cracks still in its body. The reader can then investigate the lintel, use a recorded dismissal, return to the forge, or fight it again.",
+      "name": "Keeper after combat escape"
+    },
+    {
+      "source_passage": "S09_dismiss",
+      "category": "event",
+      "description": "Speaking “The watch is ended. Return to the mountain.” from clear of the pale paving, with an empty hand raised, makes the keeper answer “Leave given.” It presses its palm to the door, raising the slab through hidden weights, then returns to its recess and its blue light fades. Record “Warder dismissed”; this route continues through the open doorway without destroying it.",
+      "name": "Warder dismissed"
+    },
+    {
+      "source_passage": "S09_victory",
+      "category": "event",
+      "description": "If the warder is defeated, its body breaks apart and its blue light goes out. A shallow palm-shaped hollow is exposed on the door; pressing a hand into it drops a counterweight and raises the slab. Record “Warder defeated”. The broken stone holds no treasure, and the route continues through the doorway.",
+      "name": "Warder defeated"
+    },
+    {
+      "source_passage": "S09_forge",
+      "category": "location",
+      "description": "Returning to the forge allows the reader to eat carried provisions, crossing off each one eaten to recover 4 ENDURANCE up to the initial score. The screened sleeping bench is dry and warm. Sleeping is available only if “Rested at the forge” has not been recorded, and costs unmeasured hours while Orven waits above.",
+      "name": "Forge preparation and waiting Orven"
+    },
+    {
+      "source_passage": "S09_sleep",
+      "category": "event",
+      "description": "Choosing to sleep on the forge bench restores 6 ENDURANCE up to the initial score and requires recording “Rested at the forge”. This recovery cannot be gained again. The duration is unknown; on waking, water has washed the reader’s bloody fingerprints from the basin rim.",
+      "name": "Rested at the forge"
+    },
+    {
+      "source_passage": "S09_threshold",
+      "category": "knowledge",
+      "description": "At the opened doorway, the mineral veins end in black rock and the passage widens beyond visible walls. A forward draught lasts several breaths, smelling of warm stone and something like iron left too long in a fire, then stops. A slow scrape and the sound of metal pulled taut come from deep within. These are observable clues before entering S10_start; their cause remains unknown.",
+      "name": "Sounds and draught beyond the threshold"
+    }
+  ]
+}
