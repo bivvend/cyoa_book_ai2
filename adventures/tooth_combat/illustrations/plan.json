@@ -1,0 +1,86 @@
+{
+  "count": 6,
+  "style": "pen_ink",
+  "text_model": "gpt-6.1-sol",
+  "image": {
+    "model": "gpt-image-2.5-flare",
+    "size": "1536x1024",
+    "quality": "medium"
+  },
+  "written_ids": [
+    "S01_start",
+    "S01_counter",
+    "S01_buy_supper",
+    "S01_eat",
+    "S01_hearth",
+    "S01_work",
+    "S01_halla",
+    "S01_halla_mine",
+    "S01_carving",
+    "S01_halla_carving",
+    "S01_traveller",
+    "S01_traveller_answer",
+    "S01_traveller_question",
+    "S01_evening",
+    "S02_start",
+    "S02_help",
+    "S02_dain_safe",
+    "S02_return",
+    "S02_stay",
+    "S02_finish_supper",
+    "S02_offer",
+    "S02_heirloom",
+    "S02_why_you",
+    "S02_dangers",
+    "S02_terms",
+    "S02_questions",
+    "S02_accept",
+    "S02_depart",
+    "S02_refuse",
+    "S03_start",
+    "S03_shelter",
+    "S03_jory",
+    "S03_bell",
+    "S03_blackstone",
+    "S03_approaches",
+    "S03_mine",
+    "S03_stair",
+    "S03_drain",
+    "S03_lynx",
+    "S03_escape",
+    "S03_den",
+    "S03_waterway"
+  ],
+  "placements": [
+    {
+      "passage_id": "S01_start",
+      "prompt": "Reader’s-eye view just inside a small stone village inn on a snowy night. Meltwater and tracked snow mark the flagstones at the threshold; the edge of the heavy door frames one side. Across the modest common room, tired villagers have turned towards the newcomer, watchful rather than hostile. A woman ladles stew into an earthenware bowl, its steam bright against the dark interior. Hearth light draws the eye into the room, contrasting with the cold sliver of snowy night at the doorway. Original monochrome pen-and-ink illustration for a British fantasy paperback: fine assured lines, varied line weight, solid blacks and spaced cross-hatching on white paper. Landscape composition, clear silhouettes, restrained detail readable at paperback size, breathing room at the edges. No lettering, captions or frame.",
+      "reason": "Establishes the opening’s cold-to-warm contrast and the villagers’ exhaustion without making their reserve look threatening."
+    },
+    {
+      "passage_id": "S01_halla_carving",
+      "prompt": "An intimate reader’s-eye view beside the hearth of a humble stone inn. Halla, an elderly dwarf woman with tightly braided iron-grey hair white at the temples, leans forward to examine a soot-blackened carved lintel. A small child’s boot and an awl rest beside her sewing basket. Above her, an ancient relief shows a pointed mountain enclosed by a sinuous knotted creature; soot obscures its head and the ends of the design disappear into mortar. Any incised characters are indistinct, not readable. Firelight picks out Halla’s thoughtful face, working hands and the worn edges of the relief; the surrounding room recedes into black. Original monochrome British fantasy paperback pen-and-ink illustration, fine varied line work, spaced cross-hatching, strong black shapes and white-paper highlights. Landscape composition with breathing room, no lettering or decorative frame.",
+      "reason": "Rewards an optional conversation with a quiet human moment and an intriguing, still-ambiguous glimpse of the village’s past."
+    },
+    {
+      "passage_id": "S02_start",
+      "prompt": "Inside a cramped stone village inn, two miners catch a stumbling messenger beside an open door admitting windblown snow. The messenger’s coat is thick with pale stone dust beneath the snow, and a cup trembles between his hands. In the foreground, Bessa, a worried miner’s wife in plain winter village clothing, has gripped one end of a broad wooden serving board and looks across the room for help. A fallen stool lies behind her. Other villagers rise from their benches. Compose from a standing reader’s-eye viewpoint, using the diagonal of the board to connect Bessa with the doorway. Warm hearth light illuminates her urgent expression against the cold white doorway. Original monochrome pen-and-ink British fantasy paperback illustration, assured fine lines, varied weights, clear silhouettes, solid blacks and controlled cross-hatching. Landscape format, no text, captions or frame.",
+      "reason": "Pictures the disruption that launches the expedition, centring the immediate choice to help rather than revealing anything below the mine."
+    },
+    {
+      "passage_id": "S02_dain_safe",
+      "prompt": "Reader’s-eye close view inside a modest village healer’s cottage at night. Bessa, a worried miner’s wife in plain winter village clothing, gently closes the visitor’s fingers around the handle of a small, well-used brass handbell. Make the bell and their joined hands the clear focal point. Beyond her shoulder, her injured husband Dain lies awake in a narrow bed under plain bedding, with a healer beside him and clean linen nearby. A shuttered window and a low brazier establish the sheltered room. Lamplight catches the polished bell handle and Bessa’s exhausted, grateful face; keep the background softly simplified in ink. Original monochrome British fantasy paperback illustration, fine assured pen lines, varied line weight, white-paper highlights, solid blacks and carefully spaced cross-hatching. Landscape composition with breathing room, no lettering or frame.",
+      "reason": "Gives the costly rescue route a tender visual reward. The bell is shown as a personal gift, without hinting at its later uses."
+    },
+    {
+      "passage_id": "S03_stair",
+      "prompt": "Reader’s-eye view descending broad ancient stone steps beneath a collapsed mine. A hooded lantern held low at the edge of the image illuminates exceptionally close-fitted masonry and the chipped crust of glossy black rock clinging to the outer arch. Beyond the arch, the stair drops towards a square landing where only the foot of a carved pillar emerges from darkness. Behind and above, rough mine timbers and rubble contrast with the precise old stonework. Use the lantern’s pool of white light to lead the eye down the steps; leave the deeper halls unseen. No companions or creatures. Original monochrome pen-and-ink illustration for a British fantasy paperback, fine varied line work, solid black depths and carefully spaced cross-hatching. Landscape composition, readable architectural shapes, breathing room at the edges, no lettering or frame.",
+      "reason": "Marks the major transition from working mine to forgotten architecture on the direct route, giving exploration its own substantial image."
+    },
+    {
+      "passage_id": "S03_lynx",
+      "prompt": "A starved mountain lynx springs low towards the viewer inside a cramped rocky drainage den. Its loose winter coat reveals sharp shoulders; one tufted ear is torn, its ears flattened and teeth bared. Show defensive desperation rather than supernatural ferocity. From the reader’s-eye viewpoint, an ordinary sword and raised forearm enter the upper foreground while the lynx darts beneath them. The low rock shelf presses down overhead; dry stones border a narrow stream along one side. Hard lantern light picks out the animal’s face and forepaws against a black recess. Freeze the opening attack without showing a wound or outcome. Original monochrome British fantasy paperback pen-and-ink illustration, dynamic assured lines, varied line weight, strong silhouette, solid blacks and restrained cross-hatching. Landscape composition with clear action and breathing room, no lettering or frame.",
+      "reason": "Provides a strong combat illustration on an optional perilous route, showing only the encounter’s opening attack rather than assuming victory."
+    }
+  ]
+}

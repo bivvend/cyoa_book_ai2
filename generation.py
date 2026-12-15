@@ -90,36 +90,43 @@ def selected(ids, until):
 
 
 def run(root, adventure, until, model, author, *, context_mode="compact", memory_only=False,
-        refresh_memory=None, rates=None):
+        refresh_memory=None, rates=None, review_enabled=False, explicit_review=False,
+        bypass_review=False, reviewer=None, reviewer_rates=None):
     if (not re.fullmatch(r"[\w-]+(?:[ .][\w-]+)*", adventure)
             or PureWindowsPath(adventure).is_reserved()):
         raise ValueError("Use a simple adventure directory name, such as tooth")
-    if until not in (None, "all", "outline") and not re.fullmatch(r"S[0-9]+", until):
-        raise ValueError("Use --until outline, all, or an outlined scene ID such as S04")
+    if until not in (None, "all", "plot", "outline") and not re.fullmatch(r"S[0-9]+", until):
+        raise ValueError("Use --until plot, outline, all, or an outlined scene ID such as S04")
     folder = root / "adventures" / adventure
     usage = Usage(folder, model, context_mode, rates or {})
 
+    review_usage = Usage(folder, reviewer or model, context_mode,
+                         (rates if not reviewer or reviewer == model else reviewer_rates) or {})
+
     def request(kind, prompt, sid=None):
+        ledger = review_usage if kind == "review_plot" else usage
         instructions = read(root / "prompts" / f"{kind}.md")
         rules = reader_rules(folder)
         if rules and kind in ("plot", "outline", "scene"):
             guidance = read(root / "prompts/combat_author.md")
             instructions += "\n\n" + guidance.replace("{target_fights}", str(target_fights(folder)))
             prompt += "\n\n" + blocks([("reader_rules", rules)])
+        elif rules and kind == "review_plot":
+            prompt += "\n\n" + blocks([("reader_rules", rules)])
         elif rules and kind in ("scene_note", "memory"):
             instructions += (" Describe opportunities and their conditions only; never assume the reader's "
                              "current score, roll, quantity owned or combat outcome.")
-        print(f"{kind}: requesting {sid or adventure} ({model})", flush=True)
+        print(f"{kind}: requesting {sid or adventure} ({ledger.model})", flush=True)
         try:
-            reply = author.generate(model, instructions, prompt,
-                                    structured=kind if kind in ("memory", "outline") else False,
-                                    on_poll=lambda status: usage.record(kind, sid, status, poll=True))
+            reply = author.generate(ledger.model, instructions, prompt,
+                                    structured=kind if kind in ("memory", "outline", "review_plot") else False,
+                                    on_poll=lambda status: ledger.record(kind, sid, status, poll=True))
         except Exception as exc:
-            usage.record(kind, sid, "error")
+            ledger.record(kind, sid, "error")
             if kind == "scene" and context_mode == "full" and "context length exceeded" in str(exc).lower():
                 raise ValueError("Full manuscript exceeds the model context. Try --context-mode compact.") from exc
             raise
-        usage.record(kind, sid, reply.status, reply)
+        ledger.record(kind, sid, reply.status, reply)
         if reply.status != "completed" or not reply.text or not reply.text.strip():
             hint = ""
             if kind == "scene" and context_mode == "full" and reply.detail == "context_length_exceeded":
@@ -129,6 +136,43 @@ def run(root, adventure, until, model, author, *, context_mode="compact", memory
         if reply.tokens is not None:
             print(f"{kind}: {reply.tokens} total tokens")
         return reply.text
+
+    def review_draft(draft, inputs):
+        from plot_review import apply_review
+        original = folder / "plot.original.md"
+        report = folder / "plot.review.md"
+        pending = folder / ".plot.review.pending.json"
+        canonical = folder / "plot.md"
+        if report.exists() or bypass_review:
+            return draft
+        if not pending.exists():
+            if original.exists() and not explicit_review:
+                raise ValueError("Plot review was interrupted. Use --review-plot to retry or --no-review-plot to bypass.")
+            if not review_enabled:
+                return draft
+            if not original.exists():
+                save(original, draft)
+            elif read(original) != draft:
+                raise ValueError("Draft changed after interrupted review. Use a fresh directory or --no-review-plot.")
+            try:
+                raw = request("review_plot", blocks(inputs + [("original_plot", draft)]))
+                revised, review = apply_review(draft, raw, review_usage.model)
+            except (RuntimeError, ValueError) as exc:
+                raise ValueError(f"Plot review failed: {exc}. Draft preserved; retry with --review-plot "
+                                 "or continue with --no-review-plot.") from exc
+            # Journal both outputs before replacing the canonical file. A local retry is free.
+            save(pending, json.dumps({"plot": revised, "report": review}, ensure_ascii=False))
+        result = json.loads(read(pending))
+        current = read(canonical)
+        if current == read(original):
+            if current != result["plot"]:
+                save(canonical, result["plot"], replace=True)
+        elif current != result["plot"]:
+            raise ValueError("Plot changed during review; kept your edit. Use --no-review-plot or a fresh directory.")
+        save(report, result["report"])
+        pending.unlink()
+        print(f"Saved {report}; canonical treatment: {canonical}")
+        return read(canonical)
 
     def extract(sid, refresh=False):
         manuscript = read(folder / "scenes" / f"{sid}.md")
@@ -191,6 +235,11 @@ def run(root, adventure, until, model, author, *, context_mode="compact", memory
                         extract(sid)
             return
 
+        downstream = (folder / "outline.json").exists() or any((folder / "scenes").glob("*.md"))
+        if explicit_review and downstream:
+            raise ValueError("An outline or manuscript already exists. To review without changing this book, "
+                             "use a fresh adventure directory with copies of brief.md and plot.md "
+                             "(and combat.json if applicable).")
         brief = folder / "brief.md"
         if not brief.exists():
             save(brief, read(root / "example_brief.md"))
@@ -205,6 +254,11 @@ def run(root, adventure, until, model, author, *, context_mode="compact", memory
                     parse_outline(value)
                 save(path, value)
                 print(f"Saved {path}")
+            if kind == "plot":
+                if not downstream:
+                    value = review_draft(value, plan)
+                if until == "plot":
+                    return
             plan.append((kind, value))
         scenes = parse_outline(value)
         ids = [s["id"] for s in scenes]
@@ -221,5 +275,8 @@ def run(root, adventure, until, model, author, *, context_mode="compact", memory
             for finding in findings:
                 print(f"Manuscript review: {finding}")
     finally:
+        if review_usage.rows:
+            print(f"Plot review ({review_usage.model}):")
+            review_usage.report()
         usage.report()
 

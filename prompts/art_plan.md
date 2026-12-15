@@ -5,3 +5,5 @@ Anchor each illustration to exactly one supplied passage ID. The picture will be
 For each selection, give a short reason for the editor and an image-ready description of the subject, action, viewpoint, setting, light and composition. Make every prompt self-contained. Keep editorial explanations and spoilers out of the image prompt. Use the shared style supplied separately. Respect existing selected passages and the remaining budget.
 
 Prefer newly written material for additional placements where suitable. Repeat short consistent visual descriptions of recurring people, clothing and props; prefer a reader's-eye viewpoint when the protagonist's appearance is undefined. Return only new placements.
+
+The combats against opponents would be very good candidates for pictures. 

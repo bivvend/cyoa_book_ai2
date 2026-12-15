@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nInside a cramped stone village inn, two miners catch a stumbling messenger beside an open door admitting windblown snow. The messenger’s coat is thick with pale stone dust beneath the snow, and a cup trembles between his hands. In the foreground, Bessa, a worried miner’s wife in plain winter village clothing, has gripped one end of a broad wooden serving board and looks across the room for help. A fallen stool lies behind her. Other villagers rise from their benches. Compose from a standing reader’s-eye viewpoint, using the diagonal of the board to connect Bessa with the doorway. Warm hearth light illuminates her urgent expression against the cold white doorway. Original monochrome pen-and-ink British fantasy paperback illustration, assured fine lines, varied weights, clear silhouettes, solid blacks and controlled cross-hatching. Landscape format, no text, captions or frame.",
+  "output_format": "png",
+  "n": 1
+}

@@ -1,0 +1,64 @@
+{
+  "scenes": [
+    {
+      "id": "S01",
+      "description": "You reach Wyrm’s Tooth alone through deepening snow, carrying an ordinary sword and two silver crowns. Your sister faces dispossession and a creditor’s service unless you bring home forty crowns within five days; the return journey needs three. The inn offers breathing room: supper, wary conversation, a serpent carving and Halla’s warning against mining through black stone. Supper costs both crowns and restores 6 ENDURANCE.",
+      "title": "Snow at the Threshold"
+    },
+    {
+      "id": "S02",
+      "description": "A miner interrupts the evening with news of a collapse, exposed dwarf stairs and warm wind beneath the mountain. Helping the injured Dain costs time and effort but earns his Foreman’s Bell and restores 1 FORTUNE. Master Orven offers sixty crowns for a sapphire tablet, claiming it as an heirloom. His ten-crown advance, lantern, rope and two provisions make the expedition possible; his impatience invites questions.",
+      "title": "The Stranger’s Commission"
+    },
+    {
+      "id": "S03",
+      "description": "The mine shelter offers a first-visit hot meal restoring 6 ENDURANCE and two provisions for sale at two crowns each. Miners describe breathing stone and a bell below. A direct stair and a drainage approach offer different ways into the exposed halls. A starving lynx defends the drainage den; visible bones allow a cautious retreat, while overcoming it gives access to an abandoned iron pick.\n\n**STARVED CAVE LYNX - SKILL 6 / ENDURANCE 4**",
+      "title": "Beneath the Broken Seam"
+    },
+    {
+      "id": "S04",
+      "description": "Both approaches reach deserted dwarf workings where exploration takes precedence over danger. Neatly abandoned tools suggest an orderly withdrawal; shrine carvings show a blue tablet binding a winged creature. A huge scale and warm currents deepen the mystery. The shrine also preserves an old countersign, available through observation rather than a required test. Counting rooms, watercourses and the workers’ sanctuary offer different perspectives on the same buried history.",
+      "title": "The Halls Left Behind"
+    },
+    {
+      "id": "S05",
+      "description": "Nib, a hungry goblin deserter, shelters in a lamp room and fears you have come for his stolen key. Threatening him can provoke a fight; conversation, the Foreman’s Bell or a gift of one provision can establish trust. A peaceful bargain yields the Brass Gallery Key, a one-time safe rest restoring 6 ENDURANCE and his account of Orven hiring raiders to seek blue writing. Nib remains behind.\n\n**NIB THE DESERTER - SKILL 7 / ENDURANCE 7**",
+      "title": "A Refuge in the Lamplight"
+    },
+    {
+      "id": "S06",
+      "description": "The keyed inspection gallery and ceremonial stair lead towards the prison records. A visibly failing roof makes a twelve-crown purse a calculated temptation on the gallery. On the stair, Captain Brannoc’s bound remains challenge intruders to protect the weapon below; the countersign offers peaceful passage. Defeating him can yield his sword, adding 1 to combat totals only against stone creatures or binding-sustained foes, never stacking with another weapon bonus.\n\n**BRANNOC, OATHBOUND CAPTAIN - SKILL 8 / ENDURANCE 9**",
+      "title": "The Watch That Never Ends"
+    },
+    {
+      "id": "S07",
+      "description": "The surviving routes converge at records explaining the Compact of Ash. Vaulrath once accepted tribute for peace, but a dwarf ruler enslaved him through a silver-framed name-tablet and exploited his heat. Carvings corroborate the written account: the tablet is a chain, not an heirloom. Brannoc’s testimony, when available, adds remorse rather than indispensable information. You can now recognise both the mountain’s secret and the likely purpose behind Orven’s commission.",
+      "title": "The Broken Compact"
+    },
+    {
+      "id": "S08",
+      "description": "Crystal gardens, a damaged bell bridge and a longer forge stair provide a combat-free descent. The Foreman’s Bell can secure the bridge, while rope or the longer route offers alternatives. At the forge, a first safe sleep restores 6 ENDURANCE; a sealed chest holds two provisions, and ordinary tools remain usable. Instructions explain how an anvil and hammer can break the tablet’s silver frame. Fresh air suggests another way outside. Rest gives Orven time to follow.",
+      "title": "Across the Breathing Dark"
+    },
+    {
+      "id": "S09",
+      "description": "A stone warder protects the prison threshold from unauthorised visitors. Its stillness and worn warning marks make the danger legible before approach. Careful examination of the forge lintel reveals a spoken dismissal; retreat and further investigation remain credible alternatives to battle. Brannoc’s sword helps if you possess it, but neither that weapon nor any optional discovery is necessary to continue.\n\n**STONE WARDER - SKILL 9 / ENDURANCE 9**",
+      "title": "The Last Keeper"
+    },
+    {
+      "id": "S10",
+      "description": "Vaulrath’s waking eye confirms the clues. He explains the tablet’s command and offers fifty crowns for release; concrete knowledge of the betrayal supports negotiation, including a promise to spare the village. The frame’s destruction method is repeated here. Hoard-taking, accepting power and leaving the binding untouched remain morally distinct possibilities. Attacking a captive dragon is an explicitly exceptional danger, not the expected solution, and his restraints permit withdrawal.\n\n**VAULRATH THE BOUND WYRM - SKILL 12 / ENDURANCE 18**",
+      "title": "The Dragon and His Name"
+    },
+    {
+      "id": "S11",
+      "description": "Returning through the halls brings Orven’s intentions into the open. He offers the remaining fifty crowns for an intact tablet, but resistance or a broken binding can provoke his prepared violence. Scorched stone warns that his apparent frailty is deceptive. Bargaining, evasion and the forge’s fresh-air route provide alternatives to fighting; victory alone permits taking his fifty crowns. The forge remains a refuge for provisions and any previously unused recovery.\n\n**ORVEN, SEEKER OF THE NAME - SKILL 10 / ENDURANCE 12**",
+      "title": "The Employer’s Price"
+    },
+    {
+      "id": "S12",
+      "description": "Resolve your return through the mountain and the consequences of the tablet’s fate. A freed dragon may honour a negotiated compact or leave destruction behind; the bell eases evacuation, but direct warning also works. Delivering the tablet saves your sister at a troubling price, while keeping it makes you the new keeper. Slaying Vaulrath offers costly wealth; retreat or truthful warning may leave the debt unpaid. Reckon your actual silver, the village’s survival and your journey home.",
+      "title": "What You Carry Home"
+    }
+  ]
+}

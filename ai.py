@@ -48,6 +48,9 @@ class Author:
             options = {}
             if structured == "outline":
                 options = {"text": {"format": OUTLINE}}
+            elif structured == "review_plot":
+                from plot_review import SCHEMA
+                options = {"text": {"format": SCHEMA}}
             elif structured == "front":
                 from front_matter import front_schema
                 options = {"text": {"format": {"type": "json_schema", "strict": True,

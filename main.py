@@ -1,4 +1,5 @@
 import argparse
+import os
 from pathlib import Path
 
 
@@ -6,8 +7,11 @@ from pathlib import Path
 def main():
     parser = argparse.ArgumentParser(description="Generate or play a named gamebook.")
     parser.add_argument("--adventure", required=True, help="adventure name and directory under adventures/")
-    parser.add_argument("--until", metavar="STAGE", help="outline, a scene ID such as S06, or all; default: first three outlined scenes")
+    parser.add_argument("--until", metavar="STAGE", help="plot, outline, a scene ID such as S06, or all; default: first three outlined scenes")
     parser.add_argument("--context-mode", choices=["compact", "full"], default=None)
+    review = parser.add_mutually_exclusive_group()
+    review.add_argument("--review-plot", dest="review", action="store_true", default=None)
+    review.add_argument("--no-review-plot", dest="review", action="store_false")
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument("--complete", action="store_true", help="generate through the final outlined scene")
     actions.add_argument("--memory-only", action="store_true", help="backfill existing scenes only")
@@ -28,6 +32,9 @@ def main():
     parser.add_argument("--debug", action="store_true", help="show player source locations")
     parser.add_argument("--seed", type=int, help="PDF passage shuffle seed (default: 47)")
     args = parser.parse_args()
+    if (args.review is not None or args.until == "plot") and (
+            args.offline or args.art or args.memory_only or args.refresh_memory):
+        parser.error("plot generation and review flags cannot be combined with these actions")
     if args.front_matter and args.offline != "pdf":
         parser.error("--front-matter requires --pdf")
     if args.title is not None and args.art != "plan-front":
@@ -69,11 +76,14 @@ def main():
             offline(root, args.adventure, args.offline, args.debug, args.seed if args.seed is not None else 47, args.illustrated, args.front_matter)
             return
         from ai import Author
-        from config import MODEL_RATES, OPENAI_MODEL
+        from config import MODEL_RATES, OPENAI_MODEL, PLOT_REVIEW_ENABLED, PLOT_REVIEW_MODEL
         from generation import run
+        reviewer = os.environ.get("PLOT_REVIEW_MODEL") or PLOT_REVIEW_MODEL or OPENAI_MODEL
         run(root, args.adventure, "all" if args.complete else args.until,
             OPENAI_MODEL, Author(), context_mode=args.context_mode or "compact", memory_only=args.memory_only,
-            refresh_memory=args.refresh_memory, rates=MODEL_RATES.get(OPENAI_MODEL))
+            refresh_memory=args.refresh_memory, rates=MODEL_RATES.get(OPENAI_MODEL),
+            review_enabled=PLOT_REVIEW_ENABLED if args.review is None else args.review,
+            explicit_review=args.review is True, bypass_review=args.review is False, reviewer=reviewer, reviewer_rates=MODEL_RATES.get(reviewer))
     except (ValueError, OSError, RuntimeError, ImportError) as exc:
         label = "Gamebook" if args.offline else "Generation stopped"
         parser.exit(1, f"{label}: {exc}\n")

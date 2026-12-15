@@ -1,0 +1,48 @@
+{
+  "areas": [
+    {
+      "entries": [
+        "Ordinary sword",
+        "Wool cloak",
+        "Pack",
+        "Tinderbox"
+      ],
+      "weight": 6,
+      "name": "Equipment and possessions"
+    },
+    {
+      "entries": [
+        "2 silver crowns"
+      ],
+      "weight": 1,
+      "name": "Silver crowns"
+    },
+    {
+      "entries": [],
+      "weight": 2,
+      "name": "Keywords"
+    },
+    {
+      "entries": [],
+      "weight": 4,
+      "name": "Discoveries and reminders"
+    }
+  ],
+  "hook": "You reach Wyrm’s Tooth with snow in your boots and two silver crowns in your purse. Your sister needs forty, and the road home is already disappearing.",
+  "sheet_prompt": "Text-free ornamental margins for a portrait fantasy adventure sheet, in delicate black ink on white. Use a fang-shaped mountain peak, wind-driven snow and a small stone inn with one warmly suggested window as the shared visual motif. Confine the inn and mountain to a modest lower-corner vignette; let sparse snow curls and weathered stone textures edge the outer margins. Keep the centre and broad interior areas entirely clear for handwriting. Traditional pen-and-ink illustration, restrained detail, high legibility when printed in greyscale. No lettering, numbers, symbols resembling writing, creatures, treasure or subterranean scenes.",
+  "title": "Wyrm’s Tooth",
+  "subtitle": "A Solo Fantasy Adventure",
+  "cover_prompt": "Text-free portrait cover illustration in a traditional painted fantasy style. A lone traveller in a worn wool cloak braces against a snowstorm at the entrance to a small stone inn, one hand pushing its heavy wooden door. An ordinary sheathed sword hangs at the traveller’s side. Amber light spills across snow-crusted boots; beyond the village’s few low rooftops, a vast mountain rises like an upturned fang. Emphasise exhaustion, isolation and the fragile promise of shelter, using slate blue, snow white and warm amber. Keep the traveller’s face indistinct. Leave quiet atmospheric space above the scene for later cover design, but render no lettering. No companions, monsters, magical effects, treasure or underground imagery.",
+  "byline": "",
+  "running_title": "",
+  "sheet_paper": "A4",
+  "image": {
+    "model": "gpt-image-2.5-flare",
+    "size": "1024x1536",
+    "quality": "medium"
+  },
+  "styles": {
+    "cover": "front_cover",
+    "sheet": "front_sheet"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1024x1536",
+  "quality": "medium",
+  "prompt": "Black ink line drawing on white paper. Keep spare opening-specific ornament in the extreme edges and corner vignettes. Leave the centre white. No grey wash, parchment, text, numbers, grids, boxes or rules.\n\nText-free ornamental margins for a portrait fantasy adventure sheet, in delicate black ink on white. Use a fang-shaped mountain peak, wind-driven snow and a small stone inn with one warmly suggested window as the shared visual motif. Confine the inn and mountain to a modest lower-corner vignette; let sparse snow curls and weathered stone textures edge the outer margins. Keep the centre and broad interior areas entirely clear for handwriting. Traditional pen-and-ink illustration, restrained detail, high legibility when printed in greyscale. No lettering, numbers, symbols resembling writing, creatures, treasure or subterranean scenes.",
+  "output_format": "png",
+  "n": 1
+}

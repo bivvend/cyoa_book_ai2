@@ -1,0 +1,142 @@
+{
+  "entries": [
+    {
+      "source_passage": "S03_start",
+      "category": "character",
+      "description": "The broad-shouldered woman tending the shelter hearth introduces herself as Edda. The shelter is below the mine entrance.",
+      "name": "Edda"
+    },
+    {
+      "source_passage": "S03_start",
+      "category": "knowledge",
+      "description": "A young miner warns you to look before putting weight anywhere beyond the fall. He says the miners left their lamps at the broken face: “Follow those, not the old rails.” His name is not learned in this exchange.",
+      "name": "Follow the lamps, not the old rails"
+    },
+    {
+      "source_passage": "S03_shelter",
+      "category": "object",
+      "description": "On your first visit, you may eat the shelter's hot meal to recover 6 ENDURANCE, up to your initial score. Record having eaten it. It provides no provisions to carry and cannot be obtained again on a return visit.",
+      "name": "One-time shelter meal"
+    },
+    {
+      "source_passage": "S03_shelter",
+      "category": "object",
+      "description": "Edda has only 2 provisions for sale in total, each a cloth-wrapped packet of oatcake and hard cheese. Each costs 2 silver crowns and restores 4 ENDURANCE when eaten between encounters. You may buy either or both now, or any remaining packet on a later visit; record purchases because the supply is not replenished.",
+      "name": "Limited provisions for sale"
+    },
+    {
+      "source_passage": "S03_jory",
+      "category": "character",
+      "description": "If you ask the young miner his name, he identifies himself as Jory. In this conversation he says he was hauling the last tub out while Dain checked the roof.",
+      "name": "Jory and Dain"
+    },
+    {
+      "source_passage": "S03_jory",
+      "category": "knowledge",
+      "description": "When asked about the collapse, Jory reports a crack followed by falling stone. Dain fell but was pulled clear. As the dust thinned, they saw a hole where the face had been and a square-cut stone arch beyond it.",
+      "name": "Jory's account of the collapse"
+    },
+    {
+      "source_passage": "S03_jory",
+      "category": "knowledge",
+      "description": "In the collapse conversation, Jory says warm wind came up the steps strongly enough to move a lamp flame, stopped, then came again. He compares it to standing near a sleeping horse's nostrils, though there was nothing to see. Edda attributes his account to fear; its cause remains unconfirmed.",
+      "name": "Jory's report of breathing-like warm wind"
+    },
+    {
+      "source_passage": "S03_bell",
+      "category": "knowledge",
+      "description": "If asked about the bell beneath the fall, Jory reports “One stroke,” thin and far off. He thought someone was trapped, but says the miners counted twice and nobody was missing. He called down and received no answer.",
+      "name": "Single unanswered bell stroke"
+    },
+    {
+      "source_passage": "S03_bell",
+      "category": "knowledge",
+      "description": "In the bell conversation, Jory explains that miners use bells to carry signals where shouting will not reach. He says there is no working shaft beneath that face—no men or gear—on any plan he has seen. This is the limit of his knowledge, not proof that nothing lies below.",
+      "name": "Bell signals and the missing shaft"
+    },
+    {
+      "source_passage": "S03_blackstone",
+      "category": "object",
+      "description": "If asked about black stone, Jory places a fragment on the table: rough grey rock on one side and a black, glossy face on the other. He leaves it there; this passage does not grant it to you. If you previously noted “Halla’s warning: do not cut through black, glassy stone”, you recognize this as the kind of rock she described.",
+      "name": "Black, glassy stone fragment"
+    },
+    {
+      "source_passage": "S03_blackstone",
+      "category": "knowledge",
+      "description": "In the black-stone conversation, Jory says a band of the material lay behind the ore and the picks skated over it. He denies that they broke through with picks: the wall split while they were hauling out, preceded by a deep sound he felt through his boots.",
+      "name": "The black wall split without being cut through"
+    },
+    {
+      "source_passage": "S03_approaches",
+      "category": "knowledge",
+      "description": "When asked about approaches, Jory describes the direct route: follow the main passage to the fall, then keep left along a sound strip against the wall to reach the arch. The miners tested the first few steps. This route is known and partly lit.",
+      "name": "Jory's direct-route directions"
+    },
+    {
+      "source_passage": "S03_approaches",
+      "category": "knowledge",
+      "description": "In the approaches conversation, Jory locates the old drainage cut outside under the ledge to the right, passing beneath the working face. Its water is warmer than expected. Last autumn he saw a square-cut opening off it, then blocked by rubble; water running tonight suggests to him that the fall may have shifted the obstruction, but does not yet confirm passage to the halls.",
+      "name": "Possible lower approach through the drain"
+    },
+    {
+      "source_passage": "S03_approaches",
+      "category": "knowledge",
+      "description": "During the approaches conversation, Edda says something has been taking midden scraps and that big paw marks were beside the drain this morning. She warns against crawling in blind. The drain may be inspected only if you have not already escaped from its occupant.",
+      "name": "Edda's warning about the drain"
+    },
+    {
+      "source_passage": "S03_mine",
+      "category": "location",
+      "description": "On the direct mine route, you see two miners' lamps marking the fall and bootprints crossing a narrow firm strip along the left wall toward the arch. Most debris lies to the right. A few grains slide, but the standing wall and adjacent strip do not move; you can proceed beside the wall without climbing the loose stone.",
+      "name": "Marked footing beside the fall"
+    },
+    {
+      "source_passage": "S03_stair",
+      "category": "location",
+      "description": "Following the direct route reveals an arch of exceptionally close-fitted blocks, unlike the mine's construction, with a broken crust of black rock on its outer face. Broad steps descend to a square landing and a carved pillar, leading onward to the halls beneath the seam.",
+      "name": "Arch and stair beneath the black rock"
+    },
+    {
+      "source_passage": "S03_stair",
+      "category": "event",
+      "description": "On the stair route, you personally feel warm air with a dry mineral smell and a fainter smell like an old hearth newly stirred. It stills while you wait on the first step and moves uphill again by the fifth. This confirms intermittent airflow on this route, not Jory's implied explanation for it.",
+      "name": "Intermittent warmth on the steps"
+    },
+    {
+      "source_passage": "S03_drain",
+      "category": "location",
+      "description": "Inspecting the drainage mouth reveals faintly steaming water, deep scratches, splintered bones, hare's fur and a gnawed boot heel. Inside, a lean large lynx with one torn tufted ear blocks access to a square-cut opening. It bares its teeth without advancing and has nowhere farther to retreat. You can withdraw safely before entering its reach; forcing passage requires close-quarters combat.",
+      "name": "Occupied drainage mouth"
+    },
+    {
+      "source_passage": "S03_lynx",
+      "category": "character",
+      "description": "Choosing to enter the den starts combat with STARVED CAVE LYNX — SKILL 6 / ENDURANCE 4. At the beginning of any round, you may test SKILL instead of attacking to attempt escape. Failure costs 2 ENDURANCE and ends the round without an additional attack against you; if you survive, another round begins. Victory permits passage through the den; successful escape leads outside.",
+      "name": "STARVED CAVE LYNX"
+    },
+    {
+      "source_passage": "S03_escape",
+      "category": "event",
+      "description": "If you successfully escape the lynx, it takes position just inside the narrow entrance and you cannot use the drainage approach again. The direct mine passage remains open. Back at the shelter you may eat provisions, but the meal and shop retain their original limits.",
+      "name": "Escape permanently closes the drainage approach"
+    },
+    {
+      "source_passage": "S03_den",
+      "category": "object",
+      "description": "Only after defeating the lynx can you recover and record miner’s iron pick from a rotten tool roll in its den. Its head and ash shaft remain sound. It is an ordinary tool and weapon with no combat bonus. You may carry it onward through the square opening or return to the mine route or shelter.",
+      "name": "miner’s iron pick"
+    },
+    {
+      "source_passage": "S03_den",
+      "category": "location",
+      "description": "After defeating the lynx, you confirm that the square opening at the rear of its den is clear enough to pass. Warm water trickles outward across its worn sill; following it inward leads to the waterway.",
+      "name": "Passable opening behind the den"
+    },
+    {
+      "source_passage": "S03_waterway",
+      "category": "location",
+      "description": "Following the opening beyond the defeated lynx reveals an artificial channel roofed with fitted slabs, with a raised ledge worn by many feet. Water flows outward toward the snow. Beyond a low stretch stands a pillar surrounded at its base by collapse rubble, with an unbroken carved border above it. There are no timber props, rails or recent pick marks, and warm air moves through the passage into the old halls.",
+      "name": "Worked waterway into the old halls"
+    }
+  ]
+}

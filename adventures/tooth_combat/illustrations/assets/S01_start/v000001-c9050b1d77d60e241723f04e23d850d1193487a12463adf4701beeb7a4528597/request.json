@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view just inside a small stone village inn on a snowy night. Meltwater and tracked snow mark the flagstones at the threshold; the edge of the heavy door frames one side. Across the modest common room, tired villagers have turned towards the newcomer, watchful rather than hostile. A woman ladles stew into an earthenware bowl, its steam bright against the dark interior. Hearth light draws the eye into the room, contrasting with the cold sliver of snowy night at the doorway. Original monochrome pen-and-ink illustration for a British fantasy paperback: fine assured lines, varied line weight, solid blacks and spaced cross-hatching on white paper. Landscape composition, clear silhouettes, restrained detail readable at paperback size, breathing room at the edges. No lettering, captions or frame.",
+  "output_format": "png",
+  "n": 1
+}

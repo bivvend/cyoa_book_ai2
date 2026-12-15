@@ -1,0 +1,184 @@
+{
+  "entries": [
+    {
+      "source_passage": "S02_start",
+      "category": "event",
+      "description": "A dust-covered miner reports that the lower face has collapsed and everyone is out. He says Dain is alive with an injured leg at the mine entrance, with Jory staying beside him. Bessa takes one end of a serving board to bring Dain down; the reader can help her or remain to hear the traveller's offer.",
+      "name": "Collapse and Dain's rescue"
+    },
+    {
+      "source_passage": "S02_start",
+      "category": "knowledge",
+      "description": "The returning miner reports a proper archway behind the fall, steps descending that he says no pick made, wind rising 'Warm as breath', and a bell somewhere below. These are his reports, not discoveries the reader has personally inspected.",
+      "name": "Archway, warm wind and underground bell"
+    },
+    {
+      "source_passage": "S02_start",
+      "category": "character",
+      "description": "When the miner mentions the underground bell, the elderly dwarf beside the hearth stops gathering her sewing. Nobody asks about the bell, and the reason for her reaction remains unexplained.",
+      "name": "Elderly dwarf's reaction"
+    },
+    {
+      "source_passage": "S02_help",
+      "category": "event",
+      "description": "Choosing to help Bessa takes the reader to the mine entrance, where Dain is alive and another man is tending his injured leg. Carrying Dain down to the healer costs 2 ENDURANCE. If the reader has Supper waiting, a dog steals the bread and overturns the bowl during the absence: cross off Supper waiting and recover no ENDURANCE from it.",
+      "name": "Cost of helping carry Dain"
+    },
+    {
+      "source_passage": "S02_dain_safe",
+      "category": "knowledge",
+      "description": "After the rescue, the healer says Dain's bone can be set. In a private exchange, Dain distinguishes what he heard beneath the fall from the reported bell: 'Something drawing breath. Long and slow.' This is Dain's account, not confirmation of a creature below.",
+      "name": "Dain's report of breathing"
+    },
+    {
+      "source_passage": "S02_dain_safe",
+      "category": "object",
+      "description": "After helping rescue Dain, the reader receives his small brass Foreman's Bell from Bessa; its handle is polished by years of use. She says Dain will not go underground again this winter and explains that three slow strokes mean 'we're withdrawing from danger'. Leave room between the strokes so they are not mistaken for a dropped tool. Record Foreman's Bell and recover 1 FORTUNE, up to the initial score.",
+      "name": "Foreman's Bell and withdrawal signal"
+    },
+    {
+      "source_passage": "S02_return",
+      "category": "character",
+      "description": "On returning from the rescue, the reader tells Mere that Dain is with the healer, and several people at the hearth listen. The white-bearded traveller then gives his name as Master Orven and invites the reader to discuss paid work that can still be done tonight.",
+      "name": "Learning Orven's name after the rescue"
+    },
+    {
+      "source_passage": "S02_stay",
+      "category": "character",
+      "description": "If the reader stays at the inn rather than helping carry Dain, Bessa leaves with another miner and the traveller introduces himself as Master Orven. He claims his offer should be worth more than a night's wages.",
+      "name": "Learning Orven's name by staying"
+    },
+    {
+      "source_passage": "S02_stay",
+      "category": "knowledge",
+      "description": "Only on the stay-at-the-inn route, the reader overhears one miner insist that no bell has hung below the working seam in his lifetime. Another tells him to leave the matter alone. This does not establish what produced the reported sound.",
+      "name": "Miner's denial of a bell below the seam"
+    },
+    {
+      "source_passage": "S02_finish_supper",
+      "category": "event",
+      "description": "After choosing to stay, a reader with Supper waiting can finish it before joining Orven. Cross off Supper waiting and recover 6 ENDURANCE, up to the initial score. The meal supplies no provisions to carry.",
+      "name": "Finishing supper before the proposal"
+    },
+    {
+      "source_passage": "S02_offer",
+      "category": "object",
+      "description": "Orven shows, but does not give the reader, a drawing of the Hearth of Nargrim. He describes it as a sapphire tablet about the length of the reader's forearm. The drawing shows a rectangular blue stone in a broad silver frame, angular marks across its face, and two short feet formed by curls of silver along the lower edge.",
+      "name": "Appearance of the Hearth of Nargrim"
+    },
+    {
+      "source_passage": "S02_offer",
+      "category": "knowledge",
+      "description": "During his proposal, Orven says he came seeking the Hearth of Nargrim and believes it lies in old halls beneath the mine. He claims reaching it would have required weeks of excavation before tonight's collapse. He does not know its precise chamber or location.",
+      "name": "Orven's proposed search"
+    },
+    {
+      "source_passage": "S02_offer",
+      "category": "event",
+      "description": "Orven offers sixty silver crowns for returning the Hearth of Nargrim intact: ten now and fifty on delivery. He says any other treasure found belongs to the reader and offers a lantern, rope and food. Hearing this offer does not itself transfer money or equipment.",
+      "name": "Commission offered"
+    },
+    {
+      "source_passage": "S02_offer",
+      "category": "knowledge",
+      "description": "Forty crowns will save the reader's sister's home and keep her out of the creditor's service. There are five days until the assize, while the road home requires three. The promised fifty-crown balance would suffice, but there is little time for a long search and Orven's promise is not yet fulfilled.",
+      "name": "Sister's debt and assize deadline"
+    },
+    {
+      "source_passage": "S02_heirloom",
+      "category": "knowledge",
+      "description": "If asked why the dwarven tablet belongs to him, Orven calls it an inheritance. He says his non-dwarven family has sought it for years, his grandfather acquired the claim from its previous custodian, and he inherited the papers. He shows a note on the drawing in different ink with a date, an unrecognised name and a description of blue stone bound in silver. This supports earlier interest, not confirmed ownership.",
+      "name": "Orven's inheritance claim"
+    },
+    {
+      "source_passage": "S02_why_you",
+      "category": "character",
+      "description": "If asked why he needs the reader, Orven holds up his right hand, revealing a faint tremor, and says age makes stairs troublesome, especially broken stairs in darkness. He hopes the reader's sword and solitary travel indicate an ability to keep calm when frightened.",
+      "name": "Orven's stated reason not to descend"
+    },
+    {
+      "source_passage": "S02_why_you",
+      "category": "knowledge",
+      "description": "During the conversation about why Orven needs the reader, a nearby miner argues that the opening should be walled up before morning, despite another miner's concern about wages. Orven says the miners do not wish to explore abandoned halls and he cannot compel them.",
+      "name": "Miners' resistance to exploring"
+    },
+    {
+      "source_passage": "S02_dangers",
+      "category": "knowledge",
+      "description": "If asked about dangers, Orven names old masonry and possibly sheltering animals. He suggests the dwarven halls may be sounder than the mine and proposes a deep hot spring as an explanation for the warm wind. These are assessments and possibilities, not confirmed conditions below.",
+      "name": "Orven's account of possible hazards"
+    },
+    {
+      "source_passage": "S02_dangers",
+      "category": "knowledge",
+      "description": "During the dangers conversation, a miner says his father refused to work the lowest cut because 'the mountain stirred when the snow lay deep'. The miner does not know what his father meant by what stirred.",
+      "name": "Warning about deep snow"
+    },
+    {
+      "source_passage": "S02_dangers",
+      "category": "event",
+      "description": "In the dangers conversation, Orven tells the reader to return if the way is impossible. He says he would rather lose his advance than have the reader lose the tablet trying to prove courage. This is a stated permission to turn back, not a guarantee of safety.",
+      "name": "Permission to abandon an impossible approach"
+    },
+    {
+      "source_passage": "S02_terms",
+      "category": "event",
+      "description": "If asked about practical terms, Orven says he will remain at the inn, pay ten crowns before departure and pay fifty when the intact Hearth is put into his hands. If nothing is found, the reader may keep the advance but should return and report where they searched. He asks for a search tonight, with a return to discuss matters if the passages prove extensive.",
+      "name": "Payment, reporting and search limits"
+    },
+    {
+      "source_passage": "S02_terms",
+      "category": "knowledge",
+      "description": "During the terms conversation, Orven instructs the reader not to prise the stone out of its frame: he wants the whole object. He says to wrap it well and not polish away the lettering. He identifies the new stair as the best available starting point.",
+      "name": "Handling instructions for the Hearth"
+    },
+    {
+      "source_passage": "S02_accept",
+      "category": "event",
+      "description": "Accepting commits the reader to look, expressly without promising to 'bring down the mountain getting it'; Orven agrees. He hands over ten silver crowns, which the reader examines as ordinary valley coinage, neither clipped nor light. Add 10 silver crowns. The fifty-crown balance remains unpaid.",
+      "name": "Accepting and receiving the advance"
+    },
+    {
+      "source_passage": "S02_accept",
+      "category": "object",
+      "description": "On acceptance, Orven supplies a hooded lantern with sufficient oil, stout rope and 2 provisions. The lantern is filled, and no routine tally of oil is required. Each provision restores 4 ENDURANCE when eaten between encounters. The supplies come from his leather travelling bag; the bag itself is not explicitly awarded.",
+      "name": "Expedition equipment received"
+    },
+    {
+      "source_passage": "S02_accept",
+      "category": "object",
+      "description": "After acceptance, Orven lets the reader study the Hearth's drawing once more, then folds it back into his robe. The reader does not acquire the drawing. His final identification is 'Blue stone. Silver frame', and he directs the reader to bring the object to him at the inn.",
+      "name": "Drawing retained by Orven"
+    },
+    {
+      "source_passage": "S02_depart",
+      "category": "object",
+      "description": "Before departure, Mere pushes a scrap of clean linen into an outside pocket for wrapping a cut. The reader receives it as a gift, but it is not a healer's dressing and grants no recovery.",
+      "name": "Mere's clean linen"
+    },
+    {
+      "source_passage": "S02_depart",
+      "category": "event",
+      "description": "If Supper waiting still remains when preparing to leave for the mine, the reader finishes it, crosses it off and recovers 6 ENDURANCE, up to the initial score. This does not restore a meal already lost or eaten.",
+      "name": "Last opportunity to finish supper"
+    },
+    {
+      "source_passage": "S02_depart",
+      "category": "location",
+      "description": "Mere says the mine path begins behind the last house and instructs the reader to keep the stone heaps to the left while climbing. She says there is a shelter at the entrance where they will have a fire. A single lantern visibly marks the mine high on the dark slope. The continuing route leads to S03_start.",
+      "name": "Directions to the mine shelter"
+    },
+    {
+      "source_passage": "S02_depart",
+      "category": "knowledge",
+      "description": "As the reader prepares to leave, someone asks Orven what he expects them to find. He answers too quietly for the reader to hear; the content of that answer is not learned.",
+      "name": "Orven's unheard answer"
+    },
+    {
+      "source_passage": "S02_refuse",
+      "category": "event",
+      "description": "Refusing the commission is a terminal branch. Orven pays nothing. The reader stays at the inn until morning, finds no alternative work capable of earning forty crowns in time, and turns home to stand beside their sister at the assize with whatever money remains. The sister's eventual fate is not shown, and this return home does not occur on the continuing expedition route.",
+      "name": "Refusal ending"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nAn intimate reader’s-eye view beside the hearth of a humble stone inn. Halla, an elderly dwarf woman with tightly braided iron-grey hair white at the temples, leans forward to examine a soot-blackened carved lintel. A small child’s boot and an awl rest beside her sewing basket. Above her, an ancient relief shows a pointed mountain enclosed by a sinuous knotted creature; soot obscures its head and the ends of the design disappear into mortar. Any incised characters are indistinct, not readable. Firelight picks out Halla’s thoughtful face, working hands and the worn edges of the relief; the surrounding room recedes into black. Original monochrome British fantasy paperback pen-and-ink illustration, fine varied line work, spaced cross-hatching, strong black shapes and white-paper highlights. Landscape composition with breathing room, no lettering or decorative frame.",
+  "output_format": "png",
+  "n": 1
+}

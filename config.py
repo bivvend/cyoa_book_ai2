@@ -10,3 +10,6 @@ ART_STYLE = "pen_ink"
 ART_IMAGE = {"model": "gpt-image-2.5-flare", "size": "1536x1024", "quality": "medium"}
 
 FRONT_IMAGE = {**ART_IMAGE, "size": "1024x1536"}
+
+PLOT_REVIEW_ENABLED = False
+PLOT_REVIEW_MODEL = "gpt-6.3-astra"  # Optional; the PLOT_REVIEW_MODEL environment variable takes precedence.

@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nA starved mountain lynx springs low towards the viewer inside a cramped rocky drainage den. Its loose winter coat reveals sharp shoulders; one tufted ear is torn, its ears flattened and teeth bared. Show defensive desperation rather than supernatural ferocity. From the reader’s-eye viewpoint, an ordinary sword and raised forearm enter the upper foreground while the lynx darts beneath them. The low rock shelf presses down overhead; dry stones border a narrow stream along one side. Hard lantern light picks out the animal’s face and forepaws against a black recess. Freeze the opening attack without showing a wound or outcome. Original monochrome British fantasy paperback pen-and-ink illustration, dynamic assured lines, varied line weight, strong silhouette, solid blacks and restrained cross-hatching. Landscape composition with clear action and breathing room, no lettering or frame.",
+  "output_format": "png",
+  "n": 1
+}

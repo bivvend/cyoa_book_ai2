@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view descending broad ancient stone steps beneath a collapsed mine. A hooded lantern held low at the edge of the image illuminates exceptionally close-fitted masonry and the chipped crust of glossy black rock clinging to the outer arch. Beyond the arch, the stair drops towards a square landing where only the foot of a carved pillar emerges from darkness. Behind and above, rough mine timbers and rubble contrast with the precise old stonework. Use the lantern’s pool of white light to lead the eye down the steps; leave the deeper halls unseen. No companions or creatures. Original monochrome pen-and-ink illustration for a British fantasy paperback, fine varied line work, solid black depths and carefully spaced cross-hatching. Landscape composition, readable architectural shapes, breathing room at the edges, no lettering or frame.",
+  "output_format": "png",
+  "n": 1
+}

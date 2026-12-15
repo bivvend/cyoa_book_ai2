@@ -1,0 +1,142 @@
+{
+  "entries": [
+    {
+      "source_passage": "S01_start",
+      "category": "object",
+      "description": "Start with an ordinary sword, wool cloak, pack and tinderbox, and 2 silver crowns. The sword gives no additional combat bonus. Start with no provisions, and deduct 4 ENDURANCE for the journey through the drifts.",
+      "name": "Starting possessions and journey cost"
+    },
+    {
+      "source_passage": "S01_start",
+      "category": "location",
+      "description": "Arrive alone at Wyrm’s Tooth, a village of a dozen stone houses beneath a mountain like an upturned fang. A report heard on the road that the mine always needed hands brought you here; employment has not been confirmed.",
+      "name": "Wyrm’s Tooth"
+    },
+    {
+      "source_passage": "S01_start",
+      "category": "knowledge",
+      "description": "Your sister must answer at the winter assize in five days for the debt she guaranteed for your father. Forty silver crowns will free her; otherwise she loses the family cottage and enters the creditor’s service. The journey home takes three days in fair weather.",
+      "name": "Sister’s debt and return deadline"
+    },
+    {
+      "source_passage": "S01_counter",
+      "category": "character",
+      "description": "Speaking at the counter introduces the innkeeper as Mere. She has a pale crescent burn across one wrist. She offers stew, bread and a place by the fire until morning for two crowns; no beds remain, but sitting without buying food is allowed.",
+      "name": "Mere and the supper offer"
+    },
+    {
+      "source_passage": "S01_counter",
+      "category": "object",
+      "description": "Behind Mere, a slate bears names and chalk marks. Several have been erased and rewritten often enough to leave the slate shining beneath them. Its purpose is not explained.",
+      "name": "Repeatedly rewritten slate"
+    },
+    {
+      "source_passage": "S01_buy_supper",
+      "category": "event",
+      "description": "Choosing to buy supper transfers 2 silver crowns to Mere. Cross them off and record Supper waiting. The bowl and bread are paid for but not yet eaten, so this purchase alone restores no ENDURANCE.",
+      "name": "Buying supper"
+    },
+    {
+      "source_passage": "S01_eat",
+      "category": "event",
+      "description": "Eating the paid-for meal consumes Supper waiting and restores 6 ENDURANCE, up to the initial score. Cross off Supper waiting. The meal supplies no provisions to carry.",
+      "name": "Eating supper"
+    },
+    {
+      "source_passage": "S01_hearth",
+      "category": "character",
+      "description": "At the hearth, you can notice an unnamed old traveller sitting apart near the stairs, wearing good travelling robes and a white beard. A staff with a silver ferrule rests against his knee. Seeing him here does not establish his name.",
+      "name": "Traveller near the stairs"
+    },
+    {
+      "source_passage": "S01_work",
+      "category": "knowledge",
+      "description": "Asked about paid work, Mere says timber-cutting is not available tonight and mine employment depends on finding enough ore to pay workers. She suggests asking at the shelter in the morning, without promising forty crowns for a week’s work.",
+      "name": "Conditional work lead at the shelter"
+    },
+    {
+      "source_passage": "S01_work",
+      "category": "knowledge",
+      "description": "In the work conversation, Mere mentions forty crowns before you have told her that amount. When you stare, she says everyone seeking work has a sum in mind, usually more than the village can help with. How she chose the exact sum remains unexplained.",
+      "name": "Mere’s unexplained forty crowns"
+    },
+    {
+      "source_passage": "S01_work",
+      "category": "knowledge",
+      "description": "During the work conversation, a nearby miner claims, “Mine owner gets his silver whether we find any or not.” Mere looks at him until he lowers his cup; the payment arrangement is not independently confirmed.",
+      "name": "Miner’s claim about the owner"
+    },
+    {
+      "source_passage": "S01_halla",
+      "category": "character",
+      "description": "Speaking to the elderly dwarf repairing a small boot introduces her as Halla. The boot belongs to her granddaughter’s child. She moves her basket to offer you a seat.",
+      "name": "Halla"
+    },
+    {
+      "source_passage": "S01_halla",
+      "category": "knowledge",
+      "description": "In the introductory conversation, Halla asks about travellers on the road and says her grandson is bringing flour from the valley. She hopes he has stopped somewhere sensible; his whereabouts and safety are not established.",
+      "name": "Halla’s grandson bringing flour"
+    },
+    {
+      "source_passage": "S01_halla_mine",
+      "category": "knowledge",
+      "description": "Asked about the mine, Halla says it formerly produced good iron but now offers promises of another seam and another week before wages. She also says the miners have been cutting deeper this winter.",
+      "name": "Halla’s account of the mine"
+    },
+    {
+      "source_passage": "S01_halla_mine",
+      "category": "knowledge",
+      "description": "In the mine conversation, Halla repeats her grandmother’s warning about places beneath the mountain that should remain shut: black stone, smooth as bottle glass, and “If your pick rings on that, put your pick away.” Halla does not know the reason. You may note Halla’s warning: do not cut through black, glassy stone.",
+      "name": "Halla’s warning: do not cut through black, glassy stone"
+    },
+    {
+      "source_passage": "S01_carving",
+      "category": "object",
+      "description": "Examining the hearth lintel reveals that it predates the hearth and was cut down to fit, leaving part of its design hidden in mortar. A slender creature coils around a pointed mountain, crossing itself in a seemingly deliberate pattern; soot obscures its head. Small angular letters lie beneath the mountain, nearly hidden by smoke stains. Looking does not decipher them.",
+      "name": "Altered lintel and obscured inscription"
+    },
+    {
+      "source_passage": "S01_carving",
+      "category": "knowledge",
+      "description": "While you examine the carving, a miner calls its creature “The winter serpent” and reports the saying that it keeps snow on the mountain rather than in the village. This is local hearsay, not a demonstrated power.",
+      "name": "The winter serpent"
+    },
+    {
+      "source_passage": "S01_halla_carving",
+      "category": "knowledge",
+      "description": "Asked about the carving, Halla says it is older than the house, thinks it older than the village, and says it was found when the first foundations were dug. She says people call the creature a serpent and associates the style with old mountain folk who liked knots and riddles.",
+      "name": "Halla’s account of the lintel’s origins"
+    },
+    {
+      "source_passage": "S01_halla_carving",
+      "category": "keyword",
+      "description": "Asking Halla about the carving lets you hear her read the letters as “Stone shelters the guest.” Record Stone shelters the guest among your notes. She calls it an old welcome that her grandmother used for people arriving out of the weather.",
+      "name": "Stone shelters the guest"
+    },
+    {
+      "source_passage": "S01_traveller",
+      "category": "character",
+      "description": "Approaching the still-unnamed traveller reveals his untouched cup of wine, clean narrow hands, and a heavy silver ring on his right forefinger. He asks whether you can use your sword and studies your hands, boots and worn cloak fastening.",
+      "name": "Traveller’s scrutiny and silver ring"
+    },
+    {
+      "source_passage": "S01_traveller_answer",
+      "category": "character",
+      "description": "If you say you can use the sword but would prefer other paid work, the traveller introduces himself as Master Orven, “A scholar, among other things.” He suggests you may be useful to one another and invites you to sit, but a rattling outer-door latch interrupts before any job or payment is offered.",
+      "name": "Master Orven’s introduction after your answer"
+    },
+    {
+      "source_passage": "S01_traveller_question",
+      "category": "character",
+      "description": "If you ask why the traveller wants to know about your sword, he introduces himself as Master Orven. He says you seek wages and the local men already have enough to fear, briefly looking towards Halla. He suggests a discussion after you warm yourself, but the outer-door latch rattles before he explains further.",
+      "name": "Master Orven’s introduction after your question"
+    },
+    {
+      "source_passage": "S01_evening",
+      "category": "event",
+      "description": "If you settle by the fire rather than approach the traveller, something strikes the outer door, all conversation stops, and a man outside shouts for someone to open it. Mere reaches for the latch as this route continues to S02_start; the caller’s identity and circumstances are not yet revealed.",
+      "name": "Shouting caller at the door"
+    }
+  ]
+}

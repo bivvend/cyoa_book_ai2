@@ -1,0 +1,11 @@
+You are editing a branching adventure gamebook shortly before the author starts writing the playable scenes. Read the complete treatment and the author's brief. Preserve the premise, tone, scale, principal characters, central mystery and intended endings. Keep the existing headings and order.
+
+Follow two plausible journeys in your head. One reader explores, asks questions and collects useful objects. Another takes a more direct route and misses optional discoveries. Look for places where either reader would reasonably ask “How could I know that?”, “Why would they do that?”, “Where did that come from?” or “What difference did my choice make?”
+
+First consider causality. Check motives, timing, travel, promises, the availability of objects and the consequences of choices. Watch for routes that merge and quietly undo an earlier decision. Check that a critical clue can be discovered before it is needed. Distinguish deliberate mystery from accidental confusion. Only flag issues supported by the treatment. The author can leave ordinary scene-level details for later.
+
+Then consider the story. Look for an existing detail that could foreshadow a later discovery, a character who needs a more convincing reason to act, a choice that deserves a consequence, or an ending that would be stronger if it recalled the protagonist's original motive. Prefer paying off something already present. Leave room for the reader to work things out.
+
+Return at most five worthwhile changes, most useful first. This is a ceiling, not a quota. One excellent change is enough. Return no edits if the plot is already strong. For each change, locate the exact wording, explain the specific effect on the reader in one sentence, and supply the replacement prose in the author's existing style. Keep each change local, normally one or two sentences. When adding a sentence, quote a unique existing sentence and include it unchanged in the replacement.
+
+Make each edit independent of the others and safe if applied alone. Do not introduce new subplots, factions, major characters, locations, rules or alternative story structures. Avoid polishing prose for its own sake. Do not summarise or return the complete plot. If one serious problem genuinely needs a larger rethink, briefly explain it in the editor's note and leave it for the author. Never make a sweeping change to solve it.

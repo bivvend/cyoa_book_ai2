@@ -97,6 +97,25 @@ python main.py --adventure "Glass Harbour" --complete
 
 The name selects an independent adventure directory. For your own story, put a UTF-8 brief at `adventures/Glass Harbour/brief.md` before the first command; otherwise the example brief is copied. Choose a scene ID from your outline. A fresh run uses two planning requests plus three per written scene. Resuming skips completed work. Use one generating process per adventure.
 
+## Optional plot review (before the outline)
+
+Plot review is off by default. For a **fresh adventure** (provide its brief first), run:
+
+```powershell
+# Optional: otherwise the reviewer uses OPENAI_MODEL from config.py.
+$env:PLOT_REVIEW_MODEL = "your-review-model"
+python main.py --adventure "Glass Harbour" --review-plot --until plot
+python main.py --adventure "Glass Harbour" --until outline
+```
+
+Between the commands, inspect `plot.original.md` (unaltered draft), `plot.review.md` (reviewer, reasons, before/after and skipped edits) and `plot.md` (canonical treatment). Only the canonical plot is used downstream. You can edit it before continuing; a completed review, even one accepting zero edits, is not repeated.
+
+The same `--review-plot` flag works with a scene stop or `--complete` without pausing at the plot. To enable by default, set `PLOT_REVIEW_ENABLED = True` in [config.py](./config.py). The environment override for the reviewer takes precedence over `PLOT_REVIEW_MODEL` in that file; if neither is set the normal text model is used. Other stages keep their usual model. Use `--no-review-plot` to bypass the review, or `--no-review-plot --until plot` to stop with an unreviewed draft.
+
+One structured request supplies at most five local changes using the [editable editorial prompt](./prompts/review_plot.md). Python applies exact, unique, non-overlapping anchors, preserving headings and surrounding text. No rewrite request is made. If the review fails or is truncated, the draft remains usable: explicitly retry with `--review-plot` or bypass with `--no-review-plot`. Do not run two generators concurrently on the same adventure.
+
+A global review setting has no retroactive effect once an outline or scenes exist. For a comparison, use **two new adventure directories** with identical copies of the same brief, unreviewed plot and optional combat setting; do not copy an outline, review report or manuscripts. Enable review in one and bypass it in the other.
+
 ## Wyrm's Tooth: try S04 before finishing
 
 ```powershell

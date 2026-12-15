@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye close view inside a modest village healer’s cottage at night. Bessa, a worried miner’s wife in plain winter village clothing, gently closes the visitor’s fingers around the handle of a small, well-used brass handbell. Make the bell and their joined hands the clear focal point. Beyond her shoulder, her injured husband Dain lies awake in a narrow bed under plain bedding, with a healer beside him and clean linen nearby. A shuttered window and a low brazier establish the sheltered room. Lamplight catches the polished bell handle and Bessa’s exhausted, grateful face; keep the background softly simplified in ink. Original monochrome British fantasy paperback illustration, fine assured pen lines, varied line weight, white-paper highlights, solid blacks and carefully spaced cross-hatching. Landscape composition with breathing room, no lettering or frame.",
+  "output_format": "png",
+  "n": 1
+}
