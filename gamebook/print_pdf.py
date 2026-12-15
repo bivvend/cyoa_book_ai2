@@ -10,11 +10,14 @@ from pathlib import Path
 
 import pymupdf as pdf
 
+from .rulebook import reader_rules
+
 
 PAGE = pdf.Rect(0, 0, 432, 648)
 LEFT, RIGHT, TOP, BOTTOM = 45, 387, 62, 585
 CSS = """
 body, p { margin: 0; font-family: serif; font-size: 11pt; line-height: 1.3; color: #242322 }
+td, th { border: .5pt solid #999; padding: 3pt; text-align:left }
 .indent { text-indent: 11pt }
 .choice { color: #493326 }
 .cover { font-size: 30pt; font-weight: bold }
@@ -76,7 +79,32 @@ def turn(label, target, refs, first):
                  target, 14 if first else 5, first)
 
 
-def sections(book, order, refs, front=None):
+def rule_blocks(markdown):
+    """Render the rulebook's headings, pipe tables, lists and prose without paraphrase."""
+    blocks = []
+    for group in re.split(r"\n\s*\n", markdown.strip().replace("\r\n", "\n")):
+        lines = group.splitlines()
+        if lines[0].startswith("|"):
+            rows = []
+            for n, line in enumerate(lines):
+                cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+                if all(re.fullmatch(r":?-+:?", cell) for cell in cells):
+                    continue
+                tag = "th" if n == 0 else "td"
+                rows.append("<tr>" + "".join(f"<{tag}>{inline(cell)}</{tag}>" for cell in cells) + "</tr>")
+            blocks.append(Block('<table style="border-collapse:collapse;font-size:10pt">' +
+                                "".join(rows) + "</table>", gap=7))
+        elif match := re.fullmatch(r"(#{1,3}) (.+)", group):
+            size = {1: 20, 2: 16, 3: 13}[len(match[1])]
+            blocks.append(Block(f'<p style="font-size:{size}pt"><b>{inline(match[2])}</b></p>', gap=9))
+        elif re.match(r"(?:- |1\. )", group):
+            blocks.extend(Block(f"<p>{inline(line)}</p>", gap=3) for line in lines)
+        else:
+            blocks.append(Block(f"<p>{inline(' '.join(lines))}</p>", gap=5))
+    return blocks
+
+
+def sections(book, order, refs, front=None, rule_text=None):
     if front:
         yield "@cover", []
         blocks = [Block(f'<p class="heading">{escape(front.plan["title"])}</p>'),
@@ -84,15 +112,23 @@ def sections(book, order, refs, front=None):
         instructions = prose(front.how)
         instructions[0].gap = 12
         blocks.extend(instructions)
-        for label, target in [("Adventure Sheet &mdash; page", "@sheet"), ("Begin on page", book.start)]:
+        destinations = [("Adventure Sheet &mdash; page", "@sheet"), ("Begin on page", book.start)]
+        if rule_text:
+            destinations.insert(0, ("Reader rules &mdash; page", "@rules"))
+        for label, target in destinations:
             blocks.append(Block(f'<p class="choice">{label}&nbsp;{refs.get(target, 1)}.</p>', target, 10))
         yield "@intro", blocks
         yield "@sheet", []
     else:
-        yield None, [Block(f'<p class="cover">{escape(book.title)}</p>', gap=95),
+        cover = [Block(f'<p class="cover">{escape(book.title)}</p>', gap=95),
                      Block("<p>Keep an Adventure Sheet for your money, possessions, knowledge and keywords. "
                            "Choose the options that apply to you and follow their page references.</p>", gap=24),
                      turn("Begin the adventure.", book.start, refs, True)]
+        if rule_text:
+            cover.insert(-1, turn("Read the rules.", "@rules", refs, False))
+        yield None, cover
+    if rule_text:
+        yield "@rules", rule_blocks(rule_text)
     first_in_scene = {}
     for p in book.passages.values():
         first_in_scene.setdefault(p.scene, p.id)
@@ -115,7 +151,7 @@ def sections(book, order, refs, front=None):
                        turn("Begin again.", book.start, refs, True)]
 
 
-def layout(book, order, refs, writer=None, art=None, front=None):
+def layout(book, order, refs, writer=None, art=None, front=None, rule_text=None):
     pictures = []
     starts, links, rules = {}, [], []
     page = 0
@@ -145,7 +181,7 @@ def layout(book, order, refs, writer=None, art=None, front=None):
                 small(f"Continued on page {page + 1}.", 590, "running")
             writer.end_page()
 
-    for pid, blocks in sections(book, order, refs, front):
+    for pid, blocks in sections(book, order, refs, front, rule_text):
         new_page()
         if pid is not None:
             starts[pid] = page
@@ -164,6 +200,11 @@ def layout(book, order, refs, writer=None, art=None, front=None):
             y += h + 14
         for i, (block, story) in enumerate(zip(blocks, stories)):
             required = heights[i] + block.gap
+            if rule_text and i + 1 < len(blocks):
+                following = blocks[i+1]
+                if (pid == "@rules" and block.html.startswith('<p style="font-size:') or
+                        "SKILL" in following.html and "ENDURANCE" in following.html and "<b>" in following.html):
+                    required = min(BOTTOM - TOP, required + following.gap + heights[i+1])
             if picture and i+1 < len(blocks) and blocks[i+1].html.endswith("<b>The End</b></p>"):
                 required += heights[i+1] + blocks[i+1].gap
             if i + 1 < len(blocks) and blocks[i+1].rule:
@@ -201,9 +242,10 @@ def export_pdf(book, folder, seed, *, art=None, front=None):
     order = sorted(set(book.passages) - {book.start})
     random.Random(seed).shuffle(order)
     order.insert(0, book.start)
+    rule_text = reader_rules(folder)
     refs = {}
     for _ in range(12):
-        starts, _, _, _ = layout(book, order, refs, art=art, front=front)
+        starts, _, _, _ = layout(book, order, refs, art=art, front=front, rule_text=rule_text)
         if starts == refs:
             break
         refs = starts
@@ -211,7 +253,7 @@ def export_pdf(book, folder, seed, *, art=None, front=None):
         raise ValueError("PDF page references did not stabilise")
     stream = io.BytesIO()
     writer = pdf.DocumentWriter(stream)
-    starts, links, rules, pictures = layout(book, order, refs, writer, art, front)
+    starts, links, rules, pictures = layout(book, order, refs, writer, art, front, rule_text)
     writer.close()
     if starts != refs:
         raise ValueError("Final PDF layout differs from measured page references")

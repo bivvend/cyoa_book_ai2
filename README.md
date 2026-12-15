@@ -164,3 +164,30 @@ Optionally set `MODEL_RATES` in [config.py](./config.py) with the exact model ID
 After installing dependencies, run `python -m unittest discover -s tests -v`. Tests use a scripted client and temporary adventures, not a key or live API. They verify request counts, context assembly, legacy backfill, interruption, refresh, polling and usage accounting. They do not establish that a model will obey a conditional choice.
 
 Read both S03 versions blind. Try a shrine route and a straight-to-the-inn route. Check who could know about the caravan, what Dorrin actually promised, and whether S02 taught a signal or supplied a sketch. Record the first implausible moment, strongest delayed payoff, which version you would keep reading and the extra input cost. If no earlier choice gets a chance to matter, call the comparison inconclusive.
+
+## Optional pencil-and-paper rules
+
+The original `tooth` stays playable as before. `tooth_combat` is already initialised with just its brief and author setting. To initialise **another fresh name** from the same brief in PowerShell (do not copy generated files):
+
+```powershell
+$dest = New-Item -ItemType Directory -Path adventures/my_new_book -ErrorAction Stop
+Copy-Item adventures/tooth/brief.md $dest
+Set-Content -Encoding ascii -Path "$dest/combat.json" -Value '{"target_fights": 6}'
+```
+
+The presence of `combat.json` opts in. An empty object uses six distinct fight opportunities across the whole book; zero is valid. This is an author preference, not a minimum and not the number a reader must face. All enabled adventures use the same project [rules.md](./rules.md), even if an old folder also contains a reference copy. Theme opponents, resources, language and art via the adventure brief; do not change the mechanics. The [author guidance](./prompts/combat_author.md) is never printed. Dice, scores, possessions, timing and recovery stay entirely with the reader.
+
+```powershell
+python main.py --adventure tooth_combat --until outline
+python main.py --adventure tooth_combat --until S03
+python main.py --adventure tooth_combat --check
+python main.py --adventure tooth_combat --play
+python main.py --adventure tooth_combat --complete
+python main.py --adventure tooth_combat --plan-front
+python main.py --adventure tooth_combat --pdf --front-matter
+python main.py --adventure tooth_combat --export-sheet
+```
+
+After planning, read the outline and replace S03 above with the ID of the first planned fight; no particular scene is guaranteed a fight. At the terminal, read the shared rulebook alongside the story. All PDF editions of enabled books include the rules. The front edition includes the introduction and writable Adventure Sheet; add `--illustrated` to include available interior pictures. The existing optional front-art and interior-art commands work with the new adventure name. Planning, writing and generating artwork use the API; play, checks and exports do not.
+
+For the first human playtest: did the fight belong there, did an earlier decision help, and was there a reasonable opportunity to recover before the next serious danger? The software does not simulate or score balance.

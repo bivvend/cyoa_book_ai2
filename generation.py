@@ -7,6 +7,7 @@ import tempfile
 
 from memory import SceneMemory
 from usage import Usage
+from gamebook.rulebook import reader_rules, target_fights
 
 
 def read(path):
@@ -100,6 +101,14 @@ def run(root, adventure, until, model, author, *, context_mode="compact", memory
 
     def request(kind, prompt, sid=None):
         instructions = read(root / "prompts" / f"{kind}.md")
+        rules = reader_rules(folder)
+        if rules and kind in ("plot", "outline", "scene"):
+            guidance = read(root / "prompts/combat_author.md")
+            instructions += "\n\n" + guidance.replace("{target_fights}", str(target_fights(folder)))
+            prompt += "\n\n" + blocks([("reader_rules", rules)])
+        elif rules and kind in ("scene_note", "memory"):
+            instructions += (" Describe opportunities and their conditions only; never assume the reader's "
+                             "current score, roll, quantity owned or combat outcome.")
         print(f"{kind}: requesting {sid or adventure} ({model})", flush=True)
         try:
             reply = author.generate(model, instructions, prompt,

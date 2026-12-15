@@ -11,6 +11,7 @@ import pymupdf as pdf
 
 from front_matter import front_asset, load_plan
 from .print_pdf import PAGE
+from .rulebook import reader_rules
 
 
 def publish(path, data):
@@ -50,7 +51,7 @@ def cover_pdf(plan, artwork):
         return doc.tobytes(garbage=4, deflate=True)
 
 
-def sheet_png(plan, artwork):
+def sheet_png(plan, artwork, *, combat=False):
     # Compose in print points, then rasterise once at final resolution.
     with pdf.open() as doc:
         page = doc.new_page(width=PAGE.width, height=PAGE.height)
@@ -69,6 +70,20 @@ def sheet_png(plan, artwork):
                   minimum_scale=.7)
         lettering(page, pdf.Rect(39,73,393,96), '<p style="text-align:center;font-size:13pt">Adventure Sheet</p>')
         y, bottom, pitch = 103, 612, 21.5
+        if combat:
+            for x, title in [(185,"Initial"), (293,"Current")]:
+                lettering(page, pdf.Rect(x,y,x+93,y+18), f"<p><b>{title}</b></p>")
+            y += 18
+            for attribute in ("SKILL", "ENDURANCE", "FORTUNE"):
+                lettering(page, pdf.Rect(40,y,180,y+20), f"<p><b>{attribute}</b></p>")
+                for x in (185, 293):
+                    page.draw_line((x,y+16),(x+88,y+16),color=(.4,.4,.4),width=.5)
+                y += pitch
+            for label in ("Provisions", "Combat notes"):
+                lettering(page, pdf.Rect(40,y,164,y+20), f"<p>{label}</p>")
+                page.draw_line((136,y+15),(391,y+15),color=(.4,.4,.4),width=.5)
+                y += pitch
+            y += 5
         areas = plan["areas"]
         heights = []
         for area in areas:
@@ -122,7 +137,7 @@ def compose(root, folder, *, sheet_only=False):
     if paper not in papers:
         raise ValueError("sheet_paper must be A4 or Letter")
     sheet = build / "adventure-sheet.png"
-    data = sheet_png(plan, get_art(root, folder, plan, "sheet"))
+    data = sheet_png(plan, get_art(root, folder, plan, "sheet"), combat=bool(reader_rules(folder)))
     publish(sheet, data)
     with pdf.open() as doc:
         width, height = papers[paper]

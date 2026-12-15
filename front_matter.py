@@ -1,6 +1,7 @@
 """Editorial front matter and explicit, independently cached artwork requests."""
 import re
 
+from gamebook.rulebook import reader_rules
 from gamebook.compiler import atomic_write, compile_book
 from illustrations import asset, encoded, generate_version, image_request, inspect_image, load, style_text
 
@@ -51,6 +52,9 @@ MECHANIC = re.compile(r"\b(record|note|mark|write|sheet|keyword|cross off|remove
 def editor_input(folder, book, title):
     inputs = {name: (folder / filename).read_text(encoding="utf-8") for name, filename in
               [("brief", "brief.md"), ("plot", "plot.md"), ("outline", "outline.json")]}
+    rules = reader_rules(folder)
+    if rules:
+        inputs["reader_rules"] = rules
     first = book.passages[book.start]
     inputs.update(requested_title=title, adventure_id=folder.name,
                   opening=dict(id=first.id, preamble=next(s.preamble for s in book.scenes if s.id == first.scene),
