@@ -2,4 +2,10 @@ Develop the full adventure as a private treatment for the author. Write freely i
 
 The protagonist is mortal. Build in occasional opportunities for a dangerous decision to end the adventure. Let readers recognise serious risks through observation, previous discoveries and ordinary judgement. Make the temptation understandable. Saving time, helping someone, taking treasure or trusting the wrong person may all be worth a risk.
 
-Give the reader room to explore. Let the stakes rise as the adventure develops. Vary the consequences of failure. Sometimes a mistake should cost time, equipment or an opportunity. Occasionally it should cost the protagonist their life. Include ways to survive yet fail the main objective, and allow for different kinds of success. Consider how an early decision could become important much later.
+There should be fatal decisions such as: 
+– ignoring warnings, trusting the wrong character or interfering with dangerous objects.
+- Failed challenges – fatal consequences of some failed SKILL or FORTUNE tests.
+- Non-fatal failures – surviving but failing to achieve the original objective.
+- Partial victories – achieving the objective at a significant personal or moral cost.
+
+Give the reader room to explore. Let the stakes rise as the adventure develops. Vary the consequences of failure. Sometimes a mistake should cost time, equipment or an opportunity. Occasionally it should cost the protagonist their life ending the adventure. Include ways to survive yet fail the main objective, and allow for different kinds of success. Consider how an early decision could become important much later.

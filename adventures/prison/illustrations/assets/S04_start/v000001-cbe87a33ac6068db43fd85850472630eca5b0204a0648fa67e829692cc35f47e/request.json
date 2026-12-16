@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view from the threshold of a bright fortress kitchen. Mother Hedd, a broad-shouldered grey-haired cook wearing an apron scorched along its hem, has turned from the hearth with a ladle held firmly in her hand. A heavy chopping block stands between her and the viewer. Beside the fire, a boy presses a bloodied cloth against his forearm; another lies on a bench with a folded apron beneath his head. Copper pans, rising steam, flour on a kneading board and a pantry door with its bar ready complete the room. Firelight makes Hedd the focal point. Monochrome pen-and-ink, landscape composition, no lettering.",
+  "output_format": "png",
+  "n": 1
+}

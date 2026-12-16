@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view at the instant of safely passing between two ancient, shoulder-high boundary stones rough with lichen. One bare hand rests against the nearest stone; a nearly vanished crown-shaped stain is just discernible on the inner wrist. Beyond the gap, an ordinary pale cart track leads towards a road bordered by birches, their small leaves moving in the wind. Keep the protagonist’s clothing, weapons and luggage outside the frame. Soft daylight opens the composition into generous white space, contrasting with the dark, close-textured stone foreground. No companions, pursuers or supernatural barrier. Fine monochrome pen-and-ink, landscape composition, no lettering.",
+  "output_format": "png",
+  "n": 1
+}

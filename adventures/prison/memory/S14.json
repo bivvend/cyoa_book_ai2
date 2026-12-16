@@ -1,0 +1,208 @@
+{
+  "entries": [
+    {
+      "source_passage": "S14_start",
+      "category": "object",
+      "description": "From the doorway, you can see seven cup-sized clay vessels, each with a waxed stopper and numbered clay seal. Seeing them does not give you possession of them.",
+      "name": "Seven sealed vessels"
+    },
+    {
+      "source_passage": "S14_start",
+      "category": "knowledge",
+      "description": "The cleaned relief depicts seven people offering their arms beneath a crowned lord and reads 'THE LIVING SHALL STAND SURETY.' A recent warning on the shelf reads 'Spill a pledge anywhere but in the receiving trough beyond the doors and the king keeps his servant.'",
+      "name": "Sureties and the receiving-trough warning"
+    },
+    {
+      "source_passage": "S14_start",
+      "category": "location",
+      "description": "An eastern arch beyond the writing desk opens onto a cold descending passage. The man has not yet noticed you and whispers, 'Seven. As agreed.' The scene does not identify whom he made that agreement with.",
+      "name": "Eastern descent and the agreement"
+    },
+    {
+      "source_passage": "S14_watch",
+      "category": "knowledge",
+      "description": "If you remain hidden to study the room, you can recognise your travelling cloak's colour and mended fastening in the description scratched into the seventh vessel's seal. The vessels stand in padded hollows in a wooden tray, with carrying cloth beneath; the shelf itself has no lock.",
+      "name": "Identifying the seventh vessel from hiding"
+    },
+    {
+      "source_passage": "S14_watch",
+      "category": "object",
+      "description": "While watching, you can read only the heading 'Admission to the Household' in the open notebook, not its smaller text. You can also see a plain iron key and narrow dagger on the man's belt; neither is acquired by watching.",
+      "name": "Notebook heading and belt equipment"
+    },
+    {
+      "source_passage": "S14_watch",
+      "category": "knowledge",
+      "description": "The man calls 'My lord?' into the eastern passage, receives no answer, and subsequently avoids standing with his back to it. A recess in the stair could conceal you during a false summons, but the door must stay open enough to enter and he might notice.",
+      "name": "The man's caution and the hiding recess"
+    },
+    {
+      "source_passage": "S14_diversion",
+      "category": "event",
+      "description": "You can call 'Master Orren! The bailiff needs you. Quickly!' and hide in the cupboard recess. Remaining concealed requires a successful SKILL test; failure leads to discovery rather than granting access to his possessions.",
+      "name": "False summons"
+    },
+    {
+      "source_passage": "S14_diversion_success",
+      "category": "event",
+      "description": "On a successful diversion, a crash above the ward-room prompts Orren to mutter about Maelor and hurry upstairs with his dagger. You enter and brace the outer latch with a stool, gaining access to the vessels and notebook but not time to search every drawer. Record 'Orren deceived'; the eastern arch remains clear.",
+      "name": "Orren deceived by the summons"
+    },
+    {
+      "source_passage": "S14_discovered",
+      "category": "event",
+      "description": "If the concealment test fails, Orren discovers you with his dagger drawn. After looking at your wrist, he says 'Not the bailiff' and backs into the room rather than fighting on the stairs. You can then demand your blood, attack, or withdraw.",
+      "name": "Failed diversion"
+    },
+    {
+      "source_passage": "S14_enter",
+      "category": "character",
+      "description": "In the direct confrontation, the scholar confirms that he is Orren. He recognises your marked wrist and calls you 'The seventh.' He offers a task involving something the household lets you approach but bars him from reaching.",
+      "name": "Orren's confirmed identity"
+    },
+    {
+      "source_passage": "S14_offer",
+      "category": "knowledge",
+      "description": "In his proposal, Orren says an iron coronet lies on the steps before Caerun's throne. He claims the household will not admit him to those steps, whereas you already belong there. He offers your vessel before you enter so you can empty it into the receiving trough and release yourself before deciding whether to fetch the coronet. The other six donors are excluded from his proposed bargain.",
+      "name": "Orren's coronet proposal"
+    },
+    {
+      "source_passage": "S14_offer",
+      "category": "knowledge",
+      "description": "During the proposal, Orren warns, 'Carry the coronet. Do not put it on.' He says wearing a crown taken from that throne means submitting to the lord of the house. Stone shifts against stone beyond the eastern arch while he speaks; its cause is not established here.",
+      "name": "Orren's warning against wearing the coronet"
+    },
+    {
+      "source_passage": "S14_accuse",
+      "category": "knowledge",
+      "description": "If asked why you were taken, Orren says the keeper at the limekiln turning was instructed to send lone travellers without nearby households or companions who could raise an alarm. He claims there was nothing unusual about your blood and says he wanted recognition for opening the door. This explanation is learned in this conversation, not independently verified here.",
+      "name": "Orren's account of selecting victims"
+    },
+    {
+      "source_passage": "S14_read",
+      "category": "knowledge",
+      "description": "If you demand written evidence, Orren turns his notebook towards you. A copied diagram places the receiving trough just inside the burial doors. His notes state that returning a pledge releases its donor but does not close the doors.",
+      "name": "Release instructions shown by Orren"
+    },
+    {
+      "source_passage": "S14_read",
+      "category": "knowledge",
+      "description": "Moving the notebook before Orren can conceal a page reveals his plan to present the coronet with 'Six servants freely delivered' to obtain a councillor's place in Caerun's deathless household. Record 'Orren’s ambition'. This is his intended bargain, not proof that Caerun will accept it. The coronet is described as the token of submission, and wearing it yourself would submit you.",
+      "name": "Orren's ambition revealed in conversation"
+    },
+    {
+      "source_passage": "S14_read",
+      "category": "knowledge",
+      "description": "The notebook explicitly says, 'Maelor must not learn that the obligation survives the opening.' Confronted with this, Orren says Maelor would have abandoned the work and sees only a treasury. This reveals Orren's deliberate concealment from Maelor during the notebook conversation.",
+      "name": "The obligation concealed from Maelor"
+    },
+    {
+      "source_passage": "S14_maelor",
+      "category": "event",
+      "description": "Telling Orren that the bailiff is packing silver and leaving creates two conditional ways to draw him away: show the departure reckoning if you carry 'Maelor’s papers', or tell him Maelor went to Captain Harod if you recorded 'Maelor sent to Harod'. Without using either, this exchange does not itself remove Orren.",
+      "name": "Using Maelor's departure against Orren"
+    },
+    {
+      "source_passage": "S14_reckoning",
+      "category": "event",
+      "description": "If you show the departure reckoning from 'Maelor’s papers', Orren reads the horses, creditors, passage south and crossed-out guards' wages, then leaves to pursue his promised payment. He takes a leather document wallet and several folded sheets but leaves the notebook and vessels accessible. You put the reckoning back and retain 'Maelor’s papers'. Record 'Orren deceived'; whether he finds Maelor or abandoned baggage remains unresolved.",
+      "name": "Drawing Orren away with the reckoning"
+    },
+    {
+      "source_passage": "S14_captain",
+      "category": "event",
+      "description": "If 'Maelor sent to Harod' permits you to tell Orren where the bailiff went, Orren takes a wallet of papers and his dagger upstairs to intervene. You do not know whether he reaches Harod. After his footsteps pass the ward-room, you brace the door with a stool and can access the vessels and notebook. Record 'Orren deceived'.",
+      "name": "Drawing Orren away towards Harod"
+    },
+    {
+      "source_passage": "S14_bargain",
+      "category": "event",
+      "description": "Accepting the bargain makes Orren hand over the seventh vessel. Its seal identifies your travelling cloak, mended fastening and yesterday's date, allowing certainty without a ledger. Record 'Your blood vessel' and 'Coronet bargain': you have promised to bring Orren the coronet, but have neither fulfilled the promise nor released yourself.",
+      "name": "Your vessel received under the coronet bargain"
+    },
+    {
+      "source_passage": "S14_bargain",
+      "category": "keyword",
+      "description": "On the bargain route, you may record 'Orren waiting in the blood chamber'. Orren remains alive and draws the other six vessels towards his chair, guarding them while awaiting your return.",
+      "name": "Orren waiting in the blood chamber"
+    },
+    {
+      "source_passage": "S14_fight",
+      "category": "character",
+      "description": "If you fight, ORREN, FALSE OATH-KEEPER has SKILL 8 / ENDURANCE 6. He is living, so the Silver-edged sword gives no bonus against him. Being unarmed imposes no additional penalty. You may attempt escape at the beginning of any round, including the first; access to the shelf depends on defeating him.",
+      "name": "Combat with Orren"
+    },
+    {
+      "source_passage": "S14_victory",
+      "category": "event",
+      "description": "If you defeat Orren, he falls against the desk but remains breathing and makes no attempt to rise. You take his plain iron key and move his dropped dagger beyond his reach; the passage does not award you the dagger. Record 'Orren defeated' and 'Orren’s iron key'. The key is ordinary, not a ward against the dead. All seven vessels become accessible.",
+      "name": "Orren defeated and his key taken"
+    },
+    {
+      "source_passage": "S14_access",
+      "category": "knowledge",
+      "description": "On gaining access after deceiving or defeating Orren, you can inspect seals numbered one to seven. They identify donors by descriptions, not names: examples include a cooper's damaged thumb, a woman's blue shawl and silver tooth, and a narrow face with a patchy beard. The seventh names your cloak and mended fastening with yesterday's date, so no capture ledger is needed to identify your pledge.",
+      "name": "Donor descriptions on the seals"
+    },
+    {
+      "source_passage": "S14_access",
+      "category": "knowledge",
+      "description": "The accessible notebook independently supplies the instruction that pledged blood must be emptied into the receiving trough 'beyond the burial doors'. Spilling it elsewhere leaves its donor bound, and returning the blood does not shut the doors. You can learn this after deceiving or defeating Orren without having read the notebook during a conversation.",
+      "name": "Release instructions read without Orren"
+    },
+    {
+      "source_passage": "S14_access",
+      "category": "knowledge",
+      "description": "Reading the accessible notebook reveals Orren's intended offer of the coronet and remaining sureties for a councillor's place; 'councillor' is underlined twice. A drawing shows a living supplicant raising the iron coronet towards Caerun, and a separate warning says, 'Acceptance of the crown is acceptance of the lord’s dominion.' You may record 'Orren’s ambition' from this source without hearing his proposal.",
+      "name": "Orren's ambition discovered in the accessible notebook"
+    },
+    {
+      "source_passage": "S14_access",
+      "category": "object",
+      "description": "Once you have access to the desk, you may take the notebook and record 'Orren’s notebook'. Reading its contents does not require taking it.",
+      "name": "Orren's notebook"
+    },
+    {
+      "source_passage": "S14_access",
+      "category": "object",
+      "description": "The padded tray and broad-ended carrying cloth provide a way to carry all seven vessels upright while keeping one hand free. The stoppers are sound and need not be broken here. Inspecting and checking the vessels does not itself take them; you must choose all seven or only your own.",
+      "name": "Means to carry all seven pledges"
+    },
+    {
+      "source_passage": "S14_seven",
+      "category": "event",
+      "description": "Choosing all seven lets you secure the padded tray with its carrying cloth and record 'Seven blood vessels, including yours'. The tray and cloth are included and no pack is required; do not also record a separate 'Your blood vessel'. Keep the blood sealed until the receiving trough. Carrying it has not released you, and the crown mark remains dark.",
+      "name": "Taking all seven blood vessels"
+    },
+    {
+      "source_passage": "S14_one",
+      "category": "event",
+      "description": "Choosing only the seventh vessel after gaining access lets you record 'Your blood vessel' while leaving the other six in the blood chamber. This route makes no bargain with Orren. The vessel fits beneath one arm, leaving the other hand free, but possession alone does not release you or change your wrist mark.",
+      "name": "Taking only your vessel without a bargain"
+    },
+    {
+      "source_passage": "S14_retreat",
+      "category": "event",
+      "description": "If you withdraw or successfully escape combat, Orren stays with his shelf and locks the chamber. Record 'Orren holds the seven pledges'. You gain no blood vessel or key from this encounter; your blood remains locked in his room.",
+      "name": "Retreat leaves the pledges with Orren"
+    },
+    {
+      "source_passage": "S14_retreat",
+      "category": "location",
+      "description": "After retreating, following the outer wall from the inspection slit beside the ward-room hearth reveals a low arch behind fallen plaster. Its shallow steps descend beside the blood chamber and may reach the burial threshold without passing Orren. This bypass does not release you. Below, you hear something heavy dragging over stone and an unintelligible deep voice.",
+      "name": "Side passage to the burial threshold"
+    },
+    {
+      "source_passage": "S14_depart",
+      "category": "location",
+      "description": "Descending the eastern passage brings you towards two immense open burial doors edged with dull grey radiance; your wrist's crown mark begins to ache. Before entering their reach, you glimpse a dark, polished stone trough just beyond them, steps rising behind it, and a seated figure moving one hand on a throne.",
+      "name": "Approach to the open burial doors"
+    },
+    {
+      "source_passage": "S14_depart",
+      "category": "object",
+      "description": "At the burial doors, you can see fresh timber driven beneath each door and an iron working arm extending from the wall above them, held motionless by a thick retaining pin. You stop before entering the doors' reach; no manipulation of this mechanism occurs here.",
+      "name": "Door supports and retaining pin"
+    }
+  ]
+}

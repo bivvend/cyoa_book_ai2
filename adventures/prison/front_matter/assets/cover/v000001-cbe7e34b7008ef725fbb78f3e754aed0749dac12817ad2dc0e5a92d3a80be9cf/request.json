@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1024x1536",
+  "quality": "medium",
+  "prompt": "Dramatic painted full-colour paperback cover, portrait composition. Keep the focal subject in the middle or lower field, with calm space above for locally composed lettering. Artwork only; no letters, logos, frame, watermark, spine or book mock-up.\n\nText-free portrait-format cover illustration in a classic high-fantasy style. View from within a cold stone cell towards an iron-barred doorway. A low-burning lantern hangs in the empty corridor beyond, its amber light reflected in wet flagstones. In the foreground, a lone captive in a rough shirt and drawstring breeches sits partly silhouetted on a stone bench, face turned towards the distant stair. Rotten straw clings to the damp floor. Suggest the weight of ruined fortifications overhead through massive masonry and a cracked vault. Restrained charcoal greys, moss greens and lantern gold; finely observed stone, iron and cloth. The central visual motif is lantern light reflected on wet stone. No lettering, symbols resembling text, weapons, hidden figures, supernatural revelations or indications of escape.",
+  "output_format": "png",
+  "n": 1
+}

@@ -1,0 +1,136 @@
+{
+  "entries": [
+    {
+      "source_passage": "S02_start",
+      "category": "character",
+      "description": "A frightened, shaking man in a gaoler’s leather jerkin drags a small iron-bound chest downstairs. His sleeve is torn and wet with blood; he carries a cudgel and a ring of keys. He mutters “Bring it yourself, then” towards the stair. His name and the cause of his injury are not established.",
+      "name": "Injured gaoler"
+    },
+    {
+      "source_passage": "S02_start",
+      "category": "object",
+      "description": "The gaoler drops his keys beside the chest, close to the cell door but beyond bare-finger reach. A reader who has a Blanket strip may attempt to draw them under the door while his back is turned; merely seeing the keys does not acquire them.",
+      "name": "Fallen keys"
+    },
+    {
+      "source_passage": "S02_watch",
+      "category": "knowledge",
+      "description": "Watching reveals that the gaoler is taking the chest towards the plank door rather than back upstairs. The door opens scarcely a hand’s breadth, and pushing it produces the scrape of furniture across stone. A voice upstairs calls, “Get up here! We need the passage barred!” He abandons the chest and starts upstairs before remembering his keys.",
+      "name": "Obstructed plank door and order to bar the passage"
+    },
+    {
+      "source_passage": "S02_abandoned_keys",
+      "category": "event",
+      "description": "If the reader stays still after watching, another crash prompts the gaoler to abandon the keys and flee upstairs. A door slams and a heavy bar is lowered. The wooden cup beneath the cell bench can then drag the ring within reach using its split rim. There are six keys; the third fits the cell lock. This route acquires Gaoler’s keys and opens the cell.",
+      "name": "Gaoler’s keys acquired with the cup"
+    },
+    {
+      "source_passage": "S02_hook",
+      "category": "event",
+      "description": "Trying to retrieve the keys with a Blanket strip requires a SKILL test. Success leads to taking the keys unnoticed; failure makes the ring catch against the door and alerts the gaoler.",
+      "name": "Blanket-strip retrieval test"
+    },
+    {
+      "source_passage": "S02_hook_success",
+      "category": "event",
+      "description": "On a successful Blanket strip retrieval, the reader takes the keys before the gaoler turns. He notices their absence but leaves the chest and hurries upstairs after another shout. Once the upper door slams, the reader can unlock the cell, acquire Gaoler’s keys and retain the Blanket strip.",
+      "name": "Gaoler’s keys acquired with the Blanket strip"
+    },
+    {
+      "source_passage": "S02_order",
+      "category": "event",
+      "description": "Imitating an officer with “Leave that chest and report upstairs!” makes the gaoler respond “Captain? They told me to bring—” before another shout helps send him upstairs. After the upper door closes, the reader uses the wooden cup to retrieve the fallen keys. The third key opens the cell, and this route acquires Gaoler’s keys. The exchange does not establish who ordered the chest moved or why.",
+      "name": "Officer impersonation and key acquisition"
+    },
+    {
+      "source_passage": "S02_water_plea",
+      "category": "event",
+      "description": "Asking for water makes the gaoler notice and recover his fallen keys. He pours a grudging mouthful through the bars, then decides to use the reader to haul the chest. He draws his cudgel and starts unlocking the cell, warning, “Hands where I can see them. You make one move I don't like, I'll break your knees.” The reader may try to overpower him or back away and refuse.",
+      "name": "Water plea exposes the reader to the gaoler"
+    },
+    {
+      "source_passage": "S02_refuse",
+      "category": "event",
+      "description": "Refusing to leave the cell makes the gaoler relock it and pocket the keys. Someone upstairs screams his name, but the passage does not supply that name. He abandons the chest, rushes upstairs and bars the upper door. This route loses the opportunity to take the keys here but permits a search of the cell’s back wall.",
+      "name": "Refusal leaves the cell locked"
+    },
+    {
+      "source_passage": "S02_discovered",
+      "category": "event",
+      "description": "Failing the Blanket strip retrieval alerts the gaoler. He stamps on the strip, forcing the reader to release it, and recovers the keys. Cross off Blanket strip. He then unlocks the cell and enters with his cudgel, leading to combat.",
+      "name": "Blanket strip lost on discovery"
+    },
+    {
+      "source_passage": "S02_fight",
+      "category": "character",
+      "description": "The PANICKED GAOLER has SKILL 6 / ENDURANCE 4. Combat uses the normal rules, but being unarmed imposes no penalty in the cramped doorway. At the beginning of any round, including the first, the reader may attempt to escape by forcing him into the passage and shutting the cell door. Defeat leads to taking his equipment; successful escape leads to barricading the cell.",
+      "name": "PANICKED GAOLER"
+    },
+    {
+      "source_passage": "S02_fight",
+      "category": "knowledge",
+      "description": "During the fight, the gaoler says, “I'm not hanging for losing you.” This reveals his stated fear of punishment for the reader’s escape, not confirmation that such a sentence would be carried out.",
+      "name": "Gaoler’s fear of hanging"
+    },
+    {
+      "source_passage": "S02_victory",
+      "category": "event",
+      "description": "If the reader defeats the gaoler, he falls against the chest and does not rise during this passage; his death is not confirmed. The reader takes Gaoler’s keys from his hand and picks up his Cudgel. The cudgel is an ordinary weapon and grants no combat bonus. This route continues into the passage.",
+      "name": "Keys and cudgel taken after victory"
+    },
+    {
+      "source_passage": "S02_victory",
+      "category": "knowledge",
+      "description": "After victory, the reader hears something heavy being dragged across a doorway upstairs. No one comes down to investigate.",
+      "name": "Further obstruction upstairs"
+    },
+    {
+      "source_passage": "S02_barricade",
+      "category": "event",
+      "description": "After a successful combat escape, the reader wedges the wooden cup between a cell bar and the frame’s iron staple. The gaoler’s shoves split the cup and drive it tighter before he retreats upstairs. The crushed cup cannot be worked loose from inside, so the barricaded cell requires another exit. This route does not award his keys or cudgel.",
+      "name": "Wooden cup used to barricade the cell"
+    },
+    {
+      "source_passage": "S02_masonry",
+      "category": "location",
+      "description": "Searching the back corner after refusal or barricading reveals fresh, pale grit beneath rotten straw and loose stones in a crude repair. Whatever struck the floor above has loosened an older opening. Removing the stones permits a crawl between two walls, past a fallen block, to a rough wooden panel with a latch on this side. It opens into a cupboard smelling of old rushes and mouse droppings, whose outer door leads to the empty corridor. This escape does not itself provide keys.",
+      "name": "Escape through the repaired cell wall"
+    },
+    {
+      "source_passage": "S02_passage",
+      "category": "object",
+      "description": "In the cell passage, the abandoned iron-bound chest stands near the plank door with its lid secured by a stout padlock. Folded woollen blankets are visible through a split board. Something could be hidden beneath them, but neither hidden contents nor a way to open the chest is established here; the chest and blankets are not acquired.",
+      "name": "Padlocked chest and visible blankets"
+    },
+    {
+      "source_passage": "S02_passage",
+      "category": "object",
+      "description": "A broken broom lies in sweepings beside the stair. Its ash handle has snapped just above the head and is sturdy enough to serve as a club. A reader with no weapon may choose to prepare and take it as a cudgel.",
+      "name": "Broken broom handle"
+    },
+    {
+      "source_passage": "S02_passage",
+      "category": "knowledge",
+      "description": "Listening at the stair establishes that the upper door is barred and has something heavy against it. Looking through the plank door’s narrow opening reveals a toppled stool caught beneath its bottom edge, identifying a removable obstruction on the alternative route.",
+      "name": "Blocked stair and removable stool"
+    },
+    {
+      "source_passage": "S02_handle",
+      "category": "event",
+      "description": "If the reader has no weapon and chooses the broken handle, breaking away the remaining bristles and covering the splintered end with a strip of its binding produces a Cudgel. Record Cudgel; it is an ordinary weapon and grants no combat bonus.",
+      "name": "Cudgel made from the broom"
+    },
+    {
+      "source_passage": "S02_depart",
+      "category": "location",
+      "description": "Reaching through the plank door and lifting the fallen stool clears the exit into a short cross-passage. More barred cells lie to the left. To the right is a lamplit room with a table and stools; a guard’s cloak hangs from a peg beside its entrance. Beyond the room, another stair rises towards the inhabited fortress. The cloak is seen, not acquired.",
+      "name": "Cross-passage, guardroom and alternative stair"
+    },
+    {
+      "source_passage": "S02_depart",
+      "category": "character",
+      "description": "As the reader enters the occupied prison, an unidentified man among the cells whispers, “Who's there?” and “Have they gone?” Following his voice towards the cells and guardroom leads to S03_start. This passage does not establish his name or who he means by “they.”",
+      "name": "Unidentified man calling from the cells"
+    }
+  ]
+}

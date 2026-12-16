@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view inside a candlelit scholar’s workroom as Orren comes around a solid writing desk with a narrow dagger drawn. He is a thin man whose sleeves are tied above his elbows with string. His body deliberately blocks access to a shelf holding seven cup-sized clay vessels in a padded wooden tray, each with a waxed stopper and an indistinct clay seal. A rusty-brown-stained basin and a rack of little knives establish the room’s purpose without explicit gore. Cold air from an eastern arch bends the candle flames. Make Orren’s defensive position and calculating face the focus. Monochrome pen-and-ink, landscape composition, no lettering.",
+  "output_format": "png",
+  "n": 1
+}

@@ -1,0 +1,118 @@
+{
+  "entries": [
+    {
+      "source_passage": "S06_start",
+      "category": "event",
+      "description": "On reaching the outside of Blackmoor, you can hear a man calling for help somewhere inside the fortress. A slamming door cuts his voice short; his identity and fate remain unknown.",
+      "name": "Interrupted call for help"
+    },
+    {
+      "source_passage": "S06_guard",
+      "category": "character",
+      "description": "Taking the kitchen-yard route lets you meet a guard beneath a lean-to, with a broken arrow in his thigh and blood beneath him. He warns you to stay down or risk being made to carry beams. His name is not learned in this conversation.",
+      "name": "Wounded courtyard guard"
+    },
+    {
+      "source_passage": "S06_guard",
+      "category": "knowledge",
+      "description": "The wounded guard says there is something in the lower stair: 'They shut it in, and now nobody wants to stand near the door.' You can see three men bracing the main gate, but this does not confirm what is in the stair.",
+      "name": "Something shut in the lower stair"
+    },
+    {
+      "source_passage": "S06_guard",
+      "category": "knowledge",
+      "description": "The guard says the open postern offers a way out 'Only if you haven't got the mark.' He shows his left wrist, which has dirt and an old white scar but no crown like the small crown impressed into your own skin.",
+      "name": "Warning about the crown-mark"
+    },
+    {
+      "source_passage": "S06_guard_account",
+      "category": "knowledge",
+      "description": "Showing your marked wrist and asking what the guard means elicits his account of a thin, patchily bearded prisoner who escaped through the kitchen drain before dawn. He claims the prisoner collapsed near the ridge stones, then rose with his neck visibly wrong and walked back towards Blackmoor. The guard says he saw the same wrist-mark and barred the postern until the prisoner had gone. This is his testimony, not yet your own observation.",
+      "name": "Guard's account of a returning prisoner"
+    },
+    {
+      "source_passage": "S06_guard_blood",
+      "category": "knowledge",
+      "description": "Asking the guard who was responsible for the marks yields the name of the scholar Orren. The guard says Orren had prisoners fetched one at a time with sleeves rolled up and wrists washed. While standing outside, he heard a prisoner complain about blood being taken and Orren answer that it was 'scarcely a cupful' and the prisoner would live. The guard did not witness the procedure or learn its purpose.",
+      "name": "Orren's blood-taking"
+    },
+    {
+      "source_passage": "S06_guard_blood",
+      "category": "knowledge",
+      "description": "In the conversation about the marks, the guard says Orren's men carry digging tools, lamps and little cloth-covered trays through the eastern stores. He suggests that if Orren is not in his rooms, someone down there will know where he is; Orren's current location is not confirmed.",
+      "name": "Eastern stores lead to Orren"
+    },
+    {
+      "source_passage": "S06_guard_blood",
+      "category": "character",
+      "description": "At the end of the conversation about Orren, the guard introduces himself as Edrin. He asks you to deny speaking with him if questioned, and asks you not to keep any way of undoing Orren's work to yourself. You do not explicitly promise either request.",
+      "name": "Edrin's name and requests"
+    },
+    {
+      "source_passage": "S06_guard_blood",
+      "category": "keyword",
+      "description": "After hearing this conversation, you may note 'Edrin’s account' on your Adventure Sheet: Orren took blood from the marked prisoners, and his men used the eastern stores. This records Edrin's account rather than independent confirmation.",
+      "name": "Edrin’s account"
+    },
+    {
+      "source_passage": "S06_postern",
+      "category": "location",
+      "description": "Going through the postern reveals a landing against the western wall, steps down to the grass and a drain outlet farther down the slope beneath trailing roots. There is no ditch or outer wall between you and the trees. Beyond standing stones on the ridge, a cart track leads towards the road. A motionless man stands below the ridge; the postern remains open when you descend.",
+      "name": "Western postern and apparent escape route"
+    },
+    {
+      "source_passage": "S06_slope",
+      "category": "knowledge",
+      "description": "Climbing the slope lets you discover a repeatable effect: tightness beneath your ribs and an aching left wrist accompany the crown-mark becoming darker and more distinct. Moving a few steps downhill eases the pressure; ascending again brings it back. At this point you can still retreat to the drain or postern without approaching the stones.",
+      "name": "Uphill pain and darkening mark"
+    },
+    {
+      "source_passage": "S06_witness",
+      "category": "knowledge",
+      "description": "Choosing to watch the motionless prisoner reveals him beginning to walk back towards Blackmoor, dragging one foot. You can see his head resting against his shoulder at an angle no living man could endure, a dark wound beneath his ear, unseeing open eyes and a small dark crown on his wrist. This is a firsthand discovery available without crossing the boundary.",
+      "name": "Witnessing the marked prisoner's return"
+    },
+    {
+      "source_passage": "S06_dain",
+      "category": "knowledge",
+      "description": "Calling to and cautiously approaching the prisoner reveals an unnaturally loose head, torn skin beneath his jaw, grey lips and dull open eyes. His raised hand has the same crown-mark as yours; above it, loosened bloodstained linen exposes a neat puncture. He does not answer or audibly breathe. When you back away, he passes your former position and continues downhill towards the fortress without speeding up or reaching for you. You do not learn his name.",
+      "name": "Close examination of the marked prisoner"
+    },
+    {
+      "source_passage": "S06_boundary",
+      "category": "knowledge",
+      "description": "Approaching the nearest standing stone causes painful gasping, a cold-burning wrist-mark and a stumbling heartbeat. The gap is two paces away. Putting one foot forward causes chest pain severe enough to buckle your knee; withdrawing it eases the pain. You can learn that another step may be fatal and still choose to retreat, without crossing the gap.",
+      "name": "Boundary warning"
+    },
+    {
+      "source_passage": "S06_crossing",
+      "category": "event",
+      "description": "Only if you force yourself through the gap does the pressure briefly vanish before your heart stops and you fall beyond the stones, short of the cart track. This is a terminal ending, not an event or discovery carried forward by a surviving protagonist.",
+      "name": "Fatal crossing ending"
+    },
+    {
+      "source_passage": "S06_retreat",
+      "category": "knowledge",
+      "description": "Retreating downhill restores deep breathing and fades the crown-mark to the colour of an ordinary bruise. Despite the lack of a visible barrier, the attempted escape shows that your marking prevents safe passage by this hillside route. You resolve to find whoever marked you inside Blackmoor and learn how to undo the work before trying the road again.",
+      "name": "Recovery and reason to return inside"
+    },
+    {
+      "source_passage": "S06_drain_return",
+      "category": "location",
+      "description": "If you first reached the slope through the western drain, retreat lets you re-enter beneath the crooked grille and follow the kitchen gutter upstream, past the ash bin and up service steps to the scullery. You can avoid the outer yard door and return towards the kitchen and stair landing.",
+      "name": "Surviving return through the drain"
+    },
+    {
+      "source_passage": "S06_drain_return",
+      "category": "knowledge",
+      "description": "On the drain-return route, the eastern passage beyond the kitchens has muddy bootprints and a long scrape from something heavy being dragged. Its first door is open onto sacks, with a draught smelling of freshly broken stone. Hearing movement inside gives you an opportunity to enter the eastern stores cautiously and continue to S07_start; this lead does not require hearing Edrin's account.",
+      "name": "Eastern stores clues from the drain route"
+    },
+    {
+      "source_passage": "S06_courtyard_return",
+      "category": "knowledge",
+      "description": "Returning through the courtyard lets the wounded guard direct you to the stores: a ground-floor door past the empty cart, reachable without crossing the yard, with access below. Following the covered walk reveals muddy footprints entering an open doorway among sacks and shelving; scraping and a muttered curse come from inside. You can enter the eastern stores and continue to S07_start without having heard his earlier account about Orren.",
+      "name": "Eastern stores directions from the courtyard"
+    }
+  ]
+}

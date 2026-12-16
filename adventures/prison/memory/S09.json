@@ -1,0 +1,118 @@
+{
+  "entries": [
+    {
+      "source_passage": "S09_start",
+      "category": "object",
+      "description": "A burning digger’s lamp stands on a low ledge near the crypt entrance. You may take it and record Clay lamp only if you have no light recorded on your Adventure Sheet; otherwise, leave it burning.",
+      "name": "Clay lamp"
+    },
+    {
+      "source_passage": "S09_child",
+      "category": "knowledge",
+      "description": "Examining the small grave reveals the inscription “Edhel, who loved the orchard when the apples fell.” A separately scratched line reads “We leave the gate unlatched.” The wooden horse rests on a shelf beneath the grave, not inside it; there is no lock or movement behind the stone.",
+      "name": "Edhel’s grave and the unlatched gate"
+    },
+    {
+      "source_passage": "S09_child",
+      "category": "object",
+      "description": "The wooden horse has missing wheels, axle ends still in their holes, a faint red bridle and one side polished smooth by handling. Water running down the wall stops just short of it. You may move it out of the damp or leave it as found.",
+      "name": "Wooden horse"
+    },
+    {
+      "source_passage": "S09_horse",
+      "category": "event",
+      "description": "If you move the horse, you uncover a small square of repeatedly folded, rotted cloth. It falls apart when touched and releases a faint smell of old cedar. You leave the horse securely propped on the dry end of the shelf, its head facing the doorway; neither horse nor cloth is acquired.",
+      "name": "Moving the horse"
+    },
+    {
+      "source_passage": "S09_falconer",
+      "category": "character",
+      "description": "Examining the falconer’s alcove reveals a relief of a woman with a large bird on her gloved fist, beneath a stone hawk holding its hood in its beak. The inscription identifies her as “Mereth, keeper of the mews” and says “She knew every wing by its shadow.” Her burial slab is intact.",
+      "name": "Mereth"
+    },
+    {
+      "source_passage": "S09_falconer",
+      "category": "object",
+      "description": "A silver feather-shaped brooch lies among offerings beneath Mereth’s grave, alongside a cracked drinking bowl and three smooth pebbles. Its pin has sprung open, but the silver is sound. Examining the alcove reveals the opportunity to take it, not ownership of it.",
+      "name": "Feather brooch among the offerings"
+    },
+    {
+      "source_passage": "S09_brooch",
+      "category": "event",
+      "description": "Choosing to take the brooch removes it from the offering sill. Its pin pricks your thumb before you close it. Record Silver feather brooch: it is a small valuable, grants no bonus and can be taken only once.",
+      "name": "Acquiring Silver feather brooch"
+    },
+    {
+      "source_passage": "S09_wine",
+      "category": "knowledge",
+      "description": "Investigating the jar room reveals an inscription identifying the contents as wine for the household’s funeral feasts. An opened jar has fresh bootprints around its stopper and a recent knife scrape at its mouth. The spoiled contents smell of vinegar, damp cork and something worse; a digger has spat a dark mouthful against the wall. There is no drink worth taking or sound food here.",
+      "name": "Spoiled funeral wine and recent intrusion"
+    },
+    {
+      "source_passage": "S09_wine",
+      "category": "location",
+      "description": "Behind the fallen rack in the jar room is a ventilation shaft only broad enough for your hand. A distant clatter and a man’s muffled curse can be heard through it, revealing activity by living occupants somewhere above without identifying or meeting them.",
+      "name": "Jar-room ventilation shaft"
+    },
+    {
+      "source_passage": "S09_watchman",
+      "category": "character",
+      "description": "Approaching the figure reveals an undead watchman with a rusted helmet, plated armour, a short broad-bladed spear and a dragging round shield. Within six paces it raises its spear across the farther doorway but does not advance. A visible wall niche before its post contains a sword rusted through near the hilt and the rotten remains of a leather sling. Its shield can be read without entering spear reach.",
+      "name": "Bone Watchman’s post"
+    },
+    {
+      "source_passage": "S09_command",
+      "category": "knowledge",
+      "description": "Reading the watchman’s shield reveals “KEEP THE HOUSEHOLD’S REST.” and “LET NONE BEARING ARMS PASS.” Its spear lowers slightly when you retreat. Studying the post also reveals an iron lever and a barred opening beyond it; the arrangement appears designed to let visitors surrender weapons in the niche and recover them after passing. Only weapons need be left, not food, lamp or other belongings.",
+      "name": "The watchman’s command and apparent weapon-return system"
+    },
+    {
+      "source_passage": "S09_unarmed",
+      "category": "event",
+      "description": "To pass peacefully, leave every carried weapon in the niche, list them separately as Weapons in the crypt niche and cross them off carried possessions temporarily. If you have no weapons, simply approach with open hands. Tools such as Hook and line remain with you and do not interest the watchman. It raises its spear and lets you pass; beyond it you can see the niche’s back through the barred opening.",
+      "name": "Passing the watchman unarmed"
+    },
+    {
+      "source_passage": "S09_retrieve",
+      "category": "event",
+      "description": "Pulling the iron lever raises the bars and opens access to the back of the weapon niche. The ancient sword crumbles when brushed by moving stone, but any weapons you deposited remain undisturbed. Restore all weapons listed under Weapons in the crypt niche to carried possessions and cross off that temporary entry; nothing has been lost or spent.",
+      "name": "Recovering deposited weapons"
+    },
+    {
+      "source_passage": "S09_retrieve",
+      "category": "knowledge",
+      "description": "After retrieving weapons and lowering the bars, you can move armed on the inner side without the watchman turning. This route confirms that its charge concerns those entering, not those who have already passed.",
+      "name": "The watchman’s one-way restriction"
+    },
+    {
+      "source_passage": "S09_fight",
+      "category": "character",
+      "description": "Forcing the doorway starts normal combat against BONE WATCHMAN - SKILL 8 / ENDURANCE 9. Being unarmed imposes no additional penalty. You may attempt escape at the beginning of any round, including the first; on successful escape, note its remaining ENDURANCE for a possible renewed fight. Victory and escape are conditional outcomes, not established events.",
+      "name": "Bone Watchman combat"
+    },
+    {
+      "source_passage": "S09_escape",
+      "category": "knowledge",
+      "description": "If you successfully escape combat, the watchman follows only to the edge of its post and does not pursue among the graves. From there you can read “LET NONE BEARING ARMS PASS.” Attacking has not changed that rule: you may still surrender every weapon and pass unarmed, or attack again using its remaining ENDURANCE from the previous fight.",
+      "name": "Escape reveals the unchanged rule"
+    },
+    {
+      "source_passage": "S09_victory",
+      "category": "event",
+      "description": "If you defeat the watchman, its bones collapse and you can cross its post. It carries no purse; its armour is too brittle to wear and its weapons are cracked and rust-eaten, so there is nothing useful to acquire from the remains. On the inner side you can see the lever, barred opening and passage behind the niche, without needing to use them.",
+      "name": "Conditional victory and unusable remains"
+    },
+    {
+      "source_passage": "S09_beyond",
+      "category": "location",
+      "description": "After passing the watchman’s post, peacefully or by victory, the passage runs east for a few yards into a square chamber without burial shelves. It contains a central stone desk, a fallen stool and shallow wall drawers. Fresh footprints cross the floor near a motionless dark heap of clothing with one boot protruding; the heap has not yet been examined or identified.",
+      "name": "Chamber beyond the watchman"
+    },
+    {
+      "source_passage": "S09_beyond",
+      "category": "knowledge",
+      "description": "From the chamber entrance you can distinguish a wall relief showing a seated lord, a pair of great doors and people gathered beneath them. Someone has recently wiped a broad patch clean. Above it are inscriptions in two scripts: the angular hand of dwarven masons and old-fashioned but readable common tongue. Their actual wording is not revealed here; entering to examine the chamber leads to S10_start.",
+      "name": "Recently cleaned relief and bilingual inscriptions"
+    }
+  ]
+}

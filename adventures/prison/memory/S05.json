@@ -1,0 +1,82 @@
+{
+  "entries": [
+    {
+      "source_passage": "S05_start",
+      "category": "location",
+      "description": "The kitchen yard has an arch leading up towards the courtyard. A starving brindled hound is chained to an iron ring beside a stone kennel; its chain crosses the direct route. Scratches mark its reach, leaving a safe strip along the western wall behind a wash trough and empty tubs.",
+      "name": "Kitchen yard and safe detour"
+    },
+    {
+      "source_passage": "S05_start",
+      "category": "object",
+      "description": "A brown woollen cloak is visible beneath the hound’s forepaws, partly caught under a broken basket and being used as bedding. Seeing it does not acquire it; the hound guards it when approached.",
+      "name": "Guarded brown woollen cloak"
+    },
+    {
+      "source_passage": "S05_start",
+      "category": "knowledge",
+      "description": "From the yard, the reader can hear an unidentified man above the arch shout for the courtyard gate to be kept shut. Another voice answers indistinctly; the order alone does not confirm that the gate is shut.",
+      "name": "Order to keep the courtyard gate shut"
+    },
+    {
+      "source_passage": "S05_feed",
+      "category": "event",
+      "description": "If the reader has a provision and chooses to feed the hound, throwing food beside the kennel costs 1 provision and occupies it long enough to cross. From the far side, the loose end of the cloak is reachable without touching the chain, offering a brief opportunity to take it or leave it.",
+      "name": "Distracting the hound with food"
+    },
+    {
+      "source_passage": "S05_wall",
+      "category": "event",
+      "description": "Taking the western-wall detour behind the wash trough and moving the obstructing tubs allows passage beyond the hound without spending food or suffering injury. This route continues to the courtyard arch without acquiring the cloak.",
+      "name": "Safe passage behind the wash trough"
+    },
+    {
+      "source_passage": "S05_wall",
+      "category": "event",
+      "description": "On the safe detour, the reader can glimpse a swallow through a crack above the kennel, turning beneath the grey sky with something pale in its beak. The pale object is not identified.",
+      "name": "Swallow carrying something pale"
+    },
+    {
+      "source_passage": "S05_fight",
+      "category": "character",
+      "description": "Reaching for the cloak inside the scratched arc causes the hound to lunge and block the kitchen door. STARVING HOUND - SKILL 7 / ENDURANCE 6. Being unarmed imposes no additional penalty. Escape may be attempted at the beginning of any round, including the first, using the normal escape rules; success leads back into the scullery.",
+      "name": "STARVING HOUND"
+    },
+    {
+      "source_passage": "S05_victory",
+      "category": "event",
+      "description": "If the reader defeats the hound, it falls beside the kennel and the direct route to the arch becomes clear. The cloak remains beneath the broken basket and may be taken or left; victory does not automatically acquire it.",
+      "name": "Conditional defeat of the hound"
+    },
+    {
+      "source_passage": "S05_cloak",
+      "category": "object",
+      "description": "After distracting or defeating the hound and choosing to take its bedding, the reader acquires Brown woollen cloak and records it on the Adventure Sheet. Its lower edge is muddy, one fastening is missing, and a few pale hairs cling to its lining, but its thick fabric is sound. It grants no combat bonus and may be worn or carried whether or not the reader recovered their own travelling cloak. Only damp straw remains beneath the basket.",
+      "name": "Brown woollen cloak"
+    },
+    {
+      "source_passage": "S05_retreat",
+      "category": "knowledge",
+      "description": "After successfully escaping the hound and shutting the scullery door, the reader finds the yard no longer a promising exit. Beside the scullery gutter, a descending service passage carries a faint current of cold air smelling of wet leaves beneath the kitchen refuse; it leads westwards.",
+      "name": "Service passage after retreat"
+    },
+    {
+      "source_passage": "S05_drain",
+      "category": "location",
+      "description": "Following the descending service passage, either directly from the initial yard choice or after retreating from the hound, reveals the kitchen gutter joining a broader stone drain. An ash bin and wooden shovel stand nearby. In the western wall, an iron grille hangs crooked from one hinge above fresh scratches in the stone. The opening is large enough to crawl through, with daylight ahead, incoming air smelling of grass, and dripping into an open pool audible beyond the bend. Crawling through offers a route beyond the fortress wall and continues to S06_start.",
+      "name": "Western drain escape opening"
+    },
+    {
+      "source_passage": "S05_gate",
+      "category": "knowledge",
+      "description": "Reaching the courtyard by the arch reveals belongings dropped in haste—a split sack of oats, a single glove, and a rolling bucket—and men bracing timber against the main gate. None looks towards the kitchen steps. This is a directly witnessed barricading effort, separate from the earlier shouted order.",
+      "name": "Courtyard gate being barricaded"
+    },
+    {
+      "source_passage": "S05_gate",
+      "category": "character",
+      "description": "Beneath a lean-to near the kitchen steps, an unidentified person draws a painful breath and whispers, “Here,” then “Don't go running out there.” The reader can keep low and approach the shelter, continuing to S06_start; no name or explanation is learned here.",
+      "name": "Unidentified person beneath the lean-to"
+    }
+  ]
+}

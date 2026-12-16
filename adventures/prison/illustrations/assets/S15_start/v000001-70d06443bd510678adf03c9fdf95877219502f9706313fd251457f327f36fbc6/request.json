@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nWide reader’s-eye view from outside immense open burial doors beneath a lintel carved with leafless boughs. Fresh wooden wedges hold the thick stone leaves back; an iron working arm and retaining pin are visible overhead without diagrammatic emphasis. Just inside stands a long receiving trough. Far beyond, Caerun sits on a throne whose carved beasts have defaced heads: an undead lord with grey light beneath his skin, colourless eyes and heavy robes motionless in the draught. He studies a gold piece between finger and thumb. To one side, chains run from an iron-bound treasury coffer to his throne. Monochrome pen-and-ink, landscape composition, no lettering.",
+  "output_format": "png",
+  "n": 1
+}

@@ -1,0 +1,130 @@
+{
+  "entries": [
+    {
+      "source_passage": "S12_start",
+      "category": "character",
+      "description": "At the barricade, an older guard addresses the man in the open coat as Captain Harod, revealing his name and rank. Harod has a fresh burn across the back of his sword hand. His two guards are an older spearman with grey wool around his spear-shaft and a much younger spearman.",
+      "name": "Captain Harod and the stair guards"
+    },
+    {
+      "source_passage": "S12_start",
+      "category": "knowledge",
+      "description": "Harod says his orders are to contain the prisoners and keep the descending stair open for the bailiff. He still regards you as a prisoner despite your arrival through the old work. A dusty side gallery before the barricade offers a possible alternative route.",
+      "name": "Harod’s orders and the side gallery"
+    },
+    {
+      "source_passage": "S12_ledger",
+      "category": "event",
+      "description": "If you carry and offer the Capture ledger, Harod reads the entry describing your clothes: “Seventh” and “Suitable.” At your direction he also examines the account for the roadside house inside the cover and its bailiff’s seal. He acknowledges that it does not look like the hiring of labourers, then returns the book; you retain the Capture ledger. This hearing leads to S12_terms.",
+      "name": "Showing Harod the Capture ledger"
+    },
+    {
+      "source_passage": "S12_binding",
+      "category": "knowledge",
+      "description": "If you recorded Binding inscription, you can tell Harod about seven carved figures, vessels beneath the burial threshold, living donors named as sureties, and a warning about the ancient bounds. In this conversation Harod says Orren told the guards that the marked prisoners were sick and must not be allowed outside. The older spearman recalls a cooper asking what the mark meant; he told the cooper to stop picking at it.",
+      "name": "Binding inscription hearing"
+    },
+    {
+      "source_passage": "S12_binding",
+      "category": "knowledge",
+      "description": "During the Binding inscription hearing, you explain that the blood must be returned to the receiving trough beyond the burial doors, not spilled upon any convenient floor. This explanation leads to S12_terms.",
+      "name": "Blood-return requirement explained to Harod"
+    },
+    {
+      "source_passage": "S12_hedd",
+      "category": "event",
+      "description": "If you recorded Mother Hedd’s trust, invoking her hospitality wins a hearing, though not Harod’s immediate conviction. After you say she was in the kitchens when you left, Harod orders that, if the passage clears, word be sent for her to stay behind a barred door: “No fetching wine, no carrying trays.” The passage does not confirm that this message reaches her.",
+      "name": "Invoking Mother Hedd’s trust"
+    },
+    {
+      "source_passage": "S12_hearing",
+      "category": "knowledge",
+      "description": "If you tell Harod about being drugged on the road and show him your wrist, he says he has heard three different explanations for the marks since dawn: “Fever. A punishment for running. Some protection against what is loose below.” These are reports he has heard, not confirmed explanations. He asks what makes your account better than Orren’s.",
+      "name": "Conflicting accounts of the wrist marks"
+    },
+    {
+      "source_passage": "S12_examination",
+      "category": "knowledge",
+      "description": "After either the Mother Hedd hearing or the direct account of your capture, you can let Harod inspect the neat puncture above your wrist and explain the release instruction carved beside the flooded chambers: bring the vessel of pledged blood to the receiving trough beyond the burial doors; spill it nowhere else. You describe linked images of the marked wrist, vessel and basin. Harod looks but does not touch you.",
+      "name": "Release notice and examination"
+    },
+    {
+      "source_passage": "S12_examination",
+      "category": "knowledge",
+      "description": "During the examination conversation, Harod recalls standing outside Orren’s room and seeing a basin and clean cloth. He admits he did not ask Orren what he was doing. The conversation suggests Harod had taken these for signs of care, but does not establish that he witnessed blood being taken. This route leads to S12_terms.",
+      "name": "Harod’s recollection of Orren’s room"
+    },
+    {
+      "source_passage": "S12_witness",
+      "category": "knowledge",
+      "description": "If you ask what Harod has seen with his own eyes, the older spearman reports that a woman in a blue shawl, carrying a basket, came up from the cutting; something caught her from behind and he saw her fall. He says she later came back up the steps. Harod addresses him as Den, revealing the older guard’s name in this conversation.",
+      "name": "Den’s account of the woman in the blue shawl"
+    },
+    {
+      "source_passage": "S12_witness",
+      "category": "knowledge",
+      "description": "In the witness conversation, Harod says he put the woman beyond the lower door and she kept scratching at it. He breaks off with “Even after—” and looks at his burned hand, leaving the connection unresolved. He says Orren insisted the work continue and admits that he kept the stair open for him. He then begins opening the barricade, leading to S12_terms.",
+      "name": "Harod’s admission about the lower door"
+    },
+    {
+      "source_passage": "S12_terms",
+      "category": "keyword",
+      "description": "On reaching terms through the ledger, inscription, examination or witness route, Harod opens a person-wide gap and lets you descend. Record Harod’s cooperation. He admits bringing people down under guard, promises his men will hold the post against whatever comes up, and says anyone following you with ropes or manacles will have to explain themselves to him. You gain no equipment from the guards and can continue to S13_start.",
+      "name": "Harod’s cooperation"
+    },
+    {
+      "source_passage": "S12_terms",
+      "category": "knowledge",
+      "description": "When granting passage, Harod reports that the bailiff went downstairs with a chest and one servant, and that the servant returned without him. He identifies an old ward-room with a hearth beyond the lower landing and says Maelor was trying to get his belongings past its door.",
+      "name": "Harod’s report of the bailiff and ward-room"
+    },
+    {
+      "source_passage": "S12_force",
+      "category": "event",
+      "description": "If you threaten to force the barricade, Harod steps out and draws his sword while ordering both spearmen to keep facing the descending stair. He says he will take you alive if he can, but warns not to trust that to keep you safe. You can still withdraw into the side gallery without attacking him.",
+      "name": "Harod’s warning before combat"
+    },
+    {
+      "source_passage": "S12_fight",
+      "category": "character",
+      "description": "If you attack, fight CAPTAIN HAROD - SKILL 9 / ENDURANCE 9 using normal combat rules. He is living, so the Silver-edged sword grants no bonus; being unarmed imposes no additional penalty. After at least one completed round, you may attempt escape at the beginning of any subsequent round. Defeating him and successfully escaping lead to different continuing routes.",
+      "name": "Combat with Captain Harod"
+    },
+    {
+      "source_passage": "S12_victory",
+      "category": "event",
+      "description": "If you defeat Harod, he falls but is still breathing when the older guard drags him clear. The spearmen remain occupied with the approaching noise below, allowing you through. Record Harod wounded; this outcome does not establish his death. You have no opportunity to search him or the post and can continue to S13_start.",
+      "name": "Harod wounded"
+    },
+    {
+      "source_passage": "S12_victory",
+      "category": "object",
+      "description": "After defeating Harod, you may take his fallen Sword before passing through the barricade. Record it only if taken. It is an ordinary weapon and grants no combat bonus.",
+      "name": "Harod’s fallen Sword"
+    },
+    {
+      "source_passage": "S12_victory",
+      "category": "location",
+      "description": "On descending after defeating Harod, you see a ruddy-lit doorway at the foot of the stair. Something heavy catches against its frame, and a man swears in a strained whisper. Approaching it leads to S13_start; the man and heavy object are not identified here.",
+      "name": "Doorway below the stair"
+    },
+    {
+      "source_passage": "S12_escape",
+      "category": "event",
+      "description": "If you successfully escape combat, you retreat into the side gallery. Harod stops pursuing and orders the younger guard to leave you, saying they are short enough at the post. You retain all possessions, but any combat injuries remain. This route continues through S12_gallery.",
+      "name": "Escape from Harod"
+    },
+    {
+      "source_passage": "S12_gallery",
+      "category": "location",
+      "description": "Following the side gallery reveals a low service duct behind rotten shutters in a recess with an empty lamp shelf. Its dry floor slopes beneath the guard post. A grated hatch has a simple wooden peg on your side; opening it lets you emerge beneath an empty firewood rack on the lower landing, bypassing the barricade without challenge. Packs and bulky possessions must be pushed ahead, but nothing need be abandoned.",
+      "name": "Service duct bypass"
+    },
+    {
+      "source_passage": "S12_gallery",
+      "category": "event",
+      "description": "The service duct route continues to S13_start through the ruddy-lit doorway where wood scrapes against stone. If you fought Harod before escaping, he remains alive at his post; going around him grants neither cooperation nor spoils.",
+      "name": "Consequences of bypassing the post"
+    }
+  ]
+}

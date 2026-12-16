@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view down a narrow ancient maintenance passage of closely fitted grey stone. Raised ledges flank removable floor slabs above a drainage channel. Overhead, an iron shutter is raised into the ceiling, supported by a chain passing over a broad stone wheel with an accessible axle. Farther down, fresh timber wedges beneath another shutter; a neatly patched strip of blue workman’s cloth hangs from its chain. Small pools of lamplight reveal the depth and practical construction, without turning the machinery into a technical diagram. No people or invented hazards. Fine monochrome pen-and-ink, landscape composition, no markings or lettering.",
+  "output_format": "png",
+  "n": 1
+}

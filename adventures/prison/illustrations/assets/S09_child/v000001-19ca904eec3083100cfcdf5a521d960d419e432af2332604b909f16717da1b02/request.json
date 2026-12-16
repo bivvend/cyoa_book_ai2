@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nQuiet view into a small ancient burial chamber containing three sealed graves. Two larger slabs bear intertwined branches; the third is scarcely longer than an adult arm. On a shelf beneath the small grave lies a worn wooden toy horse without wheels, the broken axle ends still lodged in its body. Its smooth, much-handled flank is the focal point. A pale mineral trail descends the damp wall and stops just short of the toy. Low lamplight illuminates the horse while the grave slabs recede into soft cross-hatched darkness. Leave inscriptions unreadable and introduce no supernatural movement. Monochrome pen-and-ink, landscape composition, no lettering.",
+  "output_format": "png",
+  "n": 1
+}

@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view along an old fortress passage where a sweating official struggles with an iron-bound chest jammed crookedly in a baggage-cupboard doorway. Maelor wears a velvet collar and a heavy silver seal against his breast. One corner of the chest has trapped his foot; he smothers a cry in his sleeve while reaching towards the other handle. A leather document case has spilled unreadable papers across the floor. Opposite, an open ward-room door reveals a small hearth casting ruddy light over his strained face and the gouged stone jamb. Keep the passage visibly passable. Monochrome pen-and-ink, landscape composition, no lettering.",
+  "output_format": "png",
+  "n": 1
+}

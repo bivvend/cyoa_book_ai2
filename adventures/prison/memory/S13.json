@@ -1,0 +1,130 @@
+{
+  "entries": [
+    {
+      "source_passage": "S13_start",
+      "category": "character",
+      "description": "You encounter an unnamed man with a velvet collar and heavy silver seal trying to move a chest out of a baggage cupboard. He offers money for help, then notices your wrist and says, “You ought to be upstairs.” His name is learned only by asking him.",
+      "name": "Man with the silver seal"
+    },
+    {
+      "source_passage": "S13_start",
+      "category": "location",
+      "description": "The baggage cupboard has no other exit, but the passage remains clear. Opposite it is an open ward-room with a hearth and a stout internal bolt; farther along, steps descend towards steady white light.",
+      "name": "Passage routes and ward-room"
+    },
+    {
+      "source_passage": "S13_bailiff",
+      "category": "knowledge",
+      "description": "If questioned about his identity, the man names himself Maelor, Bailiff of Blackmoor. In this conversation he admits requiring seven people and says Orren recommended strangers as less troublesome. He claims Orren said their blood was needed to open the old doors, calling it “A temporary pledge” and assuring him there would be no lasting injury.",
+      "name": "Maelor’s identity and account of the abductions"
+    },
+    {
+      "source_passage": "S13_price",
+      "category": "knowledge",
+      "description": "If asked what he expected to gain, Maelor says the fortress treasury could pay every creditor in the shire and let him leave office. He says he borrowed against next year’s tolls although those tolls were already promised. He also claims Orren could read the old inscriptions and showed him the treasury, asking for payment and permission to study the discoveries; Maelor acknowledges that seven strangers were part of the arrangement.",
+      "name": "Maelor’s motive and claimed bargain with Orren"
+    },
+    {
+      "source_passage": "S13_letters",
+      "category": "knowledge",
+      "description": "Examining the scattered papers reveals three repayment demands. One threatens seizure of Maelor’s house and goods unless a substantial sum reaches the lender before the next new moon. Another records borrowing to purchase his appointment as bailiff, with interest added in a different hand.",
+      "name": "Written debts and new-moon deadline"
+    },
+    {
+      "source_passage": "S13_letters",
+      "category": "knowledge",
+      "description": "Reading the folded letter bearing Orren’s signature reveals his written instructions: “The seven living deposits will suffice where the stone wards have failed.” He permits removal of the treasury contents once the outer doors open, but requires the donors to remain within Blackmoor until his work is complete, with their treatment and eventual discharge under his direction.",
+      "name": "Orren’s letter about the seven living deposits"
+    },
+    {
+      "source_passage": "S13_letters",
+      "category": "knowledge",
+      "description": "Below Orren’s letter, Maelor’s reckoning lists creditors, horses, guards’ wages and passage south. The wages figure is struck through. When accused of intending to leave his men unpaid, Maelor answers, “There would have been enough,” and looks at the chest.",
+      "name": "Maelor’s departure reckoning"
+    },
+    {
+      "source_passage": "S13_letters",
+      "category": "object",
+      "description": "After examining the papers, you may take the debt demands, Orren’s letter and Maelor’s reckoning together and record Maelor’s papers. Reading them does not require taking them. These documents are explicitly not the Capture ledger.",
+      "name": "Maelor’s papers"
+    },
+    {
+      "source_passage": "S13_chest",
+      "category": "event",
+      "description": "Helping Maelor frees the chest from the doorway. He unlocks it with a little key from his sleeve, revealing silver cups wrapped in shirts, a heavy chain of office, several purses and packed clothes. A drinking bowl bears the same tower device as his seal. These are the fleeing official’s valuables, not an untouched ancient hoard. You return the offered cup; Maelor puts two small purses inside his coat and leaves the rest in the open chest. Helping gains you no possessions.",
+      "name": "Opening the chest and Maelor taking two purses"
+    },
+    {
+      "source_passage": "S13_truth",
+      "category": "knowledge",
+      "description": "On this conversation route, you tell Maelor that your blood must be carried in its vessel to the receiving trough beyond the burial doors and emptied nowhere else; until then you remain bound to the household below. You show him the little crown on your wrist. This passage presents that requirement as information you give him, not something he teaches you.",
+      "name": "Blood-return requirement told to Maelor"
+    },
+    {
+      "source_passage": "S13_truth",
+      "category": "knowledge",
+      "description": "After hearing what returning your blood requires, Maelor claims Orren said the old servants would remain behind the doors and that the living pledges would hold them. Maelor refuses to go down to find Orren and asks whether there is still a way upstairs.",
+      "name": "Maelor’s account of the living pledges"
+    },
+    {
+      "source_passage": "S13_custody",
+      "category": "event",
+      "description": "Only if Harod’s cooperation is recorded may you send Maelor upstairs to surrender to the captain. He leaves without retrieving the chest. You hear a guard challenge him, Maelor give his name, and a voice order him to stop. Record Maelor sent to Harod; you have not witnessed an arrest or received any promise of judgement.",
+      "name": "Maelor sent to Harod"
+    },
+    {
+      "source_passage": "S13_upstairs",
+      "category": "event",
+      "description": "If you show Maelor the turn to the lower landing and tell him to leave the chest and keep his hands visible, he goes upstairs. Record Maelor sent upstairs. Whether the guards admit him, and what he might do if refused, remain unknown.",
+      "name": "Maelor sent upstairs"
+    },
+    {
+      "source_passage": "S13_left",
+      "category": "event",
+      "description": "If you refuse to guide Maelor, he remains beside the chest rearranging its contents. Record Maelor left at the chest; his later actions are not established.",
+      "name": "Maelor left at the chest"
+    },
+    {
+      "source_passage": "S13_shelter",
+      "category": "location",
+      "description": "The ward-room offers a close-fitting door whose iron bolt enters a deep stone socket, remaining embers, dry kindling, two chairs, a narrow pallet, a kettle of clean water, untouched cold pease broth and a wax-sealed food jar. It provides an opportunity to bolt the door and rest.",
+      "name": "Ward-room shelter and supplies"
+    },
+    {
+      "source_passage": "S13_shelter",
+      "category": "event",
+      "description": "Entering the ward-room without having recorded Maelor sent to Harod, Maelor sent upstairs or Maelor left at the chest requires recording Maelor left at the chest. Passing him without help or directions therefore also establishes this outcome.",
+      "name": "Default outcome for bypassing Maelor"
+    },
+    {
+      "source_passage": "S13_rest",
+      "category": "event",
+      "description": "Bolting the ward-room door, warming and eating the broth, and resting on the pallet allows recovery of 6 ENDURANCE, up to the initial score, only on the first rest here. Record Ward-room rest. The meal and rest restore 6 ENDURANCE together, not 6 each, and the benefit cannot be claimed again. Nothing comes to the shut door during this rest.",
+      "name": "Ward-room rest"
+    },
+    {
+      "source_passage": "S13_food",
+      "category": "object",
+      "description": "Opening the sealed jar reveals hard oatcakes in a dry cloth and a small piece of smoked cheese, enough for one person’s meal. If this food has not already been taken, you may take it and record 1 provision. It is separate from the broth and can be taken only once.",
+      "name": "Sealed jar’s portable food"
+    },
+    {
+      "source_passage": "S13_food",
+      "category": "knowledge",
+      "description": "Examining the food jar also reveals a name scratched into the table and a second name begun beneath it. The second name ends after two letters; neither name nor the letters are supplied.",
+      "name": "Unfinished name on the ward-room table"
+    },
+    {
+      "source_passage": "S13_descent",
+      "category": "event",
+      "description": "When you leave the ward-room, its door is unbolted behind you. Something heavy falls far overhead, sending an impact through the stone, followed by thin, distant shouting lasting a few breaths. No one comes down the passage; the cause and anyone affected remain unknown.",
+      "name": "Unexplained impact and shouting overhead"
+    },
+    {
+      "source_passage": "S13_descent",
+      "category": "location",
+      "description": "Descending towards the steady white light leads through older masonry into warmer air smelling of candle smoke, vinegar and wet clay. At the bottom, a partly open door spills light onto the steps. Beyond it you hear small hollow objects click together, a slow breath, and someone resume moving things on a shelf. Approaching leads to S14_start; the person has not yet been seen or identified.",
+      "name": "Occupied room below"
+    }
+  ]
+}

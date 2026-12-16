@@ -1,0 +1,172 @@
+{
+  "entries": [
+    {
+      "source_passage": "S04_start",
+      "category": "character",
+      "description": "In the kitchen, you encounter a grey-haired woman guarding two injured boys, neither apparently older than fourteen. One holds a bloodied cloth to his forearm; the other lies on a bench. She claims a falling shelf caught them when the floor shook. You do not learn their names here.",
+      "name": "Kitchen woman and injured boys"
+    },
+    {
+      "source_passage": "S04_start",
+      "category": "location",
+      "description": "A faded white-cup sign marks a door in the passage outside the kitchen. A short passage beyond the kneading board leads through the scullery towards a closed outer door. These routes can be investigated without accepting the woman's hospitality.",
+      "name": "White-cup sign and scullery route"
+    },
+    {
+      "source_passage": "S04_explain",
+      "category": "knowledge",
+      "description": "If you keep your hands clear and explain that you woke in the cells, the woman gives her name as Mother Hedd and invites you to sit, requiring any blade to remain sheathed. In this conversation, she says she knew people were being brought downstairs who 'hadn't walked here'; when she asked why, she was told to mind her ovens.",
+      "name": "Mother Hedd's knowledge of the prisoners"
+    },
+    {
+      "source_passage": "S04_pay",
+      "category": "event",
+      "description": "If you have at least 1 silver penny, you can pay for hot food. Hedd takes the penny into her apron pocket; cross off 1 silver penny. She invites you to sit with any weapon put away. This leads to the same welcome as explaining your imprisonment.",
+      "name": "Paying Hedd for food"
+    },
+    {
+      "source_passage": "S04_welcome",
+      "category": "object",
+      "description": "On the first visit to Hedd's welcome, the hot meal restores 6 ENDURANCE, up to your initial score. She also gives you 2 provisions: oatbread and hard cheese wrapped in clean linen. These are separate from the meal and can be carried in clothing without a pack. Neither benefit can be received again.",
+      "name": "Hedd's meal and 2 provisions"
+    },
+    {
+      "source_passage": "S04_welcome",
+      "category": "knowledge",
+      "description": "During the welcome, Hedd identifies the door under the white-cup sign as the infirmary. She says it may still contain water and clean linen, and that its keeper ran upstairs when the bell started.",
+      "name": "Hedd's infirmary directions"
+    },
+    {
+      "source_passage": "S04_welcome",
+      "category": "keyword",
+      "description": "Receiving Hedd's welcome grants Mother Hedd’s trust. Record that exact phrase. It permits returning from the infirmary to the kitchen hearth; this conversation also makes Hedd's information and the opportunity to help the boys available.",
+      "name": "Mother Hedd’s trust"
+    },
+    {
+      "source_passage": "S04_hearth",
+      "category": "event",
+      "description": "At the hearth, an overhead bell rings a single stroke and then remains silent. Hedd remarks, 'I liked it better when somebody knew how many times to ring it.' No meaning for the single stroke is established.",
+      "name": "Single interrupted bell stroke"
+    },
+    {
+      "source_passage": "S04_loyalties",
+      "category": "knowledge",
+      "description": "When asked who is giving orders, Hedd says Bailiff Maelor issues them and Captain Harod must make men obey. She says Harod has held the lower guard post since the trouble began, and some men remain because he does. His old company identify themselves with grey wool wound round their spear-shafts; Maelor's hired blades wear what they please.",
+      "name": "Hedd's account of Maelor, Harod and the grey wool"
+    },
+    {
+      "source_passage": "S04_loyalties",
+      "category": "knowledge",
+      "description": "In the loyalties conversation, Hedd warns that Harod has imprisoned people himself and will not simply let a prisoner pass. She says he listens before attacking: telling him Hedd sent you ought to buy time to speak, especially if you have something worth telling plainly. This is her advice, not a guarantee of safe passage.",
+      "name": "Using Hedd's name with Harod"
+    },
+    {
+      "source_passage": "S04_loyalties",
+      "category": "character",
+      "description": "In this conversation, Hedd reports that Maelor demanded wine while the ceiling was coming down. She gave him water instead, and says he did not notice.",
+      "name": "Maelor's demand during the collapse"
+    },
+    {
+      "source_passage": "S04_orren",
+      "category": "knowledge",
+      "description": "Asked about the digging, Hedd says they have fed twice the number below stairs for the last few weeks: diggers, guards and men carrying broken stone, all going through the eastern stores. She reports that the digging suddenly stopped but the carrying continued. She believes Maelor seeks something that will make him rich enough to stop being bailiff; this is not confirmed here.",
+      "name": "Work through the eastern stores"
+    },
+    {
+      "source_passage": "S04_orren",
+      "category": "knowledge",
+      "description": "In the digging conversation, Hedd identifies Orren as the scholar directing the work: a thin man who habitually ties his sleeves out of the way. She says he occupies rooms beneath the old chapel, reachable from the upper passage, and warns against trusting that stair with everyone rushing about. You may note Orren works beneath the old chapel.",
+      "name": "Orren works beneath the old chapel"
+    },
+    {
+      "source_passage": "S04_orren",
+      "category": "knowledge",
+      "description": "Hedd says Orren requests salt, clean clay, vinegar and bowls nobody has eaten from. She initially thought he was dressing wounds, but when she asked him to examine the boys he said he had no time for kitchen accidents. She warns not to expect kindness from him.",
+      "name": "Orren's supplies and refusal to help"
+    },
+    {
+      "source_passage": "S04_orren",
+      "category": "event",
+      "description": "During the conversation about Orren, a scraping sound passes through the wall behind the hearth, repeats more faintly, and ends in soot rattling down the chimney. Its cause is not identified.",
+      "name": "Scraping behind the hearth"
+    },
+    {
+      "source_passage": "S04_boys",
+      "category": "character",
+      "description": "By offering to help Hedd, you learn that the boy with the injured forearm is Will. Holding the basin lets you see that his cut is long but shallow; Hedd washes and binds it with fresh linen. He remains trembling afterwards.",
+      "name": "Will's name and injury"
+    },
+    {
+      "source_passage": "S04_boys",
+      "category": "character",
+      "description": "While helping Hedd, you learn that the boy on the bench is Tavin. A falling pot struck his shoulder, and lifting his head makes him dizzy. You fetch a folded sack to support him while Hedd helps him drink. He still cannot sit upright for long, although both boys look less frightened after the care.",
+      "name": "Tavin's name and injury"
+    },
+    {
+      "source_passage": "S04_chimney",
+      "category": "location",
+      "description": "If you have Chimney passage directions, you can inspect the wood-store behind the great chimney. Beneath a low blackened arch, a round knot near the bottom of a narrow panel marks a silent lifting entrance to stone steps inside the wall. Finding it confirms Nessa's directions. The stair leads towards the chapel, not out of the fortress; you lower the panel again rather than taking the stair here, retaining knowledge of the entrance for a return.",
+      "name": "Hidden chimney stair"
+    },
+    {
+      "source_passage": "S04_threat",
+      "category": "event",
+      "description": "If you demand food and order Hedd aside, she gets Will and Tavin into the pantry and drops its bar. Record Hedd barred the pantry. This route continues, but you cannot gain her trust or help in this scene. She leaves the stew available and tells you to eat and go.",
+      "name": "Hedd barred the pantry"
+    },
+    {
+      "source_passage": "S04_taken_meal",
+      "category": "object",
+      "description": "After threatening Hedd, you can eat from the abandoned stew pot to recover 6 ENDURANCE, up to your initial score. This meal can be claimed only once. You obtain no prepared food to carry on this route.",
+      "name": "Meal after threatening Hedd"
+    },
+    {
+      "source_passage": "S04_infirmary",
+      "category": "location",
+      "description": "Opening the white-cup door reveals an infirmary with three narrow beds, a covered water jar, a washstand, clean dressings and a little salve. Its inner door has a sound bolt. Used bandages at the washstand partly conceal scraps of writing; entering the room alone does not examine or acquire those papers.",
+      "name": "Infirmary shelter and supplies"
+    },
+    {
+      "source_passage": "S04_infirmary",
+      "category": "event",
+      "description": "If Pell freed is recorded, Pell is in the infirmary with Sella and her son. They have moved a bed so it can barricade the door; Pell admits you and resumes listening. They intend to stay until the shouting moves farther away. Without Pell freed, the room is empty.",
+      "name": "Pell, Sella and her son sheltering"
+    },
+    {
+      "source_passage": "S04_treatment",
+      "category": "keyword",
+      "description": "Using the infirmary's water, salve, dressings and secure rest restores 4 ENDURANCE, up to your initial score. Record Infirmary treatment; this benefit is available only once. The dressings are used here, not acquired as portable provisions.",
+      "name": "Infirmary treatment"
+    },
+    {
+      "source_passage": "S04_note",
+      "category": "knowledge",
+      "description": "Examining the discarded papers reveals observations about dosages, fainting and changing bruise colours, with several lines heavily struck out. A surviving entry reads: 'Pain at the ancient bounds: constriction of the chest, failing breath. Eases upon withdrawal. Do not repeat the trial until the work below is complete.' Smaller writing adds: 'Orren requires the subject kept indoors.' The subject is unnamed and the nature of the test unexplained; the papers do not establish that these symptoms concern you.",
+      "name": "Observations about the ancient bounds"
+    },
+    {
+      "source_passage": "S04_note",
+      "category": "object",
+      "description": "After examining the writing, you may take the legible scrap and record Infirmary note. It can be taken only once. Reading the observations does not by itself mean you have taken the note.",
+      "name": "Infirmary note"
+    },
+    {
+      "source_passage": "S04_note",
+      "category": "event",
+      "description": "While examining the infirmary papers, you hear running feet on gravel outside the shutter, followed by someone calling for a rope. Neither the speaker nor the purpose of the rope is identified.",
+      "name": "Outside call for a rope"
+    },
+    {
+      "source_passage": "S04_leave",
+      "category": "location",
+      "description": "In the scullery, an open service passage beside the drainage gutter slopes down towards a smell of wet ash and refuse. The outer door ahead leads towards the kitchen yard; this scene offers opening it to look outside, not exploration of the descending service passage.",
+      "name": "Scullery service passage and yard door"
+    },
+    {
+      "source_passage": "S04_leave",
+      "category": "event",
+      "description": "Lifting the outer-door latch produces a scrape of claws, the slow drag of a chain, and sniffing at the gap. You quietly lower the latch again, but whatever is outside has heard you. Its identity and appearance remain unknown until the door is opened.",
+      "name": "Chained presence outside the kitchen"
+    }
+  ]
+}

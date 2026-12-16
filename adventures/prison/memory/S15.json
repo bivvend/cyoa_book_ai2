@@ -1,0 +1,196 @@
+{
+  "entries": [
+    {
+      "source_passage": "S15_start",
+      "category": "location",
+      "description": "At the open burial threshold, the reader can see a receiving trough with seven shallow channels leading to one dark drain. Caerun sits beyond it, beside a treasury whose iron-bound coffer is chained to the foot of his throne. The way back is clear, and provisions may be eaten before entering.",
+      "name": "Burial hall and receiving trough"
+    },
+    {
+      "source_passage": "S15_workings",
+      "category": "knowledge",
+      "description": "Examining the workings reveals that the diggers' wooden wedges hold the doors open. Removing them prepares the doors; withdrawing the sound retaining pin then lets the doors' weight shut them. The exposed handle is inside the hall, just beyond the trough, within Caerun's reach. Preparing the mechanism does not require entering. Closing the doors before returning the reader's blood would leave the reader bound.",
+      "name": "How the burial doors close"
+    },
+    {
+      "source_passage": "S15_workings",
+      "category": "knowledge",
+      "description": "Inspection reveals a dark gap beneath a cracked stone screen beside the right-hand jamb and small joints in the masonry on the opposite side. These are separate leads worth investigating for access to the mechanism.",
+      "name": "Two concealed approaches"
+    },
+    {
+      "source_passage": "S15_without_blood",
+      "category": "knowledge",
+      "description": "Looking from the jamb without a blood vessel reveals the trough inscription, 'WHAT WAS TAKEN IN SURETY SHALL BE RETURNED HERE.' Touching the stone or shutting the doors cannot return the blood Orren holds. This route also reveals, but does not grant, a plain iron coronet with seven upright points on the lowest throne step.",
+      "name": "Surety inscription and seven-pointed coronet"
+    },
+    {
+      "source_passage": "S15_trough",
+      "category": "knowledge",
+      "description": "With blood vessels, the reader can reach the trough three paces inside the hall and loosen their stoppers without breaking the clay, concealed by its rim. The drain resembles an open hand. Returning only the reader's pledge can be done before Caerun notices; emptying all seven takes long enough for him to look over.",
+      "name": "Quiet return versus returning every pledge"
+    },
+    {
+      "source_passage": "S15_release_self",
+      "category": "event",
+      "description": "Pouring the reader's blood from the seventh vessel into the trough records Your blood released. The wrist-to-shoulder pain gives way to unrestricted breathing, and the little crown's edges fade; Caerun has not looked up. Cross off Your blood vessel, or replace Seven blood vessels, including yours with Six pledged blood vessels. The empty vessel stays in the trough. Other pledges remain Caerun's, but the reader can retreat unnoticed.",
+      "name": "Your blood released"
+    },
+    {
+      "source_passage": "S15_release_all",
+      "category": "event",
+      "description": "With Seven blood vessels, including yours or Six pledged blood vessels, the reader can empty every remaining pledge. If the reader's blood is among them, it is poured first and Your blood released is recorded. Other seals describe a damaged thumb, a woman in a blue shawl, a narrow-faced man and unnamed appearances. Caerun notices and says, 'Those are mine.' Cross off the carried vessel entry, leave the empty vessels and tray in the trough, and record All seven released. The first visit recovers 1 FORTUNE, up to the initial score.",
+      "name": "All seven released"
+    },
+    {
+      "source_passage": "S15_release_all",
+      "category": "knowledge",
+      "description": "After every pledge is returned, Caerun's inner light gutters, his chest briefly becomes transparent and his body narrows, but he takes up his sword and approaches. The reader can retreat, fight, or, only with Doors prepared, attempt to seize the exposed pin before he arrives.",
+      "name": "Caerun weakened but still dangerous"
+    },
+    {
+      "source_passage": "S15_throne",
+      "category": "knowledge",
+      "description": "Approaching the throne reveals frost-white chains running from the treasury coffer into sockets beneath the throne. When a gold piece falls nearby, branching frost spreads from it and Caerun's fingers become more solid on his sword hilt. This is an observed connection, not a tested means of controlling him.",
+      "name": "Treasury wealth and Caerun's solidity"
+    },
+    {
+      "source_passage": "S15_throne",
+      "category": "knowledge",
+      "description": "In the throne conversation, Caerun asks the reader to carry his sign to 'the scholar,' who 'has asked for a place.' Asked about the people whose blood the scholar took, he answers, 'A household must be maintained.' He claims wearing the coronet removes fear of the bounds because his servants 'do not die beyond my keeping.' A carving shows servants beneath the same seven-pointed band, their wrists linked to the seated lord by shallow lines.",
+      "name": "Caerun's offer and the household carving"
+    },
+    {
+      "source_passage": "S15_coronet",
+      "category": "object",
+      "description": "Taking the coronet without wearing it records Iron coronet. The reader wraps the painfully cold band in clothing and keeps it away from their head. Caerun permits the withdrawal and says, 'Tell him a seat awaits.' Carrying the coronet grants no combat bonus and releases no pledged blood; carried blood vessels can still be taken to the trough.",
+      "name": "Iron coronet"
+    },
+    {
+      "source_passage": "S15_submission",
+      "category": "event",
+      "description": "On this terminal branch only, wearing the coronet sharpens the reader's senses and stops the wrist-mark hurting, but the reader cannot move their hands to remove it. Caerun points, and the reader's body turns to guard the door. This loss of bodily control ends the route; it is not an acquired protection available on a continuing route.",
+      "name": "Submission ending"
+    },
+    {
+      "source_passage": "S15_treasury",
+      "category": "knowledge",
+      "description": "Examining the treasury reveals that the coffer has no visible lock: three frost-covered chains hold its lid down and run back to Caerun's throne. Touching a chain makes the reader's fingertip stick, and Caerun takes his first audible breath. The lid can be lifted slightly without removing the chains; separately, a loose silver cup lies safely clear of them.",
+      "name": "Chained coffer and loose cup"
+    },
+    {
+      "source_passage": "S15_cup",
+      "category": "object",
+      "description": "Taking the loose cup without disturbing a chain records Silver treasury cup. Its handle resembles a pear branch, and one side is dented. It is a valuable, not a weapon, carries without burden and may be taken only once. Caerun's sword scrapes the throne arm as the reader withdraws, but his exact objection is uncertain.",
+      "name": "Silver treasury cup"
+    },
+    {
+      "source_passage": "S15_coffer",
+      "category": "event",
+      "description": "On this terminal branch only, lifting the coffer lid reveals bright untarnished coins, melts the chain frost and brings Caerun upright with a living man's ease. Something holds the released lid open against slack chains. Caerun intercepts the fleeing reader with a heavy, warm hand; the last sound is the lid shutting. No coffer treasure or discovery from this ending is carried into a continuing route.",
+      "name": "Opening the coffer ending"
+    },
+    {
+      "source_passage": "S15_fight",
+      "category": "character",
+      "description": "CAERUN, THE ASHEN LORD has SKILL 10 / ENDURANCE 12, or SKILL 9 / ENDURANCE 9 if All seven released is recorded. He is undead, so carrying and using the Silver-edged sword grants its stated bonus. Being unarmed adds no penalty. An escape attempt is possible at the beginning of any round, including the first; neither victory nor escape is guaranteed.",
+      "name": "Caerun combat conditions"
+    },
+    {
+      "source_passage": "S15_victory",
+      "category": "event",
+      "description": "Defeating Caerun records Caerun’s manifestation broken, not his destruction. His sword dissolves into grey dust that soon creeps back towards his hand. There is no weapon or treasure to take from the fallen shape. The temporary respite permits returning carried blood, preparing the doors or leaving.",
+      "name": "Caerun’s manifestation broken"
+    },
+    {
+      "source_passage": "S15_escape",
+      "category": "event",
+      "description": "A successful combat escape takes the reader beyond the threshold with possessions intact. Blood in any carried vessel remains pledged. Caerun stops inside and watches, making an approach to the exposed pin unsafe; a protected approach can still be sought.",
+      "name": "Escaping the fight"
+    },
+    {
+      "source_passage": "S15_outside",
+      "category": "knowledge",
+      "description": "Outside the doors' sweep, the entrance wall provides cover. If All seven released is recorded, Caerun follows as far as the trough; otherwise he remains farther within the hall but moves when the reader moves. The pin remains in place and the doors can still be shut. Returning the coronet to Orren is offered only with both Iron coronet and Coronet bargain.",
+      "name": "Options from outside the threshold"
+    },
+    {
+      "source_passage": "S15_prepare",
+      "category": "event",
+      "description": "Preparing the doors checks both leaves for obstructions and removes the two excavation wedges while staying outside their scored arcs. Record Doors prepared once; on later visits the wedges remain out and the doorways clear. The pin still holds the mechanism. Returning blood and closing the doors are independent actions, neither accomplishing the other.",
+      "name": "Doors prepared"
+    },
+    {
+      "source_passage": "S15_prepare",
+      "category": "knowledge",
+      "description": "After preparation, the reader can investigate the cracked-screen recess, examine the fitted masonry if MASON’S MARK is recorded, or use the exposed pin safely while Caerun’s manifestation broken provides time. Entering to pull the exposed pin while Caerun can reach the reader remains a dangerous alternative.",
+      "name": "Conditions for accessing the retaining pin"
+    },
+    {
+      "source_passage": "S15_mason",
+      "category": "knowledge",
+      "description": "With MASON’S MARK, examining the small square and three cuts beside the left-hand jamb reveals an inward-rocking panel and a working passage. A second handle reaches the retaining pin through a bronze-lined sleeve, allowing release from protection within the wall. An inspection slit shows the trough and threshold. The narration credits Brannoc's last lesson.",
+      "name": "Mason's protected release"
+    },
+    {
+      "source_passage": "S15_screen",
+      "category": "knowledge",
+      "description": "Investigating behind the cracked screen reveals a fallen-in panel exposing the back of the iron arm. A sound wooden keeper's handle lies in a groove; its fork fits the pin's collar. Testing it shifts the pin a finger's breadth. The reader can draw the pin from behind the screen, safely outside the doors' sweep, without needing MASON’S MARK.",
+      "name": "Screen-side protected release"
+    },
+    {
+      "source_passage": "S15_quiet_pin",
+      "category": "event",
+      "description": "While Caerun's defeated manifestation is reforming and its sword hand is still absent, the reader can twist the stiff exposed pin free with time to step behind the jamb. This opportunity depends on Caerun’s manifestation broken.",
+      "name": "Temporary safe use of the exposed pin"
+    },
+    {
+      "source_passage": "S15_exposed",
+      "category": "event",
+      "description": "Attempting the exposed pin while Caerun is close requires Test your SKILL. Success permits pulling it and leaping behind the jamb; failure leads to him catching the reader. Once the pin comes free, the reader must be outside the door's scored sweep.",
+      "name": "Exposed-pin risk"
+    },
+    {
+      "source_passage": "S15_caught",
+      "category": "event",
+      "description": "On the failed exposed-pin terminal branch, the pin comes loose but Caerun grips the reader's wrist and prevents escape as a stone door swings into them both. This ending does not establish the fate of a protagonist who succeeds or uses a protected release.",
+      "name": "Caught in the closing doors ending"
+    },
+    {
+      "source_passage": "S15_close",
+      "category": "event",
+      "description": "Releasing the prepared mechanism from a successful approach shuts both doors, seats stone tongues beneath the lintel and records Caerun imprisoned. His grey light vanishes from the seams. Imprisonment does not release any blood: without Your blood released, the reader remains pledged, and any unemptied vessels stay recorded with their donors bound.",
+      "name": "Caerun imprisoned"
+    },
+    {
+      "source_passage": "S15_payment",
+      "category": "event",
+      "description": "Returning to Orren with Iron coronet under Coronet bargain finds him in the blood chamber with a tray of six vessels. When asked for the other pledges, he says, 'That was not our agreement,' and has drawn a dagger beneath the desk. The reader can still refuse and leave with the coronet; obtaining those vessels here would require another struggle, not the offered handover.",
+      "name": "Orren refuses the other pledges"
+    },
+    {
+      "source_passage": "S15_paid",
+      "category": "event",
+      "description": "Handing over the coronet crosses off Iron coronet and records Coronet delivered. The reader relays Caerun's message, 'He said a seat awaits.' Orren keeps the other six pledges and descends with their tray and the coronet on its carrying cloth, initially holding the band below his brow. This exchange does not release their donors. The reader may leave or follow.",
+      "name": "Coronet delivered"
+    },
+    {
+      "source_passage": "S15_orren_inside",
+      "category": "event",
+      "description": "Following Orren reveals him crossing into the burial hall, passing the trough without stopping and raising the coronet before Caerun. He refuses the reader's call to return with 'No.' The six vessels stand at his feet, and he makes no move to empty them. Record Orren inside the burial hall and cross off Orren waiting in the blood chamber if recorded. Closing the doors would leave him inside, and the workings must first be prepared.",
+      "name": "Orren inside the burial hall"
+    },
+    {
+      "source_passage": "S15_prepare_orren",
+      "category": "event",
+      "description": "Giving Orren a final warning and several breaths to respond records Orren warned and left inside; he continues raising the coronet and does not turn. If the reader subsequently closes the doors, record Orren entombed as well as Caerun imprisoned. Warning him alone does not entomb him.",
+      "name": "Orren's last chance"
+    },
+    {
+      "source_passage": "S15_depart",
+      "category": "knowledge",
+      "description": "Departure continues towards Blackmoor's walls. With Your blood released, the wrist crown is a pale stain and the pull from below is gone. Without it, the mark stays dark and the road beyond the ancient stones remains forbidden, even if Caerun is imprisoned. Closed doors leave silence behind; open doors allow an indistinct low sound to follow. If both Caerun imprisoned and Orren warned and left inside are recorded, ensure Orren entombed is recorded too.",
+      "name": "Consequences carried towards Blackmoor"
+    }
+  ]
+}

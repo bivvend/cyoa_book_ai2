@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view from beside a clump of gorse on a wet hillside below Blackmoor. Several yards away, a thin dead prisoner in torn prison clothes walks downhill towards the fortress, dragging one muddy foot. His head hangs against his shoulder at an unmistakably unnatural angle; a dark wound lies beneath his ear, and his open eyes are vacant. His hanging inner wrist bears a small crown-like mark, rendered without elaborate detail. Ancient lichen-covered boundary stones stand on the ridge behind him. Overcast daylight leaves his pale face stark against the grass. Monochrome pen-and-ink, landscape composition, restrained injury detail, no lettering.",
+  "output_format": "png",
+  "n": 1
+}

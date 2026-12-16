@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nFrom the reader’s position in a dim cell passage, show Nessa just outside her newly opened barred door. She is a woman with black hair partly escaping a rag tied around her head. One hand controls the heavy door to prevent its hinges from squealing while she rolls a stiff shoulder, already looking towards the guardroom rather than waiting for company. Her expression combines practical alertness and guarded relief. A distant guardroom lamp outlines her against the bars and wet stone. Leave the protagonist and their equipment outside the picture. Monochrome pen-and-ink, landscape composition, no lettering.",
+  "output_format": "png",
+  "n": 1
+}

@@ -1,0 +1,112 @@
+{
+  "entries": [
+    {
+      "source_passage": "S10_start",
+      "category": "location",
+      "description": "The chamber contains a dead man beside a stone desk, shallow wall drawers and a relief on the eastern wall. Someone has recently wiped the relief’s lower half with a damp cloth. An open eastern arch leads towards running water, which glimmers on its lowest step.",
+      "name": "Chamber beside the flooded way"
+    },
+    {
+      "source_passage": "S10_relief",
+      "category": "knowledge",
+      "description": "Studying the relief reveals its account of Caerun binding his household beyond death and denying his servants rest. His guard could not bring him down. The inscription says mountain masons, with the witness of an elven oath-keeper, shut his hall and confined his claim within the ancient bounds.",
+      "name": "Caerun’s confinement"
+    },
+    {
+      "source_passage": "S10_relief",
+      "category": "knowledge",
+      "description": "The recently cleaned right-hand panel depicts seven living people holding their arms above little vessels. The vessels occupy seven hollows in the threshold, and the doors are open in this panel. Reading this image alone does not yet explain the binding or its release.",
+      "name": "Seven vessels and open doors"
+    },
+    {
+      "source_passage": "S10_sureties",
+      "category": "knowledge",
+      "description": "Reading beneath the seven figures allows the reader to record Binding inscription, which is knowledge rather than a possession. If the stone wards fail, blood from seven living donors can be held in vessels beneath the threshold to make them sureties of Caerun’s household. The inscription explicitly says, “Consent is no part of the binding.”",
+      "name": "Binding inscription"
+    },
+    {
+      "source_passage": "S10_sureties",
+      "category": "knowledge",
+      "description": "Comparing the carving with the protagonist’s left wrist reveals the same little crown beneath each carved figure and the same small puncture beside the traveller’s elbow. This identifies the protagonist as one of seven strangers whose blood was taken while helpless to carry the household’s obligation.",
+      "name": "The protagonist’s surety marks"
+    },
+    {
+      "source_passage": "S10_sureties",
+      "category": "knowledge",
+      "description": "The inscription warns that a surety may walk within the ancient bounds, but beyond them “the living heart shall cease, and the household shall reclaim its servant.” A later scratched question, “Then how are they released?”, has an arrow pointing towards the desk.",
+      "name": "Ancient bounds warning"
+    },
+    {
+      "source_passage": "S10_ledger",
+      "category": "knowledge",
+      "description": "Only if carrying the Capture ledger can the reader compare it with the carving here. The protagonist’s entry, “Seventh. Suitable. No local attachments.”, refers to a place among the seven vessels, not a questioning queue. The comparison explains that the captors needed a living person whose disappearance would raise few questions, not noble birth or an inherited gift. The ledger contains no release instructions and is put away again.",
+      "name": "Capture ledger comparison"
+    },
+    {
+      "source_passage": "S10_desk",
+      "category": "knowledge",
+      "description": "Reading the slate in the desk allows the reader to record Release instructions without taking the slate. A living surety is released by emptying the pledged blood into the receiving trough within the ward, beyond the burial doors. Breaking a vessel elsewhere does not release its donor: blood spilled outside that trough remains the lord’s possession.",
+      "name": "Release instructions"
+    },
+    {
+      "source_passage": "S10_desk",
+      "category": "knowledge",
+      "description": "The slate separately explains that withdrawing the pledges does not close the burial doors. To restore confinement, clear both doorways, remove all wedges and withdraw the iron retaining pin holding the working arm open. The pin is reachable from the hall or by a narrow working passage inside the adjoining wall, separate from the burial chamber.",
+      "name": "Restoring confinement"
+    },
+    {
+      "source_passage": "S10_desk",
+      "category": "object",
+      "description": "The reader may optionally lift the thin slate from the stone desk’s shallow tray and record Binding tablet. It fits beneath an arm or in a pack and carries the release instructions and door diagram. Reading it grants the instructions even if it is left behind.",
+      "name": "Binding tablet"
+    },
+    {
+      "source_passage": "S10_mechanism",
+      "category": "knowledge",
+      "description": "Closer inspection of the tablet shows heavy stone doors on concealed pivots: their weight draws them shut unless the working arm is pinned back. Anyone in either door’s sweep would be crushed against the threshold. A later note warns, “Wedges are no substitute for a sound pin. Inspect both leaves before releasing either.” These are mechanical instructions, not a spell requiring an ancient name.",
+      "name": "Door mechanism and crushing hazard"
+    },
+    {
+      "source_passage": "S10_mechanism",
+      "category": "knowledge",
+      "description": "The diagram’s narrow wall approach ends beside the retaining pin, allowing access outside the doors’ path. Its entrance is not drawn; the keeper is directed to inspect adjoining masonry. Only with MASON’S MARK recorded does the reader recognise the little square and three cuts as Brannoc’s sign identifying this access.",
+      "name": "MASON’S MARK and machinery access"
+    },
+    {
+      "source_passage": "S10_body",
+      "category": "character",
+      "description": "Examining the unnamed dead man confirms no breath and a recent death. Fallen blocks have crushed his lock picks and lie across his lower legs; fresh chips show one struck the desk. His satchel holds a snapped chisel, broken mallet, green glass beads and crumbs in cloth. He carried tools for opening shut things, but whether he came with the diggers or followed them remains unresolved.",
+      "name": "Unnamed dead tool-carrier"
+    },
+    {
+      "source_passage": "S10_body",
+      "category": "object",
+      "description": "Examining the dead man reveals a short sword with a steel core and silver worked along both sound cutting edges. A worn leaf pattern on its grip is partly hidden by newer leather binding. He has no scabbard, suggesting only the possibility that he had not owned it long. Examination alone does not acquire the sword.",
+      "name": "Silver-edged sword beside the body"
+    },
+    {
+      "source_passage": "S10_sword",
+      "category": "event",
+      "description": "Choosing to take the blade removes it from the dead man’s hand. The protagonist makes an edge cover from the satchel’s stout leather flap and may record Silver-edged sword while keeping existing weapons. It adds 1 to the combat total against undead opponents only, replaces any other weapon bonus and does not increase SKILL. Against other opponents it is an ordinary weapon.",
+      "name": "Taking the Silver-edged sword"
+    },
+    {
+      "source_passage": "S10_room",
+      "category": "event",
+      "description": "On returning attention to the chamber, a faint draught crosses the protagonist’s face. The lamp flames lean towards the crypt behind them, then straighten. No cause is established.",
+      "name": "Draught towards the crypt"
+    },
+    {
+      "source_passage": "S10_exit",
+      "category": "knowledge",
+      "description": "Reading the notice beside the eastern arch independently grants Release instructions if not already recorded: “TO RELEASE A SURETY: BRING THE VESSEL OF PLEDGED BLOOD TO THE RECEIVING TROUGH BEYOND THE BURIAL DOORS. SPILL IT NOWHERE ELSE.” Its carving links a marked wrist, vessel and long stone basin. The protagonist must find their blood vessel before using the trough; breaking it elsewhere will not free them.",
+      "name": "Archway release notice"
+    },
+    {
+      "source_passage": "S10_exit",
+      "category": "location",
+      "description": "Beyond the arch, three steps descend to a landing above dark water. Flooding reaches almost to the wall lamps. A narrow dry gallery follows the left bank, while farther ahead the water passes beneath a low stone doorway. Across the water, the protagonist sees a pale hand hanging over a ledge beside a rounded purse-like shape; neither is examined or acquired here.",
+      "name": "Flooded passage and opposite ledge"
+    }
+  ]
+}

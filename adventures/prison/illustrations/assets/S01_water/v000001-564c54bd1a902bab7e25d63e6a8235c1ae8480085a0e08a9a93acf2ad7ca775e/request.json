@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nAn intimate, floor-level reader’s-eye view beside a prison-cell partition. The protagonist’s hands steady a split-rimmed wooden cup through a small gap left by missing mortar. Beyond the opening, show only part of Brannoc, an elderly dwarf: a grey beard, a broad trembling hand and a sleeve stiff with dark blood. Water has wet the beard beneath his mouth. Weak lantern light grazes the cup, the joined hands and the rough stone; the neighbouring cell remains mostly hidden. Keep the focus on the difficult, careful act of giving water, not on any drawn symbols. Monochrome pen-and-ink, landscape composition, no lettering.",
+  "output_format": "png",
+  "n": 1
+}

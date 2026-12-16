@@ -1,0 +1,130 @@
+{
+  "entries": [
+    {
+      "source_passage": "S08_start",
+      "category": "location",
+      "description": "Beneath the grain store, an older working passage predates Blackmoor. At its first junction, a modern chalk arrow points down a broken, unusable stair. The water channel runs left beneath a low arch; a narrow stair rises right towards candle wax. Beside the broken descent is a small carved square bordered by three short cuts.",
+      "name": "Old gallery junction"
+    },
+    {
+      "source_passage": "S08_mark",
+      "category": "knowledge",
+      "description": "With MASON’S MARK, the reader can recognize the square and three cuts as a mason’s access mark of the kind Brannoc showed them. A two-finger recess beneath the adjacent panel opens it inward on a concealed pivot. Beyond is a dry maintenance passage with steps reaching behind the failed stair. The reader may enter or leave the panel open while investigating elsewhere.",
+      "name": "Marked dry-access panel"
+    },
+    {
+      "source_passage": "S08_sketch",
+      "category": "knowledge",
+      "description": "Carrying Mason’s sketch allows the reader to identify the junction’s broken stair as the drawing’s crossed-out stair and locate the pivoting panel slightly to its left. The sketch shows the release beneath the panel’s lower corner. Opening it reveals a dry route to the lower landing; the sketch is folded again and retained.",
+      "name": "Dry access found with Mason’s sketch"
+    },
+    {
+      "source_passage": "S08_chapel",
+      "category": "knowledge",
+      "description": "Inspecting the rising stair reveals an arrow beside CHAPEL and an oak door barred from the other side in deep brackets. The bar cannot be lifted from here without breaking the door, and blows would announce the reader to whoever is beyond. The reader can record Barred chapel stair: an ascent connects the old gallery towards the chapel, but its upper door is barred.",
+      "name": "Barred chapel stair"
+    },
+    {
+      "source_passage": "S08_chapel",
+      "category": "event",
+      "description": "At the barred chapel door, the reader smells candle smoke and a sharp trace of vinegar in warm air from beneath it. Beyond, a light object rolls across a hard floor and strikes something with a small, hollow clink. No footsteps approach; the reader does not see or identify anyone beyond the door.",
+      "name": "Sounds and smells beyond the chapel door"
+    },
+    {
+      "source_passage": "S08_channel",
+      "category": "location",
+      "description": "Following the channel reveals a stone-grilled settling basin; beyond it, water runs west beneath the present fortress. A draught enters through a low inspection slot, but the space beyond is scarcely wider than the reader’s head: this is a watercourse, not an escape passage. A shallow workroom opens beside the channel.",
+      "name": "Western watercourse and workroom access"
+    },
+    {
+      "source_passage": "S08_channel",
+      "category": "knowledge",
+      "description": "Beside a hanging wooden scraper with a polished handle and nearly rotted blade, the reader can see wall notches grouped in sevens. The last group has only four. Their purpose is not explained.",
+      "name": "Channel notch pattern"
+    },
+    {
+      "source_passage": "S08_workroom",
+      "category": "object",
+      "description": "Entering the workroom reveals a palm-sized clay figure of a seated bear on the bench. One ear is missing, and a hole through its belly once made it a whistle, now packed with ancient dust. Seeing it does not acquire it; the reader may take it or leave it.",
+      "name": "Clay bear on the workroom bench"
+    },
+    {
+      "source_passage": "S08_workroom",
+      "category": "knowledge",
+      "description": "Behind the bear, the reader can read: “Dori set this course. Belin said it would leak.” Beneath, in a different hand, is “Belin was wrong.” These are inscriptions, not a meeting with either named person. The reader also observes that the water remains confined to its channel rather than spreading across the floor.",
+      "name": "Dori and Belin inscriptions"
+    },
+    {
+      "source_passage": "S08_bear",
+      "category": "event",
+      "description": "Choosing to take the figure acquires Clay bear, which can be recorded on the Adventure Sheet and grants no bonus. The reader rubs off loose dust without trying to blow through it, sees smoothing beneath its chin and maker’s marks between its paws, then carries it away wrapped in clothing.",
+      "name": "Acquiring Clay bear"
+    },
+    {
+      "source_passage": "S08_return",
+      "category": "event",
+      "description": "On returning to the junction from the workroom, the reader hears a dull thud travel through the ceiling. They wait, but there is no second blow. Its source is not identified.",
+      "name": "Single overhead thud"
+    },
+    {
+      "source_passage": "S08_long_way",
+      "category": "location",
+      "description": "Searching without using the carving or a carried drawing reveals a sound sloping passage south of the junction, behind empty rubble baskets. A carving above its arch shows figures carrying a bier beneath leafy branches; the reader infers that the passage leads towards burial chambers. It has no fresh pick marks or wheelbarrow tracks and offers a longer alternative to the broken descent.",
+      "name": "Processional route behind the baskets"
+    },
+    {
+      "source_passage": "S08_long_way",
+      "category": "object",
+      "description": "Moving a rubble basket reveals an oil lamp with enough oil to light the approach. Only if no light is recorded on the Adventure Sheet may the reader take the burning lamp and record Clay lamp. Otherwise, it remains lighting the arch.",
+      "name": "Conditional Clay lamp acquisition"
+    },
+    {
+      "source_passage": "S08_remembered_plan",
+      "category": "knowledge",
+      "description": "After finding the longer descent, a reader who studied the tally-room drawing can instead search for its access panel even if they left the drawing behind. Remembering the crossed-out stair, small doorway and dotted line to the lower landing lets them locate a dust-filled seam and finger recess, then pivot the panel inward onto the dry passage.",
+      "name": "Dry access found from the remembered drawing"
+    },
+    {
+      "source_passage": "S08_dry_access",
+      "category": "location",
+      "description": "Taking the maintenance passage leaves its entrance panel a hand’s breadth open. The route runs between the broken stair and water-channel wall, with removable slabs accessing the drain below and ledges keeping feet clear. Halfway down, a raised iron shutter hangs from a chain over a broad stone wheel; its axle can be reached from the maintenance route without entering the passage the shutter closes.",
+      "name": "Maintenance route and shutter mechanism"
+    },
+    {
+      "source_passage": "S08_dry_access",
+      "category": "knowledge",
+      "description": "At the lower landing on the dry-access route, the reader sees a fresh timber wedge driven beneath another shutter. Blue workman’s cloth hangs from its chain, bearing white dust and a neatly sewn patch, but no blood. The reader neither takes the cloth nor identifies its owner.",
+      "name": "Wedged shutter and blue cloth"
+    },
+    {
+      "source_passage": "S08_dry_access",
+      "category": "knowledge",
+      "description": "The maintenance passage ends at a waist-high grille whose catch is accessible from this side. The reader lifts it, enters the antechamber and lowers it quietly. They may record Dry access located, knowing a sound maintenance route between the antechamber and excavation landing. A processional passage also enters this room from the south.",
+      "name": "Dry access located"
+    },
+    {
+      "source_passage": "S08_dry_access",
+      "category": "location",
+      "description": "Arriving by dry access reveals two open stone doors beneath a lintel carved with leafless branches, with a more recent lamp set on the floor between them. From beyond comes a slow scrape followed by a single iron tap. The reader can continue through these doors towards the household crypts; the source of the sound remains unseen.",
+      "name": "Crypt entrance seen from dry access"
+    },
+    {
+      "source_passage": "S08_bier_way",
+      "category": "location",
+      "description": "Taking the longer processional route leads south, then east, past broad bends made for a bier. A dry basin has a ram’s-head spout; beside it are discarded hobnailed digger’s boots, one with a peeled sole and the other stuffed with straw to hide a hole. A fallen ceiling slab leaves ample space to pass before six shallow steps descend into the antechamber.",
+      "name": "Bier route landmarks"
+    },
+    {
+      "source_passage": "S08_bier_way",
+      "category": "knowledge",
+      "description": "Arriving by the bier route lets the reader see dry steps behind a waist-high grille in the antechamber’s northern wall. Its catch is visible on the far side but beyond reach. This reveals that a more direct route exists behind the damaged stair, without opening it or granting Dry access located.",
+      "name": "Dry route glimpsed from the antechamber"
+    },
+    {
+      "source_passage": "S08_bier_way",
+      "category": "location",
+      "description": "Arriving by the bier route reveals two open stone doors beneath a lintel carved with leafless branches and a recent lamp burning between them. Beyond, metal drags slowly over stone, stops, then strikes once. The reader may approach the household crypts, but does not see what makes the sound.",
+      "name": "Crypt entrance seen from the bier route"
+    }
+  ]
+}

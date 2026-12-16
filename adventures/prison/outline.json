@@ -1,0 +1,84 @@
+{
+  "scenes": [
+    {
+      "id": "S01",
+      "description": "You wake unarmed in Blackmoor’s cold cells, remembering bitter hospitality on a lonely road. Quiet investigation gives the opening room to breathe. Giving water to dying Brannoc earns 1 FORTUNE and his lesson about dwarven maintenance marks; his warning suggests the excavators have breached a prison older than yours.",
+      "title": "Cold Stone and Bitter Memories"
+    },
+    {
+      "id": "S02",
+      "description": "The disturbance reaches your corridor, creating opportunities to obtain keys, improvise a weapon or deceive your keeper. The frightened gaoler lashes out to prevent your escape, but observation can spare you a fight. These routes rejoin in the occupied prison.\n\n**PANICKED GAOLER - SKILL 6 / ENDURANCE 4**",
+      "title": "The Gaoler’s Retreat"
+    },
+    {
+      "id": "S03",
+      "description": "You explore the guardroom and neighbouring cells. Your confiscated pack offers an ordinary sword and 6 silver pennies; the capture ledger calls you the seventh suitable stranger without local attachments. Freed prisoners remain independent. Pell describes a returned escapee, while Nessa’s gratitude can later open an alternative way out.",
+      "title": "Names in the Ledger"
+    },
+    {
+      "id": "S04",
+      "description": "Conversation with Mother Hedd reveals ordinary loyalties beneath Maelor’s cruelty and points towards Orren’s work below the chapel. On your first peaceful visit, her hot stew restores 6 ENDURANCE and she supplies 2 provisions to carry. Separate, one-time infirmary treatment restores 4 ENDURANCE; discarded notes mention pain at the ancient bounds.",
+      "title": "The Kitchen Hearth"
+    },
+    {
+      "id": "S05",
+      "description": "The kitchen yard offers an easier approach to the courtyard and a modest abandoned belonging. A visibly chained, starving hound defends its cramped refuge if crowded. Spending a provision or respecting its reach avoids needless bloodshed, making conservation compete with compassion and convenience.\n\n**STARVING HOUND - SKILL 7 / ENDURANCE 6**",
+      "title": "Beyond the Kitchen Door"
+    },
+    {
+      "id": "S06",
+      "description": "The refuse drain or courtyard brings you evidence that leaving the walls is not freedom. Your wrist mark tightens near the boundary stones; a dead escapee and surviving testimony make the danger legible without requiring a fatal experiment. The open road remains tantalising, but investigating your stolen blood becomes urgent.",
+      "title": "The Road You Cannot Reach"
+    },
+    {
+      "id": "S07",
+      "description": "Returning routes converge around the eastern stores and excavation entrance. A deserter fears betrayal and demands your weapon; negotiation can prevent combat. Defeating him yields 1 provision and 3 silver pennies, while peaceful dealings offer useful directions instead. Tools and masonry sketches establish the practical geography below.\n\n**DESERTER - SKILL 7 / ENDURANCE 7**",
+      "title": "The Eastern Stores"
+    },
+    {
+      "id": "S08",
+      "description": "You descend through dwarven service galleries linking the excavation, crypts and chapel stair. Brannoc’s lesson reveals a safer passage, but careful study of a mason’s sketch provides a fallback. Drainage channels, abandoned work and small personal relics give space for exploration without combat or another immediate revelation.",
+      "title": "Under the New Foundations"
+    },
+    {
+      "id": "S09",
+      "description": "Household graves reveal the lives buried beneath Blackmoor, alongside modest portable treasure. A dead watchman still bars armed intruders; its weathered command offers an observable, nonviolent way past without permanently surrendering your weapon. The crypt and maintenance approaches meet beyond its post.\n\n**BONE WATCHMAN - SKILL 8 / ENDURANCE 9**",
+      "title": "The Household Crypts"
+    },
+    {
+      "id": "S10",
+      "description": "Reliefs and maintenance instructions explain Caerun’s imprisonment and identify living blood donors as sureties. You learn that pledged blood must enter the receiving trough inside the burial doors. A tomb robber’s silver-edged sword grants +1 combat total against undead only, replacing rather than stacking with other weapon bonuses.",
+      "title": "The Oath-Keeper’s Chamber"
+    },
+    {
+      "id": "S11",
+      "description": "A flooded passage tempts you with a shortcut and a visible purse containing 4 silver pennies, recoverable safely with suitable improvised tools. Entering the water disturbs a custodian still defending its doorway. A longer dry route avoids both the creature and an obviously dangerous broken crossing.\n\n**DROWNED CUSTODIAN - SKILL 9 / ENDURANCE 12**",
+      "title": "The Drowned Way"
+    },
+    {
+      "id": "S12",
+      "description": "The lower routes converge at Captain Harod’s barricade. He resists because he still believes he contains a prison revolt, but evidence of the blood pledges or Hedd’s trust can make him listen. Forcing passage risks a seasoned opponent; cooperation opens the same descent without combat spoils.\n\n**CAPTAIN HAROD - SKILL 9 / ENDURANCE 9**",
+      "title": "The Captain’s Loyalty"
+    },
+    {
+      "id": "S13",
+      "description": "Maelor’s stranded treasure chest, debt letters and frightened excuses expose a comprehensible motive: stolen wealth and flight from creditors. Your dealings with him need not become another battle. A securable ward-room provides respite before the deepest chambers: one prepared meal and rest restore 6 ENDURANCE once, with 1 provision available to carry.",
+      "title": "A Bailiff’s Fortune"
+    },
+    {
+      "id": "S14",
+      "description": "Seven clearly labelled vessels and repeated instructions confirm the mystery’s answer. Orren offers your freedom for Caerun’s coronet, while his notes expose his ambition to join the dead household. Bargaining or deception can secure blood vessels; he fights to protect his promised reward. Your own vessel remains identifiable without the ledger.\n\n**ORREN, FALSE OATH-KEEPER - SKILL 8 / ENDURANCE 6**",
+      "title": "The Seven Pledges"
+    },
+    {
+      "id": "S15",
+      "description": "Inside the burial threshold, personal release competes with freeing every surety and closing the doors. Visible wedges and a retaining pin offer practical solutions; Brannoc’s lesson helps, but another protected approach remains discoverable. Caerun attacks to preserve his household. Returning all seven pledges weakens him to SKILL 9 / ENDURANCE 9; direct combat is avoidable. The coronet and chained treasury carry clearly signalled dangers.\n\n**CAERUN, THE ASHEN LORD - SKILL 10 / ENDURANCE 12**",
+      "title": "The Ashen Lord’s Threshold"
+    },
+    {
+      "id": "S16",
+      "description": "Your surviving routes resolve at Blackmoor’s walls and boundary stones. Freedom may leave six others bound, fulfil Orren’s bargain, or follow the renewed imprisonment of Caerun. Closure can also carry the cost of someone trapped inside. Without release, refuge within the bounds offers survival rather than freedom. Earlier kindnesses, abandoned captives and modest recovered treasure shape your solitary departure.",
+      "title": "Beyond Blackmoor"
+    }
+  ]
+}

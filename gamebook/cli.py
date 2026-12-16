@@ -11,7 +11,8 @@ def adventure_folder(root, name):
     return root / "adventures" / name
 
 
-def offline(root, name, action, debug=False, seed=47, illustrated=False, front_matter=False):
+def offline(root, name, action, debug=False, seed=47, illustrated=False, front_matter=False,
+            quality=None, image_report=False, lossless=False):
     folder = adventure_folder(root, name)
     if action == "export-sheet":
         from .front_pages import compose
@@ -37,14 +38,20 @@ def offline(root, name, action, debug=False, seed=47, illustrated=False, front_m
     elif action == "pdf":
         from .print_pdf import export_pdf
         art = None
+        mono = False
         if illustrated:
             from illustrations import pdf_art
             art = pdf_art(root, folder, book)
+            if art:
+                from illustrations import load
+                plan = load(folder / "illustrations/plan.json")
+                mono = plan.get("pdf_colour", "mono" if plan.get("style") == "pen_ink" else "colour") == "mono"
         front = None
         if front_matter:
             from .front_pages import compose
             front = compose(root, folder)
-        path, starts = export_pdf(book, folder, seed, art=art, front=front)
+        path, starts = export_pdf(book, folder, seed, art=art, front=front, quality=quality,
+                                  image_report=image_report, lossless=lossless, mono=mono)
         print(f"{path} ({len(starts)} destinations; seed {seed})")
     elif action != "check":
         print(export(book, folder, graph=action == "graph"))

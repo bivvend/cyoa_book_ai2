@@ -1,0 +1,148 @@
+{
+  "entries": [
+    {
+      "source_passage": "S03_start",
+      "category": "character",
+      "description": "The man who calls from the left-hand cell introduces himself as Pell, a carter. Two other prisoners share his cell. A woman in a separate cell advises finding the keys before making promises.",
+      "name": "Pell and the occupied cells"
+    },
+    {
+      "source_passage": "S03_guardroom",
+      "category": "location",
+      "description": "The deserted guardroom connects the cells to a stair and square landing. A faded sign points upwards towards the courtyard and south towards the kitchens; the kitchen passage leaves through an open arch. An overturned stool and spilled porridge suggest a hurried departure, but do not establish what happened.",
+      "name": "Guardroom and stair landing"
+    },
+    {
+      "source_passage": "S03_guardroom",
+      "category": "object",
+      "description": "A small iron key on a cord beside the guardroom door has a wooden tag reading NORTH CELLS. The reader may take it and record North-cell key. It opens the occupied cells in this range, not every lock in the prison.",
+      "name": "North-cell key"
+    },
+    {
+      "source_passage": "S03_guardroom",
+      "category": "object",
+      "description": "Looking under the guardroom table reveals an open coffer of belts, boots and bundled clothes, with the protagonist's recognisable pack crushed beneath them. Seeing it offers an opportunity to recover belongings; it does not itself recover them.",
+      "name": "Confiscated belongings"
+    },
+    {
+      "source_passage": "S03_pack",
+      "category": "event",
+      "description": "Searching the coffer allows the reader to recover Travelling clothes and boots, Pack, Sword, Cloak, Flint and steel, and 6 silver pennies. Prison clothes are left in the coffer and crossed off. The Sword is ordinary and gives no combat bonus. Any cudgel or other existing possession may be kept unless deliberately left behind.",
+      "name": "Recovery of travelling equipment"
+    },
+    {
+      "source_passage": "S03_pack",
+      "category": "knowledge",
+      "description": "On recovering the clothes, the reader can notice a dark stain dried stiff on the sleeve cuff. The pack provides no indication of how long the protagonist was unconscious; the stain's nature is not identified.",
+      "name": "Stiff dark cuff stain"
+    },
+    {
+      "source_passage": "S03_ledger",
+      "category": "knowledge",
+      "description": "Examining the guardroom papers reveals a ledger identifying prisoners by appearance rather than name, including a grey-bearded cooper from the western villages with a damaged thumb and a woman with a blue shawl and silver tooth. The protagonist's confiscated clothes are described exactly. A different hand has added: “Seventh. Suitable. No local attachments.”",
+      "name": "Seventh. Suitable. No local attachments."
+    },
+    {
+      "source_passage": "S03_ledger",
+      "category": "knowledge",
+      "description": "The protagonist's ledger entry dates the capture to yesterday and places it at a roadside house at the old limekiln turning. It lists no charge, trial or sentence. Reading this supports the conclusion that someone wanted a stranger whose disappearance would not prompt immediate questions.",
+      "name": "Recorded capture and absence of charges"
+    },
+    {
+      "source_passage": "S03_ledger",
+      "category": "knowledge",
+      "description": "A folded account inside the ledger lists payments to the keeper of the roadside house for lodging, cart hire and repeated purchases of bitterroot sleeping draught. The last payment bears the bailiff's seal. This documentary discovery is available by examining the papers, without speaking to any prisoner.",
+      "name": "bitterroot sleeping draught"
+    },
+    {
+      "source_passage": "S03_ledger",
+      "category": "object",
+      "description": "After reading the ledger and folded account, the reader may take both as Capture ledger, with the account remaining tucked inside, or leave them and retain only knowledge of their contents.",
+      "name": "Capture ledger"
+    },
+    {
+      "source_passage": "S03_cells",
+      "category": "knowledge",
+      "description": "At the cells, either Gaoler’s keys or the North-cell key permits the reader to unlock Pell's cell or the woman's cell if it remains locked. Possessing a suitable key does not automatically free either group.",
+      "name": "Cell-release conditions"
+    },
+    {
+      "source_passage": "S03_pell",
+      "category": "character",
+      "description": "In conversation, Pell says officials took his mule for a claimed road levy, then his cart when he argued, then imprisoned him when he requested a receipt. The older woman sharing his cell introduces herself as Sella, a wool-sorter; the young man with one eye swollen shut is her son. Neither explains their arrest.",
+      "name": "Pell's account; Sella and her son"
+    },
+    {
+      "source_passage": "S03_pell",
+      "category": "knowledge",
+      "description": "Speaking to Pell reveals his claim that a drain west of the kitchens is large enough to crawl through. He says a prisoner tried it before dawn and that he saw the aftermath. The route's safety is not established.",
+      "name": "Western drain escape possibility"
+    },
+    {
+      "source_passage": "S03_pell_warning",
+      "category": "knowledge",
+      "description": "If asked about the escape, Pell says a little barred opening over the drain outlet gives a view of the slope and old standing stones along the ridge. He reports seeing a skinny prisoner named Dain crawl out through the drain that morning while prisoners were being fetched for work.",
+      "name": "Pell's account of Dain's escape"
+    },
+    {
+      "source_passage": "S03_pell_warning",
+      "category": "knowledge",
+      "description": "Pell reports that by first light Dain was back outside the barred opening, pale, with mud under his nails, unresponsive to whispers. Dain then walked uphill towards the stones as if his boots were full of water. Pell says Dain had shown him the same mark the protagonist bears on the left wrist before attempting escape; Dain had thought it a brand for running despite not having run yet. Pell shows only old rope-burn on his own wrist. Recordable as Pell's warning, this is his testimony, not a confirmed explanation of the mark or Dain's condition.",
+      "name": "Pell's warning"
+    },
+    {
+      "source_passage": "S03_free_pell",
+      "category": "event",
+      "description": "Unlocking Pell's cell frees Pell, Sella and her son and permits recording Pell freed. Pell intends to find a little infirmary somewhere south and shelter the others behind a door rather than lead them into guards. They leave slowly towards the stair and do not become companions; reaching the infirmary is not confirmed. If his warning has not yet been heard, it can still be requested before he goes.",
+      "name": "Pell freed"
+    },
+    {
+      "source_passage": "S03_nessa",
+      "category": "character",
+      "description": "Approaching the woman allows the reader to learn her name, Nessa, and see the bent nail she has been working against the mortar. She admits stealing from a man who steals more successfully, says the bailiff's accounts are in the guardroom, and claims she used a passage behind the kitchen chimney to break into Blackmoor. She offers its location in exchange for release, but does not yet give the usable directions.",
+      "name": "Nessa and her proposed bargain"
+    },
+    {
+      "source_passage": "S03_nessa",
+      "category": "event",
+      "description": "During the conversation with Nessa, a blow sounds far below and dust slips from the lintel. Nessa's composure falters. The source of the blow is not identified.",
+      "name": "Blow from below"
+    },
+    {
+      "source_passage": "S03_nessa_terms",
+      "category": "knowledge",
+      "description": "Asking what Nessa overheard obtains this information without freeing her: she says the bailiff argued last night with a thin man whose sleeves were tied back with string. The bailiff asked when he could recover “the seven deposits”; the thin man said they were already placed and moving them now would spoil everything. Nessa says they then went through the guardroom and up towards the chapel. She does not know what the deposits are, and her account is not independently confirmed here.",
+      "name": "the seven deposits"
+    },
+    {
+      "source_passage": "S03_free_nessa",
+      "category": "event",
+      "description": "Unlocking Nessa's cell permits recording Nessa freed. She keeps her bent nail, slipping it into her sleeve, and leaves independently towards the guardroom and first stair. She neither joins the protagonist nor asks to be followed.",
+      "name": "Nessa freed"
+    },
+    {
+      "source_passage": "S03_free_nessa",
+      "category": "knowledge",
+      "description": "On release, Nessa supplies Chimney passage directions: take the kitchens south off the stair landing, look behind the great chimney for a narrow wood-store, and find a rear panel with a round knot low down. “Lift it, don't push.” She says the passage climbs inside the wall and emerges near the old chapel. It is narrow: go alone and keep the blade sheathed. These usable directions are obtained by freeing her, not merely by hearing her offer.",
+      "name": "Chimney passage directions"
+    },
+    {
+      "source_passage": "S03_free_nessa",
+      "category": "knowledge",
+      "description": "After her release, Nessa promises, “If I find a way out, I'll leave it open,” but explicitly will not promise to wait beside it. Neither finding an exit nor leaving one open is confirmed in this scene.",
+      "name": "Nessa's conditional promise"
+    },
+    {
+      "source_passage": "S03_depart",
+      "category": "location",
+      "description": "At the landing, the southern kitchen passage remains open. A woman there instructs someone to keep a cloth pressed down and not look underneath. The upward stair ends at a closed door; through it the reader can hear men shifting something heavy and an order to hold it there, but cannot see or identify what they are moving. Returning to the cells remains possible before proceeding.",
+      "name": "Open kitchen route and closed upper door"
+    },
+    {
+      "source_passage": "S03_kitchen_way",
+      "category": "location",
+      "description": "On the approach to the kitchens, a shuttered opening in the inner wall looks into a dark storeroom. A narrow gutter on the outer wall carries kitchen water westwards beneath an iron grille. Seeing these features does not confirm that either is passable or that the gutter is Pell's escape drain.",
+      "name": "Storeroom opening and westward kitchen gutter"
+    }
+  ]
+}

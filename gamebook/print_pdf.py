@@ -238,7 +238,10 @@ def layout(book, order, refs, writer=None, art=None, front=None, rule_text=None)
     return starts, links, rules, pictures
 
 
-def export_pdf(book, folder, seed, *, art=None, front=None):
+def export_pdf(book, folder, seed, *, art=None, front=None, quality=None, image_report=False,
+               lossless=False, mono=False):
+    from .pdf_images import ImageExport
+    images = ImageExport(quality or "digital", lossless)
     order = sorted(set(book.passages) - {book.start})
     random.Random(seed).shuffle(order)
     order.insert(0, book.start)
@@ -259,18 +262,25 @@ def export_pdf(book, folder, seed, *, art=None, front=None):
         raise ValueError("Final PDF layout differs from measured page references")
 
     edition = "gamebook" + ("-illustrated" if art is not None else "") + ("-front" if front else "")
-    path = folder / "build" / (edition + ".pdf")
+    path = folder / "build" / (edition + ("-" + quality if quality else "") + ".pdf")
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
         temporary = Path(tmp.name)
     try:
         with pdf.open(stream=stream.getvalue(), filetype="pdf") as document:
             if front:
-                with pdf.open(front.cover) as cover:
+                if front.artwork and images.profile != "original":
+                    from .front_pages import cover_pdf
+                    cover_doc = pdf.open(stream=cover_pdf(front.plan, front.artwork, images), filetype="pdf")
+                else:
+                    cover_doc = pdf.open(front.cover)
+                    if front.artwork:
+                        images.record_original(front.artwork, "cover")
+                with cover_doc as cover:
                     document[starts["@cover"]-1].show_pdf_page(PAGE, cover, 0)
-                document[starts["@sheet"]-1].insert_image(PAGE, filename=str(front.sheet))
+                images.insert(document[starts["@sheet"]-1], PAGE, front.sheet, "sheet")
             for page, rect, image in pictures:
-                document[page-1].insert_image(rect, filename=str(image))
+                images.insert(document[page-1], rect, image, "interior", mono=mono, background="white")
             for page, y in rules:
                 document[page-1].draw_line((LEFT, y), (RIGHT, y), color=(.48, .32, .21), width=.9)
             for page, rect, target in links:
@@ -282,4 +292,5 @@ def export_pdf(book, folder, seed, *, art=None, front=None):
         os.replace(temporary, path)
     finally:
         temporary.unlink(missing_ok=True)
+    images.report(path, image_report)
     return path, starts

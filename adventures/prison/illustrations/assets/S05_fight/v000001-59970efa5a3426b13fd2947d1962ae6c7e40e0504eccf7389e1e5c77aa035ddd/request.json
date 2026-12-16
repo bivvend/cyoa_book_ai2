@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nLow reader’s-eye view inside a small soot-stained kitchen yard as a starving brindled hound lunges and barks between the viewer and the open kitchen door. Every rib shows beneath its coat; its ears are flattened and its teeth exposed. A chain runs from its collar to an iron ring beside a stone kennel. Behind its forelegs, a brown woollen cloak lies tangled with a broken basket. Scratched paving defines the confined ground. Do not show the protagonist’s weapon or suggest the animal has already been struck. Pale daylight sharply separates the hound from the dark doorway. Monochrome pen-and-ink, landscape composition, no lettering.",
+  "output_format": "png",
+  "n": 1
+}

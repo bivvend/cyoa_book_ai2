@@ -1,0 +1,178 @@
+{
+  "entries": [
+    {
+      "source_passage": "S16_start",
+      "category": "location",
+      "description": "The western drain still offers an escape beneath Blackmoor's walls, reached through the kitchens. Readers who recorded Nessa freed can instead seek the upper-passage exit she promised to leave open.",
+      "name": "Routes out of Blackmoor"
+    },
+    {
+      "source_passage": "S16_shutter",
+      "category": "event",
+      "description": "Available if Nessa freed was recorded. The reader finds the shutter open, its fastening bent out of its socket, with a bench underneath and a usable, partly broken stair outside. A crooked nail is caught beneath the fastening; it is seen, not taken. An outward-pointing narrow shoeprint suggests Nessa has already left. The reader escapes alone by the stair, fulfilling her promised exit without meeting her again.",
+      "name": "Nessa's promised exit"
+    },
+    {
+      "source_passage": "S16_hedd",
+      "category": "event",
+      "description": "In the kitchen conversation available through Mother Hedd’s trust, Hedd recognises the reader and puts down her knife. Both boys remain with her: one has a bandaged arm, and the other opens his eyes when she touches his shoulder. The reader tells her the burial doors are shut if Caerun imprisoned was recorded; otherwise, she is warned that the hall remains open and she must not wait for Maelor's permission to leave.",
+      "name": "Warning trusted Mother Hedd"
+    },
+    {
+      "source_passage": "S16_hedd",
+      "category": "knowledge",
+      "description": "In this conversation, the reader tells Hedd that anyone still bearing the pledge must remain inside the ancient stones: an open gate is not enough. Hedd promises, “I'll tell anyone I find.” She takes the pantry key from her apron and starts gathering supplies; her departure is not witnessed here.",
+      "name": "Hedd's promise to spread the boundary warning"
+    },
+    {
+      "source_passage": "S16_strangers",
+      "category": "event",
+      "description": "If neither Hedd barred the pantry nor Mother Hedd’s trust was recorded, the reader explains the burial hall, vessels and receiving trough to Hedd while keeping their hands away from weapons. The reader states whether the burial doors have been shut, according to Caerun imprisoned, and warns that crossing the old stones while pledged stops the heart. Hedd lowers her knife and urges the reader to tell others. The reader also points out the service passage and the drain's loose grille; Hedd's subsequent departure is not shown.",
+      "name": "Warning Hedd without established trust"
+    },
+    {
+      "source_passage": "S16_pantry",
+      "category": "event",
+      "description": "If Hedd barred the pantry was recorded, the reader speaks through the still-barred door, explaining that the western drain is passable and the ancient boundary is deadly to anyone whose blood remains pledged. Mentioning the vessels produces a movement inside. The reader reports the burial doors' status according to Caerun imprisoned. Hedd eventually asks for directions from the scullery, but the bar does not lift before the reader leaves.",
+      "name": "Warning Hedd through the pantry door"
+    },
+    {
+      "source_passage": "S16_help",
+      "category": "event",
+      "description": "If the reader chooses to help Hedd prepare, they pad the dizzy boy's shoulder while she packs food and gives the other boy a water flask. Hedd thanks the reader for returning and says, “We'll choose our own moment.” The reader leaves Hedd and both boys beside the hearth; they do not follow.",
+      "name": "Preparing Hedd and the boys"
+    },
+    {
+      "source_passage": "S16_kitchen_depart",
+      "category": "event",
+      "description": "If Pell freed was recorded, Pell answers from behind the infirmary door. The reader tells him the drain is open and warns against crossing the ancient bounds while pledged; Pell repeats the warning carefully. He says they will let the reader get clear first. Sella is heard asking whether her son can put weight on his foot, but the group's departure is not witnessed.",
+      "name": "Warning Pell at the infirmary"
+    },
+    {
+      "source_passage": "S16_kitchen_depart",
+      "category": "knowledge",
+      "description": "If both Pell freed and All seven released were recorded, the reader can additionally tell Pell that every blood pledge has been returned and the marked prisoners no longer belong to the household below.",
+      "name": "Telling Pell all seven are released"
+    },
+    {
+      "source_passage": "S16_kitchen_depart",
+      "category": "knowledge",
+      "description": "If Pell freed was not recorded, no one answers at the infirmary. The reader can see empty beds through the moving door, but cannot determine what has happened in the northern cells.",
+      "name": "Unanswered infirmary"
+    },
+    {
+      "source_passage": "S16_drain",
+      "category": "location",
+      "description": "The crooked grille remains open. The reader can crawl through the western drain, keeping belongings above the kitchen water, and emerge beneath trailing roots beside a shallow pool outside the western wall. Nothing follows through the opening; this escape from the walls does not itself establish release from the blood pledge.",
+      "name": "Western drain escape"
+    },
+    {
+      "source_passage": "S16_slope",
+      "category": "location",
+      "description": "The standing stones mark the ridge between Blackmoor and the cart track, with a road through birches beyond. Readers with Your blood released can approach the gap; readers without it proceed to the terminal S16_bound route instead.",
+      "name": "Ancient boundary crossing condition"
+    },
+    {
+      "source_passage": "S16_bound",
+      "category": "knowledge",
+      "description": "On this terminal route, available without Your blood released, the wrist's crown remains dark. Approaching the boundary brings pressure beneath the ribs, and retreating eases it: the reader has escaped the walls but remains bound to Blackmoor's household. If still carrying Your blood vessel, Seven blood vessels, including yours, or Six pledged blood vessels, the reader retains the sealed clay. Blood not delivered to the receiving trough remains pledged; breaking the vessels outside would change nothing.",
+      "name": "Still pledged outside the walls"
+    },
+    {
+      "source_passage": "S16_bound",
+      "category": "location",
+      "description": "On this terminal route, the reader shelters in an abandoned shepherd's hut among thorn trees, safely inside the boundary. If Caerun imprisoned was recorded, the burial doors confine him but also shut away the place where the reader's release must be made. Otherwise, the underground fortress remains open and the reader wedges the hut door shut. A passing cart is too far away to hear their calls. The ending establishes survival until darkness, not eventual escape or death.",
+      "name": "Shepherd's hut ending"
+    },
+    {
+      "source_passage": "S16_cross",
+      "category": "event",
+      "description": "With Your blood released recorded, the reader crosses the gap between the standing stones without chest pressure or a command turning them back. The small crown on the wrist fades to a faint outline. This confirms the reader's own freedom, not the release of the other six or Caerun's confinement.",
+      "name": "Crossing the boundary freely"
+    },
+    {
+      "source_passage": "S16_closed",
+      "category": "event",
+      "description": "This ending requires All seven released and Caerun imprisoned. Every pledge has been returned, none of the seven belongs to Caerun, and the burial doors confine him beneath his hall. These successes do not undo the abductions or restore lives already lost.",
+      "name": "All seven released and Caerun confined"
+    },
+    {
+      "source_passage": "S16_closed",
+      "category": "keyword",
+      "description": "Only in this ending, if MASON’S MARK was recorded, the reader draws a square with three short cuts beside it in the damp earth by the track, leaving the signal for Brannoc. Brannoc is not seen receiving it.",
+      "name": "MASON’S MARK"
+    },
+    {
+      "source_passage": "S16_closed",
+      "category": "object",
+      "description": "In this ending, any carried Capture ledger, Maelor’s papers or Orren’s notebook is checked and secured; the papers contain names and seals that ought to be read beyond Blackmoor. They are retained, not newly acquired or handed over. Carried modest valuables also pass through the boundary and may buy food, lodging or onward passage.",
+      "name": "Evidence and valuables in the closed-prison ending"
+    },
+    {
+      "source_passage": "S16_open",
+      "category": "knowledge",
+      "description": "This ending requires All seven released without Caerun imprisoned. All seven are free of Caerun, but the burial doors remain open. The reader cannot tell how long the ruined fortress will contain him; a traveller could still seek shelter there.",
+      "name": "All seven free, burial hall open"
+    },
+    {
+      "source_passage": "S16_open",
+      "category": "event",
+      "description": "Only in this ending, the reader drags a fallen branch across the uphill cart-track turning, places three loose stones beside it, and scratches “DO NOT ENTER BLACKMOOR.” into bare earth. The reader recognises this as a poor barrier, not assured protection for travellers.",
+      "name": "Warning at the Blackmoor turning"
+    },
+    {
+      "source_passage": "S16_open",
+      "category": "object",
+      "description": "In this ending, any carried Capture ledger, Maelor’s papers or Orren’s notebook is kept close as evidence to offer at the next inhabited place. No delivery or public disclosure occurs before the ending.",
+      "name": "Evidence carried away from the open fortress"
+    },
+    {
+      "source_passage": "S16_others",
+      "category": "knowledge",
+      "description": "After crossing freely without All seven released, the reader recognises that only their own blood has been returned and six pledges remain. Seal descriptions recalled here include “the damaged thumb, the blue shawl, the narrow face.” Some donors may already be dead; their deaths are not confirmed. Orren entombed leads to S16_cost; Coronet delivered without Orren entombed leads to S16_bought; neither record leads to S16_alone.",
+      "name": "Six remaining pledges"
+    },
+    {
+      "source_passage": "S16_cost",
+      "category": "event",
+      "description": "In the Orren entombed ending, the closed burial doors leave Orren and the six pledges inside. The reader recalls calling him back and giving him time to turn; he chose to remain before the throne holding up the coronet, and the reader drew the pin. Caerun is confined, but the six donors remain pledged. Orren's death is not established.",
+      "name": "Orren left beyond the burial doors"
+    },
+    {
+      "source_passage": "S16_cost",
+      "category": "event",
+      "description": "Only in this ending, the reader resolves to give a full account, including the open doors, the warning and the vessels left at Orren's feet, rather than only the part that secured their own escape. The account has not yet been given when the reader leaves.",
+      "name": "Intention to account for Orren's entombment"
+    },
+    {
+      "source_passage": "S16_bought",
+      "category": "knowledge",
+      "description": "This ending requires Coronet delivered without Orren entombed, after only the reader's release. Orren has the coronet, and six others remain pledged. The reader recalls the tray Orren carried past and the iron band beside six sealed vessels. If Caerun imprisoned was recorded, the doors confine whatever follows Orren's return to the hall. Otherwise Orren can seek his desired place in the dead household, but whether Caerun grants it remains unknown.",
+      "name": "Freedom bought through Orren"
+    },
+    {
+      "source_passage": "S16_bought",
+      "category": "location",
+      "description": "Only in this ending, the reader turns away from the limekiln turning and resolves not to sleep beneath the green-painted door again. Blackmoor is hidden by trees by dusk, and the reader continues until finding another light.",
+      "name": "Avoiding the green-painted door"
+    },
+    {
+      "source_passage": "S16_alone",
+      "category": "event",
+      "description": "This ending follows personal release without All seven released, Orren entombed or Coronet delivered. Six pledges remain Caerun's. With Caerun imprisoned, the closed burial doors stand between him and those above; without it, the hall remains open and the reader leaves a fallen branch across the fortress turning and an unspecified warning scratched in the earth.",
+      "name": "Leaving alone with six still pledged"
+    },
+    {
+      "source_passage": "S16_alone",
+      "category": "object",
+      "description": "Only in this ending, if carrying Iron coronet, the reader unwraps it and finds it still painfully cold in daylight. They leave it in a cleft on the Blackmoor side of the boundary stone, well away from the track, and cross off Iron coronet. It is no longer carried; it is not sold or given to another person.",
+      "name": "Iron coronet left at the boundary"
+    },
+    {
+      "source_passage": "S16_alone",
+      "category": "object",
+      "description": "In this ending, any carried Capture ledger, Maelor’s papers or Orren’s notebook is secured before departure, with the intention that someone beyond the hillside hear what happened. The reader leaves alone; no later recipient or disclosure is shown.",
+      "name": "Evidence retained when leaving alone"
+    }
+  ]
+}

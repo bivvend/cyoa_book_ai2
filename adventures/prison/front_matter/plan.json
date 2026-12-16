@@ -1,0 +1,43 @@
+{
+  "areas": [
+    {
+      "entries": [
+        "Prison clothes"
+      ],
+      "weight": 6,
+      "name": "Inventory"
+    },
+    {
+      "entries": [],
+      "weight": 1,
+      "name": "Silver pennies"
+    },
+    {
+      "entries": [],
+      "weight": 2,
+      "name": "Keywords"
+    },
+    {
+      "entries": [],
+      "weight": 3,
+      "name": "Discoveries and notes"
+    }
+  ],
+  "hook": "You wake beneath Blackmoor with bruised wrists, unfamiliar clothes and a bitter taste in your mouth. Beyond your cell, a bell rings hurriedly. Someone screams. Your captors have troubles of their own.",
+  "sheet_prompt": "Create a spacious, printer-friendly adventure record sheet with the supplied writing areas. Give Inventory the largest share of the editable space, with room for item names and their stated effects. Keep Silver pennies in a separate, clearly bounded area. Provide generous ruled space for Keywords and Discoveries and notes. Prefill only Prison clothes in Inventory; leave all other entries blank. Do not add attribute scores, provisions fields or combat notes: the local sheet already supplies these. Keep ornament outside the writing areas and use ample white space.",
+  "title": "Bitter Hospitality",
+  "subtitle": "A solitary adventure beneath Blackmoor",
+  "cover_prompt": "Text-free portrait-format cover illustration in a classic high-fantasy style. View from within a cold stone cell towards an iron-barred doorway. A low-burning lantern hangs in the empty corridor beyond, its amber light reflected in wet flagstones. In the foreground, a lone captive in a rough shirt and drawstring breeches sits partly silhouetted on a stone bench, face turned towards the distant stair. Rotten straw clings to the damp floor. Suggest the weight of ruined fortifications overhead through massive masonry and a cracked vault. Restrained charcoal greys, moss greens and lantern gold; finely observed stone, iron and cloth. The central visual motif is lantern light reflected on wet stone. No lettering, symbols resembling text, weapons, hidden figures, supernatural revelations or indications of escape.",
+  "byline": "",
+  "running_title": "",
+  "sheet_paper": "A4",
+  "image": {
+    "model": "gpt-image-2.5-flare",
+    "size": "1024x1536",
+    "quality": "medium"
+  },
+  "styles": {
+    "cover": "front_cover",
+    "sheet": "front_sheet"
+  }
+}

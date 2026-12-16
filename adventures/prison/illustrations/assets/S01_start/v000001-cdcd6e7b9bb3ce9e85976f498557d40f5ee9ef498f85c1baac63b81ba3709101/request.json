@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view from a damp stone bench inside a prison cell, looking past rotten straw towards an iron-barred door. At the lower edge, a bruised bare wrist and the sleeve of a rough prison shirt suggest someone just pushing upright; leave the protagonist otherwise unseen. Beyond the bars, a low corridor lantern illuminates wet flagstones, another cell door and the bottom of a stair. No other person is visible. Cold masonry dominates the foreground, with the small lantern isolated against deep corridor shadow. Monochrome pen-and-ink, landscape composition, clear silhouettes and restrained cross-hatching; no lettering or frame.",
+  "output_format": "png",
+  "n": 1
+}

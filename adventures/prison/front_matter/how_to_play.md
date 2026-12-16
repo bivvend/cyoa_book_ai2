@@ -1,0 +1,3 @@
+Your last clear memory is of shelter beside a roadside hearth. Now cold stone replaces the warmth, your belongings are gone, and hurried footsteps pass somewhere beyond the bars. You need to find a way out, but first you need to understand the prison around you.
+
+Read Rules of the adventure before you begin. Print the following sheet, or use plain paper alongside the local Adventure Sheet. Prison clothes are already listed in the inventory. When you are ready, turn to the opening passage, which begins ‘Cold presses through your cheek.’ Blackmoor waits beyond it, and you have no companion to choose your way for you.

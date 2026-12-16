@@ -1,0 +1,94 @@
+{
+  "entries": [
+    {
+      "source_passage": "S11_start",
+      "category": "location",
+      "description": "The flooded passage offers a dry gallery along the left bank and a submerged walkway along the right-hand wall towards a low doorway. The walkway lies beneath perhaps a foot of water, with its outer edge dropping into deep water. A dead digger lies on a stone shelf across the pool, with a leather purse beside his elbow; seeing it does not acquire it.",
+      "name": "Flooded passage and digger’s purse"
+    },
+    {
+      "source_passage": "S11_water",
+      "category": "knowledge",
+      "description": "Examining from the steps reveals that the submerged figure wears a bronze collar carved with a barred doorway and holds a heavy iron staff. Its fingers close around the staff when your shadow crosses it and loosen when you withdraw. The short route through the low doorway passes within its reach; steps beyond rise clear of the flood.",
+      "name": "The submerged guardian reacts to a shadow"
+    },
+    {
+      "source_passage": "S11_hook",
+      "category": "event",
+      "description": "If you carry Hook and line and have not taken the purse, you can retrieve it without entering the water. A gentle sideways tug frees it from the stone. You acquire 4 silver pennies and retain your Hook and line. The purse’s sodden twist of thread and small whetstone split through the middle are useless.",
+      "name": "Retrieve the purse with Hook and line"
+    },
+    {
+      "source_passage": "S11_wade",
+      "category": "character",
+      "description": "Entering the submerged walkway rouses the DROWNED CUSTODIAN. It bars the doorway with its iron staff and follows your retreat onto firm ground beside the steps. Its combat statistics are SKILL 9 / ENDURANCE 12. It is undead, so the Silver-edged sword grants its stated bonus if carried and used; being unarmed imposes no additional penalty. Escape may be attempted at the beginning of any round, including the first. Neither victory nor escape is guaranteed.",
+      "name": "DROWNED CUSTODIAN"
+    },
+    {
+      "source_passage": "S11_escape",
+      "category": "event",
+      "description": "On a successful escape from the custodian, you reach the upper steps and shelter behind a projecting wall. The custodian does not climb after you and returns beneath the water. This surviving route continues through the dry gallery, leaving the custodian undefeated.",
+      "name": "Escape into the dry gallery"
+    },
+    {
+      "source_passage": "S11_victory",
+      "category": "event",
+      "description": "If you defeat the custodian, its body falls across the bank and its iron staff rolls into the water and disappears. The walkway becomes unguarded. You may then cross through the low doorway or return to the dry gallery.",
+      "name": "Consequences of defeating the custodian"
+    },
+    {
+      "source_passage": "S11_victory",
+      "category": "object",
+      "description": "After defeating the custodian, you may reach the dead digger’s shelf and take 4 silver pennies from his purse if you have not already retrieved them. These are the same coins available with Hook and line and cannot be collected twice. Neither the remaining purse contents nor the digger’s waterlogged clothing offers anything useful.",
+      "name": "Alternative access to the digger’s 4 silver pennies"
+    },
+    {
+      "source_passage": "S11_shortcut",
+      "category": "object",
+      "description": "Taking the walkway after defeating the custodian reveals a wooden measuring rod jammed beneath the low doorway’s lintel. You leave it there rather than acquire it. The passage beyond has empty pegs, a rotten leather work-shoe heel beneath the last peg, and an opening through which men can be heard speaking.",
+      "name": "Measuring rod beneath the lintel"
+    },
+    {
+      "source_passage": "S11_gallery",
+      "category": "location",
+      "description": "The dry gallery reaches a circular cistern with a broken stretch of rim ledge directly ahead. The gap is a little wider than a comfortable stride. The smooth shaft has no handholds or intervening shelf, so a fall offers no way to climb out. An alternative ledge runs left around a broad buttress and is unbroken as far as you can see.",
+      "name": "Broken cistern ledge"
+    },
+    {
+      "source_passage": "S11_round",
+      "category": "knowledge",
+      "description": "Taking the long way around the cistern gives access to a keeper’s recess and an inspection slit. Looking through the slit reveals that fallen masonry chokes the drain, causing water to rise and spill back into the passages. This explains this part of Blackmoor’s flooding without requiring sudden enchantment. The long route’s footing remains sound all the way to the far steps.",
+      "name": "Blocked drain explains the flooding"
+    },
+    {
+      "source_passage": "S11_jump",
+      "category": "event",
+      "description": "Attempting to jump the broken ledge requires a Test your SKILL. Success reaches the far side and allows the journey to continue; failure leads to the terminal cistern-fall branch. The sound route around the cistern is an alternative to this test.",
+      "name": "Optional jump across the cistern gap"
+    },
+    {
+      "source_passage": "S11_fall",
+      "category": "event",
+      "description": "Only on the terminal branch reached by failing the jump, you fall into the cistern, cannot find a handhold in its fitted stone wall, and are carried towards the drain by the slow current. This branch ends with The End and does not establish a fall or death for a protagonist continuing along another route.",
+      "name": "Terminal fall into the cistern"
+    },
+    {
+      "source_passage": "S11_far_side",
+      "category": "knowledge",
+      "description": "On the route from the cistern’s far steps, muddy prints cross the dry passage in both directions, and a lamp stands on an overturned bucket. Before approaching the guards, you can overhear one man ask whether they should send upstairs again and another answer, “No. Nobody leaves the post.” This is an overheard exchange, not an independently confirmed account of their orders.",
+      "name": "Overheard refusal to send upstairs"
+    },
+    {
+      "source_passage": "S11_arrival",
+      "category": "location",
+      "description": "The routes converge at the lower guard post: benches and stout planks barricade the mouth of a descending stair, with spearheads visible above them. Grey wool is wound beneath one spear blade. The stair behind the barricade descends towards a ruddy glow.",
+      "name": "Lower guard post"
+    },
+    {
+      "source_passage": "S11_arrival",
+      "category": "character",
+      "description": "An unnamed man behind the barricade stops you and demands visible hands and an explanation of how you came through. He wears a mail shirt beneath a dark, unfastened coat and keeps a hand on his sheathed sword. Meeting him here does not reveal his name. The encounter continues at S12_start.",
+      "name": "Unnamed guard spokesman"
+    }
+  ]
+}

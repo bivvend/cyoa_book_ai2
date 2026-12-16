@@ -32,12 +32,15 @@ def lettering(page, rect, html, *, minimum_scale=1):
         raise ValueError("Front-page text overflows: shorten the title, headings or starting entries.")
 
 
-def cover_pdf(plan, artwork):
+def cover_pdf(plan, artwork, images=None):
     with pdf.open() as doc:
         page = doc.new_page(width=PAGE.width, height=PAGE.height)
         page.draw_rect(PAGE, fill=(.09,.13,.17), color=None)
         if artwork:
-            page.insert_image(PAGE, filename=str(artwork), keep_proportion=True)
+            if images is None:
+                page.insert_image(PAGE, filename=str(artwork), keep_proportion=True)
+            else:
+                images.insert(page, PAGE, artwork, "cover", background=(23,33,43))
         parts = []
         for key, size in [("title", 35), ("subtitle", 17), ("byline", 13)]:
             if plan.get(key):
@@ -127,6 +130,7 @@ class FrontPages:
     how: str
     cover: Path
     sheet: Path
+    artwork: Path | None = None
 
 
 def compose(root, folder, *, sheet_only=False):
@@ -154,6 +158,7 @@ def compose(root, folder, *, sheet_only=False):
     if not how:
         raise ValueError("Empty how_to_play.md")
     cover = build / "cover.pdf"
-    publish(cover, cover_pdf(plan, get_art(root, folder, plan, "cover")))
+    artwork = get_art(root, folder, plan, "cover")
+    publish(cover, cover_pdf(plan, artwork))
     print(cover)
-    return FrontPages(plan, how, cover, sheet)
+    return FrontPages(plan, how, cover, sheet, artwork)

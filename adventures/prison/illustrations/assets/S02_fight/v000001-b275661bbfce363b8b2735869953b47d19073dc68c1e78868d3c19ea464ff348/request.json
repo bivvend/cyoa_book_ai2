@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nClose reader’s-eye view of a desperate struggle in a narrow prison-cell doorway. A frightened gaoler in a leather jerkin and a torn, blood-soaked sleeve tries to wrench his cudgel arm free. The protagonist’s empty hands catch and turn his wrist; do not show the protagonist’s face or introduce a weapon. The gaoler braces against the stout oak frame, his body blocking the corridor. Lantern light catches his strained face, the raised cudgel and gripping fingers, while iron bars create heavy black verticals at the edges. Monochrome pen-and-ink, forceful landscape composition with clear action and no lettering.",
+  "output_format": "png",
+  "n": 1
+}

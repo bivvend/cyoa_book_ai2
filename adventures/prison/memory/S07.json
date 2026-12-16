@@ -1,0 +1,142 @@
+{
+  "entries": [
+    {
+      "source_passage": "S07_start",
+      "category": "character",
+      "description": "In the eastern stores, an unnamed man wearing a guard’s leather coat is dragging a sack containing at least a loaf and a pewter cup. He draws a short sword and demands that you lower your weapon, fearing you will bring others after him. You can reassure him, let him leave, or challenge him over the stolen supplies.",
+      "name": "Armed man in the stores"
+    },
+    {
+      "source_passage": "S07_start",
+      "category": "location",
+      "description": "Beyond the flour barrels, a wheelbarrow heaped with pale stone chips stands near a second doorway. Cold air comes from farther east, and the armed man repeatedly glances towards it.",
+      "name": "Eastern draught and stone chips"
+    },
+    {
+      "source_passage": "S07_talk",
+      "category": "character",
+      "description": "If you reassure the man and ask to pass, he gives his name as Rusk and asks that, if Harod asks, you say you have not seen him. Meeting him without this conversation does not reveal his name.",
+      "name": "Rusk and Harod"
+    },
+    {
+      "source_passage": "S07_talk",
+      "category": "event",
+      "description": "In the reassuring conversation, you say there may be someone below who can undo what has been done to you. When you turn your wrist towards Rusk, he looks at it, steps back and says, “I never did that. I carried sacks. Stood where I was told.” His reaction does not establish what he witnessed or who was responsible.",
+      "name": "Rusk’s reaction to your wrist"
+    },
+    {
+      "source_passage": "S07_rusk",
+      "category": "knowledge",
+      "description": "If asked what he saw below, Rusk says six men were working the lower cutting yesterday, but only two came back this morning. According to him, one kept asking for a priest and the other would not speak. He says he did not go looking for the rest; their fate remains unknown.",
+      "name": "Missing lower-cutting workers"
+    },
+    {
+      "source_passage": "S07_rusk",
+      "category": "knowledge",
+      "description": "In the conversation about the lower workings, Rusk says he delivered lamp oil as far as the old gallery. He describes great fitted blocks without gaps and a carving beside the steps, uncovered by scraping away earth: a bird with a ring in its beak. This is his report, not yet your own inspection.",
+      "name": "Rusk’s account of the old gallery"
+    },
+    {
+      "source_passage": "S07_directions",
+      "category": "knowledge",
+      "description": "If you ask Rusk for directions, he says west leads towards the kitchens and a white cup is painted over the infirmary door. He says a little serving hatch connects the infirmary to the linen cupboard and could provide entry even if the main door is bolted.",
+      "name": "Infirmary sign and alternate entrance"
+    },
+    {
+      "source_passage": "S07_directions",
+      "category": "knowledge",
+      "description": "In the directions conversation, Rusk says east through the cutting leads to the old work. He points out the diggers’ drawing room behind a leaning stack of empty baskets and warns, “Don't trust the plank stair,” because one brace split under the last load brought up.",
+      "name": "Rusk’s excavation directions and warning"
+    },
+    {
+      "source_passage": "S07_directions",
+      "category": "event",
+      "description": "After giving directions, Rusk sheathes his sword, takes his sack and leaves west towards the kitchens. He repeats his request not to be reported, and you let him pass without taking his goods.",
+      "name": "Rusk leaves after giving directions"
+    },
+    {
+      "source_passage": "S07_departure",
+      "category": "event",
+      "description": "If you stand aside, the man sheathes his sword and leaves west with his sack, taking the food and money he gathered. He says, “You didn't see me.” This departure does not itself reveal his name.",
+      "name": "Unopposed departure with supplies"
+    },
+    {
+      "source_passage": "S07_departure",
+      "category": "location",
+      "description": "After the man leaves, you can see a low door ajar behind empty baskets, with a slate on its latch reading CUTTING TALLIES. Farther east, lamplight marks a breach beyond the wheelbarrow. You may investigate either without questioning him.",
+      "name": "CUTTING TALLIES"
+    },
+    {
+      "source_passage": "S07_challenge",
+      "category": "event",
+      "description": "If ordered to leave his sack and move aside, the man interprets the demand as an attempt to take his goods and blocks the way with his sword. You can still back away and allow his departure; forcing past him leads to combat.",
+      "name": "Challenge over the stolen sack"
+    },
+    {
+      "source_passage": "S07_fight",
+      "category": "character",
+      "description": "Forcing past the man starts combat against DESERTER - SKILL 7 / ENDURANCE 7. Being unarmed imposes no additional penalty. After at least one completed round, you may attempt escape at the beginning of any subsequent round. Victory permits searching his sack; successful escape leads back towards the kitchens.",
+      "name": "DESERTER combat"
+    },
+    {
+      "source_passage": "S07_victory",
+      "category": "object",
+      "description": "If you defeat the deserter, you may take bread and dried meat sufficient for 1 provision and 3 silver pennies tied into a greasy handkerchief from his split sack. These are optional acquisitions, not rewards for merely meeting or avoiding him.",
+      "name": "Deserter’s provisions and silver"
+    },
+    {
+      "source_passage": "S07_victory",
+      "category": "object",
+      "description": "After defeating the deserter, you may also take his Short sword. It is an ordinary weapon and grants no combat bonus. He lies motionless after the fight, but the passage does not explicitly confirm his death.",
+      "name": "Short sword"
+    },
+    {
+      "source_passage": "S07_escape",
+      "category": "event",
+      "description": "If you successfully escape combat, the man stops at the storeroom threshold rather than pursuing you towards the kitchens. While you hide in a recess, he leaves towards the kitchen passage with his sack. Returning to the stores gives access to the tally room and excavation, but he has taken the supplies and money.",
+      "name": "Escape and return to the stores"
+    },
+    {
+      "source_passage": "S07_office",
+      "category": "knowledge",
+      "description": "Examining the large sheet in the tally room reveals a plan of the eastern stores and a red line marking the breach into older foundations. A more carefully drawn section shows a descending gallery, drainage channels and narrow wall openings. A crossed-out stair is beside a square with three short cuts along one edge; a doorway bearing the same sign leads to DRY ACCESS — LOWER LANDING, with a dotted route bypassing the damaged stair.",
+      "name": "Dry-access route and three-cut sign"
+    },
+    {
+      "source_passage": "S07_office",
+      "category": "object",
+      "description": "The tally-room plan can be folded and taken as Mason’s sketch. Carrying it may help you recognise the route in the old stonework; examining the drawing does not automatically mean you acquire it.",
+      "name": "Mason’s sketch"
+    },
+    {
+      "source_passage": "S07_office",
+      "category": "object",
+      "description": "Searching beneath the tally-room desk reveals a surveyor’s cord wound around a wooden peg, with a small iron hook securely tied to one end, apparently for lowering a measuring weight down shafts. You may take it as Hook and line. It is a tool, not a weapon.",
+      "name": "Hook and line"
+    },
+    {
+      "source_passage": "S07_office",
+      "category": "knowledge",
+      "description": "The tally-room lists concern stone, oil and wages, not prisoners. Searching them does not supply prisoner records.",
+      "name": "Limits of the cutting tallies"
+    },
+    {
+      "source_passage": "S07_cutting",
+      "category": "location",
+      "description": "At the excavation breach, you can directly inspect broad grey foundation blocks fitted too closely to admit a fingernail and a plank stair with a lower support split lengthwise. You descend safely by the slower rubble slope beside the stair, without putting weight on the damaged steps. This discovery is available even without Rusk’s warning or the sketch.",
+      "name": "Damaged stair and rubble descent"
+    },
+    {
+      "source_passage": "S07_cutting",
+      "category": "location",
+      "description": "On the lower landing, a shallow floor channel carries a thread of water west beneath the modern storerooms, while the old fitted-stone passage continues east. Above that passage, almost hidden by soil, you directly see a carved bird holding a ring in its beak, whether or not Rusk described it earlier.",
+      "name": "Old gallery channel and bird carving"
+    },
+    {
+      "source_passage": "S07_cutting",
+      "category": "object",
+      "description": "A burning clay lamp stands in a niche on the lower landing. You lift it to illuminate the darkness and may carry it onward as Clay lamp when following the old gallery beneath Blackmoor to S08_start.",
+      "name": "Clay lamp"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nView from just above floor level in an ancient stone chamber: a recently dead tomb robber lies beside a heavy stone desk, one arm stretched beneath it. He wears a patched leather coat over travelling clothes. A fallen block crushes his lower legs, and flattened lock picks remain caught at his belt. Near his free hand lies a short sword with a narrow steel blade and silver-worked edges, darkly tarnished near its leaf-patterned, leather-bound grip. An opened leather satchel exposes broken tools and green glass beads. Lamplight directs attention to the sound blade amid dust and wreckage. Monochrome pen-and-ink, landscape composition, no lettering.",
+  "output_format": "png",
+  "n": 1
+}

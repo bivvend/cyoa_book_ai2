@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1024x1536",
+  "quality": "medium",
+  "prompt": "Black ink line drawing on white paper. Keep spare opening-specific ornament in the extreme edges and corner vignettes. Leave the centre white. No grey wash, parchment, text, numbers, grids, boxes or rules.\n\nCreate a spacious, printer-friendly adventure record sheet with the supplied writing areas. Give Inventory the largest share of the editable space, with room for item names and their stated effects. Keep Silver pennies in a separate, clearly bounded area. Provide generous ruled space for Keywords and Discoveries and notes. Prefill only Prison clothes in Inventory; leave all other entries blank. Do not add attribute scores, provisions fields or combat notes: the local sheet already supplies these. Keep ornament outside the writing areas and use ample white space.",
+  "output_format": "png",
+  "n": 1
+}

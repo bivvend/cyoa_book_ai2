@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view of Captain Harod delivering a short, controlled sword cut between two square stone pillars. He has a closely cropped beard and wears a mail shirt beneath a dark, unfastened coat; a fresh burn crosses the back of one hand. His stance is disciplined, intent on driving the viewer away from a barricade of benches and stout planks. Behind him, two guards keep their spears aimed down a descending stair rather than joining the fight; grey wool is wound around one spear-shaft. Lamplight sharply models Harod’s face and blade. Do not show protagonist equipment. Monochrome pen-and-ink, landscape composition, no lettering.",
+  "output_format": "png",
+  "n": 1
+}

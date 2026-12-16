@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view inside a vast burial hall as Caerun, an undead lord with colourless eyes, grey light beneath his skin and heavy hanging robes, advances with his sword held low. His expression is possessive and intent, without a theatrical challenge. Frame him between the long stone receiving trough and the shadowed steps of his defaced-beast throne. The immense open burial doors remain visible obliquely at one edge as a possible retreat. Avoid showing clay vessels, a coronet, companions or the protagonist’s weapon, and do not imply whether his strength has been reduced. Stark grey radiance and deep ink shadows. Monochrome pen-and-ink, landscape composition, no lettering.",
+  "output_format": "png",
+  "n": 1
+}

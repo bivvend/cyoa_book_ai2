@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view of a deserter attacking between stacks of flour barrels and sacks in a fortress storeroom. He wears a guard’s leather coat over an untucked shirt, with one strap loose and his belt badly fastened. His short sword thrusts across the narrow gap towards the viewer, forcing the viewpoint close against the bulging sacks. His face shows fearful determination. A sack with a loaf protruding lies behind him; farther back, a wheelbarrow holds pale stone chips near a second doorway. Side light picks out his sword arm against dark barrels. Keep the protagonist unseen. Monochrome pen-and-ink, landscape composition, no lettering.",
+  "output_format": "png",
+  "n": 1
+}

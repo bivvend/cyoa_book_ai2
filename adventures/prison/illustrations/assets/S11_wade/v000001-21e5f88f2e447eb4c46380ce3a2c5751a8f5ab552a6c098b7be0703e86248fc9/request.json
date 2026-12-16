@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view from a sloping stone bank above a flooded underground passage. A drowned custodian advances out of the water, gripping a heavy iron staff. Long weed trails from its grey body; a broad bronze collar carved with a worn barred-doorway motif hangs above its hollow chest, and scraps of leather apron cling at its waist. Water pours from its open mouth. Behind it, submerged paving follows a wall towards a low doorway, with deep black water immediately beside the walkway. Concentrate light on the rising figure and wet staff; keep the protagonist and their equipment unseen. Monochrome pen-and-ink, landscape composition, no lettering.",
+  "output_format": "png",
+  "n": 1
+}

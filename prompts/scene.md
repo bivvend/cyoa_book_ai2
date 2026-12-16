@@ -43,4 +43,4 @@ Reward earlier attention, kindness or preparation where appropriate. Show condit
 
 A fatal passage should feel like a small, complete ending. Describe the consequence in the established voice. A restrained final image may be enough. Avoid excessive gore, repeated formulas and lectures about what the reader should have done. A reader may also survive and still lose what mattered.
 
-Let danger arise from the setting. Several scenes may pass without a death. A dangerous scene may offer more than one. Never add a death to satisfy a quota. Preserve the story's pace, natural paragraphs and opportunities for discovery.
+Let danger arise from the setting. A dangerous scene may offer more than one death. Never add a death to satisfy a quota. Preserve the story's pace, natural paragraphs and opportunities for discovery.

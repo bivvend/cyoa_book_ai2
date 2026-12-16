@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view between crypt pillars as a skeletal household watchman stamps an iron-shod foot and thrusts a short, broad-bladed spear across a guarded doorway. A rusted helmet rests on its skull; scraps of leather hang between brittle armour plates. Its other arm carries a round shield with a battered lower rim and indistinct worn embossing, never legible words. A shallow weapon niche remains visible in the wall beside the post. Lamplight catches the spearhead and empty eye sockets, with burial recesses falling into darkness behind the viewer’s position. No protagonist equipment is visible. Monochrome pen-and-ink, landscape composition, no lettering.",
+  "output_format": "png",
+  "n": 1
+}

@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view down onto a narrow, greasy brown leather ledger opened on a prison guardroom table. A folded account bearing a wax seal lies partly across its pages, surrounded by loose supply papers. Keep all handwriting indistinct and unreadable. An anonymous hand has paused at the page edge, suggesting recognition rather than hurried searching. Lamplight concentrates on the ledger and seal; beyond the table, an overturned stool and the shadowed stair establish the abandoned working room. Do not show recovered weapons, clothing or a pack. Fine monochrome pen-and-ink, landscape composition, no legible writing or frame.",
+  "output_format": "png",
+  "n": 1
+}

@@ -1,0 +1,112 @@
+{
+  "entries": [
+    {
+      "source_passage": "S01_start",
+      "category": "object",
+      "description": "You begin with Prison clothes and no other possessions or money. Your boots, travelling clothes, weapon and pack are missing. Your bruised wrists cause no loss of ENDURANCE.",
+      "name": "Prison clothes and missing possessions"
+    },
+    {
+      "source_passage": "S01_start",
+      "category": "event",
+      "description": "On waking in the cell, you hear a bell ring three hurried strokes, a pause, then two more. Footsteps answer it, and someone screams farther away.",
+      "name": "Bell signal"
+    },
+    {
+      "source_passage": "S01_door",
+      "category": "location",
+      "description": "Examining the door reveals passage-side hinges, a square iron lock holding the crossbar, and a stout oak frame that gives slightly under pressure while the lock does not. Three more cells lie along your side of the passage; a closed plank door is at one end, and the stair is in the other direction beyond the lantern.",
+      "name": "Cell passage and exits"
+    },
+    {
+      "source_passage": "S01_door",
+      "category": "object",
+      "description": "You can see a cracked earthenware jug containing water against the opposite wall, scarcely two feet from your outstretched fingers. The bars prevent you from reaching it directly; seeing it does not acquire it.",
+      "name": "Unreachable water jug"
+    },
+    {
+      "source_passage": "S01_memory",
+      "category": "knowledge",
+      "description": "Trying to remember the road recalls a dwelling with a green-painted door, a woman with flour in the creases of her hands, leek broth and an offered place by the fire. You drank from a brown cup whose last mouthful was bitter; the woman took it before you had quite finished. Later fragments include your boot dragging across a threshold, cold air and a man's voice asking whether you were alone. These memories do not establish who imprisoned you or what was in the drink.",
+      "name": "Green door and bitter drink"
+    },
+    {
+      "source_passage": "S01_wrist",
+      "category": "knowledge",
+      "description": "Examining your wrists reveals a deliberately impressed mark inside the left wrist: three short strokes rising from a curved line, like the teeth of a little crown. Farther up the arm, beneath dried blood, is a neat puncture. Both were inflicted while you were helpless; their purpose remains unknown.",
+      "name": "Crown-like wrist mark and puncture"
+    },
+    {
+      "source_passage": "S01_search",
+      "category": "object",
+      "description": "Searching the cell lets you take Blanket strip, if not already taken: a tightly woven hem almost the length of your arm. It may reach something your fingers cannot.",
+      "name": "Blanket strip"
+    },
+    {
+      "source_passage": "S01_search",
+      "category": "object",
+      "description": "Searching reveals an empty wooden cup beside the slop bowl under the bench. It is split near the rim but can hold a little water. The stone bench has no wooden leg to break away.",
+      "name": "Wooden cup and stone bench"
+    },
+    {
+      "source_passage": "S01_jug",
+      "category": "event",
+      "description": "Using the blanket strip lets you draw the jug to the bars without attracting anyone. The jug is too broad to pass through, but its handle becomes reachable, allowing you to pour water into the wooden cup and drink. Remember that the jug is at the bars; you retain the Blanket strip, and drinking changes no scores. This also makes water available to offer the neighbouring prisoner.",
+      "name": "Jug drawn to the bars"
+    },
+    {
+      "source_passage": "S01_voice",
+      "category": "character",
+      "description": "Calling to the neighbouring prisoner lets you learn his name, Brannoc, and his trade, mason. Through a gap near the floor you glimpse his grey beard, broad hand and blood-stiffened sleeve. He says he cannot stand and that moving him will not mend his injuries.",
+      "name": "Brannoc"
+    },
+    {
+      "source_passage": "S01_voice",
+      "category": "knowledge",
+      "description": "In the first conversation with Brannoc, he warns that sound carries up the stair. Asked where you are, he identifies the place as Blackmoor, beneath what remains of it, and says the bailiff's men brought you down last night when you were not walking. These are his statements, not independently witnessed events.",
+      "name": "Brannoc's account of the imprisonment"
+    },
+    {
+      "source_passage": "S01_brannoc",
+      "category": "knowledge",
+      "description": "If you ask Brannoc why prisoners are kept here, he says he was wanted as a mason who could read the old work. He describes dwarven lower courses older than the fortress, built to keep something shut, and says he warned his captors that the lower doors were not built to keep thieves out. His suggestion that they sought silver or gold is speculation.",
+      "name": "Dwarven foundations and inward confinement"
+    },
+    {
+      "source_passage": "S01_brannoc",
+      "category": "knowledge",
+      "description": "In the conversation about the excavations, Brannoc claims, “They opened something,” and says the bell has been ringing since before you woke. He does not identify what was opened.",
+      "name": "Brannoc's claim about the opening"
+    },
+    {
+      "source_passage": "S01_water",
+      "category": "keyword",
+      "description": "If the jug has been drawn to the bars and you give Brannoc water, staying beside him lets you learn and record MASON’S MARK. He teaches you to recognise a square with three short cuts beside it, a builders' maintenance mark rather than a joint. According to him, finding it cut into old stone indicates an opening large enough for a mason, providing access to drains and door workings.",
+      "name": "MASON’S MARK"
+    },
+    {
+      "source_passage": "S01_water",
+      "category": "event",
+      "description": "Giving Brannoc water and remaining with him allows you to recover 1 FORTUNE, up to your initial score. This reward can be claimed only once.",
+      "name": "Fortune reward for helping Brannoc"
+    },
+    {
+      "source_passage": "S01_brannoc_last",
+      "category": "knowledge",
+      "description": "Staying to hear Brannoc after giving him water yields a further warning: the excavators were digging into a prison older than the present one, whatever the bailiff promised his men. He then says, “When the dead king speaks, look at what is holding the door.” He dies without explaining this warning.",
+      "name": "Older prison and dead king warning"
+    },
+    {
+      "source_passage": "S01_brannoc_last",
+      "category": "event",
+      "description": "On the route where you give Brannoc water and stay for his final words, you witness his death. This is not a terminal branch for you: you can return to your cell door or wait for footsteps, retaining what he taught you.",
+      "name": "Brannoc's witnessed death"
+    },
+    {
+      "source_passage": "S01_wait",
+      "category": "event",
+      "description": "Waiting in the shadows lets you hear several people hurry overhead and someone shout, “Leave that! Bar the east stair!” The bell resumes, a heavy impact shakes dust from the ceiling, and one person descends towards the cells awkwardly, with metal knocking against stone and ragged breathing. Their identity remains unknown as the route continues to S02_start.",
+      "name": "East stair alarm and approaching person"
+    }
+  ]
+}
