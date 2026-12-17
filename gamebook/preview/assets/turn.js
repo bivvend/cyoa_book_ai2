@@ -70,6 +70,11 @@ export async function turnPage(sheet, reverse) {
   const front = arcs.slice(1).map(() => {
     const copy = sheet.cloneNode(true);
     copy.querySelector(".curl")?.remove();
+    for (const node of copy.querySelectorAll("[id]")) {
+      node.removeAttribute("id");
+      node.removeAttribute("aria-controls");
+      node.removeAttribute("aria-labelledby");
+    }
     return copy;
   });
   const roll = document.createElement("div");
@@ -85,6 +90,12 @@ export async function turnPage(sheet, reverse) {
   let frame, deadline;
   try {
     sheet.parentElement.append(layer);
+    // cloneNode copies the tab selection but not the native scroll positions.
+    // Set these only once the copies have layout, before the first paint.
+    const offsets = [...sheet.querySelectorAll(".lines")].map(list => list.scrollTop);
+    for (const copy of front) {
+      copy.querySelectorAll(".lines").forEach((list, i) => { list.scrollTop = offsets[i]; });
+    }
     await new Promise((resolve, reject) => {
       const options = { signal: events.signal };
       window.addEventListener("resize", resolve, options);

@@ -6,15 +6,17 @@ const character = {
     ENDURANCE: { current: 12, initial: 16 },
     FORTUNE: { current: 8, initial: 9 },
   },
-  equipment: ["Woollen cloak", "Lantern", "Brass key"],
-  notes: ["Three bells mean danger."],
-};
-
-// Presentation history is not part of the game view or inferred from initial scores.
-export const visualHistory = {
-  previous: { ENDURANCE: 14 },
-  obsoleteNotes: ["The old shaft is flooded."],
-  equipmentArt: "key.webp",
+  equipment: ["Woollen cloak", "Brass key", "3 silver crowns", "8 copper pennies",
+              "2 days’ rations", "Lantern", "Length of rope"],
+  notes: [
+    "Three bells mean danger.",
+    "The old shaft is flooded.",
+    "Mara keeps a spare lantern in the kitchen.",
+    "The brass key fits the gate below the mill.",
+    "Watch changes at midnight.",
+    "There is a dry path behind the waterfall.",
+    "The ferryman waits at dawn.",
+  ],
 };
 
 const sample = { character, ended: false, pending: false, illustration: null };

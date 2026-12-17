@@ -1,15 +1,15 @@
-import { renderNarrative, renderSheet, renderSpread } from "./spread.js";
+import { renderNarrative, renderSpread, updateSheet } from "./spread.js";
 import { turnPage } from "./turn.js";
 
 const live = location.pathname === "/play";
 const source = live ? await import("./live.js") : await import("./preview.js");
-const spread = renderSpread(null, null, choose);
+const spread = renderSpread();
 spread.classList.toggle("live", live);
 document.querySelector(".pages").replaceChildren(spread);
 let current = null;
 
-async function ready(narrative, sheet) {
-  const images = [...narrative.querySelectorAll("img"), ...(sheet?.querySelectorAll("img") ?? [])];
+async function ready(narrative) {
+  const images = [...narrative.querySelectorAll("img")];
   let timeout;
   try {
     const decoded = images.map(image => image.decode().catch(() => image.remove()));
@@ -26,14 +26,11 @@ async function ready(narrative, sheet) {
 
 async function display(next, animate) {
   const previous = spread.querySelector(".sheet");
-  let narrative, sheet;
+  let narrative;
   try {
     narrative = renderNarrative(next, choose);
-    if (!live && next.character !== current?.character) {
-      sheet = renderSheet(next.character, source.visualHistory);
-    }
     if (animate) {
-      await ready(narrative, sheet);
+      await ready(narrative);
       await turnPage(previous, narrative);
     }
   } catch (error) {
@@ -46,8 +43,8 @@ async function display(next, animate) {
   }
 
   spread.querySelector(".narrative").replaceWith(narrative);
-  // The sheet changes only at landing. Future handwriting belongs here.
-  if (sheet) previous.replaceWith(sheet);
+  // Keep the old sheet mounted through the last frame, including its tab and scrollports.
+  if (next.character !== current?.character) updateSheet(previous, next.character);
   current = next;
 }
 

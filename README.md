@@ -83,7 +83,7 @@ python -m pip install -r requirements-api.txt
 python main.py --adventure $book --serve
 ```
 
-**Live book:** Open [http://127.0.0.1:8000/play](http://127.0.0.1:8000/play). Scroll inside the left page to reach choices in longer passages. Click, tap, or use Tab and Enter to choose. The game tracks items, notes and scores even though the right page is intentionally blank. Refreshing shows the current passage without making a move. If disconnected, **Retry** reads the current view without resubmitting your choice.
+**Live book:** Open [http://127.0.0.1:8000/play](http://127.0.0.1:8000/play). Scroll inside the left page to reach choices in longer passages. Click, tap, or use Tab and Enter to choose. On the right, **Character** shows current and initial scores, equipment and balances. Switch to **Notes** with a click, tap or the arrow keys on a tab. Each list scrolls independently. Turning a page keeps your selected tab and scroll positions; switching tabs never advances the story. Refreshing shows the current passage without making a move. If disconnected, **Retry** reads the current view without resubmitting your choice.
 
 All tabs and the interactive API docs share one session. If another tab moves first, the book refreshes instead of applying an outdated choice.
 

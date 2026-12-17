@@ -50,6 +50,25 @@ class SessionTests(unittest.TestCase):
         self.assertTrue(view["ended"])
         self.assertIn("**The End**", view["paragraphs"])
 
+    def test_sheet_resource_identity_and_zero_balances(self):
+        path = self.folder / "state.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["start"] = dict(flags={"food": True, "hidden": True},
+                             quantities={"crowns": 3, "pennies": 8, "food": 2})
+        data["equipment"]["food"] = "Rations"
+        data["counted_equipment"] = {"crowns": "Silver crowns", "pennies": "Copper pennies",
+                                     "food": "Days’ rations"}
+        data["entries"]["S01_hook"]["add"] = {"crowns": -3}
+        path.write_text(json.dumps(data), encoding="utf-8")
+        session = GameSession(self.book, self.folder)
+        before = session.view()["character"]
+        self.assertCountEqual(before["equipment"], ["Days’ rations: 2", "Silver crowns: 3", "Copper pennies: 8"])
+        self.assertEqual(set(before["stats"]), {"SKILL", "ENDURANCE", "FORTUNE"})
+        after = session.choose("S01_start:2")["character"]
+        self.assertCountEqual(after["equipment"], ["Brass key", "Days’ rations: 2", "Silver crowns: 0", "Copper pennies: 8"])
+        self.assertIn("Silver crowns: 0", session.active.display("")[1])
+        self.assertNotIn("hidden", json.dumps(after))
+
     def test_book_preview_is_local_and_isolated(self):
         try:
             from fastapi.testclient import TestClient

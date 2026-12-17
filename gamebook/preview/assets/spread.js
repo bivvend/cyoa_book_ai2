@@ -82,64 +82,108 @@ export function renderNarrative(view, onChoice, { plain = false } = {}) {
   return page;
 }
 
-function scores(stats, previous) {
+const scoreNames = ["SKILL", "ENDURANCE", "FORTUNE"];
+
+function scores(stats) {
   const row = element("dl", "scores");
-  for (const [label, stat] of Object.entries(stats)) {
+  for (const name of scoreNames) {
+    const stat = stats[name];
+    if (!stat) continue;
     const column = element("div", "score");
-    const value = element("dd", "hand");
-    if (previous?.[label] != null) {
-      value.append(element("del", "old", previous[label]));
-    }
-    value.append(element("span", "current", stat.current));
-    column.append(element("dt", "label", label), value);
+    const value = element("dd", "hand", stat.current);
+    if (stat.initial != null) value.append(element("small", "", `Initial ${stat.initial}`));
+    column.append(element("dt", "label", name), value);
     row.append(column);
   }
   return row;
 }
 
-function entries(title, current, obsolete = [], drawing) {
-  const group = element("section", "entries");
-  group.append(element("h3", "label", title));
-  const lines = element("ul", "lines hand");
-  for (const note of obsolete) {
-    const line = element("li", "line");
-    line.append(element("del", "old", note));
-    lines.append(line);
-  }
-  for (const text of current) {
-    const line = element("li", "line");
-    line.append(element("span", "entry", text));
-    lines.append(line);
-  }
-  group.append(lines);
-  if (drawing) group.append(art(drawing, "drawing"));
-  return group;
+function list(name) {
+  const lines = element("ul", "lines hand " + name.toLowerCase());
+  lines.setAttribute("aria-label", name);
+  lines.tabIndex = 0;
+  return lines;
 }
 
-export function renderSheet(character, visualHistory = {}) {
+function fill(lines, entries) {
+  if (lines.childElementCount === entries.length &&
+      entries.every((text, i) => lines.children[i].textContent === text)) return;
+
+  // The view has ordered strings, not stable entry IDs. Restore the pixel
+  // offset after a change; native scrolling clamps it if the list shrank.
+  const offset = lines.scrollTop;
+  lines.replaceChildren(...entries.map(text => element("li", "entry", text)));
+  lines.scrollTop = offset;
+}
+
+export function updateSheet(sheet, { stats, equipment, notes }) {
+  // Older adventures expose unlabelled quantities alongside the three scores.
+  // Counted equipment already arrives as labelled, formatted inventory lines.
+  const balances = Object.entries(stats)
+    .filter(([name]) => !scoreNames.includes(name))
+    .map(([name, stat]) => `${name}: ${stat.current}`);
+  sheet.querySelector(".scores").replaceWith(scores(stats));
+  fill(sheet.querySelector(".equipment"), [...equipment, ...balances]);
+  fill(sheet.querySelector(".notes"), notes);
+}
+
+function renderSheet() {
   const page = element("aside", "page sheet");
   const ink = element("div", "ink");
-  ink.append(
-    element("h2", "title", "Adventure Sheet"),
-    element("div", "divider flourish"),
-  );
-  if (character === null) {
-    ink.append(element("div", "lines blank"));
-  } else {
-    ink.append(
-      scores(character.stats, visualHistory.previous),
-      element("div", "divider"),
-      entries("Equipment", character.equipment, [], visualHistory.equipmentArt),
-      entries("Notes", character.notes, visualHistory.obsoleteNotes),
-    );
+  const bar = element("div", "tabs");
+  bar.setAttribute("role", "tablist");
+  bar.setAttribute("aria-label", "Adventure Sheet");
+  const panels = element("div", "panels");
+
+  function select(active) {
+    for (const tab of bar.children) {
+      const selected = tab === active;
+      tab.tabIndex = selected ? 0 : -1;
+      tab.setAttribute("aria-selected", String(selected));
+      panels.querySelector("#" + tab.getAttribute("aria-controls")).inert = !selected;
+    }
   }
+
+  for (const name of ["Character", "Notes"]) {
+    const tab = element("button", "tab", name);
+    const panel = element("div", "panel");
+    tab.type = "button";
+    tab.id = "tab-" + name;
+    panel.id = "panel-" + name;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panel.id);
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    if (name === "Character") {
+      panel.append(scores({}), element("h3", "", "Equipment"), list("Equipment"));
+    } else {
+      panel.append(list("Notes"));
+    }
+    tab.addEventListener("click", () => select(tab));
+    tab.addEventListener("keydown", event => {
+      let target;
+      switch (event.key) {
+        case "Home": target = bar.firstElementChild; break;
+        case "End": target = bar.lastElementChild; break;
+        case "ArrowLeft": target = tab.previousElementSibling ?? bar.lastElementChild; break;
+        case "ArrowRight": target = tab.nextElementSibling ?? bar.firstElementChild; break;
+        default: return;
+      }
+      event.preventDefault();
+      select(target);
+      target.focus();
+    });
+    bar.append(tab);
+    panels.append(panel);
+  }
+  select(bar.firstElementChild);
+  ink.append(element("h2", "title", "Adventure Sheet"), element("div", "divider flourish"), bar, panels);
   page.append(ink, element("div", "curl"));
   return page;
 }
 
-export function renderSpread(view, visualHistory, onChoice) {
+export function renderSpread() {
   const spread = element("div", "spread");
-  spread.append(view ? renderNarrative(view, onChoice) : element("article", "page narrative"),
-                renderSheet(view?.character ?? null, visualHistory));
+  spread.append(element("article", "page narrative"), renderSheet());
   return spread;
 }

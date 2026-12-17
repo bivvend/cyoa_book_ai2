@@ -1,4 +1,4 @@
-"""Optional terminal-only annotations. No prose or dice interpretation."""
+"""Optional game state annotations. No prose or dice interpretation."""
 from copy import deepcopy
 import json
 
@@ -100,17 +100,22 @@ class Sheet:
 
     def character(self, notes):
         stats = self.state["stats"]
-        counted = self.spec.get("counted_equipment", {})
+        # Match quantities by resource key, never by similar-looking labels.
+        gear = self.spec["equipment"]
+        counted = dict(self.spec.get("counted_equipment", {}))
+        for k in self.spec["start"]["quantities"]:
+            if k in gear:
+                counted.setdefault(k, gear[k])
         keys = dict.fromkeys([*INITIAL_SCORES, *self.spec["start"]["quantities"]])
         values = {k: {"current": stats[k]} for k in keys if k not in counted}
         for k, initial in INITIAL_SCORES.items():
             values[k]["initial"] = initial
 
-        def labels(group):
-            return [label for k, label in self.spec[group].items() if self.state["flags"].get(k)]
-
-        equipment = labels("equipment") + [f"{label}: {stats[k]}" for k, label in counted.items() if stats[k]]
-        return dict(stats=values, equipment=equipment, notes=labels("notes") + ([notes] if notes else []))
+        flags = self.state["flags"]
+        equipment = [label for k, label in gear.items() if flags.get(k) and k not in counted]
+        equipment.extend(f"{label}: {stats[k]}" for k, label in counted.items())
+        journal = [label for k, label in self.spec["notes"].items() if flags.get(k)]
+        return dict(stats=values, equipment=equipment, notes=journal + ([notes] if notes else []))
 
     def display(self, notes):
         sheet = self.character(notes)

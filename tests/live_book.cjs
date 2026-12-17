@@ -17,7 +17,8 @@ test("live book submits once, lands once and only reads to recover", async t => 
     paragraphs: ["Some **bold**, *italic* and ___both___. <img src=x>", ...Array(12).fill("More prose.")],
     illustration: "/api/illustrations/missing",
     choices: [{ id: "S01_test:3", text: "Try the door." }],
-    character: { stats: { SKILL: { current: 9 } }, equipment: ["Rope"], notes: ["Secret note"] },
+    character: { stats: { SKILL: { current: 9, initial: 10 }, Crowns: { current: 3 }, Pennies: { current: 8 } },
+                 equipment: ["Rope", "Rations: 2"], notes: ["Secret note"] },
   };
   let offline = true;
   let result = "accept";
@@ -54,7 +55,18 @@ test("live book submits once, lands once and only reads to recover", async t => 
   assert.equal(await page.locator("strong em").innerText(), "both");
   assert.match(await page.locator("p").first().innerText(), /<img src=x>/);
   assert.deepEqual(posts(), []);
-  assert.equal(await sheet.innerText(), "Adventure Sheet");
+  const gear = sheet.locator(".equipment li");
+  const journal = sheet.locator(".notes li");
+  const selected = sheet.getByRole("tab", { selected: true });
+  assert.equal(await selected.innerText(), "Character");
+  assert.deepEqual(await gear.allTextContents(), ["Rope", "Rations: 2", "Crowns: 3", "Pennies: 8"]);
+  assert.equal(await sheet.locator(".score small").innerText(), "Initial 10");
+  assert.equal(await journal.isVisible(), false);
+  const reads = requests.length;
+  await sheet.getByRole("tab", { name: "Notes" }).tap();
+  assert.equal(await journal.innerText(), "Secret note");
+  await sheet.getByRole("tab", { name: "Character" }).tap();
+  assert.equal(requests.length, reads);
   const firstNumber = await page.locator("h1").innerText();
   assert.match(firstNumber, /^\d+$/);
 
@@ -67,9 +79,13 @@ test("live book submits once, lands once and only reads to recover", async t => 
     }).observe(document.querySelector(".spread"), { childList: true });
   });
   view.illustration = null;
+  view.character.stats.Crowns.current = 0;
+  view.character.equipment.shift();
+  view.character.notes.push("The gate is open.");
   await choice.dblclick();
   await page.locator(".turn").waitFor({ state: "attached" });
-  assert.equal(await page.locator(".turn .sheet .hand, .turn img").count(), 0);
+  assert.equal(await page.locator(".turn img").count(), 0);
+  assert.equal(await page.locator(".turn .sheet .equipment li").first().textContent(), "Rope");
   assert.equal(await page.locator(".turn .roll h1").first().textContent(), firstNumber);
   await read();
   assert.equal(await page.locator("h1").innerText(), firstNumber);
@@ -77,12 +93,24 @@ test("live book submits once, lands once and only reads to recover", async t => 
   assert.equal(await page.locator("article .ink").evaluate(el => el.scrollTop), 0);
   assert.equal(await page.evaluate(() => document.activeElement.tagName), "H1");
 
+  assert.equal(await selected.innerText(), "Character");
+  assert.deepEqual(await gear.allTextContents(), ["Rations: 2", "Crowns: 0", "Pennies: 8"]);
+  await sheet.getByRole("tab", { name: "Notes" }).click();
+  assert.deepEqual(await journal.allTextContents(), ["Secret note", "The gate is open."]);
+
   // Changed elsewhere: the previous choices must not be replayed.
   ++view.revision;
   view.section = "S01_elsewhere";
+  view.character = { stats: {}, equipment: [], notes: [] };
   result = "stale";
   await choice.tap();
   await read();
+  assert.equal(await selected.innerText(), "Notes");
+  assert.equal(await journal.count(), 0);
+  await sheet.getByRole("tab", { name: "Character" }).click();
+  assert.equal(await gear.count(), 0);
+  assert.equal(await sheet.locator(".scores").isVisible(), false);
+  assert.equal(await sheet.locator("h3").isVisible(), true);
   const otherNumber = await page.locator("h1").innerText();
   assert.match(otherNumber, /^\d+$/);
   assert.equal(requests.at(-1)[0], "/api/game");
@@ -110,7 +138,8 @@ test("live book submits once, lands once and only reads to recover", async t => 
   await read();
   assert.equal(await page.locator("article p").innerText(), "The End");
   assert.equal(await page.locator("h1").innerText(), otherNumber);
-  assert.equal(await page.locator("button").count(), 0);
+  assert.equal(await choice.count(), 0);
+  assert.equal(await selected.innerText(), "Character");
   assert.equal(posts().length, 4);
   // Reduced motion can finish before the second click of a double-click.
   await page.emulateMedia({ reducedMotion: "reduce" });
