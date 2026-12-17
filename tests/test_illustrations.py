@@ -77,6 +77,44 @@ class ArtTests(unittest.TestCase):
     def generate(self, **kw):
         return generate_art(self.root, self.folder, self.book, self.author, **kw)
 
+    def test_live_book_publishes_only_selected_art_and_reuses_session(self):
+        try:
+            from fastapi.testclient import TestClient
+        except ImportError:
+            self.skipTest("Install requirements-api.txt for HTTP tests")
+        from gamebook.api import create_app
+        from gamebook.session import GameSession
+
+        self.plan(2, ["S01_start", "S01_side"])
+        self.generate()
+        files = pdf_art(self.root, self.folder, self.book)
+        session = GameSession(self.book, self.folder, save_pending=False)
+        with TestClient(create_app(session, folder=self.folder)) as client:
+            first = client.get("/api/game").json()
+            self.assertEqual(client.get("/play").status_code, 200)
+            self.assertEqual(client.get("/api/game").json(), first)
+            self.assertEqual(first["revision"], 0)
+            url = first["illustration"]
+            self.assertTrue(url.startswith("/api/illustrations/"))
+            image = client.get(url)
+            self.assertEqual(image.headers["content-type"], "image/png")
+            self.assertEqual(image.content, files["S01_start"][0].read_bytes())
+            for name in ("request.json", "plan.json", "S01_side", "state.json", "../scenes/S01.md"):
+                self.assertEqual(client.get("/api/illustrations/" + name).status_code, 404)
+
+            choice = dict(choice_id="S01_start:2", revision=0)
+            side = client.post("/api/choice", json=choice).json()
+            self.assertEqual(side["section"], "S01_side")
+            self.assertNotEqual(side["illustration"], url)
+            self.assertEqual(client.get(side["illustration"]).status_code, 200)
+            self.assertEqual(client.post("/api/choice", json=choice).status_code, 409)
+            self.assertEqual(client.get("/api/game").json(), side)
+            ending = client.post("/api/choice", json=dict(choice_id="S01_side:1", revision=1)).json()
+            self.assertTrue(ending["ended"])
+            self.assertIsNone(ending["illustration"])
+            self.assertFalse(ending["choices"])
+            self.assertFalse(session.save.exists())
+
     def test_proof_resume_extend_versions(self):
         self.plan(4, IDS[:4])
         self.author.image.assert_not_called()

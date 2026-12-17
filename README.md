@@ -1,6 +1,6 @@
 # Branching Gamebook Generator
 
-Turn an author's brief into a branching gamebook you can edit in Markdown, play in a terminal, or publish as a linked 6 × 9 inch PDF. Each **scene** contains several **passages**: the reader chooses where to turn, and different routes can lead to different discoveries or endings.
+Turn an author's brief into a branching gamebook you can edit in Markdown, play in a browser or terminal, or publish as a linked 6 × 9 inch PDF. Each **scene** contains several **passages**: the reader chooses where to turn, and different routes can lead to different discoveries or endings.
 
 Writing, editorial review, and art generation use the OpenAI API. **Reading, checking links, and exporting a PDF work offline.** You can play or print a partial draft without generating the rest of the book.
 
@@ -74,7 +74,7 @@ An adventure-local `state.json` enables an automatic sheet and filters the numbe
 
 These four actions need only Python. To edit a branch, keep its passage heading stable (for example, `## S01_start`) and put choices at the end as `- Follow the path. -> S01_path`. A standalone **The End** in bold Markdown closes that passage, not the whole scene.
 
-## Local game API
+## Play in a browser
 
 The optional server runs one local game session and also serves an independent browser preview. Neither mode calls a model.
 
@@ -83,9 +83,13 @@ python -m pip install -r requirements-api.txt
 python main.py --adventure $book --serve
 ```
 
+**Live book:** Open [http://127.0.0.1:8000/play](http://127.0.0.1:8000/play). Scroll inside the left page to reach choices in longer passages. Click, tap, or use Tab and Enter to choose. The game tracks items, notes and scores even though the right page is intentionally blank. Refreshing shows the current passage without making a move. If disconnected, **Retry** reads the current view without resubmitting your choice.
+
+All tabs and the interactive API docs share one session. If another tab moves first, the book refreshes instead of applying an outdated choice.
+
 **Open-book preview:** Go to [http://127.0.0.1:8000/preview](http://127.0.0.1:8000/preview). From section 17, follow the miner for a longer text-only passage or ask the innkeeper to see the sheet change. Click or tap a choice, or use Tab and Enter. Each choice [turns the page](./docs/preview/innkeeper-turn.mp4) from right to left, including the return to section 17. The sheet updates when the page lands. Enable reduced motion on your device to skip the animation. This is a fixed sample regardless of the adventure you serve: it never reads or advances the game, or writes a save. All artwork and fonts are local; no frontend build is required.
 
-**Live session:** Open [interactive API docs](http://127.0.0.1:8000/docs). Execute **GET /api/game**, copy a visible choice's `id` and the view's `revision`, then execute **POST /api/choice** with `{"choice_id":"S01_start:2","revision":0}`, substituting your actual values. Read the new passage and Adventure Sheet in the response. A stale revision returns HTTP 409; refresh the view before submitting again. Unavailable choices return HTTP 400.
+**Inspect the session:** Open [interactive API docs](http://127.0.0.1:8000/docs). Execute **GET /api/game**, copy a visible choice's `id` and the view's `revision`, then execute **POST /api/choice** with `{"choice_id":"S01_start:2","revision":0}`, substituting your actual values. Read the new passage and Adventure Sheet in the response. A stale revision returns HTTP 409; refresh the view before submitting again. Unavailable choices return HTTP 400.
 
 The server binds to loopback only. It starts a fresh in-memory session unless you pass `--serve --resume` to load the terminal save. API play doesn't modify the save. Stop the server with Ctrl+C.
 

@@ -1,5 +1,4 @@
-import { renderNarrative, renderSheet, renderSpread } from "./spread.js";
-import { turnPage } from "./turn.js";
+document.title = "The Brass Key at Wyrm’s Tooth — Book preview";
 
 const character = {
   stats: {
@@ -12,7 +11,7 @@ const character = {
 };
 
 // Presentation history is not part of the game view or inferred from initial scores.
-const history = {
+export const visualHistory = {
   previous: { ENDURANCE: 14 },
   obsoleteNotes: ["The old shaft is flooded."],
   equipmentArt: "key.webp",
@@ -54,53 +53,11 @@ const views = {
 };
 
 const destinations = { "17:1": 31, "17:2": 8, "31:1": 17, "8:1": 17 };
-const pages = document.querySelector(".pages");
 
-let current = views[17];
-const spread = renderSpread(current, history, choose);
-pages.replaceChildren(spread);
-
-async function prepare(next) {
-  const narrative = renderNarrative(next, choose);
-  const sheet = next.character === current.character ? null : renderSheet(next.character, history);
-  const images = [...narrative.querySelectorAll("img"), ...(sheet?.querySelectorAll("img") ?? [])];
-  // Failed art is optional. A stalled load must not lock the book indefinitely.
-  let timeout;
-  try {
-    const decoded = images.map(image => image.decode().catch(() => image.remove()));
-    await Promise.race([
-      Promise.all([document.fonts.ready, ...decoded]),
-      new Promise((_, reject) => {
-        timeout = setTimeout(() => reject(new Error("Page assets timed out")), 5000);
-      }),
-    ]);
-  } finally {
-    clearTimeout(timeout);
-  }
-  return { narrative, sheet };
+export function read() {
+  return views[17];
 }
 
-async function choose(id) {
-  if (spread.inert || !current.choices.some(choice => choice.id === id)) return;
-  const next = views[destinations[id]];
-  if (!next) return;
-  spread.inert = true;
-  try {
-    const { narrative, sheet } = await prepare(next);
-    const previous = spread.querySelector(".sheet");
-    try {
-      await turnPage(previous, narrative);
-    } catch (error) {
-      console.warn("Page turn interrupted; settling immediately.", error);
-    }
-    spread.querySelector(".narrative").replaceWith(narrative);
-    // The sheet changes only at landing. Future handwriting belongs here.
-    if (sheet) previous.replaceWith(sheet);
-    current = next;
-  } catch (error) {
-    console.warn("Unable to prepare the next page.", error);
-  } finally {
-    spread.inert = false;
-    spread.querySelector("h1").focus({ preventScroll: true });
-  }
+export function select(id) {
+  return views[destinations[id]];
 }

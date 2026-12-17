@@ -9,17 +9,39 @@ function element(tag, className, text) {
 function art(filename, className) {
   const image = element("img", className);
   image.alt = "";
-  image.src = new URL(encodeURIComponent(filename), import.meta.url);
+  image.addEventListener("error", () => image.remove());
+  image.src = filename.startsWith("/api/illustrations/")
+    ? filename : new URL(encodeURIComponent(filename), import.meta.url);
   return image;
 }
 
-export function renderNarrative(view, onChoice) {
+// Only the manuscript's emphasis markers are markup. Never parse HTML.
+function inline(text, plain) {
+  if (plain) return text;
+  const fragment = document.createDocumentFragment();
+  const markers = /(\*{1,3})(?=\S)(.+?)(?<=\S)\1|(?<!\w)(_{1,3})(?=\S)(.+?)(?<=\S)\3(?!\w)/g;
+  let start = 0;
+  for (const match of text.matchAll(markers)) {
+    fragment.append(text.slice(start, match.index));
+    const count = (match[1] ?? match[3]).length;
+    const content = match[2] ?? match[4];
+    const emphasis = document.createElement(count === 1 ? "em" : "strong");
+    if (count === 3) emphasis.append(element("em", "", content));
+    else emphasis.textContent = content;
+    fragment.append(emphasis);
+    start = match.index + match[0].length;
+  }
+  fragment.append(text.slice(start));
+  return fragment;
+}
+
+export function renderNarrative(view, onChoice, { plain = false } = {}) {
   const page = element("article", "page narrative");
   const ink = element("div", "ink");
   const heading = element("h1", "section", view.section);
   heading.tabIndex = -1;
   ink.append(heading);
-  if (view.illustration) {
+  if (!plain && view.illustration) {
     const illustration = art(view.illustration, "illustration");
     illustration.addEventListener("load", () => {
       // Feather rectangular artwork that lacks the wide print’s own faded edges.
@@ -29,15 +51,30 @@ export function renderNarrative(view, onChoice) {
     });
     ink.append(illustration);
   }
-  for (const text of view.paragraphs) ink.append(element("p", "prose", text));
+  for (const text of view.paragraphs) {
+    const paragraph = element("p", "prose");
+    paragraph.append(inline(text, plain));
+    ink.append(paragraph);
+  }
   const choices = element("div", "choices");
-  for (const choice of view.choices) {
-    const button = element("button", "choice", choice.text);
+  for (const choice of view.ended ? [] : view.choices) {
+    const button = element("button", "choice");
+    const label = document.createElement("span");
+    label.append(inline(choice.text, plain));
+    button.append(label);
     button.type = "button";
-    button.addEventListener("click", () => onChoice(choice.id));
+    button.addEventListener("click", event => {
+      // A fast landing (notably reduced motion) can put a new button under
+      // the second click of the same gesture. Keyboard clicks have detail 0.
+      if (event.detail <= 1) onChoice(choice.id);
+    });
     choices.append(button);
   }
-  ink.append(choices);
+  if (view.pending) ink.append(element("p", "prose", "The current manuscript ends here."));
+  if (!view.ended && !view.choices.length) {
+    ink.append(element("p", "prose", `No actions available in section ${view.section}.`));
+  }
+  if (choices.childElementCount) ink.append(choices);
   page.append(ink);
   return page;
 }
@@ -82,17 +119,24 @@ export function renderSheet(character, visualHistory = {}) {
   ink.append(
     element("h2", "title", "Adventure Sheet"),
     element("div", "divider flourish"),
-    scores(character.stats, visualHistory.previous),
-    element("div", "divider"),
-    entries("Equipment", character.equipment, [], visualHistory.equipmentArt),
-    entries("Notes", character.notes, visualHistory.obsoleteNotes),
   );
+  if (character === null) {
+    ink.append(element("div", "lines blank"));
+  } else {
+    ink.append(
+      scores(character.stats, visualHistory.previous),
+      element("div", "divider"),
+      entries("Equipment", character.equipment, [], visualHistory.equipmentArt),
+      entries("Notes", character.notes, visualHistory.obsoleteNotes),
+    );
+  }
   page.append(ink, element("div", "curl"));
   return page;
 }
 
 export function renderSpread(view, visualHistory, onChoice) {
   const spread = element("div", "spread");
-  spread.append(renderNarrative(view, onChoice), renderSheet(view.character, visualHistory));
+  spread.append(view ? renderNarrative(view, onChoice) : element("article", "page narrative"),
+                renderSheet(view?.character ?? null, visualHistory));
   return spread;
 }

@@ -306,3 +306,37 @@ body {
     .spread:has(.choice:hover) > .sheet .curl { transform: scale(1.12); }
   }
 }
+
+/* Live mode keeps the same paper geometry and a deliberately unwritten sheet. */
+.live .sheet .ink { overflow: hidden; }
+.blank { height: calc(14 * var(--line)); }
+.live .section { font-size: 2.45cqw; }
+.live .narrative .ink {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+.live .illustration {
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  mask-image: radial-gradient(ellipse 54% 54%, black 68%, transparent 100%);
+  filter: none;
+}
+.live .choice { max-width: 100%; overflow-wrap: anywhere; }
+.live .choice:disabled { opacity: .55; cursor: default; }
+.failure {
+  position: absolute;
+  inset: 2cqw 2cqw auto;
+  text-align: center;
+  font-size: var(--body-size);
+}
+.failure button {
+  border: none;
+  background: none;
+  font: inherit;
+  color: var(--wine);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.narrative:has(.failure) .ink { top: 6cqw; }
