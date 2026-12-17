@@ -1,8 +1,8 @@
-﻿# Branching Gamebook Generator
+# Branching Gamebook Generator
 
 Turn an author's brief into a branching gamebook you can edit in Markdown, play in a terminal, or publish as a linked 6 × 9 inch PDF. Each **scene** contains several **passages**: the reader chooses where to turn, and different routes can lead to different discoveries or endings.
 
-Writing, editorial review, and art generation use the OpenAI API. **Playing, checking links, and exporting a PDF work offline.** You can play or print a partial draft without generating the rest of the book.
+Writing, editorial review, and art generation use the OpenAI API. **Reading, checking links, and exporting a PDF work offline.** First-time play with an API key can also generate terminal state. You can play or print a partial draft without generating the rest of the book.
 
 ## Quick start
 
@@ -59,7 +59,11 @@ Rerun a command after an interruption to pick up missing work. Existing manuscri
 
 ## Play and check
 
-The terminal reader uses the current UTF-8 Markdown in `scenes/`, not a compiled file. Choose by number. **B** goes back, **N** opens your Adventure Sheet, **S** saves, **L** loads, **R** restarts, and **Q** quits. Conditional choices stay visible; the reader decides which apply. Progress and notes live in `saves/`.
+The terminal reader uses the current UTF-8 Markdown in `scenes/`, not a compiled file. Choose by number. **B** goes back, **N** opens your Adventure Sheet, **S** saves, **L** loads, **R** restarts, and **Q** quits. Without terminal metadata, all printed choices stay visible and the reader decides which apply. Progress and notes live in `saves/`.
+
+Play never calls a model. Without a state file, choices and the Adventure Sheet work manually. To generate annotations from the written passages, use `python main.py --adventure $book --plan-state`. It plans and reviews once, and leaves existing metadata untouched. To review the current annotations without regenerating them, use `python main.py --adventure $book --review-state`. The reviewer can add, correct or remove individual boolean checks or assignments, not edit prose, labels, destinations or numbers. The patch checks its expected values before applying; a failed review leaves the previous file intact.
+
+An adventure-local `state.json` enables an automatic sheet and filters the numbered menu. It declares starting flags and quantities, equipment and note labels, entry effects, and exact passage/choice-label/target mappings. Choice requirements may combine expected flags, visits and optional `any_of` alternatives; an optional `display` label changes only the terminal menu. Effects set or clear flags and add signed quantities; `once` prevents repeat grants. Unmapped outcomes (including dice) remain manual. When **T** is shown, use it to explicitly record a pickup offered in the prose. Back undoes automatic changes, not your typed notes. Older saves open in manual mode; restart for a fresh automatic sheet. This metadata is not used by PDF export.
 
 | Command option | Result |
 |---|---|

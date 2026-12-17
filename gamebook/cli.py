@@ -34,6 +34,8 @@ def offline(root, name, action, debug=False, seed=47, illustrated=False, front_m
     if errors:
         raise ValueError("Fix manuscript errors before playing or exporting.")
     if action == "play":
+        if not (folder / "state.json").exists():
+            print("No state.json: playing in manual mode. Use --plan-state to generate annotations.")
         play(book, folder, debug)
     elif action == "pdf":
         from .print_pdf import export_pdf

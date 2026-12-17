@@ -1,4 +1,4 @@
-"""Terminal reader. Conditions and the Adventure Sheet belong to the reader."""
+"""Offline terminal reader with optional state annotations."""
 import json
 import re
 
@@ -8,6 +8,10 @@ from .compiler import atomic_write
 def play(book, folder, debug=False, ask=input, show=print):
     save = folder / "saves" / "progress.json"
     sheet = folder / "saves" / "sheet.md"
+    from .state import Sheet
+    metadata = folder / "state.json"
+    automatic = Sheet(book, metadata) if metadata.exists() else None
+    active = automatic
     current = book.start
     history = []
     pending = None
@@ -15,10 +19,12 @@ def play(book, folder, debug=False, ask=input, show=print):
 
     def write_save():
         data = dict(current=current, history=history, pending=pending, sheet="sheet.md")
+        if active:
+            data["automatic"] = dict(state=active.state, back=active.stack)
         atomic_write(save, json.dumps(data, indent=2) + "\n")
 
     def load_save():
-        nonlocal current, history, pending
+        nonlocal current, history, pending, active
         try:
             data = json.loads(save.read_bytes().decode("utf-8"))
             here, past, target = data["current"], data["history"], data["pending"]
@@ -29,10 +35,18 @@ def play(book, folder, debug=False, ask=input, show=print):
                     target not in [c.target for c in book.passages[here].choices] or
                     target not in book.passages and target not in book.continuations):
                 raise ValueError
+            loaded = automatic if "automatic" in data else None
+            if loaded:
+                loaded.restore(data["automatic"], len(past) + int(target is not None))
+            elif automatic:
+                show("Older save: manual mode. Restart to begin a fresh stateful run.")
+            active = loaded
             current, history, pending = here, past, target
             if pending in book.passages:
                 history.append(current)
                 current, pending = pending, None
+                if active:
+                    active.enter(current)
             return True
         except FileNotFoundError:
             show("No saved progress.")
@@ -79,9 +93,19 @@ def play(book, folder, debug=False, ask=input, show=print):
                 if debug:
                     show(f"[{p.id} {p.file}:{p.line}]")
                 show(p.body)
-                for i, c in enumerate(p.choices, 1):
-                    show(f"{i}. {c.label}")
-                help_line = ("Number to choose · " if p.choices else "") + (
+                options = [(c,c.label) for c in p.choices]
+                if active:
+                    notes = sheet.read_text(encoding="utf-8") if sheet.exists() else ""
+                    for line in active.display(notes):
+                        show(line)
+                    options = active.options(p, history)
+                    if not options and not p.ending:
+                        show("No available choices here. Use the navigation controls below.")
+                for i, (c,label) in enumerate(options, 1):
+                    show(f"{i}. {label}")
+                if active and active.pickups(current):
+                    show("T record an optional pickup")
+                help_line = ("Number to choose · " if options else "") + (
                     "B back (keeps notes) · N notes · S save · L load · R restart · Q quit")
             show(help_line)
             entering = False
@@ -90,6 +114,8 @@ def play(book, folder, debug=False, ask=input, show=print):
                 if cmd == "q":
                     return
                 if cmd == "b":
+                    if active and (pending or history):
+                        active.state = active.stack.pop()
                     if pending:
                         pending = None
                         write_save()
@@ -101,6 +127,11 @@ def play(book, folder, debug=False, ask=input, show=print):
                         continue
                     break
                 if not pending:
+                    if cmd == "t" and active and active.pickups(current):
+                        for flag, item in active.pickups(current):
+                            if ask(f"Take {item}? [y/N] ").strip().lower() in ("y", "yes"):
+                                active.take(flag)
+                        break
                     if cmd == "n":
                         edit_notes()
                         break
@@ -113,11 +144,16 @@ def play(book, folder, debug=False, ask=input, show=print):
                         break
                     if cmd == "r":
                         if ask("Restart here? Existing save and notes stay unchanged. [y/N] ").strip().lower() in ("y", "yes"):
+                            active = automatic
+                            if active:
+                                active.reset()
                             current, history, entering = book.start, [], True
                         break
                     # Compare strings, so even arbitrarily long invalid input is harmless.
-                    choices = {str(i): c for i, c in enumerate(p.choices, 1)}
+                    choices = {str(i): c for i, c in enumerate((c for c,_ in options), 1)}
                     if cmd in choices:
+                        if active:
+                            active.select(current,choices[cmd])
                         target = choices[cmd].target
                         if target in book.continuations:
                             pending = target
@@ -125,6 +161,8 @@ def play(book, folder, debug=False, ask=input, show=print):
                         else:
                             history.append(current)
                             current = target
+                            if active:
+                                active.enter(current)
                             entering = book.passages[current].scene != p.scene
                         break
                 show("Choose one of the displayed options.")

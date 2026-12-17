@@ -1,0 +1,1722 @@
+{
+  "start": {
+    "flags": {
+      "prison_clothes": true
+    },
+    "quantities": {
+      "silver_pennies": 0,
+      "provisions": 0
+    }
+  },
+  "equipment": {
+    "prison_clothes": "Prison clothes",
+    "blanket_strip": "Blanket strip",
+    "gaolers_keys": "Gaoler’s keys",
+    "cudgel": "Cudgel",
+    "north_cell_key": "North-cell key",
+    "travelling_clothes": "Travelling clothes and boots",
+    "pack": "Pack",
+    "sword": "Sword",
+    "cloak": "Cloak",
+    "flint_and_steel": "Flint and steel",
+    "capture_ledger": "Capture ledger",
+    "infirmary_note": "Infirmary note",
+    "brown_cloak": "Brown woollen cloak",
+    "short_sword": "Short sword",
+    "masons_sketch": "Mason’s sketch",
+    "hook_and_line": "Hook and line",
+    "clay_lamp": "Clay lamp",
+    "clay_bear": "Clay bear",
+    "silver_brooch": "Silver feather brooch",
+    "binding_tablet": "Binding tablet",
+    "silver_edged_sword": "Silver-edged sword",
+    "maelors_papers": "Maelor’s papers",
+    "orrens_key": "Orren’s iron key",
+    "orrens_notebook": "Orren’s notebook",
+    "your_vessel": "Your blood vessel",
+    "seven_vessels": "Seven blood vessels, including yours",
+    "six_vessels": "Six pledged blood vessels",
+    "iron_coronet": "Iron coronet",
+    "treasury_cup": "Silver treasury cup"
+  },
+  "notes": {
+    "jug_at_bars": "Jug is at the bars.",
+    "masons_mark": "MASON’S MARK",
+    "brannoc_dead": "Brannoc is dead.",
+    "pell_freed": "Pell freed",
+    "nessa_freed": "Nessa freed",
+    "chimney_directions": "Chimney passage directions",
+    "hedd_trust": "Mother Hedd’s trust",
+    "hedd_barred": "Hedd barred the pantry",
+    "infirmary_treatment": "Infirmary treatment",
+    "pell_warning": "Pell’s warning",
+    "orren_location": "Orren works beneath the old chapel.",
+    "edrin_account": "Edrin’s account",
+    "barred_chapel": "Barred chapel stair",
+    "dry_access": "Dry access located",
+    "binding_inscription": "Binding inscription",
+    "release_instructions": "Release instructions",
+    "harod_cooperation": "Harod’s cooperation",
+    "harod_wounded": "Harod wounded",
+    "maelor_to_harod": "Maelor sent to Harod",
+    "maelor_upstairs": "Maelor sent upstairs",
+    "maelor_left": "Maelor left at the chest",
+    "ward_rest": "Ward-room rest",
+    "orren_deceived": "Orren deceived",
+    "orren_ambition": "Orren’s ambition",
+    "coronet_bargain": "Coronet bargain",
+    "orren_waiting": "Orren waiting in the blood chamber",
+    "orren_defeated": "Orren defeated",
+    "orren_holds_pledges": "Orren holds the seven pledges",
+    "your_blood_released": "Your blood released",
+    "all_released": "All seven released",
+    "doors_prepared": "Doors prepared",
+    "manifestation_broken": "Caerun’s manifestation broken",
+    "caerun_imprisoned": "Caerun imprisoned",
+    "coronet_delivered": "Coronet delivered",
+    "orren_inside": "Orren inside the burial hall",
+    "orren_warned": "Orren warned and left inside",
+    "dry_panel_open": "Dry-access panel opened"
+  },
+  "counted_equipment": {
+    "silver_pennies": "Silver pennies",
+    "provisions": "Provisions"
+  },
+  "optional_pickups": {
+    "S03_guardroom": [
+      "north_cell_key"
+    ],
+    "S03_ledger": [
+      "capture_ledger"
+    ],
+    "S04_note": [
+      "infirmary_note"
+    ],
+    "S07_victory": [
+      "short_sword"
+    ],
+    "S07_office": [
+      "masons_sketch",
+      "hook_and_line"
+    ],
+    "S07_cutting": [
+      "clay_lamp"
+    ],
+    "S09_start": [
+      "clay_lamp"
+    ],
+    "S10_desk": [
+      "binding_tablet"
+    ],
+    "S12_victory": [
+      "sword"
+    ],
+    "S13_letters": [
+      "maelors_papers"
+    ],
+    "S14_access": [
+      "orrens_notebook"
+    ]
+  },
+  "entries": {
+    "S01_search": {
+      "flags": {
+        "blanket_strip": true
+      },
+      "once": true
+    },
+    "S01_jug": {
+      "flags": {
+        "jug_at_bars": true
+      }
+    },
+    "S01_water": {
+      "flags": {
+        "masons_mark": true
+      },
+      "add": {
+        "FORTUNE": 1
+      },
+      "once": true
+    },
+    "S01_brannoc_last": {
+      "flags": {
+        "brannoc_dead": true
+      }
+    },
+    "S02_abandoned_keys": {
+      "flags": {
+        "gaolers_keys": true
+      },
+      "once": true
+    },
+    "S02_hook_success": {
+      "flags": {
+        "gaolers_keys": true
+      },
+      "once": true
+    },
+    "S02_order": {
+      "flags": {
+        "gaolers_keys": true
+      },
+      "once": true
+    },
+    "S02_discovered": {
+      "flags": {
+        "blanket_strip": false
+      }
+    },
+    "S02_victory": {
+      "flags": {
+        "gaolers_keys": true,
+        "cudgel": true
+      },
+      "once": true
+    },
+    "S02_handle": {
+      "flags": {
+        "cudgel": true
+      },
+      "once": true
+    },
+    "S03_pack": {
+      "flags": {
+        "travelling_clothes": true,
+        "pack": true,
+        "sword": true,
+        "cloak": true,
+        "flint_and_steel": true,
+        "prison_clothes": false
+      },
+      "add": {
+        "silver_pennies": 6
+      },
+      "once": true
+    },
+    "S03_pell_warning": {
+      "flags": {
+        "pell_warning": true
+      }
+    },
+    "S03_free_pell": {
+      "flags": {
+        "pell_freed": true
+      }
+    },
+    "S03_free_nessa": {
+      "flags": {
+        "nessa_freed": true,
+        "chimney_directions": true
+      }
+    },
+    "S04_pay": {
+      "add": {
+        "silver_pennies": -1
+      }
+    },
+    "S04_welcome": {
+      "flags": {
+        "hedd_trust": true
+      },
+      "add": {
+        "ENDURANCE": 6,
+        "provisions": 2
+      },
+      "once": true
+    },
+    "S04_orren": {
+      "flags": {
+        "orren_location": true
+      }
+    },
+    "S04_threat": {
+      "flags": {
+        "hedd_barred": true
+      }
+    },
+    "S04_taken_meal": {
+      "add": {
+        "ENDURANCE": 6
+      },
+      "once": true
+    },
+    "S04_treatment": {
+      "flags": {
+        "infirmary_treatment": true
+      },
+      "add": {
+        "ENDURANCE": 4
+      },
+      "once": true
+    },
+    "S05_feed": {
+      "add": {
+        "provisions": -1
+      }
+    },
+    "S05_cloak": {
+      "flags": {
+        "brown_cloak": true
+      },
+      "once": true
+    },
+    "S06_guard_blood": {
+      "flags": {
+        "edrin_account": true
+      }
+    },
+    "S08_mark": {
+      "flags": {
+        "dry_panel_open": true
+      }
+    },
+    "S08_sketch": {
+      "flags": {
+        "dry_panel_open": true
+      }
+    },
+    "S08_remembered_plan": {
+      "flags": {
+        "dry_panel_open": true
+      }
+    },
+    "S08_chapel": {
+      "flags": {
+        "barred_chapel": true
+      }
+    },
+    "S08_bear": {
+      "flags": {
+        "clay_bear": true
+      },
+      "once": true
+    },
+    "S08_long_way": {
+      "flags": {
+        "clay_lamp": true
+      }
+    },
+    "S08_dry_access": {
+      "flags": {
+        "dry_access": true
+      }
+    },
+    "S09_brooch": {
+      "flags": {
+        "silver_brooch": true
+      },
+      "once": true
+    },
+    "S10_sureties": {
+      "flags": {
+        "binding_inscription": true
+      }
+    },
+    "S10_desk": {
+      "flags": {
+        "release_instructions": true
+      }
+    },
+    "S10_exit": {
+      "flags": {
+        "release_instructions": true
+      }
+    },
+    "S10_sword": {
+      "flags": {
+        "silver_edged_sword": true
+      },
+      "once": true
+    },
+    "S11_hook": {
+      "add": {
+        "silver_pennies": 4
+      },
+      "once": true
+    },
+    "S12_terms": {
+      "flags": {
+        "harod_cooperation": true
+      }
+    },
+    "S12_victory": {
+      "flags": {
+        "harod_wounded": true
+      }
+    },
+    "S13_custody": {
+      "flags": {
+        "maelor_to_harod": true
+      }
+    },
+    "S13_upstairs": {
+      "flags": {
+        "maelor_upstairs": true
+      }
+    },
+    "S13_left": {
+      "flags": {
+        "maelor_left": true
+      }
+    },
+    "S13_rest": {
+      "flags": {
+        "ward_rest": true
+      },
+      "add": {
+        "ENDURANCE": 6
+      },
+      "once": true
+    },
+    "S14_diversion_success": {
+      "flags": {
+        "orren_deceived": true
+      }
+    },
+    "S14_reckoning": {
+      "flags": {
+        "orren_deceived": true
+      }
+    },
+    "S14_captain": {
+      "flags": {
+        "orren_deceived": true
+      }
+    },
+    "S14_read": {
+      "flags": {
+        "orren_ambition": true
+      }
+    },
+    "S14_access": {
+      "flags": {
+        "orren_ambition": true
+      }
+    },
+    "S14_bargain": {
+      "flags": {
+        "your_vessel": true,
+        "coronet_bargain": true,
+        "orren_waiting": true
+      },
+      "once": true
+    },
+    "S14_victory": {
+      "flags": {
+        "orren_defeated": true,
+        "orrens_key": true
+      },
+      "once": true
+    },
+    "S14_seven": {
+      "flags": {
+        "seven_vessels": true,
+        "your_vessel": false
+      },
+      "once": true
+    },
+    "S14_one": {
+      "flags": {
+        "your_vessel": true
+      },
+      "once": true
+    },
+    "S14_retreat": {
+      "flags": {
+        "orren_holds_pledges": true
+      }
+    },
+    "S15_release_self": {
+      "flags": {
+        "your_blood_released": true,
+        "your_vessel": false
+      }
+    },
+    "S15_release_all": {
+      "flags": {
+        "your_blood_released": true,
+        "all_released": true,
+        "seven_vessels": false,
+        "six_vessels": false
+      },
+      "add": {
+        "FORTUNE": 1
+      },
+      "once": true
+    },
+    "S15_coronet": {
+      "flags": {
+        "iron_coronet": true
+      },
+      "once": true
+    },
+    "S15_cup": {
+      "flags": {
+        "treasury_cup": true
+      },
+      "once": true
+    },
+    "S15_victory": {
+      "flags": {
+        "manifestation_broken": true
+      }
+    },
+    "S15_prepare": {
+      "flags": {
+        "doors_prepared": true
+      }
+    },
+    "S15_close": {
+      "flags": {
+        "caerun_imprisoned": true
+      }
+    },
+    "S15_paid": {
+      "flags": {
+        "iron_coronet": false,
+        "coronet_delivered": true
+      }
+    },
+    "S15_orren_inside": {
+      "flags": {
+        "orren_inside": true,
+        "orren_waiting": false
+      }
+    },
+    "S15_prepare_orren": {
+      "flags": {
+        "orren_warned": true
+      }
+    },
+    "S16_alone": {
+      "flags": {
+        "iron_coronet": false
+      }
+    }
+  },
+  "choices": [
+    {
+      "flags": {
+        "brannoc_dead": false
+      },
+      "passage": "S01_start",
+      "label": "Call softly to find out whether anyone can hear you.",
+      "target": "S01_voice"
+    },
+    {
+      "flags": {
+        "brannoc_dead": false
+      },
+      "visited": {
+        "S01_voice": false
+      },
+      "passage": "S01_cell",
+      "label": "If you have not yet spoken to the prisoner next door, call softly.",
+      "target": "S01_voice",
+      "display": "Call softly."
+    },
+    {
+      "flags": {
+        "brannoc_dead": false
+      },
+      "visited": {
+        "S01_voice": true
+      },
+      "passage": "S01_cell",
+      "label": "If you have spoken to Brannoc and he is still alive, speak to him again.",
+      "target": "S01_brannoc",
+      "display": "Speak to Brannoc again."
+    },
+    {
+      "flags": {
+        "jug_at_bars": true,
+        "brannoc_dead": false
+      },
+      "visited": {
+        "S01_water": false
+      },
+      "passage": "S01_cell",
+      "label": "If you have drawn the water jug to the bars but have not yet given Brannoc water, offer him some.",
+      "target": "S01_water",
+      "display": "Offer Brannoc some water."
+    },
+    {
+      "flags": {
+        "brannoc_dead": false
+      },
+      "passage": "S01_door",
+      "label": "Answer the prisoner.",
+      "target": "S01_voice"
+    },
+    {
+      "flags": {
+        "brannoc_dead": false
+      },
+      "passage": "S01_wrist",
+      "label": "Call to the neighbouring prisoner.",
+      "target": "S01_voice"
+    },
+    {
+      "flags": {
+        "blanket_strip": true,
+        "jug_at_bars": false
+      },
+      "passage": "S01_search",
+      "label": "If you have not yet drawn the jug to the bars, use the blanket strip to fetch it.",
+      "target": "S01_jug",
+      "display": "Use the blanket strip to fetch the jug."
+    },
+    {
+      "flags": {
+        "brannoc_dead": false
+      },
+      "passage": "S01_search",
+      "label": "Call softly to the neighbouring prisoner.",
+      "target": "S01_voice"
+    },
+    {
+      "flags": {
+        "jug_at_bars": true,
+        "brannoc_dead": false
+      },
+      "visited": {
+        "S01_water": false
+      },
+      "passage": "S01_jug",
+      "label": "Take water to the prisoner next door.",
+      "target": "S01_water"
+    },
+    {
+      "flags": {
+        "brannoc_dead": false
+      },
+      "passage": "S01_jug",
+      "label": "Speak to him before offering anything.",
+      "target": "S01_voice"
+    },
+    {
+      "flags": {
+        "brannoc_dead": false
+      },
+      "passage": "S01_voice",
+      "label": "Ask why the bailiff keeps prisoners here.",
+      "target": "S01_brannoc"
+    },
+    {
+      "flags": {
+        "jug_at_bars": true,
+        "brannoc_dead": false
+      },
+      "visited": {
+        "S01_water": false
+      },
+      "passage": "S01_voice",
+      "label": "If the jug is at the bars and you have not yet given him water, bring him a drink.",
+      "target": "S01_water",
+      "display": "Bring him a drink."
+    },
+    {
+      "flags": {
+        "jug_at_bars": true,
+        "brannoc_dead": false
+      },
+      "visited": {
+        "S01_water": false
+      },
+      "passage": "S01_brannoc",
+      "label": "If the jug is at the bars and you have not yet given him water, give him a drink and stay beside him.",
+      "target": "S01_water",
+      "display": "Give him a drink and stay beside him."
+    },
+    {
+      "flags": {
+        "jug_at_bars": false
+      },
+      "passage": "S01_brannoc",
+      "label": "If the jug is still across the passage, search for a way to reach it.",
+      "target": "S01_search",
+      "display": "Search for a way to reach the jug."
+    },
+    {
+      "flags": {
+        "blanket_strip": true
+      },
+      "passage": "S02_start",
+      "label": "If you have the **Blanket strip**, try to draw the keys beneath your door while his back is turned.",
+      "target": "S02_hook",
+      "display": "Try to draw the keys beneath your door while his back is turned."
+    },
+    {
+      "flags": {
+        "cudgel": false,
+        "sword": false,
+        "short_sword": false,
+        "silver_edged_sword": false
+      },
+      "passage": "S02_passage",
+      "label": "If you have no weapon, take the broken handle as a cudgel.",
+      "target": "S02_handle",
+      "display": "Take the broken handle as a cudgel."
+    },
+    {
+      "flags": {
+        "pell_freed": false
+      },
+      "passage": "S03_start",
+      "label": "Speak to Pell.",
+      "target": "S03_pell"
+    },
+    {
+      "flags": {
+        "nessa_freed": false
+      },
+      "passage": "S03_start",
+      "label": "Approach the woman's cell.",
+      "target": "S03_nessa"
+    },
+    {
+      "visited": {
+        "S03_pack": false
+      },
+      "passage": "S03_guardroom",
+      "label": "Recover your pack and travelling things, if you have not already done so.",
+      "target": "S03_pack",
+      "display": "Recover your pack and travelling things."
+    },
+    {
+      "visited": {
+        "S03_ledger": false
+      },
+      "passage": "S03_guardroom",
+      "label": "Examine the papers, if you have not already done so.",
+      "target": "S03_ledger",
+      "display": "Examine the papers."
+    },
+    {
+      "visited": {
+        "S03_ledger": false
+      },
+      "passage": "S03_pack",
+      "label": "Examine the papers on the table.",
+      "target": "S03_ledger"
+    },
+    {
+      "flags": {
+        "pell_freed": false
+      },
+      "passage": "S03_cells",
+      "label": "Speak to Pell.",
+      "target": "S03_pell"
+    },
+    {
+      "flags": {
+        "nessa_freed": false
+      },
+      "passage": "S03_cells",
+      "label": "Speak to the woman in the other cell.",
+      "target": "S03_nessa"
+    },
+    {
+      "flags": {
+        "pell_freed": false
+      },
+      "passage": "S03_cells",
+      "label": "If you have **Gaoler’s keys** or the **North-cell key**, unlock Pell's cell, if it is still locked.",
+      "target": "S03_free_pell",
+      "display": "Unlock Pell's cell.",
+      "any_of": [
+        {
+          "flags": {
+            "gaolers_keys": true
+          }
+        },
+        {
+          "flags": {
+            "north_cell_key": true
+          }
+        }
+      ]
+    },
+    {
+      "flags": {
+        "nessa_freed": false
+      },
+      "passage": "S03_cells",
+      "label": "If you have **Gaoler’s keys** or the **North-cell key**, unlock the woman's cell, if it is still locked.",
+      "target": "S03_free_nessa",
+      "display": "Unlock the woman's cell.",
+      "any_of": [
+        {
+          "flags": {
+            "gaolers_keys": true
+          }
+        },
+        {
+          "flags": {
+            "north_cell_key": true
+          }
+        }
+      ]
+    },
+    {
+      "flags": {
+        "pell_freed": false
+      },
+      "passage": "S03_pell",
+      "label": "If you have **Gaoler’s keys** or the **North-cell key**, unlock Pell's cell, if it is still locked.",
+      "target": "S03_free_pell",
+      "display": "Unlock Pell's cell.",
+      "any_of": [
+        {
+          "flags": {
+            "gaolers_keys": true
+          }
+        },
+        {
+          "flags": {
+            "north_cell_key": true
+          }
+        }
+      ]
+    },
+    {
+      "flags": {
+        "pell_freed": false
+      },
+      "passage": "S03_pell_warning",
+      "label": "If you have **Gaoler’s keys** or the **North-cell key**, unlock his cell, if it is still locked.",
+      "target": "S03_free_pell",
+      "display": "Unlock his cell.",
+      "any_of": [
+        {
+          "flags": {
+            "gaolers_keys": true
+          }
+        },
+        {
+          "flags": {
+            "north_cell_key": true
+          }
+        }
+      ]
+    },
+    {
+      "flags": {
+        "nessa_freed": false
+      },
+      "passage": "S03_pell_warning",
+      "label": "Ask the woman across the passage what she knows.",
+      "target": "S03_nessa"
+    },
+    {
+      "visited": {
+        "S03_pell_warning": false
+      },
+      "passage": "S03_free_pell",
+      "label": "Ask Pell what he knows about escape, if you have not already heard his warning.",
+      "target": "S03_pell_warning",
+      "display": "Ask Pell what he knows about escape."
+    },
+    {
+      "flags": {
+        "nessa_freed": false
+      },
+      "passage": "S03_free_pell",
+      "label": "Turn to the remaining prisoner.",
+      "target": "S03_nessa"
+    },
+    {
+      "flags": {
+        "nessa_freed": false
+      },
+      "passage": "S03_nessa",
+      "label": "If you have **Gaoler’s keys** or the **North-cell key**, release Nessa, if she is still locked in.",
+      "target": "S03_free_nessa",
+      "display": "Release Nessa.",
+      "any_of": [
+        {
+          "flags": {
+            "gaolers_keys": true
+          }
+        },
+        {
+          "flags": {
+            "north_cell_key": true
+          }
+        }
+      ]
+    },
+    {
+      "flags": {
+        "nessa_freed": false
+      },
+      "passage": "S03_nessa_terms",
+      "label": "If you have **Gaoler’s keys** or the **North-cell key**, release her.",
+      "target": "S03_free_nessa",
+      "display": "Release her.",
+      "any_of": [
+        {
+          "flags": {
+            "gaolers_keys": true
+          }
+        },
+        {
+          "flags": {
+            "north_cell_key": true
+          }
+        }
+      ]
+    },
+    {
+      "flags": {
+        "hedd_barred": false
+      },
+      "visited": {
+        "S04_boys": false
+      },
+      "passage": "S04_welcome",
+      "label": "Offer to help with the injured boys.",
+      "target": "S04_boys"
+    },
+    {
+      "flags": {
+        "chimney_directions": true,
+        "hedd_barred": false
+      },
+      "passage": "S04_welcome",
+      "label": "If you have **Chimney passage directions**, look behind the great chimney.",
+      "target": "S04_chimney",
+      "display": "Look behind the great chimney."
+    },
+    {
+      "flags": {
+        "hedd_barred": false
+      },
+      "passage": "S04_hearth",
+      "label": "Ask who is giving orders now.",
+      "target": "S04_loyalties"
+    },
+    {
+      "flags": {
+        "hedd_barred": false
+      },
+      "passage": "S04_hearth",
+      "label": "Ask about the digging beneath Blackmoor.",
+      "target": "S04_orren"
+    },
+    {
+      "flags": {
+        "hedd_barred": false
+      },
+      "visited": {
+        "S04_boys": false
+      },
+      "passage": "S04_hearth",
+      "label": "Offer to help with the injured boys, if you have not already done so.",
+      "target": "S04_boys",
+      "display": "Offer to help with the injured boys."
+    },
+    {
+      "flags": {
+        "chimney_directions": true,
+        "hedd_barred": false
+      },
+      "passage": "S04_hearth",
+      "label": "If you have **Chimney passage directions**, look behind the great chimney.",
+      "target": "S04_chimney",
+      "display": "Look behind the great chimney."
+    },
+    {
+      "flags": {
+        "infirmary_treatment": false
+      },
+      "passage": "S04_infirmary",
+      "label": "Wash and dress your injuries, if you have not already received treatment here.",
+      "target": "S04_treatment",
+      "display": "Wash and dress your injuries."
+    },
+    {
+      "flags": {
+        "hedd_trust": true,
+        "hedd_barred": false
+      },
+      "passage": "S04_infirmary",
+      "label": "If you have **Mother Hedd’s trust**, return to the kitchen hearth.",
+      "target": "S04_hearth",
+      "display": "Return to the kitchen hearth."
+    },
+    {
+      "flags": {
+        "infirmary_treatment": false
+      },
+      "passage": "S04_note",
+      "label": "Wash and dress your injuries, if you have not recorded **Infirmary treatment**.",
+      "target": "S04_treatment",
+      "display": "Wash and dress your injuries."
+    },
+    {
+      "visited": {
+        "S05_drain": true
+      },
+      "passage": "S06_start",
+      "label": "If you came through the western drain, crawl out onto the slope.",
+      "target": "S06_slope",
+      "display": "Crawl out onto the slope."
+    },
+    {
+      "visited": {
+        "S05_gate": true
+      },
+      "passage": "S06_start",
+      "label": "If you came up the kitchen-yard steps, approach the person beneath the lean-to.",
+      "target": "S06_guard",
+      "display": "Approach the person beneath the lean-to."
+    },
+    {
+      "visited": {
+        "S05_drain": true
+      },
+      "passage": "S06_retreat",
+      "label": "If you first reached this slope through the western drain, return through it.",
+      "target": "S06_drain_return",
+      "display": "Return through the western drain."
+    },
+    {
+      "visited": {
+        "S06_postern": true
+      },
+      "passage": "S06_retreat",
+      "label": "If you first reached this slope through the courtyard postern, climb back to it.",
+      "target": "S06_courtyard_return",
+      "display": "Climb back to the courtyard postern."
+    },
+    {
+      "flags": {
+        "masons_mark": true
+      },
+      "passage": "S08_start",
+      "label": "If you have **MASON’S MARK**, examine the carving beside the broken stair.",
+      "target": "S08_mark",
+      "display": "Examine the carving beside the broken stair."
+    },
+    {
+      "flags": {
+        "masons_sketch": true
+      },
+      "passage": "S08_start",
+      "label": "If you carry **Mason’s sketch**, compare it with the junction.",
+      "target": "S08_sketch",
+      "display": "Compare the sketch with the junction."
+    },
+    {
+      "flags": {
+        "masons_mark": true
+      },
+      "passage": "S08_chapel",
+      "label": "If you have **MASON’S MARK**, examine the marked panel beside the broken stair.",
+      "target": "S08_mark",
+      "display": "Examine the marked panel beside the broken stair."
+    },
+    {
+      "flags": {
+        "masons_sketch": true
+      },
+      "passage": "S08_chapel",
+      "label": "If you carry **Mason’s sketch**, use it to find the dry access.",
+      "target": "S08_sketch",
+      "display": "Use the sketch to find the dry access."
+    },
+    {
+      "flags": {
+        "masons_mark": true
+      },
+      "passage": "S08_channel",
+      "label": "If you have **MASON’S MARK**, return to examine the marked panel.",
+      "target": "S08_mark",
+      "display": "Return to examine the marked panel."
+    },
+    {
+      "flags": {
+        "masons_sketch": true
+      },
+      "passage": "S08_channel",
+      "label": "If you carry **Mason’s sketch**, return and consult it.",
+      "target": "S08_sketch",
+      "display": "Return and consult the sketch."
+    },
+    {
+      "visited": {
+        "S08_bear": false
+      },
+      "passage": "S08_workroom",
+      "label": "Take the little bear, then return to the gallery.",
+      "target": "S08_bear"
+    },
+    {
+      "flags": {
+        "dry_panel_open": true
+      },
+      "passage": "S08_return",
+      "label": "If you have already opened the dry-access panel, take that passage.",
+      "target": "S08_dry_access",
+      "display": "Take the dry-access passage."
+    },
+    {
+      "flags": {
+        "masons_mark": true,
+        "dry_panel_open": false
+      },
+      "passage": "S08_return",
+      "label": "If you have **MASON’S MARK** but have not opened the panel, examine its carving.",
+      "target": "S08_mark",
+      "display": "Examine the panel’s carving."
+    },
+    {
+      "flags": {
+        "masons_sketch": true,
+        "dry_panel_open": false
+      },
+      "passage": "S08_return",
+      "label": "If you carry **Mason’s sketch** but have not opened the panel, consult it.",
+      "target": "S08_sketch",
+      "display": "Consult the sketch."
+    },
+    {
+      "visited": {
+        "S08_chapel": false
+      },
+      "passage": "S08_return",
+      "label": "Inspect the chapel stair, if you have not already done so.",
+      "target": "S08_chapel",
+      "display": "Inspect the chapel stair."
+    },
+    {
+      "visited": {
+        "S07_office": true
+      },
+      "passage": "S08_long_way",
+      "label": "If you have studied the tally-room drawing, even if you left it behind, search beside the broken stair for the access panel it showed.",
+      "target": "S08_remembered_plan",
+      "display": "Search beside the broken stair for the access panel shown in the tally-room drawing."
+    },
+    {
+      "visited": {
+        "S09_brooch": false
+      },
+      "passage": "S09_falconer",
+      "label": "Take the silver brooch.",
+      "target": "S09_brooch"
+    },
+    {
+      "visited": {
+        "S09_child": false
+      },
+      "passage": "S09_return",
+      "label": "Examine the chamber with the wooden horse, if you have not already done so.",
+      "target": "S09_child",
+      "display": "Examine the chamber with the wooden horse."
+    },
+    {
+      "visited": {
+        "S09_falconer": false
+      },
+      "passage": "S09_return",
+      "label": "Visit the falconer’s alcove, if you have not already done so.",
+      "target": "S09_falconer",
+      "display": "Visit the falconer’s alcove."
+    },
+    {
+      "visited": {
+        "S09_wine": false
+      },
+      "passage": "S09_return",
+      "label": "Investigate the jars, if you have not already done so.",
+      "target": "S09_wine",
+      "display": "Investigate the jars."
+    },
+    {
+      "visited": {
+        "S10_body": false
+      },
+      "passage": "S10_relief",
+      "label": "Examine the dead man, if you have not already done so.",
+      "target": "S10_body",
+      "display": "Examine the dead man."
+    },
+    {
+      "visited": {
+        "S10_desk": false
+      },
+      "passage": "S10_relief",
+      "label": "Search the desk, if you have not already done so.",
+      "target": "S10_desk",
+      "display": "Search the desk."
+    },
+    {
+      "flags": {
+        "capture_ledger": true
+      },
+      "passage": "S10_sureties",
+      "label": "If you carry the Capture ledger, compare its entries with the carving.",
+      "target": "S10_ledger",
+      "display": "Compare the ledger’s entries with the carving."
+    },
+    {
+      "visited": {
+        "S10_body": false
+      },
+      "passage": "S10_sureties",
+      "label": "Examine the dead man, if you have not already done so.",
+      "target": "S10_body",
+      "display": "Examine the dead man."
+    },
+    {
+      "visited": {
+        "S10_desk": false
+      },
+      "passage": "S10_ledger",
+      "label": "Search the stone desk, if you have not already done so.",
+      "target": "S10_desk",
+      "display": "Search the stone desk."
+    },
+    {
+      "visited": {
+        "S10_body": false
+      },
+      "passage": "S10_ledger",
+      "label": "Examine the dead man, if you have not already done so.",
+      "target": "S10_body",
+      "display": "Examine the dead man."
+    },
+    {
+      "visited": {
+        "S10_body": false
+      },
+      "passage": "S10_desk",
+      "label": "Examine the dead man, if you have not already done so.",
+      "target": "S10_body",
+      "display": "Examine the dead man."
+    },
+    {
+      "visited": {
+        "S10_relief": false
+      },
+      "passage": "S10_desk",
+      "label": "Study the wall relief, if you have not already done so.",
+      "target": "S10_relief",
+      "display": "Study the wall relief."
+    },
+    {
+      "visited": {
+        "S10_body": false
+      },
+      "passage": "S10_mechanism",
+      "label": "Examine the dead man, if you have not already done so.",
+      "target": "S10_body",
+      "display": "Examine the dead man."
+    },
+    {
+      "visited": {
+        "S10_relief": false
+      },
+      "passage": "S10_mechanism",
+      "label": "Study the relief, if you have not already done so.",
+      "target": "S10_relief",
+      "display": "Study the relief."
+    },
+    {
+      "visited": {
+        "S10_sword": false
+      },
+      "passage": "S10_body",
+      "label": "Take the silver-edged sword.",
+      "target": "S10_sword"
+    },
+    {
+      "visited": {
+        "S10_relief": false
+      },
+      "passage": "S10_room",
+      "label": "Study the relief, if you have not already done so.",
+      "target": "S10_relief",
+      "display": "Study the relief."
+    },
+    {
+      "visited": {
+        "S10_desk": false
+      },
+      "passage": "S10_room",
+      "label": "Search the desk, if you have not already done so.",
+      "target": "S10_desk",
+      "display": "Search the desk."
+    },
+    {
+      "flags": {
+        "hook_and_line": true
+      },
+      "visited": {
+        "S11_hook": false
+      },
+      "passage": "S11_start",
+      "label": "If you carry Hook and line, try to retrieve the purse without entering the water.",
+      "target": "S11_hook",
+      "display": "Try to retrieve the purse without entering the water."
+    },
+    {
+      "flags": {
+        "hook_and_line": true
+      },
+      "visited": {
+        "S11_hook": false
+      },
+      "passage": "S11_water",
+      "label": "If you carry Hook and line and have not taken the purse, retrieve it from here.",
+      "target": "S11_hook",
+      "display": "Retrieve the purse from here."
+    },
+    {
+      "flags": {
+        "capture_ledger": true
+      },
+      "passage": "S12_start",
+      "label": "If you carry the **Capture ledger**, offer it for Harod to read.",
+      "target": "S12_ledger",
+      "display": "Offer the Capture ledger for Harod to read."
+    },
+    {
+      "flags": {
+        "binding_inscription": true
+      },
+      "passage": "S12_start",
+      "label": "If you recorded **Binding inscription**, explain what the old writing says and show him your wrist.",
+      "target": "S12_binding",
+      "display": "Explain what the old writing says and show him your wrist."
+    },
+    {
+      "flags": {
+        "hedd_trust": true
+      },
+      "passage": "S12_start",
+      "label": "If you recorded **Mother Hedd’s trust**, invoke her name and ask for a hearing.",
+      "target": "S12_hedd",
+      "display": "Invoke Mother Hedd’s name and ask for a hearing."
+    },
+    {
+      "passage": "S13_start",
+      "label": "Leave him to his difficulties and examine the ward-room.",
+      "target": "S13_shelter",
+      "effect": {
+        "flags": {
+          "maelor_left": true
+        }
+      }
+    },
+    {
+      "visited": {
+        "S13_letters": false
+      },
+      "passage": "S13_chest",
+      "label": "Examine the papers beside the cupboard, if you have not already read them.",
+      "target": "S13_letters",
+      "display": "Examine the papers beside the cupboard."
+    },
+    {
+      "flags": {
+        "harod_cooperation": true
+      },
+      "passage": "S13_judgement",
+      "label": "If you recorded **Harod’s cooperation**, send Maelor upstairs to surrender to the captain.",
+      "target": "S13_custody",
+      "display": "Send Maelor upstairs to surrender to Captain Harod."
+    },
+    {
+      "flags": {
+        "ward_rest": false
+      },
+      "passage": "S13_food",
+      "label": "If you have not recorded **Ward-room rest**, bolt the door and prepare a meal before leaving.",
+      "target": "S13_rest",
+      "display": "Bolt the door and prepare a meal before leaving."
+    },
+    {
+      "flags": {
+        "maelors_papers": true
+      },
+      "passage": "S14_maelor",
+      "label": "If you carry **Maelor’s papers**, show him the departure reckoning.",
+      "target": "S14_reckoning",
+      "display": "Show him the departure reckoning."
+    },
+    {
+      "flags": {
+        "maelor_to_harod": true
+      },
+      "passage": "S14_maelor",
+      "label": "If you recorded **Maelor sent to Harod**, tell Orren where the bailiff has gone.",
+      "target": "S14_captain",
+      "display": "Tell Orren where the bailiff has gone."
+    },
+    {
+      "passage": "S15_start",
+      "label": "If you carry **Your blood vessel**, **Seven blood vessels, including yours**, or **Six pledged blood vessels**, approach the receiving trough.",
+      "target": "S15_trough",
+      "display": "Approach the receiving trough.",
+      "any_of": [
+        {
+          "flags": {
+            "your_vessel": true
+          }
+        },
+        {
+          "flags": {
+            "seven_vessels": true
+          }
+        },
+        {
+          "flags": {
+            "six_vessels": true
+          }
+        }
+      ]
+    },
+    {
+      "flags": {
+        "your_vessel": false,
+        "seven_vessels": false,
+        "six_vessels": false
+      },
+      "passage": "S15_start",
+      "label": "If you have no blood vessel, look into the hall without crossing the threshold.",
+      "target": "S15_without_blood",
+      "display": "Look into the hall without crossing the threshold."
+    },
+    {
+      "passage": "S15_workings",
+      "label": "If you carry any blood vessels, go first to the receiving trough.",
+      "target": "S15_trough",
+      "display": "Go first to the receiving trough.",
+      "any_of": [
+        {
+          "flags": {
+            "your_vessel": true
+          }
+        },
+        {
+          "flags": {
+            "seven_vessels": true
+          }
+        },
+        {
+          "flags": {
+            "six_vessels": true
+          }
+        }
+      ]
+    },
+    {
+      "passage": "S15_trough",
+      "label": "If you carry **Your blood vessel** or **Seven blood vessels, including yours**, return only your own blood.",
+      "target": "S15_release_self",
+      "display": "Return only your own blood.",
+      "any_of": [
+        {
+          "flags": {
+            "your_vessel": true
+          }
+        },
+        {
+          "flags": {
+            "seven_vessels": true
+          }
+        }
+      ]
+    },
+    {
+      "passage": "S15_trough",
+      "label": "If you carry **Seven blood vessels, including yours** or **Six pledged blood vessels**, empty every remaining vessel into the trough.",
+      "target": "S15_release_all",
+      "display": "Empty every remaining vessel into the trough.",
+      "any_of": [
+        {
+          "flags": {
+            "seven_vessels": true
+          }
+        },
+        {
+          "flags": {
+            "six_vessels": true
+          }
+        }
+      ]
+    },
+    {
+      "flags": {
+        "six_vessels": true
+      },
+      "passage": "S15_release_self",
+      "label": "If you carry **Six pledged blood vessels**, stay and return those too.",
+      "target": "S15_release_all",
+      "display": "Stay and return the other six pledges too."
+    },
+    {
+      "flags": {
+        "doors_prepared": true
+      },
+      "passage": "S15_release_all",
+      "label": "If you recorded **Doors prepared**, seize the exposed retaining pin before he reaches you.",
+      "target": "S15_exposed",
+      "display": "Seize the exposed retaining pin before he reaches you."
+    },
+    {
+      "visited": {
+        "S15_coronet": false
+      },
+      "passage": "S15_throne",
+      "label": "Take the coronet, but do not wear it.",
+      "target": "S15_coronet"
+    },
+    {
+      "visited": {
+        "S15_cup": false
+      },
+      "passage": "S15_treasury",
+      "label": "Take the loose silver cup and withdraw.",
+      "target": "S15_cup"
+    },
+    {
+      "passage": "S15_coronet",
+      "label": "If you carry any blood vessels, use the receiving trough before leaving.",
+      "target": "S15_trough",
+      "display": "Use the receiving trough before leaving.",
+      "any_of": [
+        {
+          "flags": {
+            "your_vessel": true
+          }
+        },
+        {
+          "flags": {
+            "seven_vessels": true
+          }
+        },
+        {
+          "flags": {
+            "six_vessels": true
+          }
+        }
+      ]
+    },
+    {
+      "passage": "S15_victory",
+      "label": "If you still carry any blood vessels, return them to the trough.",
+      "target": "S15_trough",
+      "display": "Return the blood vessels to the trough.",
+      "any_of": [
+        {
+          "flags": {
+            "your_vessel": true
+          }
+        },
+        {
+          "flags": {
+            "seven_vessels": true
+          }
+        },
+        {
+          "flags": {
+            "six_vessels": true
+          }
+        }
+      ]
+    },
+    {
+      "flags": {
+        "iron_coronet": true,
+        "coronet_bargain": true,
+        "coronet_delivered": false
+      },
+      "passage": "S15_outside",
+      "label": "If you carry **Iron coronet** and recorded **Coronet bargain**, return it to Orren.",
+      "target": "S15_payment",
+      "display": "Return the coronet to Orren."
+    },
+    {
+      "flags": {
+        "masons_mark": true
+      },
+      "passage": "S15_prepare",
+      "label": "If you recorded **MASON’S MARK**, examine the small square and three cuts beside the left-hand jamb.",
+      "target": "S15_mason",
+      "display": "Examine the small square and three cuts beside the left-hand jamb."
+    },
+    {
+      "flags": {
+        "manifestation_broken": true
+      },
+      "passage": "S15_prepare",
+      "label": "If you recorded **Caerun’s manifestation broken**, use the exposed pin while he is fallen.",
+      "target": "S15_quiet_pin",
+      "display": "Use the exposed pin while Caerun is fallen."
+    },
+    {
+      "passage": "S15_prepare",
+      "label": "If you still carry any blood vessels, return to the receiving trough before closing the doors.",
+      "target": "S15_trough",
+      "display": "Return to the receiving trough before closing the doors.",
+      "any_of": [
+        {
+          "flags": {
+            "your_vessel": true
+          }
+        },
+        {
+          "flags": {
+            "seven_vessels": true
+          }
+        },
+        {
+          "flags": {
+            "six_vessels": true
+          }
+        }
+      ]
+    },
+    {
+      "flags": {
+        "nessa_freed": true
+      },
+      "passage": "S16_start",
+      "label": "If you recorded **Nessa freed**, look along the upper passage for the exit she promised to leave open.",
+      "target": "S16_shutter",
+      "display": "Look along the upper passage for the exit Nessa promised to leave open."
+    },
+    {
+      "flags": {
+        "hedd_barred": true
+      },
+      "passage": "S16_kitchen",
+      "label": "If you recorded **Hedd barred the pantry**, speak to her through the pantry door.",
+      "target": "S16_pantry",
+      "display": "Speak to Hedd through the pantry door."
+    },
+    {
+      "flags": {
+        "hedd_trust": true
+      },
+      "passage": "S16_kitchen",
+      "label": "If you recorded **Mother Hedd’s trust**, wait for her to answer.",
+      "target": "S16_hedd",
+      "display": "Wait for Hedd to answer."
+    },
+    {
+      "flags": {
+        "hedd_barred": false,
+        "hedd_trust": false
+      },
+      "passage": "S16_kitchen",
+      "label": "If you recorded neither, keep your hands visible and explain why you have returned.",
+      "target": "S16_strangers",
+      "display": "Keep your hands visible and explain why you have returned."
+    },
+    {
+      "flags": {
+        "your_blood_released": true
+      },
+      "passage": "S16_slope",
+      "label": "If you recorded **Your blood released**, walk towards the gap.",
+      "target": "S16_cross",
+      "display": "Walk towards the gap."
+    },
+    {
+      "flags": {
+        "your_blood_released": false
+      },
+      "passage": "S16_slope",
+      "label": "If you have not recorded **Your blood released**, remain within the boundary.",
+      "target": "S16_bound",
+      "display": "Remain within the boundary."
+    },
+    {
+      "flags": {
+        "all_released": true,
+        "caerun_imprisoned": true
+      },
+      "passage": "S16_cross",
+      "label": "If you recorded **All seven released** and **Caerun imprisoned**, take your leave of the closed prison.",
+      "target": "S16_closed",
+      "display": "Take your leave of the closed prison."
+    },
+    {
+      "flags": {
+        "all_released": true,
+        "caerun_imprisoned": false
+      },
+      "passage": "S16_cross",
+      "label": "If you recorded **All seven released** but not **Caerun imprisoned**, leave the open fortress behind.",
+      "target": "S16_open",
+      "display": "Leave the open fortress behind."
+    },
+    {
+      "flags": {
+        "all_released": false
+      },
+      "passage": "S16_cross",
+      "label": "If you have not recorded **All seven released**, consider what remains beneath Blackmoor.",
+      "target": "S16_others",
+      "display": "Consider what remains beneath Blackmoor."
+    },
+    {
+      "flags": {
+        "caerun_imprisoned": true,
+        "orren_warned": true
+      },
+      "passage": "S16_others",
+      "label": "If you recorded **Orren entombed**, look back at the fortress one last time.",
+      "target": "S16_cost",
+      "display": "Look back at the fortress one last time."
+    },
+    {
+      "flags": {
+        "coronet_delivered": true
+      },
+      "passage": "S16_others",
+      "label": "If you recorded **Coronet delivered** but not **Orren entombed**, leave with the freedom your bargain secured.",
+      "target": "S16_bought",
+      "display": "Leave with the freedom your bargain secured.",
+      "any_of": [
+        {
+          "flags": {
+            "caerun_imprisoned": false
+          }
+        },
+        {
+          "flags": {
+            "orren_warned": false
+          }
+        }
+      ]
+    },
+    {
+      "flags": {
+        "coronet_delivered": false
+      },
+      "passage": "S16_others",
+      "label": "If you recorded neither **Orren entombed** nor **Coronet delivered**, take the road.",
+      "target": "S16_alone",
+      "display": "Take the road.",
+      "any_of": [
+        {
+          "flags": {
+            "caerun_imprisoned": false
+          }
+        },
+        {
+          "flags": {
+            "orren_warned": false
+          }
+        }
+      ]
+    }
+  ]
+}

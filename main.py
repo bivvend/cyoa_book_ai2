@@ -16,7 +16,7 @@ def main():
     actions.add_argument("--complete", action="store_true", help="generate through the final outlined scene")
     actions.add_argument("--memory-only", action="store_true", help="backfill existing scenes only")
     actions.add_argument("--refresh-memory", metavar="SCENE")
-    for name in ("plan-art", "generate-art", "plan-front", "generate-front-art"):
+    for name in ("plan-art", "generate-art", "plan-front", "generate-front-art", "plan-state", "review-state"):
         actions.add_argument("--" + name, dest="art", action="store_const", const=name)
     parser.add_argument("--count", type=int)
     parser.add_argument("--style")
@@ -68,6 +68,17 @@ def main():
         parser.error("offline actions do not take generation options")
     try:
         root = Path(__file__).resolve().parent
+        if args.art in ("plan-state", "review-state"):
+            from gamebook.cli import adventure_folder
+            from gamebook.compiler import compile_book
+            from state_plan import plan_state
+            folder = adventure_folder(root, args.adventure)
+            book, findings = compile_book(folder)
+            errors = [str(f) for f in findings if f.severity == "error"]
+            if errors:
+                raise ValueError("\n".join(errors))
+            plan_state(root, folder, book, review_existing=args.art == "review-state")
+            return
         if args.art in ("plan-front", "generate-front-art"):
             from front_matter import front_command
             front_command(root, args)

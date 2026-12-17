@@ -1,0 +1,406 @@
+{
+  "start": {
+    "flags": {
+      "sword": true,
+      "knife": true,
+      "letter": true
+    },
+    "quantities": {
+      "Copper": 6,
+      "Silver": 0,
+      "Provisions": 0,
+      "cup_count": 0,
+      "disc_count": 0
+    }
+  },
+  "equipment": {
+    "sword": "Sword",
+    "knife": "Sheathed knife",
+    "letter": "Abbey letter",
+    "has_venns_promise": "Venn's written promise",
+    "sketch": "Bren's mine sketch",
+    "satchel": "Canvas satchel",
+    "rubbing": "Orven's rubbing",
+    "flask": "Water flask",
+    "helmet": "Leather helmet",
+    "lamp": "Mine lamp",
+    "tinder": "Tinderbox",
+    "rope": "Thirty-foot rope",
+    "clasp": "Silver leaf-clasp with yellow stone"
+  },
+  "notes": {
+    "red_light": "Never carry a red light out of the mountain.",
+    "signal": "Miners' signal: three slow blows, a pause, then two.",
+    "fed": "Well Fed",
+    "rescued": "Harl rescued",
+    "located": "Harl located",
+    "warned": "Pell warned",
+    "welcome": "Azhur's name and the welcome",
+    "channel": "Garden watercourse"
+  },
+  "entries": {
+    "S01_price": {
+      "once": true,
+      "flags": {
+        "has_venns_promise": true
+      }
+    },
+    "S01_deadline": {
+      "once": true,
+      "flags": {
+        "has_venns_promise": true
+      }
+    },
+    "S01_medicine": {
+      "once": true,
+      "flags": {
+        "has_venns_promise": true
+      }
+    },
+    "S01_carving": {
+      "once": true,
+      "flags": {
+        "red_light": true
+      }
+    },
+    "S02_full_supper": {
+      "once": true,
+      "flags": {
+        "fed": true
+      },
+      "add": {
+        "Copper": -6
+      }
+    },
+    "S02_small_supper": {
+      "once": true,
+      "add": {
+        "Copper": -4
+      }
+    },
+    "S02_buy_sketch": {
+      "once": true,
+      "flags": {
+        "sketch": true
+      },
+      "add": {
+        "Copper": -6
+      }
+    },
+    "S02_mend_sketch": {
+      "once": true,
+      "flags": {
+        "sketch": true
+      }
+    },
+    "S02_bren": {
+      "once": true,
+      "flags": {
+        "signal": true
+      }
+    },
+    "S03_ask_signal": {
+      "once": true,
+      "flags": {
+        "signal": true
+      }
+    },
+    "S02_equipment": {
+      "once": true,
+      "flags": {
+        "satchel": true
+      }
+    },
+    "S02_pell_paid": {
+      "once": true,
+      "flags": {
+        "flask": true
+      }
+    },
+    "S02_pell_unpaid": {
+      "once": true,
+      "flags": {
+        "flask": true
+      }
+    },
+    "S03_start": {
+      "once": true,
+      "flags": {
+        "helmet": true,
+        "lamp": true,
+        "tinder": true,
+        "rope": true
+      }
+    },
+    "S03_strong_rescue": {
+      "once": true,
+      "flags": {
+        "fed": false
+      }
+    },
+    "S03_harl_freed": {
+      "once": true,
+      "flags": {
+        "rescued": true
+      }
+    },
+    "S03_mark_harl": {
+      "once": true,
+      "flags": {
+        "located": true
+      }
+    },
+    "S03_leave_water": {
+      "once": true,
+      "flags": {
+        "flask": false,
+        "located": true
+      }
+    },
+    "S03_harl_report": {
+      "once": true,
+      "flags": {
+        "warned": true
+      }
+    },
+    "S03_warn_pell": {
+      "once": true,
+      "flags": {
+        "warned": true
+      }
+    },
+    "S03_chute": {
+      "once": true,
+      "flags": {
+        "rope": false
+      }
+    },
+    "S04_take_cups": {
+      "once": true,
+      "flags": {
+        "cups": true
+      },
+      "add": {
+        "cup_count": 2
+      }
+    },
+    "S04_take_clasp": {
+      "once": true,
+      "flags": {
+        "clasp": true
+      }
+    },
+    "S04_draw_coins": {
+      "once": true,
+      "flags": {
+        "discs": true
+      },
+      "add": {
+        "disc_count": 2
+      }
+    },
+    "S04_mosaic": {
+      "once": true,
+      "flags": {
+        "welcome": true
+      }
+    },
+    "S04_overflow": {
+      "once": true,
+      "flags": {
+        "channel": true
+      }
+    },
+    "S02_accept": {
+      "once": true,
+      "flags": {
+        "rubbing": true
+      },
+      "add": {
+        "Silver": 4
+      }
+    },
+    "S01_shop": {
+      "flags": {
+        "spoken_to_venn": true
+      }
+    }
+  },
+  "choices": [
+    {
+      "passage": "S01_square",
+      "label": "If you have not visited the shrine, look inside it.",
+      "target": "S01_shrine",
+      "visited": {
+        "S01_shrine": false
+      },
+      "display": "Look inside the shrine."
+    },
+    {
+      "passage": "S01_carving",
+      "label": "If you have not yet spoken to Venn, take the abbey’s letter to his shop.",
+      "target": "S01_shop",
+      "visited": {
+        "S01_shop": false
+      },
+      "display": "Take the abbey’s letter to his shop.",
+      "flags": {
+        "spoken_to_venn": false
+      }
+    },
+    {
+      "passage": "S01_carving",
+      "label": "If you already have Venn’s promise, return to the street.",
+      "target": "S01_square",
+      "flags": {
+        "has_venns_promise": true
+      },
+      "display": "Return to the street."
+    },
+    {
+      "passage": "S01_carving",
+      "label": "If you already have Venn’s promise, go straight to the inn.",
+      "target": "S01_inn_door",
+      "flags": {
+        "has_venns_promise": true
+      },
+      "display": "Go straight to the inn."
+    },
+    {
+      "passage": "S01_shrine_woman",
+      "label": "If you have not yet spoken to Venn, take the abbey’s letter to his shop.",
+      "target": "S01_shop",
+      "visited": {
+        "S01_shop": false
+      },
+      "display": "Take the abbey’s letter to his shop.",
+      "flags": {
+        "spoken_to_venn": false
+      }
+    },
+    {
+      "passage": "S01_shrine_woman",
+      "label": "If you already have Venn’s promise, return to the street.",
+      "target": "S01_square",
+      "flags": {
+        "has_venns_promise": true
+      },
+      "display": "Return to the street."
+    },
+    {
+      "passage": "S01_shrine_woman",
+      "label": "If you already have Venn’s promise, go straight to the inn.",
+      "target": "S01_inn_door",
+      "flags": {
+        "has_venns_promise": true
+      },
+      "display": "Go straight to the inn."
+    },
+    {
+      "passage": "S02_history",
+      "label": "If you examined the hollow-breasted carving in the village shrine, ask whether it belongs to the same tradition.",
+      "target": "S02_carving",
+      "visited": {
+        "S01_carving": true
+      },
+      "display": "Ask whether the shrine carving belongs to the same tradition."
+    },
+    {
+      "passage": "S03_sound_ground",
+      "label": "If you know the **miners’ signal**, answer it.",
+      "target": "S03_answer_signal",
+      "flags": {
+        "signal": true
+      },
+      "display": "Answer the miners’ signal."
+    },
+    {
+      "passage": "S03_harl",
+      "label": "If you are **Well Fed**, use your recovered strength to lift and pack the slab.",
+      "target": "S03_strong_rescue",
+      "flags": {
+        "fed": true
+      },
+      "display": "Use your recovered strength to lift and pack the slab."
+    },
+    {
+      "passage": "S03_rescue_return",
+      "label": "If you recorded **Harl rescued**, tell Pell what Harl said about the collapse.",
+      "target": "S03_harl_report",
+      "flags": {
+        "rescued": true
+      },
+      "display": "Tell Pell what Harl said about the collapse."
+    },
+    {
+      "passage": "S03_landing",
+      "label": "If you have **Bren’s mine sketch**, compare the old passages with his drawing.",
+      "target": "S03_sketch",
+      "flags": {
+        "sketch": true
+      },
+      "display": "Compare the old passages with Bren’s mine sketch."
+    },
+    {
+      "passage": "S04_garden_return",
+      "label": "If you have not examined the glittering object, look beside the bench.",
+      "target": "S04_clasp",
+      "visited": {
+        "S04_clasp": false
+      },
+      "display": "Look beside the bench."
+    },
+    {
+      "passage": "S04_garden_return",
+      "label": "If you have not inspected the overflow channel, lift its cover.",
+      "target": "S04_overflow",
+      "visited": {
+        "S04_overflow": false
+      },
+      "display": "Lift the overflow cover."
+    },
+    {
+      "passage": "S04_garden_return",
+      "label": "If you have not entered the leaf-marked storeroom, look inside.",
+      "target": "S04_storeroom",
+      "visited": {
+        "S04_storeroom": false
+      },
+      "display": "Look inside the leaf-marked storeroom."
+    },
+    {
+      "passage": "S04_hall",
+      "label": "If you have not studied the mosaic, follow it towards the dragon’s head.",
+      "target": "S04_mosaic",
+      "visited": {
+        "S04_mosaic": false
+      },
+      "display": "Follow the mosaic towards the dragon’s head."
+    },
+    {
+      "passage": "S04_hall",
+      "label": "If you have not examined the room beneath the joined hands, enter it.",
+      "target": "S04_guest_room",
+      "visited": {
+        "S04_guest_room": false
+      },
+      "display": "Enter the room beneath the joined hands."
+    },
+    {
+      "passage": "S04_hall",
+      "label": "If you left the silver cups and now wish to take them, return for them.",
+      "target": "S04_take_cups",
+      "visited": {
+        "S04_guest_room": true
+      },
+      "flags": {
+        "cups": false
+      },
+      "display": "Return for the silver cups."
+    }
+  ],
+  "counted_equipment": {
+    "cup_count": "Silver guest-cups",
+    "disc_count": "Dwarven silver discs"
+  }
+}

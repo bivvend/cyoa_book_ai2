@@ -87,7 +87,18 @@ class Author:
             # SDK error bodies can include part of the submitted credential.
             if getattr(exc, "code", None) == "context_length_exceeded":
                 raise ValueError("Model context length exceeded") from None
-            raise RuntimeError(f"OpenAI request failed ({type(exc).__name__})") from None
+            message = f"OpenAI request failed ({type(exc).__name__})"
+            if getattr(exc, "status_code", None) == 400:
+                body = getattr(exc, "body", None)
+                if isinstance(body, dict):
+                    error = body.get("error", body)
+                    if isinstance(error, dict) and isinstance(error.get("message"), str):
+                        detail = re.sub(r"sk-[\w*-]+", "[redacted]", error["message"])
+                        message += ": " + " ".join(detail.split())[:500]
+                request_id = getattr(exc, "request_id", None)
+                if request_id:
+                    message += f" (request {request_id})"
+            raise RuntimeError(message) from None
         detail = getattr(result.incomplete_details, "reason", "")
         usage = result.usage
         error = getattr(result, "error", None)
