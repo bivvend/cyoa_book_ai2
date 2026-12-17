@@ -1,4 +1,17 @@
 @font-face {
+  font-family: Alegreya;
+  src: url("Alegreya.ttf") format("truetype");
+  font-weight: 400 900;
+  font-display: block;
+}
+@font-face {
+  font-family: Alegreya;
+  src: url("Alegreya-Italic.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: block;
+}
+@font-face {
   font-family: Garamond;
   src: url("EBGaramond.ttf") format("truetype");
   font-weight: 400 800;
@@ -35,7 +48,11 @@ body {
   --pencil: #563e263f;
   --print: Garamond, Georgia, serif;
   --script: Pen, "Segoe Script", cursive;
-  --body-size: 2.12cqw;
+  --reading-font: Alegreya, var(--print);
+  --body-size: max(17px, 1.56cqw);
+  --leading: 1.35;
+  --paragraph-gap: .6em;
+  --edge-fade: 2.75%;
   --label-size: 1.57cqw;
   --hand-size: 3.1cqw;
   --line: 3.37cqw;
@@ -76,7 +93,11 @@ body {
   background: radial-gradient(ellipse closest-side, #fffdf732, #fffdf700 140%);
   mask-image: linear-gradient(90deg, transparent, black 10% 90%, transparent);
 }
-.narrative { right: 50%; background-position-x: -6cqw; }
+.narrative {
+  right: 50%;
+  background-position-x: -6cqw;
+  font-family: var(--reading-font);
+}
 .sheet { left: 50%; background-position-x: -50cqw; }
 .ink {
   position: absolute;
@@ -98,7 +119,15 @@ body {
   font-weight: 500;
   font-size: 3.15cqw;
 }
-.section { gap: .8cqw; outline: none; height: auto; min-height: 4.4cqw; }
+.section {
+  gap: .8cqw;
+  outline: none;
+  height: auto;
+  min-height: 4.4cqw;
+  font-size: 2.45cqw;
+  font-style: italic;
+  font-weight: 400;
+}
 .section::before, .section::after, .title::before, .title::after {
   content: "";
   background: url("sprig.svg") center / contain no-repeat;
@@ -108,28 +137,25 @@ body {
 .section::after, .title::after { transform: scaleX(-1); }
 .illustration {
   display: block;
-  width: calc(100% + 2.8cqw);
-  margin: .45cqw -1.4cqw 1.4cqw;
+  width: auto;
+  max-width: 100%;
   max-height: 21.3cqw;
-  object-fit: contain;
+  margin: .45cqw auto 1.4cqw;
   mix-blend-mode: multiply;
-  opacity: .92;
+  --fade: transparent, black var(--edge-fade) calc(100% - var(--edge-fade)), transparent;
+  mask-image: linear-gradient(to right, var(--fade)), linear-gradient(to bottom, var(--fade));
+  mask-composite: intersect;
 }
-.illustration.vignette {
-  width: 82%;
-  margin-inline: auto;
-  filter: grayscale(1) brightness(1.6);
-  mask-image: radial-gradient(ellipse 50% 51%, black 65%, transparent 99%);
-}
+/* This preview print already has a stippled fade in the artwork. */
+.illustration[src$="/village.webp"] { mask-image: none; }
 .section + .prose { margin-top: 1.8cqw; }
 .prose {
   font-size: var(--body-size);
-  font-weight: 470;
-  line-height: 1.21;
+  line-height: var(--leading);
   white-space: pre-line;
   text-wrap: pretty;
 }
-.prose + .prose { margin-top: 1.5cqw; }
+.prose + .prose { margin-top: var(--paragraph-gap); }
 .choices { margin: 1.55cqw 0 .5cqw; }
 .choice {
   display: flex;
@@ -140,7 +166,10 @@ body {
   border: 0;
   text-align: left;
   color: var(--wine);
-  font: italic 600 2.22cqw/1.2 var(--print);
+  font: italic 400 calc(var(--body-size) * 1.1)/1.25 var(--reading-font);
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   text-decoration: underline;
   text-underline-offset: .21em;
   text-decoration-thickness: .06em;
@@ -310,20 +339,11 @@ body {
 /* Live mode keeps the same paper geometry and a deliberately unwritten sheet. */
 .live .sheet .ink { overflow: hidden; }
 .blank { height: calc(14 * var(--line)); }
-.live .section { font-size: 2.45cqw; }
 .live .narrative .ink {
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior-y: contain;
 }
-.live .illustration {
-  width: auto;
-  max-width: 100%;
-  margin-inline: auto;
-  mask-image: radial-gradient(ellipse 54% 54%, black 68%, transparent 100%);
-  filter: none;
-}
-.live .choice { max-width: 100%; overflow-wrap: anywhere; }
 .live .choice:disabled { opacity: .55; cursor: default; }
 .failure {
   position: absolute;

@@ -55,6 +55,8 @@ test("live book submits once, lands once and only reads to recover", async t => 
   assert.match(await page.locator("p").first().innerText(), /<img src=x>/);
   assert.deepEqual(posts(), []);
   assert.equal(await sheet.innerText(), "Adventure Sheet");
+  const firstNumber = await page.locator("h1").innerText();
+  assert.match(firstNumber, /^\d+$/);
 
   await page.evaluate(() => {
     window.turns = 0;
@@ -68,7 +70,9 @@ test("live book submits once, lands once and only reads to recover", async t => 
   await choice.dblclick();
   await page.locator(".turn").waitFor({ state: "attached" });
   assert.equal(await page.locator(".turn .sheet .hand, .turn img").count(), 0);
+  assert.equal(await page.locator(".turn .roll h1").first().textContent(), firstNumber);
   await read();
+  assert.equal(await page.locator("h1").innerText(), firstNumber);
   assert.deepEqual(posts(), [{ choice_id: "S01_test:3", revision: 5 }]);
   assert.equal(await page.locator("article .ink").evaluate(el => el.scrollTop), 0);
   assert.equal(await page.evaluate(() => document.activeElement.tagName), "H1");
@@ -79,7 +83,8 @@ test("live book submits once, lands once and only reads to recover", async t => 
   result = "stale";
   await choice.tap();
   await read();
-  assert.equal(await page.locator("h1").innerText(), view.section);
+  const otherNumber = await page.locator("h1").innerText();
+  assert.match(otherNumber, /^\d+$/);
   assert.equal(requests.at(-1)[0], "/api/game");
   result = "reject";
   await choice.click();
@@ -90,13 +95,13 @@ test("live book submits once, lands once and only reads to recover", async t => 
   await choice.click();
   await retry.waitFor();
   assert.ok(await choice.isDisabled());
-  assert.equal(await page.locator("h1").innerText(), "S01_elsewhere");
+  assert.equal(await page.locator("h1").innerText(), otherNumber);
   assert.equal(requests.at(-1)[0], "/api/game");
   offline = false;
   view.choices = [];
   await retry.click();
   await read();
-  assert.match(await page.locator("article").innerText(), /No actions available in section S01_elsewhere/);
+  assert.ok((await page.locator("article").innerText()).includes(`No actions available in section ${otherNumber}.`));
   assert.deepEqual(posts().map(body => body.revision), [5, 6, 7, 7]);
   assert.equal(await page.evaluate(() => window.turns), 1);
   view.ended = true;
@@ -104,6 +109,7 @@ test("live book submits once, lands once and only reads to recover", async t => 
   await page.reload();
   await read();
   assert.equal(await page.locator("article p").innerText(), "The End");
+  assert.equal(await page.locator("h1").innerText(), otherNumber);
   assert.equal(await page.locator("button").count(), 0);
   assert.equal(posts().length, 4);
   // Reduced motion can finish before the second click of a double-click.

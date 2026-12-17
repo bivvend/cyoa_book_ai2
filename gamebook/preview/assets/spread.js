@@ -35,21 +35,24 @@ function inline(text, plain) {
   return fragment;
 }
 
+// Live section IDs have no printed number. This decorative FNV-1a hash
+// is stable across visits, but is never a routing key.
+function pageNumber(section) {
+  if (/^\d+$/.test(section)) return section;
+  let hash = 2166136261;
+  for (const char of section) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
+  return String(1 + (hash >>> 0) % 999);
+}
+
 export function renderNarrative(view, onChoice, { plain = false } = {}) {
   const page = element("article", "page narrative");
   const ink = element("div", "ink");
-  const heading = element("h1", "section", view.section);
+  const number = pageNumber(view.section);
+  const heading = element("h1", "section", number);
   heading.tabIndex = -1;
   ink.append(heading);
   if (!plain && view.illustration) {
-    const illustration = art(view.illustration, "illustration");
-    illustration.addEventListener("load", () => {
-      // Feather rectangular artwork that lacks the wide print’s own faded edges.
-      if (illustration.naturalWidth < 1.8 * illustration.naturalHeight) {
-        illustration.classList.add("vignette");
-      }
-    });
-    ink.append(illustration);
+    ink.append(art(view.illustration, "illustration"));
   }
   for (const text of view.paragraphs) {
     const paragraph = element("p", "prose");
@@ -72,7 +75,7 @@ export function renderNarrative(view, onChoice, { plain = false } = {}) {
   }
   if (view.pending) ink.append(element("p", "prose", "The current manuscript ends here."));
   if (!view.ended && !view.choices.length) {
-    ink.append(element("p", "prose", `No actions available in section ${view.section}.`));
+    ink.append(element("p", "prose", `No actions available in section ${number}.`));
   }
   if (choices.childElementCount) ink.append(choices);
   page.append(ink);

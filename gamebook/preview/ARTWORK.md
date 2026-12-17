@@ -2,6 +2,7 @@
 
 The preview only serves the files in [assets](./assets/) and the preview HTML. Each page samples its own paper from the blank book texture. The curl, botanical ornaments, diamonds and ink stroke are original SVGs. All lettering is live text.
 
+- [Alegreya](./assets/Alegreya.ttf) and [Alegreya Italic](./assets/Alegreya-Italic.ttf) (reading page): [The Alegreya Project Authors](https://github.com/huertatipografica/Alegreya), [SIL OFL 1.1](./assets/Alegreya-LICENSE.txt).
 - [EB Garamond](./assets/EBGaramond.ttf) and [EB Garamond Italic](./assets/EBGaramond-Italic.ttf): [EB Garamond Project Authors](https://github.com/octaviopardo/EBGaramond12), [SIL OFL 1.1](./assets/EBGaramond-LICENSE.txt).
 - [Oooh Baby](./assets/OoohBaby.ttf): [Oooh Baby Project Authors](https://github.com/googlefonts/oooh-baby), [SIL OFL 1.1](./assets/OoohBaby-LICENSE.txt).
 - [Inn interior](./assets/inn.webp): a scaled WebP of the project's existing generated opening illustration from [the local illustration archive](../../adventures/tooth_combat/illustrations/assets/S01_start/). No runtime access to any adventure directory is needed.
