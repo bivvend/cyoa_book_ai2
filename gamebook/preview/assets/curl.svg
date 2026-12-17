@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 175">
+  <defs>
+    <linearGradient id="under" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#79512d"/><stop offset=".63" stop-color="#d2ab79"/><stop offset=".83" stop-color="#efcf9e"/><stop offset="1" stop-color="#d3a26a"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".15" y1=".8" x2=".8" y2=".15">
+      <stop stop-color="#684225"/><stop offset=".28" stop-color="#b38d60"/><stop offset=".49" stop-color="#f6d9ac"/><stop offset=".68" stop-color="#fff4d7"/><stop offset=".84" stop-color="#f7e2bd"/><stop offset="1" stop-color="#c69862"/>
+    </linearGradient>
+    <filter id="blur" x="-.5" width="2" y="-.5" height="2"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <path id="lift" d="M41 3C67 12 49 48 60 83C84 70 147 98 155 137C152 98 76 8 41 3Z"/>
+  </defs>
+  <path d="M41 3Q75 5 113 4Q153 1 154 38L155 137Q135 76 41 3" fill="url(#under)" stroke="#b08854"/>
+  <path d="M88 15L135 16L140 95M94 19L132 20L136 85M108 24L128 25L130 55M113 25L129 38M121 25L129 32M110 30L131 46" fill="none" stroke="#563c20" stroke-width="1.3" opacity=".46"/>
+  <path d="M46 6Q65 42 38 106Q113 87 154 141Q137 81 46 6" opacity=".58" fill="#47230a" filter="url(#blur)"/>
+  <use href="#lift" fill="url(#fold)" stroke="#fff0ce" stroke-width="1"/>
+  <use href="#lift" filter="url(#grain)" opacity=".22"/>
+</svg>

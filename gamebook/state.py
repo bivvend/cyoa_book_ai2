@@ -98,14 +98,24 @@ class Sheet:
                 frame["stats"][stat] = min(initial, frame["stats"][stat])
         self.state, self.stack = data["state"], data["back"]
 
-    def display(self, notes):
+    def character(self, notes):
         stats = self.state["stats"]
-        values = [f"{k} {stats[k]}/{initial}" for k,initial in INITIAL_SCORES.items()]
         counted = self.spec.get("counted_equipment", {})
-        values.extend(f"{k}: {stats[k]}" for k in self.spec["start"]["quantities"] if k not in counted)
-        equipment = [f"{label}: {stats[k]}" for k,label in counted.items() if stats[k]]
+        keys = dict.fromkeys([*INITIAL_SCORES, *self.spec["start"]["quantities"]])
+        values = {k: {"current": stats[k]} for k in keys if k not in counted}
+        for k, initial in INITIAL_SCORES.items():
+            values[k]["initial"] = initial
+
         def labels(group):
-            return [label for k,label in self.spec[group].items() if self.state["flags"].get(k)]
-        return ["Stats (current/initial): " + " | ".join(values),
-                "Equipment: " + ("; ".join(labels("equipment") + equipment) or "none"),
-                "Notes: " + ("; ".join(labels("notes") + ([notes] if notes else [])) or "none")]
+            return [label for k, label in self.spec[group].items() if self.state["flags"].get(k)]
+
+        equipment = labels("equipment") + [f"{label}: {stats[k]}" for k, label in counted.items() if stats[k]]
+        return dict(stats=values, equipment=equipment, notes=labels("notes") + ([notes] if notes else []))
+
+    def display(self, notes):
+        sheet = self.character(notes)
+        stats = [f"{k} {v['current']}/{v['initial']}" if "initial" in v else f"{k}: {v['current']}"
+                 for k, v in sheet["stats"].items()]
+        return ["Stats (current/initial): " + " | ".join(stats),
+                "Equipment: " + ("; ".join(sheet["equipment"]) or "none"),
+                "Notes: " + ("; ".join(sheet["notes"]) or "none")]

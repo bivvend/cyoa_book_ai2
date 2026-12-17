@@ -27,14 +27,17 @@ def main():
     parser.add_argument("--front-matter", action="store_true")
     parser.add_argument("--title", help="use this exact display title when planning front matter")
     parser.add_argument("--illustrated", action="store_true")
-    for name in ("check", "compile", "play", "graph", "pdf", "export-sheet"):
+    for name in ("check", "compile", "play", "serve", "graph", "pdf", "export-sheet"):
         actions.add_argument("--" + name, dest="offline", action="store_const", const=name)
     parser.add_argument("--debug", action="store_true", help="show player source locations")
     parser.add_argument("--seed", type=int, help="PDF passage shuffle seed (default: 47)")
     parser.add_argument("--pdf-quality", choices=("draft","digital","print","original"))
     parser.add_argument("--pdf-image-report", action="store_true")
     parser.add_argument("--pdf-lossless-interiors", action="store_true")
+    parser.add_argument("--resume", action="store_true", help="start the local API from an existing save")
     args = parser.parse_args()
+    if args.resume and args.offline != "serve":
+        parser.error("--resume requires --serve")
     if (args.pdf_quality or args.pdf_image_report or args.pdf_lossless_interiors) and args.offline != "pdf":
         parser.error("PDF image options require --pdf")
     if (args.review is not None or args.until == "plot") and (
@@ -90,7 +93,7 @@ def main():
         if args.offline:
             from gamebook.cli import offline
             offline(root, args.adventure, args.offline, args.debug, args.seed if args.seed is not None else 47, args.illustrated, args.front_matter,
-                    args.pdf_quality, args.pdf_image_report, args.pdf_lossless_interiors)
+                    args.pdf_quality, args.pdf_image_report, args.pdf_lossless_interiors, args.resume)
             return
         from ai import Author
         from config import MODEL_RATES, OPENAI_MODEL, PLOT_REVIEW_ENABLED, PLOT_REVIEW_MODEL

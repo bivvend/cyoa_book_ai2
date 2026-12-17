@@ -12,7 +12,7 @@ def adventure_folder(root, name):
 
 
 def offline(root, name, action, debug=False, seed=47, illustrated=False, front_matter=False,
-            quality=None, image_report=False, lossless=False):
+            quality=None, image_report=False, lossless=False, resume=False):
     folder = adventure_folder(root, name)
     if action == "export-sheet":
         from .front_pages import compose
@@ -37,6 +37,9 @@ def offline(root, name, action, debug=False, seed=47, illustrated=False, front_m
         if not (folder / "state.json").exists():
             print("No state.json: playing in manual mode. Use --plan-state to generate annotations.")
         play(book, folder, debug)
+    elif action == "serve":
+        from .api import serve
+        serve(book, folder, resume=resume)
     elif action == "pdf":
         from .print_pdf import export_pdf
         art = None

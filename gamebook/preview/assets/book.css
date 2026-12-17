@@ -1,0 +1,308 @@
+@font-face {
+  font-family: Garamond;
+  src: url("EBGaramond.ttf") format("truetype");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Garamond;
+  src: url("EBGaramond-Italic.ttf") format("truetype");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Pen;
+  src: url("OoohBaby.ttf") format("truetype");
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
+body {
+  background: #24160f url("walnut.webp") center / cover fixed;
+  display: grid;
+  place-items: center;
+  min-width: 960px;
+  min-height: 100vh;
+}
+
+/* All layout lengths scale with the width of one 3:2 book. */
+.book {
+  --ink: #251910;
+  --wine: #741a1d;
+  --rule: #513922a3;
+  --pencil: #563e263f;
+  --print: Garamond, Georgia, serif;
+  --script: Pen, "Segoe Script", cursive;
+  --body-size: 2.12cqw;
+  --label-size: 1.57cqw;
+  --hand-size: 3.1cqw;
+  --line: 3.37cqw;
+  width: max(960px, min(99vw, 148.5vh));
+  aspect-ratio: 3 / 2;
+  position: relative;
+  container-type: inline-size;
+  color: var(--ink);
+  font-family: var(--print);
+  font-variant-numeric: lining-nums;
+}
+.binding, .pages, .spread {
+  position: absolute;
+  inset: 0;
+}
+.binding {
+  background: url("book.webp") center / 100% 100%;
+  border-radius: 3% / 5%;
+  box-shadow: 0 .7cqw 2cqw #080301de, 0 .15cqw .45cqw #140800;
+}
+
+/* The fixed binding and both movable paper surfaces sample the same blank texture.
+   Each leaf paints its own portion, including the shading along the spine. */
+.page {
+  position: absolute;
+  width: 44%;
+  top: 2.5%;
+  height: 92.5%;
+  background-image: url("book.webp");
+  background-size: 100cqw 66.66667cqw;
+  background-position-y: -1.66667cqw;
+  isolation: isolate;
+}
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse closest-side, #fffdf732, #fffdf700 140%);
+  mask-image: linear-gradient(90deg, transparent, black 10% 90%, transparent);
+}
+.narrative { right: 50%; background-position-x: -6cqw; }
+.sheet { left: 50%; background-position-x: -50cqw; }
+.ink {
+  position: absolute;
+  inset: 1.45cqw 1cqw 1cqw;
+  padding: 0 2.5cqw;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+.narrative .ink { padding-left: 1.7cqw; }
+.section, .title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1;
+  height: 4.4cqw;
+  font-weight: 500;
+  font-size: 3.15cqw;
+}
+.section { gap: .8cqw; outline: none; height: auto; min-height: 4.4cqw; }
+.section::before, .section::after, .title::before, .title::after {
+  content: "";
+  background: url("sprig.svg") center / contain no-repeat;
+  width: 7.2cqw;
+  height: 3cqw;
+}
+.section::after, .title::after { transform: scaleX(-1); }
+.illustration {
+  display: block;
+  width: calc(100% + 2.8cqw);
+  margin: .45cqw -1.4cqw 1.4cqw;
+  max-height: 21.3cqw;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: .92;
+}
+.illustration.vignette {
+  width: 82%;
+  margin-inline: auto;
+  filter: grayscale(1) brightness(1.6);
+  mask-image: radial-gradient(ellipse 50% 51%, black 65%, transparent 99%);
+}
+.section + .prose { margin-top: 1.8cqw; }
+.prose {
+  font-size: var(--body-size);
+  font-weight: 470;
+  line-height: 1.21;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+.prose + .prose { margin-top: 1.5cqw; }
+.choices { margin: 1.55cqw 0 .5cqw; }
+.choice {
+  display: flex;
+  gap: 1.1cqw;
+  align-items: baseline;
+  padding: .75cqw .6cqw;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  color: var(--wine);
+  font: italic 600 2.22cqw/1.2 var(--print);
+  text-decoration: underline;
+  text-underline-offset: .21em;
+  text-decoration-thickness: .06em;
+  cursor: pointer;
+}
+.choice::before {
+  content: "";
+  flex: none;
+  width: .76em;
+  height: .76em;
+  background: url("diamond.svg") center / contain no-repeat;
+  transform: translateY(.08em);
+}
+.choice:hover, .choice:focus-visible {
+  color: #4e0709;
+  text-decoration-thickness: .1em;
+  background: #a34f2210;
+}
+.choice:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+
+.sheet .ink { padding-right: 1.55cqw; }
+.title {
+  font-style: italic;
+  font-size: 3.49cqw;
+  gap: .5cqw;
+}
+.title::before, .title::after {
+  width: 5.8cqw;
+  height: 5.2cqw;
+  background-image: url("thistle.svg");
+  position: relative;
+  top: .53cqw;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1.84cqw;
+  height: 1cqw;
+  background: url("diamond.svg") center / .88cqw no-repeat;
+  filter: grayscale(1);
+}
+.divider::before, .divider::after, .entries h3::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+.flourish { margin: -.3cqw 8.5cqw 1.55cqw; }
+.scores {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  margin-bottom: 1.3cqw;
+}
+.score { text-align: center; }
+.score + .score { border-left: 1px solid var(--rule); }
+.label {
+  font-weight: 700;
+  font-size: var(--label-size);
+  letter-spacing: .082em;
+  text-transform: uppercase;
+  line-height: 1.45;
+}
+.hand { font-family: var(--script); font-size: var(--hand-size); -webkit-text-stroke: .009em; }
+.score dd {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25cqw;
+  font-size: 5.2cqw;
+  line-height: 1.26;
+  transform: rotate(-2deg);
+}
+.score:nth-child(2) dd { transform: rotate(1deg); }
+.old {
+  display: inline-block;
+  position: relative;
+  text-decoration: none;
+}
+.old::after {
+  content: "";
+  position: absolute;
+  inset: 36% -3% auto;
+  height: .33em;
+  background: url("strike.svg") center / 100% 100% no-repeat;
+  transform: rotate(-.6deg);
+}
+.score .old::after { transform: rotate(-13deg); }
+.entries { position: relative; margin-top: 1.25cqw; }
+.entries h3 { display: flex; align-items: center; gap: 1cqw; }
+.entries h3::after { transform: translateY(.25em); }
+.lines {
+  list-style: none;
+  line-height: var(--line);
+  padding-left: 1.65cqw;
+  min-height: calc(6 * var(--line));
+  background: repeating-linear-gradient(transparent 0 calc(var(--line) - 1px),
+              var(--pencil) calc(var(--line) - 1px) var(--line));
+}
+.entries:first-of-type .lines {
+  min-height: calc(3.5 * var(--line));
+}
+.lines:has(+ .drawing) { width: 68%; }
+.entry, .line .old { display: inline-block; transform: translateY(.48cqw) rotate(-.7deg); }
+.line:nth-child(2n) .entry { transform: translate(.24cqw, .55cqw) rotate(.28deg); }
+.line:nth-child(3n) .entry { transform: translate(-.15cqw, .5cqw) rotate(-.35deg); }
+.drawing {
+  position: absolute;
+  top: 2.8cqw;
+  right: -.3cqw;
+  width: 29%;
+  mix-blend-mode: multiply;
+  filter: saturate(.55);
+  transform: rotate(-9deg);
+}
+.curl {
+  position: absolute;
+  top: -.57cqw;
+  right: -.33cqw;
+  width: 7.15cqw;
+  aspect-ratio: 160 / 175;
+  background: url("curl.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* The original sheet stays put under the moving leaf. */
+.spread:has(.turn) .curl { visibility: hidden; }
+.turn { overflow: clip; }
+.turn, .roll {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.turn .page {
+  left: 50%;
+  right: auto;
+  transform-origin: top left;
+  will-change: transform, clip-path;
+}
+.turn .shadow { background: none; }
+.turn .shadow::before { content: none; }
+.roll .page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--light);
+}
+.turn::before {
+  content: "";
+  position: absolute;
+  inset: 2.5% 6% 5% 50%;
+  background: var(--shade);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .curl {
+    transform-origin: 97% 3%;
+    transition: transform 140ms ease-out;
+  }
+  .spread:is([inert], :has(.choice:focus-visible)) > .sheet .curl {
+    transform: scale(1.12);
+  }
+  @media (hover: hover) {
+    .spread:has(.choice:hover) > .sheet .curl { transform: scale(1.12); }
+  }
+}
