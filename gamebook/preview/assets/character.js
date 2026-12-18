@@ -4,7 +4,6 @@ export function control(id, label, className) {
   button.type = "button";
   button.className = className;
   button.dataset.control = id;
-  button.title = label;
   button.setAttribute("aria-label", label);
   return button;
 }
@@ -13,6 +12,12 @@ function mark(name) {
   const span = document.createElement("span");
   span.className = "ink-mark ink-" + name;
   span.setAttribute("aria-hidden", "true");
+  // Let the browser downsample the whole print before cropping each mark.
+  // Scaling a small CSS background tile aliases the fine engraved lines.
+  const print = new Image();
+  print.alt = "";
+  print.src = new URL("./icons/woodcuts.png", import.meta.url);
+  span.append(print);
   return span;
 }
 
@@ -117,21 +122,47 @@ export function bindCharacter(spread, read, submit) {
   const book = spread.closest(".book");
   const dialog = book.querySelector(".sheet-prompt");
   const controls = () => [...sheet.querySelectorAll("[data-control]")];
-  // Native title tooltips cover the pointer; keyboard users get the same
-  // wording above the focused line, outside the scrolling list's clip.
+  // Use one paper label for both mouse and keyboard, outside the scrollport.
   const tip = document.createElement("span");
   tip.className = "control-tip";
   tip.setAttribute("aria-hidden", "true");
   book.append(tip);
+  let hoverTimer;
+  function hideTip() {
+    clearTimeout(hoverTimer);
+    tip.textContent = "";
+  }
+  function showTip(button) {
+    hideTip();
+    if (button.disabled || !button.isConnected || button.closest("[inert]") ||
+        dialog.open || book.dataset.phase !== "reading") return;
+    const rect = button.getBoundingClientRect();
+    const bounds = book.getBoundingClientRect();
+    tip.style.bottom = (bounds.bottom - rect.top + 4) + "px";
+    tip.textContent = button.getAttribute("aria-label");
+    const center = button.classList.contains("score-action") ? rect.left + rect.width / 2 : rect.right;
+    const left = Math.max(bounds.width * .54, center - bounds.left - tip.offsetWidth / 2);
+    tip.style.left = Math.min(left, bounds.width * .91 - tip.offsetWidth) + "px";
+  }
   sheet.addEventListener("focusin", ({ target }) => {
-    if (!target.matches("[data-control]:focus-visible")) return;
-    const rect = target.getBoundingClientRect();
-    tip.style.bottom = (book.getBoundingClientRect().bottom - rect.top + 4) + "px";
-    tip.textContent = target.title;
+    if (target.matches("[data-control]:focus-visible")) showTip(target);
   });
-  const hideTip = () => { tip.textContent = ""; };
+  sheet.addEventListener("pointerover", event => {
+    const button = event.target.closest("[data-control]");
+    if (event.pointerType === "touch" || !button || button.contains(event.relatedTarget)) return;
+    hideTip();
+    hoverTimer = setTimeout(() => showTip(button), 350);
+  });
+  sheet.addEventListener("pointerout", event => {
+    const button = event.target.closest("[data-control]");
+    if (button && !button.contains(event.relatedTarget)) hideTip();
+  });
   sheet.addEventListener("focusout", hideTip);
   sheet.addEventListener("scroll", hideTip, true);
+  window.addEventListener("resize", hideTip);
+  window.addEventListener("keydown", event => {
+    if (event.key === "Escape") hideTip();
+  });
 
   let busy = false;
   sheet.addEventListener("keydown", event => {

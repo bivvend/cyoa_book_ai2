@@ -1,0 +1,39 @@
+{
+  "current": "S01_start",
+  "history": [],
+  "pending": null,
+  "sheet": "sheet.md",
+  "automatic": {
+    "source": "2808b8a9f6029b560e92b348f5560664a7398bb67bb0c6b87deddf0f018eaf89",
+    "state": {
+      "flags": {
+        "hunting_knife": true,
+        "short_sword": true,
+        "chainmail_shirt": true,
+        "sealed_letter": false,
+        "sister_upper_steps": false,
+        "ferryman_read_letter": false
+      },
+      "initial": {
+        "endurance": 20,
+        "fortune": 9,
+        "skill": 8
+      },
+      "stats": {
+        "endurance": 20,
+        "fortune": 9,
+        "skill": 8,
+        "rye_loaves": 2,
+        "silver_pennies": 6
+      },
+      "done": [],
+      "equipped": {
+        "weapon": "hunting_knife",
+        "armour": [
+          "chainmail_shirt"
+        ]
+      }
+    },
+    "back": []
+  }
+}
