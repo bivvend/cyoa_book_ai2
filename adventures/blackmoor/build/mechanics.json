@@ -1,0 +1,1510 @@
+{
+  "source": "0aef0d38fdaaab57c4f862c3cf457f20aabe7eb6710a596bd43d5c0cc23e3558",
+  "opening_balances": [
+    "silver_crowns",
+    "copper_pennies",
+    "provisions"
+  ],
+  "start": {
+    "stats": [
+      {
+        "id": "skill",
+        "label": "SKILL",
+        "initial": 9,
+        "minimum": null,
+        "maximum": "initial"
+      },
+      {
+        "id": "endurance",
+        "label": "ENDURANCE",
+        "initial": "2d6+12",
+        "minimum": null,
+        "maximum": "initial"
+      },
+      {
+        "id": "fortune",
+        "label": "FORTUNE",
+        "initial": "1d6+6",
+        "minimum": 0,
+        "maximum": "initial"
+      }
+    ],
+    "flags": {
+      "linen_shirt": true,
+      "ragged_trousers": true,
+      "leather_shoes": true,
+      "road_with_mara": true,
+      "roadside_hospitality": true,
+      "bitter_drink": true,
+      "possessions_taken": true,
+      "prison_keys": false,
+      "ash_slat": false,
+      "evidence_room_key": false,
+      "turnkey_knife": false,
+      "short_sword": false,
+      "leather_jerkin": false,
+      "weathered_travelling_cloak": false,
+      "tinderbox": false,
+      "backpack": false,
+      "coil_of_rope": false,
+      "daybook": false,
+      "blue_ribbon": false,
+      "cleaver": false,
+      "spear": false,
+      "hunting_knife": false,
+      "iron_pin": false,
+      "diggers_lamp": false,
+      "wardens_sword": false,
+      "cart_men": false,
+      "buried_stair": false,
+      "cerds_aunt": false,
+      "cart_goods": false,
+      "west_road_entry": false,
+      "maras_daybook_entry": false,
+      "lower_wicket_trail": false,
+      "bess_witness": false,
+      "well_court_route": false,
+      "pells_ferry": false,
+      "rowan": false,
+      "sentry_boundary": false,
+      "postern_hinge": false,
+      "avar_ritual": false,
+      "maras_location": false,
+      "finds_tally": false,
+      "avars_nail": false,
+      "inspection_directions": false,
+      "inspection_slit": false,
+      "sump_current": false,
+      "avar_carving": false,
+      "mason_inscription": false,
+      "teren": false,
+      "upper_bell_rope": false,
+      "inspection_rope_exit": false,
+      "bier_socket": false,
+      "broken_seal": false,
+      "pay_chest_slot": false,
+      "evidence_room_unlocked": false,
+      "diggers_lamp_burning": false,
+      "oath_bell_rung": false,
+      "iron_pin_seated": false
+    },
+    "quantities": {
+      "silver_crowns": 0,
+      "copper_pennies": 0,
+      "provisions": 0
+    }
+  },
+  "equipment": {
+    "linen_shirt": "Thin linen shirt",
+    "ragged_trousers": "Pair of ragged trousers",
+    "leather_shoes": "Pair of worn leather shoes",
+    "prison_keys": "Ring of three prison keys",
+    "ash_slat": "Sharp ash slat",
+    "evidence_room_key": "Black evidence-room key",
+    "turnkey_knife": "Turnkey’s knife",
+    "short_sword": "Short sword",
+    "leather_jerkin": "Leather jerkin",
+    "weathered_travelling_cloak": "Weathered travelling cloak",
+    "tinderbox": "Tinderbox",
+    "backpack": "Backpack",
+    "coil_of_rope": "Coil of rope",
+    "daybook": "Calfskin daybook",
+    "blue_ribbon": "Mara’s blue ribbon",
+    "cleaver": "Cleaver",
+    "spear": "Spear",
+    "hunting_knife": "Hunting knife",
+    "iron_pin": "Square-headed iron pin",
+    "diggers_lamp": "Digger’s lamp",
+    "wardens_sword": "Warden’s sword"
+  },
+  "notes": {
+    "road_with_mara": "You are travelling a lonely road with your sister, Mara.",
+    "roadside_hospitality": "You and Mara accept hospitality at a roadside dwelling.",
+    "bitter_drink": "The drink tastes unusually bitter.",
+    "possessions_taken": "Your possessions have been taken.",
+    "cart_men": "The men with the keys aren't the men with the cart.",
+    "buried_stair": "They make us shift stones till we find a stair going down the wrong way. From the top it looks like nobody's ever used it. But you get below the first turn and the steps are worn hollow.",
+    "cerds_aunt": "My aunt's up in the kitchens. Bess.",
+    "cart_goods": "That's where they put what comes off the carts. Packs, belts, anything they don't take for themselves.",
+    "west_road_entry": "Osric, west road house. Two fit for the dig. Paid four crowns by order of Hadran.",
+    "maras_daybook_entry": "Your name and Mara's are in the daybook. Her cell number is struck through. The margin reads: Woman taken through lower gate. Not by ours.",
+    "lower_wicket_trail": "Mara’s blue ribbon is caught on the lower wicket. Bare heels and toes in pale dust lead down the steps beyond it.",
+    "bess_witness": "Bess saw a barefoot man take Mara down through the lower wicket. He left white marks where he walked.",
+    "well_court_route": "There’s a way down from the old well court.",
+    "pells_ferry": "Pell means to take the bay mare to a ferryman who takes silver before he puts the plank down.",
+    "rowan": "Rowan",
+    "sentry_boundary": "The dead sentry follows as far as the paving, then turns back.",
+    "postern_hinge": "A rope tied to the hinge strap would take you down clear of the stone. There’s no way to loosen the knot from below.",
+    "avar_ritual": "Avar wants one breath out of Mara’s mouth. Then he’ll have flesh enough to come up those steps.",
+    "maras_location": "Past the old stair, in the lord’s burial hall.",
+    "finds_tally": "One pay chest, three burial lamps, one iron pin drawn from breast of stone man.",
+    "avars_nail": "Avar comes as far as the foot of the stair looking for it. Calls it his nail.",
+    "inspection_directions": "Left at the cracked step. The right-hand flight breaks off towards the water.",
+    "inspection_slit": "The inspection stair overlooks the landing at the broad stair door through a slit in the masonry.",
+    "sump_current": "The chip of shale is pulled against the grate and stays there, though the surface scarcely moves.",
+    "avar_carving": "Avar of the Ash. Two wardens pull the bell rope between a pair of open doors, and the company turns its back on Avar.",
+    "mason_inscription": "For my friend, who keeps the lower stair. We set the king’s pay above him, and iron through ash below. May no man call him from his post for silver.",
+    "teren": "Teren. At the second watch.",
+    "upper_bell_rope": "Burial cloth muffles the clapper. You can reach the cloth and rope from the upper walk without going beneath the bell.",
+    "inspection_rope_exit": "The old rail gives you a cast with a rope at the lip of the inspection passage. From there it’s a climb back to the charcoal bins and the open grille.",
+    "bier_socket": "The square hole through Avar’s breastbone lines up with a socket in the stone beneath him.",
+    "broken_seal": "With the square-headed pin to hold Avar down, you could shift the bier back until the broken edges meet.",
+    "pay_chest_slot": "If the pay chest goes down the slot, the arch will fold inward. You can pull the chest off the shelf by its ring from the stair side."
+  },
+  "counted_equipment": {
+    "silver_crowns": "Silver crowns",
+    "copper_pennies": "Copper pennies",
+    "provisions": "Provisions"
+  },
+  "entries": {
+    "S01_captors": {
+      "flags": {
+        "cart_men": true
+      },
+      "once": true
+    },
+    "S01_stair": {
+      "flags": {
+        "buried_stair": true
+      },
+      "once": true
+    },
+    "S01_slat": {
+      "flags": {
+        "prison_keys": true
+      },
+      "once": true
+    },
+    "S01_weapon": {
+      "flags": {
+        "ash_slat": true
+      },
+      "once": true
+    },
+    "S02_crock": {
+      "flags": {
+        "cerds_aunt": true
+      },
+      "once": true
+    },
+    "S02_door": {
+      "flags": {
+        "cart_goods": true
+      },
+      "once": true
+    },
+    "S02_free": {
+      "flags": {
+        "evidence_room_unlocked": true
+      },
+      "once": true
+    },
+    "S02_threat": {
+      "flags": {
+        "evidence_room_key": true
+      },
+      "once": true
+    },
+    "S02_victory": {
+      "flags": {
+        "turnkey_knife": true,
+        "evidence_room_key": true
+      },
+      "once": true
+    },
+    "S02_gear": {
+      "flags": {
+        "short_sword": true,
+        "leather_jerkin": true,
+        "weathered_travelling_cloak": true,
+        "tinderbox": true,
+        "backpack": true,
+        "coil_of_rope": true
+      },
+      "add": {
+        "silver_crowns": 1,
+        "copper_pennies": 3,
+        "provisions": 1
+      },
+      "once": true
+    },
+    "S02_daybook": {
+      "flags": {
+        "west_road_entry": true,
+        "maras_daybook_entry": true
+      },
+      "once": true
+    },
+    "S02_ledger": {
+      "flags": {
+        "daybook": true
+      },
+      "once": true
+    },
+    "S02_wicket": {
+      "flags": {
+        "lower_wicket_trail": true
+      },
+      "once": true
+    },
+    "S02_ribbon": {
+      "flags": {
+        "blue_ribbon": true
+      },
+      "once": true
+    },
+    "S03_start": {
+      "flags": {
+        "bess_witness": true,
+        "well_court_route": true
+      },
+      "once": true
+    },
+    "S03_broth": {
+      "add": {
+        "endurance": 6
+      },
+      "once": true
+    },
+    "S03_cleaver": {
+      "flags": {
+        "cleaver": true
+      },
+      "once": true
+    },
+    "S03_basket": {
+      "add": {
+        "provisions": 1
+      },
+      "once": true
+    },
+    "S03_till": {
+      "add": {
+        "copper_pennies": 4
+      },
+      "once": true
+    },
+    "S04_spear": {
+      "flags": {
+        "spear": true
+      },
+      "once": true
+    },
+    "S04_ferry": {
+      "flags": {
+        "pells_ferry": true
+      },
+      "once": true
+    },
+    "S04_victory": {
+      "flags": {
+        "hunting_knife": true
+      },
+      "once": true
+    },
+    "S05_start": {
+      "flags": {
+        "sentry_boundary": true
+      },
+      "once": true
+    },
+    "S05_postern": {
+      "flags": {
+        "postern_hinge": true
+      },
+      "once": true
+    },
+    "S06_start": {
+      "flags": {
+        "avar_ritual": true
+      },
+      "once": true
+    },
+    "S06_questions": {
+      "flags": {
+        "maras_location": true,
+        "finds_tally": true
+      },
+      "once": true
+    },
+    "S06_pin_question": {
+      "flags": {
+        "avars_nail": true
+      },
+      "once": true
+    },
+    "S06_take_pin": {
+      "flags": {
+        "iron_pin": true
+      },
+      "once": true
+    },
+    "S06_drop": {
+      "add": {
+        "endurance": -3
+      },
+      "once": true
+    },
+    "S07_cerd": {
+      "flags": {
+        "inspection_directions": true
+      },
+      "add": {
+        "fortune": 1
+      },
+      "once": true
+    },
+    "S07_oatcake": {
+      "add": {
+        "provisions": 1
+      },
+      "once": true
+    },
+    "S07_bess": {
+      "flags": {
+        "inspection_directions": true
+      },
+      "once": true
+    },
+    "S07_inspection": {
+      "flags": {
+        "inspection_slit": true
+      },
+      "once": true
+    },
+    "S07_clipped": {
+      "add": {
+        "endurance": -2
+      },
+      "once": true
+    },
+    "S07_tin": {
+      "add": {
+        "provisions": 1
+      },
+      "once": true
+    },
+    "S07_lamp": {
+      "flags": {
+        "diggers_lamp": true,
+        "diggers_lamp_burning": true
+      },
+      "once": true
+    },
+    "S07_water": {
+      "add": {
+        "endurance": -2
+      },
+      "once": true
+    },
+    "S07_probe": {
+      "flags": {
+        "sump_current": true
+      },
+      "once": true
+    },
+    "S08_carving": {
+      "flags": {
+        "avar_carving": true
+      },
+      "once": true
+    },
+    "S08_mason": {
+      "flags": {
+        "mason_inscription": true
+      },
+      "once": true
+    },
+    "S08_lintel": {
+      "flags": {
+        "teren": true
+      },
+      "once": true
+    },
+    "S08_douse": {
+      "flags": {
+        "diggers_lamp_burning": false
+      }
+    },
+    "S08_sword": {
+      "flags": {
+        "wardens_sword": true
+      },
+      "once": true
+    },
+    "S09_packet": {
+      "add": {
+        "provisions": 1
+      },
+      "once": true
+    },
+    "S09_upper": {
+      "flags": {
+        "upper_bell_rope": true
+      },
+      "once": true
+    },
+    "S09_ring": {
+      "flags": {
+        "oath_bell_rung": true
+      },
+      "add": {
+        "fortune": 1
+      },
+      "once": true
+    },
+    "S10_ledge": {
+      "flags": {
+        "inspection_rope_exit": true
+      },
+      "once": true
+    },
+    "S11_bier": {
+      "flags": {
+        "bier_socket": true
+      },
+      "once": true
+    },
+    "S11_stand": {
+      "flags": {
+        "bier_socket": true
+      },
+      "once": true
+    },
+    "S11_ring": {
+      "flags": {
+        "oath_bell_rung": true
+      },
+      "add": {
+        "fortune": 1
+      },
+      "once": true
+    },
+    "S11_pin": {
+      "flags": {
+        "iron_pin": false,
+        "iron_pin_seated": true
+      },
+      "once": true
+    },
+    "S12_old_seal": {
+      "flags": {
+        "broken_seal": true,
+        "pay_chest_slot": true
+      },
+      "once": true
+    },
+    "S12_iron": {
+      "flags": {
+        "iron_pin": false,
+        "iron_pin_seated": true
+      },
+      "once": true
+    },
+    "S12_purse": {
+      "add": {
+        "silver_crowns": 6
+      },
+      "once": true
+    }
+  },
+  "choices": [
+    {
+      "flags": {
+        "prison_keys": true
+      },
+      "passage": "S02_start",
+      "label": "Go back for the old man's water.",
+      "target": "S02_crock",
+      "display": "Go back for the old man's water."
+    },
+    {
+      "flags": {
+        "prison_keys": true
+      },
+      "visited": {
+        "S02_crock": false
+      },
+      "passage": "S02_door",
+      "label": "If you have not brought him water, go back for the crock.",
+      "target": "S02_crock",
+      "display": "Go back for the crock."
+    },
+    {
+      "flags": {
+        "prison_keys": true
+      },
+      "visited": {
+        "S02_crock": false
+      },
+      "passage": "S02_winch",
+      "label": "If you have not brought him water, leave the handle wedged and fetch the crock first.",
+      "target": "S02_crock",
+      "display": "Leave the handle wedged and fetch the crock first."
+    },
+    {
+      "flags": {
+        "evidence_room_unlocked": true
+      },
+      "passage": "S02_free",
+      "label": "Go into the room Cerd opens for you.",
+      "target": "S02_evidence",
+      "display": "Go into the room Cerd opens for you."
+    },
+    {
+      "flags": {
+        "evidence_room_key": true
+      },
+      "passage": "S02_threat",
+      "label": "Use the evidence-room key to open the plank door.",
+      "target": "S02_evidence",
+      "display": "Use the evidence-room key to open the plank door.",
+      "effect": {
+        "flags": {
+          "evidence_room_unlocked": true
+        }
+      }
+    },
+    {
+      "flags": {
+        "evidence_room_key": true
+      },
+      "passage": "S02_victory",
+      "label": "Unlock the plank door and go inside.",
+      "target": "S02_evidence",
+      "display": "Unlock the plank door and go inside.",
+      "effect": {
+        "flags": {
+          "evidence_room_unlocked": true
+        }
+      }
+    },
+    {
+      "visited": {
+        "S02_gear": false
+      },
+      "passage": "S02_evidence",
+      "label": "If your gear is still under the bench, take it and see what is left in the pack.",
+      "target": "S02_gear",
+      "display": "Take your gear from under the bench and see what is left in the pack."
+    },
+    {
+      "flags": {
+        "west_road_entry": false
+      },
+      "passage": "S02_evidence",
+      "label": "If you have not read the bottom of the page, brush the sand aside and read it.",
+      "target": "S02_daybook",
+      "display": "Brush the sand aside and read the bottom of the page."
+    },
+    {
+      "flags": {
+        "west_road_entry": true
+      },
+      "visited": {
+        "S02_ledger": false
+      },
+      "passage": "S02_evidence",
+      "label": "If you have read the entry and the daybook is still on the desk, take it with you.",
+      "target": "S02_ledger",
+      "display": "Take the daybook with you."
+    },
+    {
+      "flags": {
+        "west_road_entry": false
+      },
+      "passage": "S02_gear",
+      "label": "If you have not read the bottom of the page, look at the daybook.",
+      "target": "S02_daybook",
+      "display": "Look at the daybook."
+    },
+    {
+      "flags": {
+        "west_road_entry": true
+      },
+      "visited": {
+        "S02_ledger": false
+      },
+      "passage": "S02_gear",
+      "label": "If you have read the entry and the daybook is still on the desk, take it with you.",
+      "target": "S02_ledger",
+      "display": "Take the daybook with you."
+    },
+    {
+      "visited": {
+        "S02_ledger": false
+      },
+      "passage": "S02_daybook",
+      "label": "Take the daybook as it is, with the names and payments still in it.",
+      "target": "S02_ledger",
+      "display": "Take the daybook as it is, with the names and payments still in it."
+    },
+    {
+      "visited": {
+        "S02_gear": false
+      },
+      "passage": "S02_daybook",
+      "label": "Leave the daybook on the desk and, if you have not recovered your gear, take it from under the bench.",
+      "target": "S02_gear",
+      "display": "Leave the daybook on the desk and take your gear from under the bench."
+    },
+    {
+      "visited": {
+        "S02_gear": false
+      },
+      "passage": "S02_ledger",
+      "label": "If your gear is still under the bench, take it before you go.",
+      "target": "S02_gear",
+      "display": "Take your gear from under the bench before you go."
+    },
+    {
+      "visited": {
+        "S02_free": true
+      },
+      "passage": "S03_start",
+      "label": "If you freed Cerd, ask Bess whether he made it up the stair.",
+      "target": "S03_cerd",
+      "display": "Ask Bess whether Cerd made it up the stair."
+    },
+    {
+      "visited": {
+        "S03_cart": false,
+        "S03_word": false,
+        "S03_flour": false
+      },
+      "passage": "S03_kitchen",
+      "label": "If Bess is still at the hearth and you have not moved the remaining flour sacks, help her load them.",
+      "target": "S03_flour",
+      "display": "Help Bess load the remaining flour sacks."
+    },
+    {
+      "visited": {
+        "S02_crock": true,
+        "S02_free": false,
+        "S02_threat": false,
+        "S02_fight": false,
+        "S03_cart": false,
+        "S03_word": false
+      },
+      "passage": "S03_kitchen",
+      "label": "If you gave Cerd water and left him pinned without threatening or fighting him, and Bess is still here and has not heard where he is, tell her.",
+      "target": "S03_word",
+      "display": "Tell Bess where Cerd is."
+    },
+    {
+      "visited": {
+        "S03_cart": false,
+        "S03_word": false,
+        "S03_broth": false
+      },
+      "passage": "S03_kitchen",
+      "label": "If Bess is still at the hearth, you have not had the broth, and either Cerd spoke for you or you helped with the flour, sit down for the hot meal.",
+      "target": "S03_broth",
+      "display": "Sit down for the hot meal.",
+      "any_of": [
+        {
+          "visited": {
+            "S03_cerd": true
+          }
+        },
+        {
+          "visited": {
+            "S03_flour": true
+          }
+        }
+      ]
+    },
+    {
+      "visited": {
+        "S03_cart": false,
+        "S03_word": false,
+        "S03_buy": false,
+        "S03_trade": false
+      },
+      "quantities": {
+        "copper_pennies": {
+          "min": 2
+        }
+      },
+      "passage": "S03_kitchen",
+      "label": "If Bess is still here, her food parcel is unsold and you have 2 copper pennies, buy it.",
+      "target": "S03_buy",
+      "display": "Buy Bess’s food parcel for 2 copper pennies.",
+      "effect": {
+        "add": {
+          "copper_pennies": -2,
+          "provisions": 1
+        }
+      },
+      "once": true
+    },
+    {
+      "flags": {
+        "weathered_travelling_cloak": true
+      },
+      "visited": {
+        "S03_cart": false,
+        "S03_word": false,
+        "S03_buy": false,
+        "S03_trade": false
+      },
+      "passage": "S03_kitchen",
+      "label": "If Bess is still here, her food parcel is unsold and you have your weathered travelling cloak, offer her the cloak for it.",
+      "target": "S03_trade",
+      "display": "Offer Bess your weathered travelling cloak for her food parcel.",
+      "effect": {
+        "flags": {
+          "weathered_travelling_cloak": false
+        },
+        "add": {
+          "provisions": 1
+        }
+      },
+      "once": true
+    },
+    {
+      "visited": {
+        "S03_cleaver": false
+      },
+      "passage": "S03_kitchen",
+      "label": "If the cleaver is still on the block, take it as a weapon.",
+      "target": "S03_cleaver",
+      "display": "Take the cleaver as a weapon."
+    },
+    {
+      "visited": {
+        "S03_cart": false,
+        "S03_word": false,
+        "S03_flour": true
+      },
+      "passage": "S03_kitchen",
+      "label": "If Bess is still here and you have helped load the flour, see her and the cart out of the kitchen.",
+      "target": "S03_cart",
+      "display": "See Bess and the cart out of the kitchen."
+    },
+    {
+      "visited": {
+        "S03_basket": false
+      },
+      "passage": "S03_store",
+      "label": "If you have not emptied the hanging basket, lower it and lift the lid.",
+      "target": "S03_basket",
+      "display": "Lower the hanging basket and lift the lid."
+    },
+    {
+      "visited": {
+        "S03_flour": true
+      },
+      "passage": "S03_store",
+      "label": "If the green door is unlocked, go into the delivery bay without opening the yard hatch.",
+      "target": "S03_bay",
+      "display": "Go into the delivery bay without opening the yard hatch."
+    },
+    {
+      "visited": {
+        "S03_feed": false,
+        "S03_hound_victory": false
+      },
+      "quantities": {
+        "provisions": {
+          "min": 1
+        }
+      },
+      "passage": "S03_yard",
+      "label": "If the hound is still guarding the hatch and you have 1 provision, throw food well clear of the recess.",
+      "target": "S03_feed",
+      "display": "Throw 1 provision well clear of the recess.",
+      "effect": {
+        "add": {
+          "provisions": -1
+        }
+      },
+      "once": true
+    },
+    {
+      "visited": {
+        "S03_feed": false,
+        "S03_hound_victory": false
+      },
+      "passage": "S03_yard",
+      "label": "If the hound is still guarding the hatch, press in between the bins and drive it off.",
+      "target": "S03_hound",
+      "display": "Press in between the bins and drive the hound off."
+    },
+    {
+      "passage": "S03_yard",
+      "label": "If the hound has gone or you killed it, go in through the delivery hatch.",
+      "target": "S03_bay",
+      "display": "Go in through the delivery hatch.",
+      "any_of": [
+        {
+          "visited": {
+            "S03_feed": true
+          }
+        },
+        {
+          "visited": {
+            "S03_hound_victory": true
+          }
+        }
+      ]
+    },
+    {
+      "visited": {
+        "S03_till": false
+      },
+      "passage": "S03_bay",
+      "label": "If you have not searched the broken till, lift its lid.",
+      "target": "S03_till",
+      "display": "Lift the lid of the broken till."
+    },
+    {
+      "visited": {
+        "S03_flour": true
+      },
+      "passage": "S03_bay",
+      "label": "If the green door is unlocked, return through the dry store.",
+      "target": "S03_store",
+      "display": "Return through the dry store."
+    },
+    {
+      "passage": "S03_bay",
+      "label": "If the hound has gone or you killed it, go out through the hatch and back in by the kitchen door.",
+      "target": "S03_kitchen",
+      "display": "Go out through the hatch and back in by the kitchen door.",
+      "any_of": [
+        {
+          "visited": {
+            "S03_feed": true
+          }
+        },
+        {
+          "visited": {
+            "S03_hound_victory": true
+          }
+        }
+      ]
+    },
+    {
+      "visited": {
+        "S03_flour": true
+      },
+      "passage": "S03_till",
+      "label": "If the green door is unlocked, return through the dry store.",
+      "target": "S03_store",
+      "display": "Return through the dry store."
+    },
+    {
+      "passage": "S03_till",
+      "label": "If the hound has gone or you killed it, go out through the hatch and back in by the kitchen door.",
+      "target": "S03_kitchen",
+      "display": "Go out through the hatch and back in by the kitchen door.",
+      "any_of": [
+        {
+          "visited": {
+            "S03_feed": true
+          }
+        },
+        {
+          "visited": {
+            "S03_hound_victory": true
+          }
+        }
+      ]
+    },
+    {
+      "visited": {
+        "S04_knife": false
+      },
+      "passage": "S04_spear",
+      "label": "If the man with your hunting knife is still here and you have not spoken to him, ask him about it.",
+      "target": "S04_knife",
+      "display": "Ask the man about your hunting knife."
+    },
+    {
+      "quantities": {
+        "silver_crowns": {
+          "min": 1
+        }
+      },
+      "passage": "S04_knife",
+      "label": "If you have 1 silver crown, buy the knife and the gate word.",
+      "target": "S04_buy",
+      "display": "Buy the knife and the gate word for 1 silver crown.",
+      "effect": {
+        "flags": {
+          "hunting_knife": true,
+          "rowan": true
+        },
+        "add": {
+          "silver_crowns": -1
+        }
+      },
+      "once": true
+    },
+    {
+      "visited": {
+        "S04_spear": false
+      },
+      "passage": "S04_knife",
+      "label": "If the spear is still in the rack, take it instead.",
+      "target": "S04_spear",
+      "display": "Take the spear from the rack instead."
+    },
+    {
+      "quantities": {
+        "silver_crowns": {
+          "min": 1
+        }
+      },
+      "passage": "S04_ferry",
+      "label": "If you have 1 silver crown, buy the knife and the gate word.",
+      "target": "S04_buy",
+      "display": "Buy the knife and the gate word for 1 silver crown.",
+      "effect": {
+        "flags": {
+          "hunting_knife": true,
+          "rowan": true
+        },
+        "add": {
+          "silver_crowns": -1
+        }
+      },
+      "once": true
+    },
+    {
+      "visited": {
+        "S04_spear": false
+      },
+      "passage": "S04_ferry",
+      "label": "If the spear is still in the rack, take it and leave Pell to his horse.",
+      "target": "S04_spear",
+      "display": "Take the spear and leave Pell to his horse."
+    },
+    {
+      "visited": {
+        "S04_spear": false
+      },
+      "passage": "S04_buy",
+      "label": "If the spear is still in the rack, take it before you go.",
+      "target": "S04_spear",
+      "display": "Take the spear before you go."
+    },
+    {
+      "visited": {
+        "S04_spear": false
+      },
+      "passage": "S04_back_away",
+      "label": "If the spear is still in the rack, take it on your way out.",
+      "target": "S04_spear",
+      "display": "Take the spear on your way out."
+    },
+    {
+      "visited": {
+        "S04_spear": false
+      },
+      "passage": "S04_victory",
+      "label": "If the spear is still in the rack, take it before you go.",
+      "target": "S04_spear",
+      "display": "Take the spear before you go."
+    },
+    {
+      "visited": {
+        "S04_spear": false
+      },
+      "passage": "S04_escape",
+      "label": "If the spear is still in the rack, take it before you go.",
+      "target": "S04_spear",
+      "display": "Take the spear before you go."
+    },
+    {
+      "visited": {
+        "S05_sentry_down": true
+      },
+      "passage": "S05_chapel",
+      "label": "If you defeated the dead sentry, cut across the grass to the gatehouse.",
+      "target": "S05_gatehouse",
+      "display": "Cut across the grass to the gatehouse."
+    },
+    {
+      "flags": {
+        "rowan": true
+      },
+      "passage": "S05_gatehouse",
+      "label": "If Pell told you the watchword, give it to the sergeant.",
+      "target": "S05_word",
+      "display": "Give the watchword to the sergeant."
+    },
+    {
+      "quantities": {
+        "silver_crowns": {
+          "min": 1
+        }
+      },
+      "passage": "S05_price",
+      "label": "If you have 1 silver crown, pay him and leave through the gate without Mara.",
+      "target": "S05_bribe",
+      "display": "Pay the sergeant 1 silver crown and leave through the gate without Mara.",
+      "effect": {
+        "add": {
+          "silver_crowns": -1
+        }
+      },
+      "once": true
+    },
+    {
+      "flags": {
+        "coil_of_rope": true
+      },
+      "passage": "S05_postern",
+      "label": "If you have the coil of rope, tie it to the hinge strap and descend, leaving Blackmoor without Mara.",
+      "target": "S05_rope_down",
+      "display": "Tie the coil of rope to the hinge strap and descend, leaving Blackmoor without Mara.",
+      "effect": {
+        "flags": {
+          "coil_of_rope": false
+        }
+      }
+    },
+    {
+      "flags": {
+        "daybook": true
+      },
+      "passage": "S05_road",
+      "label": "If you carry the daybook, take it to the town and lay it before the reeve.",
+      "target": "S05_road_book",
+      "display": "Take the daybook to the town and lay it before the reeve."
+    },
+    {
+      "flags": {
+        "daybook": true
+      },
+      "passage": "S06_questions",
+      "label": "If you carry the daybook, show him the entry for the west road house.",
+      "target": "S06_daybook",
+      "display": "Show Hadran the entry for the west road house."
+    },
+    {
+      "flags": {
+        "west_road_entry": true
+      },
+      "passage": "S06_questions",
+      "label": "If you read the daybook, claim his patron already knows what’s in it.",
+      "target": "S06_bluff",
+      "display": "Claim Hadran’s patron already knows what’s in the daybook."
+    },
+    {
+      "flags": {
+        "daybook": true
+      },
+      "passage": "S06_pin_question",
+      "label": "If you carry the daybook, show him the entry for the west road house.",
+      "target": "S06_daybook",
+      "display": "Show Hadran the entry for the west road house."
+    },
+    {
+      "flags": {
+        "west_road_entry": true
+      },
+      "passage": "S06_pin_question",
+      "label": "If you read the daybook, claim his patron already knows what’s in it.",
+      "target": "S06_bluff",
+      "display": "Claim Hadran’s patron already knows what’s in the daybook."
+    },
+    {
+      "flags": {
+        "daybook": true
+      },
+      "passage": "S06_daybook",
+      "label": "Give him the daybook for the iron pin instead of the money.",
+      "target": "S06_barter",
+      "display": "Give Hadran the daybook for the iron pin instead of the money.",
+      "effect": {
+        "flags": {
+          "daybook": false,
+          "iron_pin": true
+        }
+      },
+      "once": true
+    },
+    {
+      "flags": {
+        "daybook": true
+      },
+      "passage": "S06_daybook",
+      "label": "Give him the daybook for 2 silver crowns and his promise of passage through the gate.",
+      "target": "S06_payment",
+      "display": "Give Hadran the daybook for 2 silver crowns and his promise of passage through the gate.",
+      "effect": {
+        "flags": {
+          "daybook": false
+        },
+        "add": {
+          "silver_crowns": 2
+        }
+      },
+      "once": true
+    },
+    {
+      "flags": {
+        "iron_pin": true
+      },
+      "passage": "S06_cradle",
+      "label": "Give Hadran the iron pin and trust him to lower you.",
+      "target": "S06_drop",
+      "display": "Give Hadran the iron pin and trust him to lower you.",
+      "effect": {
+        "flags": {
+          "iron_pin": false
+        }
+      }
+    },
+    {
+      "visited": {
+        "S02_free": true
+      },
+      "passage": "S07_start",
+      "label": "If you freed Cerd and left on good terms, go towards the tapping you now hear behind the charcoal bins.",
+      "target": "S07_cerd",
+      "display": "Go towards the tapping behind the charcoal bins."
+    },
+    {
+      "visited": {
+        "S02_crock": true,
+        "S02_free": false,
+        "S02_threat": false,
+        "S02_fight": false,
+        "S03_word": true
+      },
+      "passage": "S07_start",
+      "label": "If you gave Cerd water, left him pinned without threatening or fighting him, and told Bess where he was, go back at the sound of Bess calling you from the covered walk.",
+      "target": "S07_bess",
+      "display": "Go back at the sound of Bess calling you from the covered walk."
+    },
+    {
+      "flags": {
+        "prison_keys": true
+      },
+      "passage": "S07_bess",
+      "label": "Use the smallest prison key to open the grille behind the bins.",
+      "target": "S07_unlock",
+      "display": "Use the smallest prison key to open the grille behind the bins."
+    },
+    {
+      "visited": {
+        "S07_barrows": false
+      },
+      "passage": "S07_gangway",
+      "label": "If you haven’t tried it before, wedge the empty barrow across the gangway and slip past.",
+      "target": "S07_barrows",
+      "display": "Wedge the empty barrow across the gangway and slip past."
+    },
+    {
+      "visited": {
+        "S07_tin": false
+      },
+      "passage": "S07_digger_lamp",
+      "label": "If you haven’t opened the tin, see what’s inside.",
+      "target": "S07_tin",
+      "display": "Open the tin and see what’s inside."
+    },
+    {
+      "visited": {
+        "S07_lamp": false
+      },
+      "passage": "S07_digger_lamp",
+      "label": "If the lamp is still on the post, take it.",
+      "target": "S07_lamp",
+      "display": "Take the lamp from the post."
+    },
+    {
+      "flags": {
+        "coil_of_rope": true
+      },
+      "passage": "S07_sump",
+      "label": "If you have the coil of rope, use the iron ring to rig a handline.",
+      "target": "S07_handline",
+      "display": "Use the iron ring to rig a handline with your coil of rope."
+    },
+    {
+      "visited": {
+        "S07_shelf": false
+      },
+      "passage": "S07_sump",
+      "label": "If you haven’t already tried crossing the shelf without a rope, edge across it unaided.",
+      "target": "S07_shelf",
+      "display": "Edge across the shelf unaided."
+    },
+    {
+      "flags": {
+        "coil_of_rope": true
+      },
+      "passage": "S07_sump_escape",
+      "label": "Go back to the sump entrance if you have a rope to try the high shelf.",
+      "target": "S07_sump",
+      "display": "Go back to the sump entrance to try the high shelf with your rope."
+    },
+    {
+      "flags": {
+        "teren": true,
+        "diggers_lamp_burning": false
+      },
+      "visited": {
+        "S08_relief": false,
+        "S08_knight_down": false
+      },
+      "passage": "S08_screen",
+      "label": "If the knight is still on watch, you have read the name on the lintel, and you carry no burning light, answer him from the dark.",
+      "target": "S08_relief",
+      "display": "Answer the knight from the dark with the name from the lintel."
+    },
+    {
+      "flags": {
+        "teren": true,
+        "diggers_lamp_burning": true
+      },
+      "visited": {
+        "S08_relief": false,
+        "S08_knight_down": false
+      },
+      "passage": "S08_screen",
+      "label": "If the knight is still on watch, you have read the name on the lintel, and you carry a burning light, put it out and answer him from the dark.",
+      "target": "S08_douse",
+      "display": "Put out your light and answer the knight from the dark with the name from the lintel."
+    },
+    {
+      "visited": {
+        "S08_relief": false,
+        "S08_knight_down": false
+      },
+      "passage": "S08_screen",
+      "label": "If the knight is still on watch, step around the screen and reach for the sword under his eyes.",
+      "target": "S08_knight",
+      "display": "Step around the screen and reach for the sword under the knight’s eyes."
+    },
+    {
+      "passage": "S08_screen",
+      "label": "If you have defeated the knight or sent him off watch, step into the recess.",
+      "target": "S08_slab",
+      "display": "Step into the recess.",
+      "any_of": [
+        {
+          "visited": {
+            "S08_relief": true
+          }
+        },
+        {
+          "visited": {
+            "S08_knight_down": true
+          }
+        }
+      ]
+    },
+    {
+      "visited": {
+        "S08_sword": false
+      },
+      "passage": "S08_slab",
+      "label": "If the sword is still on the slab, take it.",
+      "target": "S08_sword",
+      "display": "Take the sword."
+    },
+    {
+      "visited": {
+        "S09_packet": false
+      },
+      "passage": "S09_start",
+      "label": "If the packet is still on the shelf, open it.",
+      "target": "S09_packet",
+      "display": "Open the packet on the shelf."
+    },
+    {
+      "flags": {
+        "oath_bell_rung": false
+      },
+      "passage": "S09_upper",
+      "label": "If you have not rung the oath bell, pull the cloth clear and ring it from the walk.",
+      "target": "S09_ring",
+      "display": "Pull the cloth clear and ring the oath bell from the walk."
+    },
+    {
+      "flags": {
+        "oath_bell_rung": false
+      },
+      "visited": {
+        "S09_wight_down": false
+      },
+      "passage": "S09_threshold",
+      "label": "If the wight still holds the chain, cross the sill and make for the wall steps.",
+      "target": "S09_wight",
+      "display": "Cross the sill and make for the wall steps."
+    },
+    {
+      "flags": {
+        "oath_bell_rung": false
+      },
+      "visited": {
+        "S09_wight_down": false
+      },
+      "passage": "S09_threshold",
+      "label": "If the wight still holds the chain, get into the recess and knock out the oak key while it pulls.",
+      "target": "S09_fall",
+      "display": "Get into the recess and knock out the oak key while the wight pulls."
+    },
+    {
+      "flags": {
+        "oath_bell_rung": false
+      },
+      "visited": {
+        "S09_wight_down": true
+      },
+      "passage": "S09_threshold",
+      "label": "If the wight has fallen and you have not rung the bell, climb the wall steps to the rope.",
+      "target": "S09_floor_rope",
+      "display": "Climb the wall steps to the rope."
+    },
+    {
+      "flags": {
+        "oath_bell_rung": false
+      },
+      "passage": "S09_floor_rope",
+      "label": "If you have not rung the oath bell, pull the cloth clear and ring it.",
+      "target": "S09_ring",
+      "display": "Pull the cloth clear and ring the oath bell."
+    },
+    {
+      "visited": {
+        "S07_inspection": true
+      },
+      "passage": "S10_landing",
+      "label": "If you came down the inspection stair behind the charcoal bins, look up at the slit from below.",
+      "target": "S10_ledge",
+      "display": "Look up at the slit from below."
+    },
+    {
+      "flags": {
+        "oath_bell_rung": true
+      },
+      "passage": "S11_cradle",
+      "label": "If you rang the oath bell, free Mara and take her out by the stair.",
+      "target": "S11_stair_rescue",
+      "display": "Free Mara and take her out by the stair."
+    },
+    {
+      "flags": {
+        "coil_of_rope": true
+      },
+      "visited": {
+        "S07_inspection": true
+      },
+      "passage": "S11_cradle",
+      "label": "If you have the coil of rope and came down the inspection stair behind the charcoal bins, make a way out through the high slit before freeing Mara.",
+      "target": "S11_rope_rescue",
+      "display": "Use the coil of rope to make a way out through the high slit before freeing Mara.",
+      "effect": {
+        "flags": {
+          "coil_of_rope": false
+        }
+      }
+    },
+    {
+      "flags": {
+        "oath_bell_rung": false
+      },
+      "passage": "S11_cradle",
+      "label": "If you have not rung the oath bell, look back up the stair before you try to bring Mara that way.",
+      "target": "S11_listen",
+      "display": "Look back up the stair before you try to bring Mara that way."
+    },
+    {
+      "flags": {
+        "iron_pin": true
+      },
+      "passage": "S11_stand",
+      "label": "If you have the square-headed iron pin, have Mara rattle the catch while you fit the pin into the old socket.",
+      "target": "S11_pin",
+      "display": "Have Mara rattle the catch while you fit the square-headed iron pin into the old socket."
+    },
+    {
+      "passage": "S12_start",
+      "label": "If you bring Mara out by the stair or the inspection passage without fighting Avar, take the covered walk to the gate.",
+      "target": "S12_unsealed",
+      "display": "Take the covered walk to the gate with Mara.",
+      "any_of": [
+        {
+          "visited": {
+            "S11_stair_rescue": true
+          }
+        },
+        {
+          "visited": {
+            "S11_rope_rescue": true
+          }
+        }
+      ]
+    },
+    {
+      "visited": {
+        "S11_victory": true
+      },
+      "passage": "S12_start",
+      "label": "If you defeat Avar and are still at the bier chamber, look for what the diggers broke.",
+      "target": "S12_old_seal",
+      "display": "Look for what the diggers broke."
+    },
+    {
+      "passage": "S12_old_seal",
+      "label": "If you have the square-headed iron pin or already set it in its socket, use it to fasten Avar to the bier and close the old seal.",
+      "target": "S12_iron",
+      "display": "Use the square-headed iron pin to fasten Avar to the bier and close the old seal.",
+      "any_of": [
+        {
+          "flags": {
+            "iron_pin": true
+          }
+        },
+        {
+          "flags": {
+            "iron_pin_seated": true
+          }
+        }
+      ]
+    },
+    {
+      "flags": {
+        "daybook": true
+      },
+      "passage": "S12_closed_road",
+      "label": "If you still carry the calfskin daybook, take it to the reeve.",
+      "target": "S12_closed_daybook",
+      "display": "Take the calfskin daybook to the reeve."
+    },
+    {
+      "flags": {
+        "daybook": false
+      },
+      "passage": "S12_closed_road",
+      "label": "If you no longer have the daybook or never took it, give the reeve your account without it.",
+      "target": "S12_closed_word",
+      "display": "Give the reeve your account without the daybook."
+    },
+    {
+      "flags": {
+        "daybook": true
+      },
+      "passage": "S12_unsealed",
+      "label": "If you still carry the calfskin daybook, show the carters the entry for the house and take the book to town.",
+      "target": "S12_unsealed_daybook",
+      "display": "Show the carters the entry for the house and take the book to town."
+    },
+    {
+      "flags": {
+        "daybook": false
+      },
+      "passage": "S12_unsealed",
+      "label": "If you no longer have the daybook or never took it, tell the carters what happens when you stop there.",
+      "target": "S12_unsealed_word",
+      "display": "Tell the carters what happens when you stop at the house."
+    }
+  ]
+}

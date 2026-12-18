@@ -6,6 +6,7 @@ from gamebook.compiler import atomic_write
 from gamebook.definition import browser_stamp, cache_browser_stamp, source_id, validate
 from gamebook.opening import Opening
 from gamebook.rulebook import reader_rules
+from item_plan import classify_items
 
 
 def assemble(opening, draft, source):
@@ -43,7 +44,7 @@ def assemble(opening, draft, source):
     return spec
 
 
-def plan_state(root, folder, book, *, review_existing=False, author=None, model=None, rates=None):
+def plan_state(root, folder, book, *, review_existing=False, force_items=False, author=None, model=None, rates=None):
     from ai import Author
     from config import OPENAI_MODEL, MODEL_RATES
     from usage import Usage
@@ -58,20 +59,30 @@ def plan_state(root, folder, book, *, review_existing=False, author=None, model=
     rules = reader_rules(folder)
     source = source_id(book, outline["opening"], rules, brief)
     original = path.read_bytes() if path.exists() else None
-    if original is not None:
-        prior = json.loads(original)
-        if not isinstance(prior, dict) or not prior.get("source"):
+    upstream = folder / "build/mechanics.json"
+    prior = None
+    mechanics = None
+    if upstream.exists():
+        saved = json.loads(upstream.read_bytes())
+        if not isinstance(saved, dict) or not saved.get("source"):
+            raise ValueError(f"Invalid reviewed mechanics in {upstream}")
+        if saved["source"] == source:
+            mechanics = validate(book, saved)
+    if original is not None and not (force_items and mechanics is not None):
+        previous = json.loads(original)
+        if not isinstance(previous, dict) or not previous.get("source"):
             raise ValueError(f"Incompatible {path}; use a fresh adventure directory.")
-        if prior["source"] == source:
-            if validate(book, prior) != prior:
+        if previous["source"] == source:
+            if validate(book, previous) != previous:
                 raise ValueError(f"Invalid compiled mechanics in {path}")
-            if not review_existing:
-                print("Reusing", path)
-                return
-        elif review_existing:
-            raise ValueError("Manuscript changed; rerun normal generation before review.")
-    elif review_existing:
-        raise ValueError("No compiled state to review.")
+            prior = previous
+            if mechanics is None:
+                # The published definition also contains the reviewed input.
+                derived = {"item_types", "item_source", "start_equipped"}
+                mechanics = {k: v for k, v in previous.items() if k not in derived}
+                atomic_write(upstream, json.dumps(mechanics, indent=2, ensure_ascii=False) + "\n")
+    if (review_existing or force_items) and mechanics is None:
+        raise ValueError("No matching compiled mechanics; run normal generation first.")
     model = model or OPENAI_MODEL
     author = author or Author()
     usage = Usage(folder, model, "state", rates or MODEL_RATES.get(model, {}))
@@ -101,8 +112,25 @@ def plan_state(root, folder, book, *, review_existing=False, author=None, model=
             raise ValueError(f"State not saved: {reply.status} {reply.detail}")
         return reply.text
 
+    def publish(base):
+        result = classify_items(root, folder, book, base, opening, model, request, prior, force_items)
+        if (path.read_bytes() if path.exists() else None) != original:
+            raise ValueError("State edited during compilation; no changes saved.")
+        if result != prior or force_items:
+            atomic_write(path, json.dumps(result, indent=2, ensure_ascii=False) + "\n")
+            print("Saved", path)
+            if rules:
+                cache_browser_stamp(folder, browser_stamp(book, outline["opening"], brief, source))
+        else:
+            print("Reusing", path)
+
+    if mechanics is not None and not review_existing:
+        publish(mechanics)
+        if usage.rows:
+            usage.report()
+        return
     if review_existing:
-        draft = prior
+        draft = mechanics
     else:
         print(f"Compiling adventure state from {len(passages)} passages ({model})", flush=True)
         try:
@@ -160,13 +188,9 @@ def plan_state(root, folder, book, *, review_existing=False, author=None, model=
     remaining = list(findings(reviewed, book))
     if (path.read_bytes() if path.exists() else None) != original:
         raise ValueError("State edited during compilation; no changes saved.")
-    if not review_existing or reviewed != prior:
-        atomic_write(path, json.dumps(reviewed, indent=2, ensure_ascii=False) + "\n")
-        print("Saved", path)
-        if rules:
-            # Separate browser metadata only: a rulebook edit before the first
-            # launch must not invalidate the unchanged story or its save ID.
-            cache_browser_stamp(folder, browser_stamp(book, outline["opening"], brief, source))
+    # A failed classification can retry without buying another draft or review.
+    atomic_write(upstream, json.dumps(reviewed, indent=2, ensure_ascii=False) + "\n")
+    publish(reviewed)
     for note in [*ambiguous, *review_notes, *remaining]:
         print(f"State review: {note}")
     usage.report()

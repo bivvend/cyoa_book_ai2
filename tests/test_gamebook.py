@@ -151,11 +151,14 @@ class GamebookTests(unittest.TestCase):
             return subprocess.run([sys.executable, "-B", "-c", guard, "--adventure", "winter", *args],
                                   cwd=self.root, input="q\n", encoding="utf-8", env=env, capture_output=True)
 
+        mechanics = self.folder / "build/mechanics.json"
+        original = mechanics.read_bytes()
         for action in ("--check", "--play", "--compile", "--graph"):
             result = cli(action)
             self.assertEqual(result.returncode, 0, result.stderr)
             if action in ("--check", "--play"):
-                self.assertFalse((self.folder / "build").exists())
+                self.assertEqual(list(mechanics.parent.iterdir()), [mechanics])
+                self.assertEqual(mechanics.read_bytes(), original)
         path = self.folder / "build/gamebook.json"
         old = path.read_bytes()
         self.scene("S01", "## S01_start\n- Broken -> S01_typo")

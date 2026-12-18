@@ -1,7 +1,8 @@
 """A single player's mutable frame, built from a validated adventure definition."""
 from copy import deepcopy
 
-from .definition import load_definition
+from . import action_rules as config
+from .definition import check_slots, inventory, load_definition, owned
 from .opening import Score
 
 
@@ -13,6 +14,10 @@ class Sheet:
         self.start = book.start
         self.stack = []
         self._state = None
+
+    @property
+    def initialized(self):
+        return self._state is not None
 
     @property
     def state(self):
@@ -29,7 +34,8 @@ class Sheet:
         start = self.spec["start"]
         rolled = {k: s.roll() for k, s in self.scores.items()}
         self.state = dict(flags=start["flags"].copy(), initial=rolled,
-                          stats=rolled | start["quantities"], done=[])
+                          stats=rolled | start["quantities"], done=[],
+                          equipped=self.spec.get("start_equipped", {}).copy())
         self.stack = []
         self.enter(self.start)
 
@@ -50,13 +56,68 @@ class Sheet:
                 # Voluntary payments are guarded. Involuntary losses cannot create debt.
                 value = max(0, value)
             self.state["stats"][k] = value
+        for slot, item_id in list(self.state["equipped"].items()):
+            if not owned(self.spec, self.state, item_id):
+                del self.state["equipped"][slot]
         if effect.get("once"):
             self.state["done"].append(key)
 
     def enter(self, pid):
         self.apply(self.spec["entries"].get(pid), pid)
 
+    def exhausted(self):
+        return any(self.state["stats"][k] <= 0 for k in self.scores.keys() & config.ZERO_ENDS_PLAY)
+
+    def actions(self):
+        if self._state is None or self.exhausted() or "item_types" not in self.spec:
+            return []
+        frame = self.state
+        stats = frame["stats"]
+        options = []
+        for key, score in self.scores.items():
+            if key in config.REDUCIBLE_STATS:
+                floor = score.minimum if score.minimum is not None else 0
+                limit = stats[key] - floor
+                if limit > 0:
+                    options.append(dict(action="reduce", id=key, label=score.label, max_amount=limit,
+                                        food_target=key == config.FOOD_TARGET))
+        target = config.FOOD_TARGET
+        amount = config.FOOD_RECOVERY
+        for key, kind in self.spec["item_types"].items():
+            if not owned(self.spec, frame, key):
+                continue
+            if kind in ("weapon", "armour"):
+                action = "unequip" if frame["equipped"].get(kind) == key else "equip"
+                options.append(dict(action=action, id=key, slot=kind))
+            elif kind == "food" and target in self.scores and type(amount) is int and amount > 0:
+                gain = min(amount, frame["initial"][target] - stats[target])
+                if gain > 0:
+                    options.append(dict(action="consume", id=key, target=target, recovery=gain))
+        return options
+
+    def act(self, action, key, amount):
+        offer = next((a for a in self.actions() if a["action"] == action and a["id"] == key), None)
+        if not offer or (action != "reduce" and amount is not None):
+            raise ValueError("Unavailable character action or invalid parameters")
+        if action == "reduce":
+            if type(amount) is not int or not 0 < amount <= offer["max_amount"]:
+                raise ValueError(f"Deduct between 1 and {offer['max_amount']}")
+            self.apply({"add": {key: -amount}}, None)
+        elif action == "consume":
+            effect = {"add": {offer["target"]: offer["recovery"]}}
+            if key in self.spec["equipment"]:
+                effect["flags"] = {key: False}
+            else:
+                effect["add"][key] = -1
+            self.apply(effect, None)
+        elif action == "equip":
+            self.state["equipped"][offer["slot"]] = key
+        else:
+            del self.state["equipped"][offer["slot"]]
+
     def options(self, passage, history):
+        if self.exhausted():
+            return []
         visited = set(history) | {passage.id}
         frame = self.state
 
@@ -99,6 +160,10 @@ class Sheet:
                     or frame["stats"].keys() != self.scores.keys() | start["quantities"].keys()
                     or not all(type(v) is int for v in [*frame["stats"].values(), *frame["initial"].values()])):
                 raise ValueError
+            frame.setdefault("equipped", {})
+            if not isinstance(frame["equipped"], dict) or any(frame["stats"][k] < 0 for k in start["quantities"]):
+                raise ValueError
+            check_slots(self.spec, frame)
         self.state, self.stack = data["state"], data["back"]
 
     def peek_character(self, notes):
@@ -123,7 +188,15 @@ class Sheet:
         equipment = labels("equipment")
         equipment.extend(f"{label}: {stats[k]}" for k, label in self.spec["counted_equipment"].items()
                          if k in self.spec["opening_balances"] or stats[k])
-        return dict(stats=values, equipment=equipment, notes=labels("notes") + ([notes] if notes else []))
+        result = dict(stats=values, equipment=equipment, notes=labels("notes") + ([notes] if notes else []))
+        if "item_types" in self.spec:
+            result["equipped"] = frame.get("equipped", self.spec["start_equipped"]).copy()
+            result["items"] = [
+                dict(id=k, label=label, type=self.spec["item_types"][k], quantity=owned(self.spec, frame, k))
+                for k, label in inventory(self.spec).items()
+                if owned(self.spec, frame, k) or k in self.spec["opening_balances"]]
+            result["actions"] = self.actions()
+        return result
 
     def display(self, notes):
         sheet = self.character(notes)

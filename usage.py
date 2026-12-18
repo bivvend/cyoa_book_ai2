@@ -41,7 +41,7 @@ class Usage:
     def report(self):
         print(f"Run: {len(self.rows)} model request(s)")
         for group, stages in [("Planning", ("plot", "outline", "art_plan", "review_plot")), ("Scene writing", ("scene",)),
-                              ("Extraction", ("scene_note", "memory")), ("Mechanics", ("state", "state_review"))]:
+                              ("Extraction", ("scene_note", "memory")), ("Mechanics", ("state", "state_review", "items"))]:
             rows = [row for row in self.rows if row["stage"] in stages]
             if not rows:
                 continue

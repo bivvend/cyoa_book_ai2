@@ -94,7 +94,7 @@ def selected(ids, until):
 
 def run(root, adventure, until, model, author, *, context_mode="compact", memory_only=False,
         refresh_memory=None, rates=None, review_enabled=False, explicit_review=False,
-        bypass_review=False, reviewer=None, reviewer_rates=None):
+        bypass_review=False, reviewer=None, reviewer_rates=None, artwork=True):
     if (not re.fullmatch(r"[\w-]+(?:[ .][\w-]+)*", adventure)
             or PureWindowsPath(adventure).is_reserved()):
         raise ValueError("Use a simple adventure directory name")
@@ -286,7 +286,8 @@ def run(root, adventure, until, model, author, *, context_mode="compact", memory
             if any(f.severity == "error" for f in findings):
                 raise ValueError("Fix manuscript errors before compiling mechanics.")
             plan_state(root, folder, book, author=author, model=model, rates=rates)
-            generate_emblem(folder, author)
+            if artwork:
+                generate_emblem(folder, author)
     finally:
         if review_usage.rows:
             print(f"Plot review ({review_usage.model}):")

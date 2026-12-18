@@ -1,0 +1,83 @@
+{
+  "source": "2808b8a9f6029b560e92b348f5560664a7398bb67bb0c6b87deddf0f018eaf89",
+  "opening_balances": [
+    "rye_loaves",
+    "silver_pennies"
+  ],
+  "start": {
+    "stats": [
+      {
+        "id": "endurance",
+        "label": "Endurance",
+        "initial": 20,
+        "minimum": 0,
+        "maximum": 20
+      },
+      {
+        "id": "fortune",
+        "label": "Fortune",
+        "initial": 9,
+        "minimum": 0,
+        "maximum": 9
+      },
+      {
+        "id": "skill",
+        "label": "Skill",
+        "initial": 8,
+        "minimum": 0,
+        "maximum": 8
+      }
+    ],
+    "flags": {
+      "hunting_knife": true,
+      "short_sword": true,
+      "chainmail_shirt": true,
+      "sealed_letter": false,
+      "sister_upper_steps": false,
+      "ferryman_read_letter": false
+    },
+    "quantities": {
+      "rye_loaves": 2,
+      "silver_pennies": 6
+    }
+  },
+  "equipment": {
+    "hunting_knife": "Hunting knife",
+    "short_sword": "Short sword",
+    "chainmail_shirt": "Chainmail shirt",
+    "sealed_letter": "Sealed letter"
+  },
+  "notes": {
+    "sister_upper_steps": "She took the high footbridge. She’ll come down by the upper steps."
+  },
+  "counted_equipment": {
+    "rye_loaves": "Fresh rye loaves",
+    "silver_pennies": "Silver pennies"
+  },
+  "entries": {
+    "S01_tollhouse": {
+      "flags": {
+        "sealed_letter": true
+      },
+      "once": true
+    },
+    "S01_letter": {
+      "flags": {
+        "ferryman_read_letter": true,
+        "sister_upper_steps": true
+      },
+      "once": true
+    }
+  },
+  "choices": [
+    {
+      "flags": {
+        "sealed_letter": true
+      },
+      "passage": "S01_pier",
+      "label": "If you collected the sealed letter, show it to the ferryman.",
+      "target": "S01_letter",
+      "display": "Show the sealed letter to the ferryman."
+    }
+  ]
+}

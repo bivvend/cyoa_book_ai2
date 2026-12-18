@@ -37,16 +37,16 @@ class BuildTests(unittest.TestCase):
         author = Replay(empty=empty)
         with redirect_stdout(io.StringIO()):
             run(self.root, "Fresh", "all", "test", author)
-            self.assertEqual(len(author.calls), 7)
+            self.assertEqual(len(author.calls), 7 if empty else 8)
             run(self.root, "Fresh", "all", "test", author)
-            self.assertEqual(len(author.calls), 7)
+            self.assertEqual(len(author.calls), 7 if empty else 8)
         self.book, findings = compile_book(self.folder)
         self.assertFalse(findings)
         return GameSession(self.book, self.folder)
 
     def test_statless_empty_build(self):
         session = self.build(empty=True)
-        self.assertEqual(session.view()["character"], dict(stats={}, equipment=[], notes=[]))
+        self.assertEqual(session.view()["character"], dict(stats={}, equipment=[], notes=[], items=[], actions=[], equipped={}))
         self.assertTrue(session.view()["ended"])
         self.assertEqual(len(list(Paper(self.book, self.folder).setup())), 1)
 

@@ -2,11 +2,16 @@ import argparse
 import os
 from pathlib import Path
 
+from gamebook.definition import ITEM_TYPES
 
 
 def main():
     parser = argparse.ArgumentParser(description="Generate or play a named gamebook.")
     parser.add_argument("--adventure", required=True, help="adventure name and directory under adventures/")
+    parser.add_argument("--brief", type=Path, help="start a fresh adventure from this prose file")
+    parser.add_argument("--no-art", action="store_true", help="skip automatic emblem generation")
+    parser.add_argument("--expect-types", choices=ITEM_TYPES, nargs="+", help="minimum type counts for --verify; repeat a type for multiples")
+    parser.add_argument("--verify", action="store_true", help="load and exercise the completed build without touching saves")
     parser.add_argument("--until", metavar="STAGE", help="plot, outline, a scene ID such as S06, or all; default: first three outlined scenes")
     parser.add_argument("--context-mode", choices=["compact", "full"], default=None)
     review = parser.add_mutually_exclusive_group()
@@ -16,7 +21,7 @@ def main():
     actions.add_argument("--complete", action="store_true", help="generate through the final outlined scene")
     actions.add_argument("--memory-only", action="store_true", help="backfill existing scenes only")
     actions.add_argument("--refresh-memory", metavar="SCENE")
-    for name in ("plan-art", "generate-art", "plan-front", "generate-front-art", "plan-state", "review-state"):
+    for name in ("plan-art", "generate-art", "plan-front", "generate-front-art", "plan-state", "review-state", "classify-items"):
         actions.add_argument("--" + name, dest="art", action="store_const", const=name)
     parser.add_argument("--count", type=int)
     parser.add_argument("--style")
@@ -37,6 +42,13 @@ def main():
     parser.add_argument("--pdf-lossless-interiors", action="store_true")
     parser.add_argument("--resume", action="store_true", help="start the local API from an existing save")
     args = parser.parse_args()
+    if (args.brief or args.no_art) and (args.art or args.offline or args.memory_only or args.refresh_memory):
+        parser.error("--brief and --no-art are generation options")
+    if args.expect_types and not args.verify:
+        parser.error("--expect-types requires --verify")
+    if args.verify and not (args.complete or args.art == "classify-items" or
+                            (args.until == "all" and not (args.memory_only or args.refresh_memory))):
+        parser.error("--verify requires --complete, --until all or --classify-items")
     if args.pdf_state and args.offline != "pdf":
         parser.error("--pdf-state requires --pdf")
     if args.resume and args.offline != "serve":
@@ -74,16 +86,25 @@ def main():
         parser.error("offline actions do not take generation options")
     try:
         root = Path(__file__).resolve().parent
-        if args.art in ("plan-state", "review-state"):
-            from gamebook.cli import adventure_folder
+        from gamebook.cli import adventure_folder
+        from gamebook.verify import verify_build
+        folder = adventure_folder(root, args.adventure)
+        if args.brief:
+            from generation import read, save
+            if folder.exists() and any(folder.iterdir()):
+                raise ValueError(f"--brief requires an empty destination: {folder}")
+            save(folder / "brief.md", read(args.brief))
+        if args.art in ("plan-state", "review-state", "classify-items"):
             from gamebook.compiler import compile_book
             from state_plan import plan_state
-            folder = adventure_folder(root, args.adventure)
             book, findings = compile_book(folder)
             errors = [str(f) for f in findings if f.severity == "error"]
             if errors:
                 raise ValueError("\n".join(errors))
-            plan_state(root, folder, book, review_existing=args.art == "review-state")
+            plan_state(root, folder, book, review_existing=args.art == "review-state",
+                       force_items=args.art == "classify-items")
+            if args.verify:
+                verify_build(folder, args.expect_types)
             return
         if args.art in ("plan-front", "generate-front-art"):
             from front_matter import front_command
@@ -106,7 +127,10 @@ def main():
             OPENAI_MODEL, Author(), context_mode=args.context_mode or "compact", memory_only=args.memory_only,
             refresh_memory=args.refresh_memory, rates=MODEL_RATES.get(OPENAI_MODEL),
             review_enabled=PLOT_REVIEW_ENABLED if args.review is None else args.review,
-            explicit_review=args.review is True, bypass_review=args.review is False, reviewer=reviewer, reviewer_rates=MODEL_RATES.get(reviewer))
+            explicit_review=args.review is True, bypass_review=args.review is False, reviewer=reviewer, reviewer_rates=MODEL_RATES.get(reviewer),
+            artwork=not args.no_art)
+        if args.verify:
+            verify_build(folder, args.expect_types)
     except (ValueError, OSError, RuntimeError, ImportError) as exc:
         label = "Gamebook" if args.offline else "Generation stopped"
         parser.exit(1, f"{label}: {exc}\n")

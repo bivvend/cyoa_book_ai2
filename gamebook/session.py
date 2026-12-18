@@ -1,4 +1,5 @@
 """Shared navigation, state transitions and session saves."""
+from copy import deepcopy
 import json
 import re
 
@@ -49,9 +50,27 @@ class GameSession:
             illustration=None,
             choices=[dict(id=cid, text=text) for cid, _, text in self.options()],
             character=self.active.character(notes),
-            ended=passage.ending or self.pending is not None,
+            ended=passage.ending or self.pending is not None or self.active.exhausted(),
             pending=self.pending is not None,
         )
+
+    def action(self, action, key, amount=None):
+        # Sheet actions do not push a navigation frame. Commit only once the
+        # same save used by the terminal has been atomically replaced.
+        if not self.active.initialized:
+            raise ValueError("Read the game before acting")
+        before = self.active.state
+        self.active.state = deepcopy(before)
+        try:
+            self.active.act(action, key, amount)
+            view = self.view()
+            self.write_save()
+        except Exception:
+            self.active.state = before
+            raise
+        self.revision += 1
+        view["revision"] = self.revision
+        return view
 
     def choose(self, choice_id):
         for cid, choice, _ in self.options():

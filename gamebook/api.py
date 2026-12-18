@@ -5,6 +5,7 @@ import json
 import logging
 from pathlib import Path
 from threading import Lock
+from typing import Literal
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException
@@ -21,6 +22,14 @@ class Selection(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
     choice_id: str
     revision: int
+
+
+class Action(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+    revision: int
+    action: Literal["reduce", "consume", "equip", "unequip"]
+    id: str
+    amount: int | None = None
 
 
 def published_art(folder, book):
@@ -131,6 +140,20 @@ def create_app(session, *, folder=None):
     def game():
         with lock:
             return player_view(session.view())
+
+    @app.post("/api/action")
+    def act(command: Action):
+        """Use a character.actions ID and the latest revision from GET /api/game.
+        Only reduce takes an amount. Successful actions save progress."""
+        with lock:
+            if command.revision != session.revision:
+                raise HTTPException(409, "Stale revision; fetch /api/game")
+            try:
+                return player_view(session.action(command.action, command.id, command.amount))
+            except ValueError as exc:
+                raise HTTPException(400, str(exc)) from exc
+            except OSError as exc:
+                raise HTTPException(500, "Could not save action; no change made") from exc
 
     @app.post("/api/choice")
     def choose(selection: Selection):

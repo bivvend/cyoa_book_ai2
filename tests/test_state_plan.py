@@ -21,7 +21,7 @@ class StatePlanTests(unittest.TestCase):
             (folder/"scenes/S01.md").write_text(
                 f"## S01_start\nYou carry the cup.\n- {label} -> S01_end\n- If you have one silver, pay. -> S01_end\n## S01_end\n**The End**")
             (base/"prompts").mkdir()
-            for name in ("state.md", "state_review.md"):
+            for name in ("state.md", "state_review.md", "items.md"):
                 (base/"prompts"/name).write_bytes((root/"prompts"/name).read_bytes())
             from replay_build import EMPTY
             opening = dict(EMPTY, equipment=[{"id": "cup", "label": "Cup"}],
@@ -46,10 +46,11 @@ class StatePlanTests(unittest.TestCase):
                 review = {"changes": [], "ambiguous": [
                     "Manual condition.", {"passage": "S01_start", "evidence": ["S01_start:2"],
                                           "reason": "Numeric requirement remains manual."}]}
-                generate.side_effect = [Reply(json.dumps(spec)), Reply(json.dumps(review))]
+                generate.side_effect = [Reply(json.dumps(spec)), Reply(json.dumps(review)),
+                                        Reply(json.dumps({"cup":"none","silver":"currency"}))]
                 plan_state(base, folder, compile_book(folder)[0])
                 offline(base,"test","play")
-                review_input = json.loads(generate.call_args.args[2])
+                review_input = json.loads(generate.call_args_list[-2].args[2])
                 self.assertEqual(review_input["evidence"][0]["ids"], ["S01_start:1"])
                 self.assertIn("not-an-id", review_input["ambiguous"][0])
                 saved = (folder/"state.json").read_bytes()
@@ -58,7 +59,7 @@ class StatePlanTests(unittest.TestCase):
                 session = GameSession(compile_book(folder)[0], folder)
                 self.assertEqual(session.view()["choices"], [{"id": "S01_start:1", "text": choice["display"]}])
                 offline(base,"test","play")
-                self.assertEqual(generate.call_count,3)
+                self.assertEqual(generate.call_count,4)
                 self.assertEqual(play.call_count,3)
                 self.assertEqual(saved,(folder/"state.json").read_bytes())
 

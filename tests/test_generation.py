@@ -78,7 +78,7 @@ class GenerationTests(unittest.TestCase):
     def test_full_run_and_context(self):
         self.generate()
         ids = ["S01", "S02", "S03"]
-        expected = {"brief.md", "plot.md", "outline.json", "usage.jsonl", "state.json"} | {
+        expected = {"brief.md", "plot.md", "outline.json", "usage.jsonl", "state.json", "build/mechanics.json"} | {
             f"{folder}/{sid}.md" for sid in ids for folder in ["scenes", "scene_notes"]} | {f"memory/{sid}.json" for sid in ids}
         self.assertEqual(expected, {p.relative_to(self.folder).as_posix()
                                     for p in self.folder.rglob("*") if p.is_file()})
@@ -244,7 +244,7 @@ class GenerationTests(unittest.TestCase):
         self.assertIn("none yet", " ".join(ending_report(book)))
         self.assertEqual(book.continuations, ["S04_start"])
         originals = {p: p.read_bytes() for p in self.folder.rglob("*")
-                     if p.is_file() and p.name not in ("usage.jsonl", "state.json")}
+                     if p.is_file() and p.name not in ("usage.jsonl", "state.json", "mechanics.json")}
 
         fourth = ("## S04_start\nThe cracked support shifts.\n- Reach under it. -> S04_fall\n"
                   "- Step back. -> S04_safe\n## S04_fall\nYou pocket the silver buckle. The roof falls.\n"

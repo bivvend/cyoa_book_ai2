@@ -1,0 +1,63 @@
+{
+  "scenes": [
+    {
+      "id": "S01",
+      "description": "The tollhouse detour rejoins the direct route at the pier, where a hungry passenger asks about the rye and the flooded ford offers a fatal shortcut. The clerk’s sealed letter, if collected and shown to the ferryman, reveals where the sister will reach the water. Leaving at once gets everyone aboard out safely but leaves her behind. Waiting brings her aboard at the upper steps if the ferryman has read the letter; otherwise, the ferry waits at the wrong landing and leaves her alive on the steps.",
+      "title": "The Last Crossing"
+    }
+  ],
+  "opening": {
+    "notes": [],
+    "quantities": [
+      {
+        "amount": 2,
+        "id": "rye_loaves",
+        "label": "Fresh rye loaves"
+      },
+      {
+        "amount": 6,
+        "id": "silver_pennies",
+        "label": "Silver pennies"
+      }
+    ],
+    "situation": "The last ferry out of the flooded village is ready to leave. The ferryman has sent you to ring the departure bell, but your sister is still across the flood. The last time you saw her, she was coming down the far bank.",
+    "private": [],
+    "stats": [
+      {
+        "initial": 20,
+        "maximum": 20,
+        "id": "endurance",
+        "label": "Endurance",
+        "minimum": 0
+      },
+      {
+        "initial": 9,
+        "maximum": 9,
+        "id": "fortune",
+        "label": "Fortune",
+        "minimum": 0
+      },
+      {
+        "initial": 8,
+        "maximum": 8,
+        "id": "skill",
+        "label": "Skill",
+        "minimum": 0
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Hunting knife",
+        "id": "hunting_knife"
+      },
+      {
+        "label": "Short sword",
+        "id": "short_sword"
+      },
+      {
+        "label": "Chainmail shirt",
+        "id": "chainmail_shirt"
+      }
+    ]
+  }
+}

@@ -1506,5 +1506,33 @@
       "target": "S12_unsealed_word",
       "display": "Tell the carters what happens when you stop at the house."
     }
-  ]
+  ],
+  "item_types": {
+    "linen_shirt": "none",
+    "ragged_trousers": "none",
+    "leather_shoes": "none",
+    "prison_keys": "plot",
+    "ash_slat": "weapon",
+    "evidence_room_key": "plot",
+    "turnkey_knife": "weapon",
+    "short_sword": "weapon",
+    "leather_jerkin": "armour",
+    "weathered_travelling_cloak": "none",
+    "tinderbox": "none",
+    "backpack": "none",
+    "coil_of_rope": "none",
+    "daybook": "plot",
+    "blue_ribbon": "plot",
+    "cleaver": "weapon",
+    "spear": "weapon",
+    "hunting_knife": "weapon",
+    "iron_pin": "plot",
+    "diggers_lamp": "none",
+    "wardens_sword": "weapon",
+    "silver_crowns": "currency",
+    "copper_pennies": "currency",
+    "provisions": "food"
+  },
+  "item_source": "8a3acb75075a450e222dabdc9792ac1e1c4ecea2aaf007a35a336aae6113a581",
+  "start_equipped": {}
 }

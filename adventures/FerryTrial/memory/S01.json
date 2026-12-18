@@ -1,0 +1,94 @@
+{
+  "entries": [
+    {
+      "source_passage": "S01_start",
+      "category": "knowledge",
+      "description": "The opening stats are Endurance 20 (0–20), Fortune 9 (0–9), and Skill 8 (0–8).",
+      "name": "Starting stats"
+    },
+    {
+      "source_passage": "S01_start",
+      "category": "object",
+      "description": "You start with two fresh rye loaves, a hunting knife, a short sword, a chainmail shirt and six silver pennies.",
+      "name": "Starting possessions"
+    },
+    {
+      "source_passage": "S01_start",
+      "category": "event",
+      "description": "The ferryman has sent you to ring the departure bell. Everyone else who made it to the pier is already aboard. As you pass the tollhouse, the ferry knocks twice against the landing, hard enough to feel through your feet; these knocks are not the departure bell.",
+      "name": "Departure errand and two knocks"
+    },
+    {
+      "source_passage": "S01_start",
+      "category": "character",
+      "description": "You last saw your sister coming down the far bank. You can still see where you lost sight of her, but it is now underwater. Her whereabouts are not established here.",
+      "name": "Sister"
+    },
+    {
+      "source_passage": "S01_tollhouse",
+      "category": "object",
+      "description": "If you stop at the tollhouse, the unnamed clerk hands you a sealed letter for the ferryman. He says your sister asked him to tell the ferryman where she was going and that he thought he had best write it down. You take the letter, but do not learn the route here.",
+      "name": "Sealed letter for the ferryman"
+    },
+    {
+      "source_passage": "S01_pier",
+      "category": "event",
+      "description": "An unnamed woman aboard asks whether she smells rye and says she has not eaten since yesterday. If you have a loaf, you may give her one. If you do, she eats the heel first and passes the rest along.",
+      "name": "Giving the woman a rye loaf"
+    },
+    {
+      "source_passage": "S01_pier",
+      "category": "location",
+      "description": "The old ford’s stepping stones are still visible through the flood, but you see one lift, roll, and strike the pier hard enough to shake it.",
+      "name": "Old ford"
+    },
+    {
+      "source_passage": "S01_pier",
+      "category": "knowledge",
+      "description": "At the pier, the ferryman offers to wait for your sister until the water covers the lowest post. He warns, “Any longer and we may not clear the bend.”",
+      "name": "Lowest pier post"
+    },
+    {
+      "source_passage": "S01_letter",
+      "category": "event",
+      "description": "You can show the letter to the ferryman only if you collected it at the tollhouse. When you show it, he breaks the seal and reads it.",
+      "name": "Opening the sealed letter"
+    },
+    {
+      "source_passage": "S01_letter",
+      "category": "knowledge",
+      "description": "After reading the letter, the ferryman says, “She took the high footbridge. She’ll come down by the upper steps.” The roofs hide those steps from the pier, so you do not see her there in this passage.",
+      "name": "High footbridge and upper steps"
+    },
+    {
+      "source_passage": "S01_letter",
+      "category": "knowledge",
+      "description": "After reading the letter, the ferryman offers to put in at the upper steps and wait for your sister. He says he has to move now, while he can still turn into the current. You can ask him to do so instead of ringing for departure.",
+      "name": "Last chance to turn toward the upper steps"
+    },
+    {
+      "source_passage": "S01_depart",
+      "category": "event",
+      "description": "In this ending, if you ring for departure now, the last ferry leaves while there is still room to turn, and everyone aboard clears the bend safely. Your sister reaches the upper steps just as you clear it. You both raise a hand, but the roofs cut off your view before you can tell whether she meant goodbye or wait.",
+      "name": "Immediate departure ending"
+    },
+    {
+      "source_passage": "S01_wait",
+      "category": "event",
+      "description": "In this ending, if the ferryman read the letter and you ask him to wait at the upper steps, he moves the ferry there in time. Your sister comes down the steps and boards just as the lowest pier post goes under. She does not speak; she puts her hand on your wrist, and you ring the bell with your other hand.",
+      "name": "Waiting at the upper steps ending"
+    },
+    {
+      "source_passage": "S01_wait",
+      "category": "event",
+      "description": "In this ending, if you ask the ferryman to wait without his having read the letter, the ferry stays at the pier. Your sister calls your name from the upper steps just as the lowest post goes under. The ferryman looks at the water and shakes his head; you ring the bell. You last see her backing up the steps away from the rising water. Her fate is not shown, and the sound of her saying your name stays with you for the rest of the crossing.",
+      "name": "Waiting at the pier ending"
+    },
+    {
+      "source_passage": "S01_ford",
+      "category": "event",
+      "description": "Only in the ending where you try to wade the old ford: the first stone holds, but the current turns you sideways and sweeps your feet out before your other foot comes down. You surface once, close enough to see grass flattened underwater, then drown within sight of both banks.",
+      "name": "Old ford drowning ending"
+    }
+  ]
+}

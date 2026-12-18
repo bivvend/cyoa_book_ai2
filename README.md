@@ -51,15 +51,41 @@ Use the same `$book` value in the commands below. Each adventure has its own dir
 
 **Decide on plot review before generating the outline.** On a fresh adventure, add `--review-plot` to your first command for one editorial pass. The original draft and edit report are saved beside the revised plot. Review is off by default; it will not rewrite a plot underneath existing scenes.
 
-Each scene is written in one request, then gets an independent prose note and a structured memory of route-specific discoveries. After writing, the generator compiles the written scenes into mechanics and reviews boolean rules once. A fresh one-scene book normally uses seven text requests: plot, outline, manuscript, note, memory, state and review. By default, the first manuscript build also requests one paid [browser emblem](#browser-cover). Set `EMBLEM_ENABLED = False` in [config.py](./config.py) to skip it. Reported usage goes to `usage.jsonl`; optional price estimates use your own rates in [config.py](./config.py).
+Each scene is written in one request, then gets an independent prose note and a structured memory of route-specific discoveries. After writing, the generator compiles the written scenes into mechanics and reviews boolean rules once. It then classifies all inventory IDs together, including those found only on optional routes. A fresh one-scene book with inventory normally uses eight text requests: plot, outline, manuscript, note, memory, state, review and item types. By default, the first manuscript build also requests one paid [browser emblem](#browser-cover). Set `EMBLEM_ENABLED = False` in [config.py](./config.py) to skip it. Reported usage goes to `usage.jsonl`; optional price estimates use your own rates in [config.py](./config.py).
 
 Rerun a command after an interruption to pick up missing work. Existing manuscripts, including hand edits, are reused. After editing a scene, run `--refresh-memory S01` with its ID to rebuild only its note and memory; `--memory-only` fills missing records without writing fiction. Both use the API when extraction is needed. The default `--context-mode compact` gives the writer older notes and the previous scene; `--context-mode full` supplies all previous scenes instead.
 
 **Optional paper rules:** Before writing the plot, add `combat.json` to the adventure directory, for example `{"target_fights": 6}`. This enables the shared [reader rulebook](./rules.md) and its printed score sheet fields. The number guides the author, not the player. Setup dice are rolled once per interactive run. Readers resolve fights and in-story dice tests themselves.
 
+## Generate and verify in one command
+
+Use a **new name** and a prose file. This runs the normal pipeline without buying artwork, then loads the actual output with the shared player. The example checks the minimum type counts expected from the [short sample brief](./tests/fixtures/ferry_brief.md). For your own brief, omit `--expect-types` or supply your own expectations.
+
+```powershell
+python main.py --adventure FerryTrial --brief tests/fixtures/ferry_brief.md --complete --no-art --verify --expect-types food weapon weapon armour currency plot
+```
+
+`--brief` only seeds an empty destination. To resume, omit that option and its path. Verification checks links and state references across all passages, compares the inventory with the reviewed input, and prints every classification. It tries a visible opening choice and available sheet actions, including save/reload in a temporary directory. It distinguishes observed actions from skips; it does not play every route. A failed check exits non-zero.
+
+To **force a new item classification** without rewriting scenes or repeating the state review:
+
+```powershell
+python main.py --adventure FerryTrial --classify-items --verify --expect-types food weapon weapon armour currency plot
+```
+
+The [classifier](./item_plan.py) reads the reviewed equipment and balances in `build/mechanics.json`, not a player's inventory. It sends the model only IDs, labels and brief context. No request is made for empty or fully overridden inventories. Ordinary builds reuse classifications until the model, inputs, [instructions](./prompts/items.md) or overrides change. A malformed answer gets one retry for unresolved IDs. Failure leaves the previous `state.json` and all saves alone. Fix the issue and rerun the stage. If the manuscript changed, rerun normal generation instead.
+
+Optional author settings go in `items.json` beside the adventure brief. Use actual IDs, not labels. Both keys are optional:
+
+```json
+{"types":{"walking_staff":"weapon","map":"plot"},"equipped":{"weapon":"walking_staff"}}
+```
+
+Types are `food`, `weapon`, `armour`, `currency`, `plot` or `none`. Only owned starting weapons and armour may start equipped. Slots otherwise start empty. A type never grants an item, changes a narrative requirement or awards a combat bonus.
+
 ## Play and check
 
-The build has one data flow: **brief → plot → outline with opening → Markdown scenes → parsed choices → reviewed state**. The opening in `outline.json` describes the situation before the first action, including any fixed or rolled scores, limits, possessions, balances, notes and private facts. Empty inventories and statless books are supported. No combat file is needed.
+The build has one data flow: **brief → plot → outline with opening → Markdown scenes → parsed choices → reviewed mechanics → classified state**. The opening in `outline.json` describes the situation before the first action, including any fixed or rolled scores, limits, possessions, balances, notes and private facts. Empty inventories and statless books are supported. No combat file is needed.
 
 Normal generation writes `state.json` after a partial or complete build. It uses the parsed passage and choice IDs to bind sparse conditions, numeric thresholds, one-off grants, costs and discoveries. Starting items are granted once. Both readers and the explicit PDF use the same definition. The terminal and browser never call the model. State is reused while its inputs match; after editing the manuscript or extending it, rerun the generation command for the desired stage. A failed compilation does not replace the last valid definition. Review diagnostics identify ambiguous mechanics for the author.
 
@@ -99,7 +125,20 @@ All tabs and the interactive API docs share one session. If another tab moves fi
 
 **Inspect the session:** Open [interactive API docs](http://127.0.0.1:8000/docs). Execute **GET /api/game**, copy a visible choice's `id` and the view's `revision`, then execute **POST /api/choice** with `{"choice_id":"S01_start:2","revision":0}`, substituting your actual values. Read the new passage and Adventure Sheet in the response. A stale revision returns HTTP 409; refresh the view before submitting again. Unavailable choices return HTTP 400.
 
-The server binds to loopback only. It starts a fresh in-memory session unless you pass `--serve --resume` to load the terminal save. API play doesn't modify the save. Stop the server with Ctrl+C.
+### Character actions in /docs
+
+Start with **GET /api/game**. `character.items` lists held IDs, labels, types and quantities, including tracked zero balances. `character.equipped` maps occupied slots to IDs. `character.actions` lists currently valid requests with deduction limits, destination slots or the actual capped recovery. Send **one** example at a time to **POST /api/action**, substituting the IDs and latest revision returned by your game:
+
+```json
+{"action":"reduce","id":"endurance","amount":4,"revision":0}
+{"action":"consume","id":"rye_loaves","revision":1}
+{"action":"equip","id":"hunting_knife","revision":2}
+{"action":"unequip","id":"hunting_knife","revision":3}
+```
+
+Only reduction takes an amount. Each successful action saves the current position to `saves/progress.json` **replacing the previous save**, increments the revision once and returns the refreshed choices without replaying the passage. A stale revision returns 409. Ordinary browser reading and story choices remain in memory. Use `--serve --resume` to load a save; otherwise the loopback server starts fresh. Stop it with Ctrl+C.
+
+[Sheet rules](./gamebook/action_rules.py) use score IDs. Defaults allow lowering Endurance and Fortune to their minimum (zero if unspecified). At zero Endurance play ends; zero Fortune does not end play. Food restores up to four Endurance, never above the initial score. No target or no room means no consumption. Equipping replaces only the matching slot, and losing the last copy clears that slot. There are no browser action controls yet.
 
 ## Publish a PDF
 
@@ -169,4 +208,5 @@ The finished edition is `build/gamebook-illustrated-front.pdf`; the standalone s
 - [Configuration](./config.py): model selection, plot review, art defaults, and optional cost estimates.
 - [Author prompts](./prompts/): editable instructions for planning, writing, and extraction.
 - `python main.py --help`: all command-line options.
+- `python -m unittest discover -s tests -p test_items.py -v`: run the clean CLI pipeline with offline model responses, forced classification, action, save and API checks.
 - `python -m unittest discover -s tests -p test_adventure_build.py -v`: exercise fresh builds, both routes, statless play and explicit PDF export with deterministic model responses.

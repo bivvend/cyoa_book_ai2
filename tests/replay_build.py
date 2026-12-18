@@ -84,6 +84,9 @@ class Replay:
                              display="Sound the bell with the glass striker."),
                         dict(choice=loft["choices"][3]["id"], flags={"cord": True},
                              effect=dict(flags={"cord": False}))])
+        elif instructions.startswith("Classify inventory"):
+            types = {"cord": "none", "chips": "currency", "beads": "currency", "striker": "plot"}
+            answer = {k: types[k] for k in json.loads(prompt)}
         elif instructions.startswith("Review the compiled"):
             assert "proposed_state" in json.loads(prompt)
             answer = {"changes": [], "ambiguous": []}
