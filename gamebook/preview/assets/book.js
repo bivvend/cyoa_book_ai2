@@ -28,9 +28,13 @@ async function display(next, animate, titleLeaf) {
   const previous = spread.querySelector(".sheet");
   // Only the title turn uncovers a different sheet. Populate it before any frame.
   if (titleLeaf) updateSheet(previous, next.character);
+  // Continue can reuse the mounted passage, including its exact reading position.
+  const prior = spread.querySelector(".narrative");
+  const same = titleLeaf && current && current.revision === next.revision &&
+    current.section === next.section && !prior.querySelector(".failure");
   let narrative;
   try {
-    narrative = renderNarrative(next, choose);
+    narrative = same ? prior : renderNarrative(next, choose);
     if (animate) {
       await ready(narrative);
       await turnPage(titleLeaf ?? previous, narrative);
@@ -44,7 +48,7 @@ async function display(next, animate, titleLeaf) {
     if (image && !image.naturalWidth) image.remove();
   }
 
-  spread.querySelector(".narrative").replaceWith(narrative);
+  if (prior !== narrative) prior.replaceWith(narrative);
   // Keep the old sheet mounted through the last frame, including its tab and scrollports.
   if (!titleLeaf && next.character !== current?.character) updateSheet(previous, next.character);
   current = next;
@@ -74,6 +78,8 @@ function choose(id) {
 async function update(id) {
   if (spread.inert) return;
   spread.inert = true;
+  const bookmark = document.querySelector(".bookmark");
+  if (bookmark) bookmark.disabled = true;
   try {
     let next;
     if (id !== undefined) {
@@ -89,6 +95,7 @@ async function update(id) {
     offline();
   } finally {
     spread.inert = false;
+    if (bookmark) bookmark.disabled = false;
     const focus = spread.querySelector(".failure button") ?? spread.querySelector("h1");
     focus?.focus({ preventScroll: true });
   }

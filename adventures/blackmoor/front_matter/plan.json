@@ -1,0 +1,54 @@
+{
+  "areas": [
+    {
+      "entries": [
+        "Thin linen shirt",
+        "Pair of ragged trousers",
+        "Pair of worn leather shoes"
+      ],
+      "weight": 6,
+      "name": "Equipment and possessions"
+    },
+    {
+      "entries": [
+        "0"
+      ],
+      "weight": 1,
+      "name": "Silver crowns"
+    },
+    {
+      "entries": [
+        "0"
+      ],
+      "weight": 1,
+      "name": "Copper pennies"
+    },
+    {
+      "entries": [],
+      "weight": 2,
+      "name": "Keywords"
+    },
+    {
+      "entries": [],
+      "weight": 4,
+      "name": "Discoveries and places to revisit"
+    }
+  ],
+  "hook": "You wake on cold stone with bruised wrists and no sword. Somewhere overhead a bell stops halfway through a stroke. You remember your sister pushing away a cup of bitter ale. You cannot remember what happens next.",
+  "sheet_prompt": "Text-free ornamental margins for a portrait, print-friendly medieval fantasy adventure sheet. Use fine charcoal-grey ink to draw narrow corner ornaments of rough-cut cell masonry, with a shallow stone runnel threading along the lower edge. Keep all ornament within the outer margins and leave the broad white interior entirely clear for writing. No figures, lettering, numerals, symbols, labels or ruled fields.",
+  "title": "The Prisoner of Blackmoor",
+  "subtitle": "A solo fantasy adventure",
+  "cover_prompt": "Text-free portrait cover illustration in the tradition of hand-painted medieval fantasy paperbacks. View the corridor from low inside a cold stone cell: rough-cut masonry fills the foreground, iron bars cut across a narrow strip of torchlight, and a shallow runnel in the flags catches the light before bending into darkness. A lone prisoner in a thin linen shirt and ragged trousers sits up against the wall, testing a bruised wrist. Beyond the bars the passage turns sharply out of sight. Use slate greys, muted earth colours and a single touch of amber. Keep the upper part of the composition dark and uncluttered. No lettering, numerals, emblems or inscriptions.",
+  "byline": "",
+  "running_title": "",
+  "sheet_paper": "A4",
+  "image": {
+    "model": "gpt-image-2.5-flare",
+    "size": "1024x1536",
+    "quality": "medium"
+  },
+  "styles": {
+    "cover": "front_cover",
+    "sheet": "front_sheet"
+  }
+}

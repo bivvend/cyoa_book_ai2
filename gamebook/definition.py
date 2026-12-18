@@ -138,7 +138,20 @@ def validate(book, data):
     return spec
 
 
-def load_definition(book, folder):
+def browser_stamp(book, opening, brief, source):
+    """Bind the original definition to all its inputs except the displayable rulebook."""
+    return source + " " + source_id(book, opening, None, brief) + "\n"
+
+
+def cache_browser_stamp(folder, stamp):
+    from .compiler import atomic_write
+    try:
+        atomic_write(folder / "build/browser-source.txt", stamp)
+    except OSError as error:
+        print(f"Warning: cannot cache browser source check: {error}")
+
+
+def load_definition(book, folder, *, browser=False):
     from .rulebook import reader_rules
     path = folder / "state.json"
     if not path.is_file():
@@ -148,9 +161,22 @@ def load_definition(book, folder):
         raise ValueError(f"Incompatible {path}; generate a new adventure from a brief.")
     opening = json.loads((folder / "outline.json").read_text(encoding="utf-8")).get("opening")
     brief = (folder / "brief.md").read_text(encoding="utf-8")
-    if data["source"] != source_id(book, opening, reader_rules(folder), brief):
+    # A rules edit must not mask a real manuscript change. Never accept a
+    # different build's stamp, nor relax source validation for print or CLI.
+    use_bookmark = browser and (folder / "combat.json").is_file()
+    stamp_path = folder / "build/browser-source.txt"
+    stamp = browser_stamp(book, opening, brief, data["source"]) if use_bookmark else None
+    try:
+        verified = use_bookmark and stamp_path.read_text(encoding="utf-8") == stamp
+    except (OSError, UnicodeError):
+        verified = False
+    if not verified and data["source"] != source_id(book, opening, reader_rules(folder), brief):
         raise ValueError(f"{path} is stale; rerun normal generation.")
     spec = validate(book, data)
     if spec != data:
         raise ValueError(f"{path}: incomplete or noncanonical mechanics; rebuild from source.")
+    if use_bookmark and not verified:
+        # Existing builds only have a combined hash. Cache a separate check
+        # after verifying the complete original, without changing state or saves.
+        cache_browser_stamp(folder, stamp)
     return spec

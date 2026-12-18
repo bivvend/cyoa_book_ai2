@@ -11,12 +11,12 @@ class UnavailableChoice(ValueError):
 
 
 class GameSession:
-    def __init__(self, book, folder, *, save_pending=True):
+    def __init__(self, book, folder, *, save_pending=True, browser=False):
         self.book = book
         self.scenes = {scene.id: scene for scene in book.scenes}
         self.save = folder / "saves/progress.json"
         self.sheet = folder / "saves/sheet.md"
-        self.active = Sheet(book, folder)
+        self.active = Sheet(book, folder, browser=browser)
         self.current = book.start
         self.history = []
         self.pending = None

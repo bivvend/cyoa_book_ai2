@@ -8,16 +8,37 @@
    reader are concealed in the initial HTML, even before modules load. */
 .book[data-phase] { --ornamental: Vibes, Garamond, serif; }
 .book noscript { visibility: visible; color: white; }
+/* No JavaScript is needed to recover from a failed module download. */
+.startup { display: none; }
+.book[data-phase=closed]:not(:has(.board)) + .startup {
+  display: block;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 1em 1.5em;
+  color: #301a0b;
+  background: #f4dfbd;
+  font: 1.3rem Garamond, Georgia, serif;
+  animation: startup-delay 3s step-end both;
+}
+.startup a { color: #741a1d; }
+@keyframes startup-delay {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
 .book:is([data-phase=closed],[data-phase=opening]) { transform: translateX(-25%); }
 .book:is([data-phase=closed],[data-phase=resuming]) :is(.binding,.pages,.title-leaf,.cover-shadow),
 .book[data-phase=resuming] .board { visibility: hidden; }
-.book[data-phase]:not([data-phase=reading]) .binding { clip-path: inset(-8% -8% -8% 50%); }
+.book[data-phase]:not([data-phase=reading],[data-phase=rules]) .binding { clip-path: inset(-8% -8% -8% 50%); }
 .book[data-phase]:not([data-phase=reading]) .spread > .narrative,
-.book[data-phase]:not([data-phase=reading]):not([data-phase=turning]) .spread > .sheet { display: none; }
+.book[data-phase]:not([data-phase=reading],[data-phase=turning],[data-phase=rules],[data-phase=returning]) .spread > .sheet,
+.book[data-phase=returning] > .title-leaf,
+.book[data-phase=returning] .spread > .rules { visibility: hidden; }
 .book[data-phase=turning]:not(:has(.turn)) .spread > .sheet,
 .book[data-phase=turning]:has(.turn) > .title-leaf { visibility: hidden; }
-.book[data-phase=turning] .turn { z-index: 5; }
-.book[data-phase=turning] .curl { visibility: hidden; }
+.book:is([data-phase=turning],[data-phase=returning]) .turn { z-index: 5; }
+.book:is([data-phase=turning],[data-phase=returning]) .curl { visibility: hidden; }
 .book[data-phase=opening], [data-phase=opening] .board { will-change: transform; }
 
 .board, .cover-shadow {
@@ -73,6 +94,20 @@
   outline-offset: .38cqw;
   background: radial-gradient(closest-side, #f6d69f1a, #d7a35412 92%, #a15d1d15);
   box-shadow: inset 0 0 .75cqw #9b53182e;
+}
+/* Fit the frame to the whole painting, centred on the usable endpaper.
+   The available height is 84% of the board, or 56% of the spread width. */
+.frame:has(> img) {
+  inset: 49% auto auto 54.6%;
+  transform: translate(-50%, -50%);
+  width: min(79.2%, 56cqw * var(--art-ratio));
+  padding: .38cqw;
+}
+.frame > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
 }
 .rosette, .stamp {
   display: grid;

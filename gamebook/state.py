@@ -6,8 +6,8 @@ from .opening import Score
 
 
 class Sheet:
-    def __init__(self, book, folder):
-        self.spec = load_definition(book, folder)
+    def __init__(self, book, folder, *, browser=False):
+        self.spec = load_definition(book, folder, browser=browser)
         self.scores = {s["id"]: Score.model_validate(s) for s in self.spec["start"]["stats"]}
         self.choices = {(r["passage"], r["label"], r["target"]): r for r in self.spec["choices"]}
         self.start = book.start
@@ -101,8 +101,19 @@ class Sheet:
                 raise ValueError
         self.state, self.stack = data["state"], data["back"]
 
+    def peek_character(self, notes):
+        """The rulebook may be opened before the first roll or entry effect."""
+        if self._state is not None:
+            return self.character(notes)
+        start = self.spec["start"]
+        stats = {k: s.initial if isinstance(s.initial, int) else None for k, s in self.scores.items()}
+        return self._character(notes, dict(flags=start["flags"], initial=stats,
+                                           stats=stats | start["quantities"]))
+
     def character(self, notes):
-        frame = self.state
+        return self._character(notes, self.state)
+
+    def _character(self, notes, frame):
         stats = frame["stats"]
         values = {s.label: dict(current=stats[k], initial=frame["initial"][k]) for k, s in self.scores.items()}
 

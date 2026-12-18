@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 124" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="silk">
+      <stop stop-color="#00180e"/>
+      <stop offset=".03" stop-color="#064d28"/>
+      <stop offset=".08" stop-color="#002916"/>
+      <stop offset=".24" stop-color="#003e20"/>
+      <stop offset=".54" stop-color="#07552a"/>
+      <stop offset=".8" stop-color="#00351b"/>
+      <stop offset=".95" stop-color="#002c15"/>
+      <stop offset=".98" stop-color="#0a582c"/>
+      <stop offset="1" stop-color="#00170c"/>
+    </linearGradient>
+    <linearGradient id="fold" x2="0" y2="1">
+      <stop stop-color="#010a04" stop-opacity=".97"/>
+      <stop offset=".045" stop-color="#00140b" stop-opacity=".72"/>
+      <stop offset=".115" stop-color="#84e786" stop-opacity=".18"/>
+      <stop offset=".18" stop-color="#011a09" stop-opacity=".34"/>
+      <stop offset=".57" stop-color="#000d04" stop-opacity=".1"/>
+      <stop offset=".92" stop-color="#001409" stop-opacity=".39"/>
+      <stop offset="1" stop-color="#000e05" stop-opacity=".7"/>
+    </linearGradient>
+    <pattern id="weave" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M.7 0v3M2 0v1.5" stroke="#9ad580" stroke-opacity=".13" stroke-width=".6"/>
+      <path d="M0 2h3" stroke="#00160a" stroke-opacity=".36" stroke-width=".8"/>
+    </pattern>
+    <path id="cloth" d="M0 0H100V124L50 94 0 124Z"/>
+    <path id="seam" d="M5 0V115L50 88 95 115V0"/>
+  </defs>
+  <use href="#cloth" fill="url(#silk)"/>
+  <use href="#cloth" fill="url(#weave)"/>
+  <g fill="none" stroke-linejoin="round">
+    <use href="#seam" stroke="#311801" stroke-width="2.6"/>
+    <use href="#seam" stroke="#c28a2c" stroke-width="1.55"/>
+    <use href="#seam" stroke="#ffe192" stroke-width="1.1" stroke-dasharray="3.2 2.3"/>
+  </g>
+  <use href="#cloth" fill="url(#fold)"/>
+  <path d="M0 13Q48 9 100 13V15Q48 11 0 15Z" fill="#50dc73" opacity=".16"/>
+</svg>

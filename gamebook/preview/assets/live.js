@@ -4,7 +4,14 @@ async function request(path, options = {}) {
     ...options, cache: "no-store", redirect: "error", signal: AbortSignal.timeout(10000),
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const view = await response.json();
+  return response.json();
+}
+
+export function readSheet() {
+  return request("/api/sheet");
+}
+
+function checked(view) {
   if (!Number.isInteger(view?.revision) || typeof view.section !== "string" ||
       !Array.isArray(view.paragraphs) || !Array.isArray(view.choices) || typeof view.ended !== "boolean") {
     throw new Error("Invalid game view");
@@ -13,7 +20,7 @@ async function request(path, options = {}) {
 }
 
 export function read() {
-  return request("/api/game");
+  return request("/api/game").then(checked);
 }
 
 export function select(id, revision) {
@@ -21,5 +28,5 @@ export function select(id, revision) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ choice_id: id, revision }),
-  });
+  }).then(checked);
 }

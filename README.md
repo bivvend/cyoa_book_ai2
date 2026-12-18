@@ -89,6 +89,10 @@ python main.py --adventure $book --serve
 
 Scroll inside the left page to reach choices in longer passages. Click, tap, or use Tab and Enter to choose. On the right, **Character** shows current and initial scores, equipment and balances. Switch to **Notes** with a click, tap or the arrow keys on a tab. Each list scrolls independently. Turning a page keeps your selected tab and scroll positions; switching tabs never advances the story. Refreshing shows the current passage without making a move. If disconnected, **Retry** reads the current view without resubmitting your choice.
 
+**Rules bookmark:** Adventures with `combat.json` have an [emerald ribbon](./docs/preview/rules-title.png) from the title page onwards. Select **Rules** to read the [shared rulebook](./rules.md) beside the [Adventure Sheet](./docs/preview/rules-open.png). Scroll the left page independently [to the end](./docs/preview/rules-end.png). Opening the rules before play leaves unrolled scores blank. **Return** always goes to the title; **Continue the adventure** restores your place.
+
+After editing the shared rulebook, restart the server and reopen the book. No regeneration is needed. Keep `build/browser-source.txt` with the adventure: it lets browser play distinguish a rulebook edit from a changed manuscript. For older builds without this file, serve once with the original rules before editing them.
+
 All tabs and the interactive API docs share one session. If another tab moves first, the book refreshes instead of applying an outdated choice.
 
 **Open-book preview:** Go to [http://127.0.0.1:8000/preview](http://127.0.0.1:8000/preview). From section 17, follow the miner for a longer text-only passage or ask the innkeeper to see the sheet change. Click or tap a choice, or use Tab and Enter. Each choice [turns the page](./docs/preview/innkeeper-turn.mp4) from right to left, including the return to section 17. The sheet updates when the page lands. Enable reduced motion on your device to skip the animation. This is a fixed sample regardless of the adventure you serve: it never reads or advances the game, or writes a save. All artwork and fonts are local; no frontend build is required.
@@ -129,6 +133,8 @@ The outline planner chooses the book title and a spoiler-free object from your b
   "teaser": "The tide has turned."
 }
 ```
+
+The [inside front cover](./docs/preview/illustrated-endpaper.png) displays the unlettered painting from `--generate-front-art`, framed without cropping. You can also supply `front_matter/cover_art.png` directly. Without usable cover art, the book shows a rosette and monogram instead.
 
 The teaser is optional. A title in the print front plan takes precedence; absent both, the reader uses the brief’s first top-level heading or the adventure name. To supply your own transparent PNG, place it in `illustrations/` and add `"image": "bell.png"` to the cover plan. Restart the server after editing.
 

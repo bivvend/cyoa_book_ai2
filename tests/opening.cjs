@@ -65,7 +65,7 @@ test("different session, missing emblem, long title, touch and interrupted motio
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 1024, height: 768 }, hasTouch: true });
   const title = "Chimewake: The Keeper’s Last Voyage Beyond the Seven Wandering Clouds";
-  const info = { title, session: "new", adventure: "other", progress: true, emblem: "/missing.png" };
+  const info = { title, session: "new", adventure: "other", progress: true, emblem: "/missing.png", endpaper: "/missing.png" };
   await page.route(url, async route => {
     const response = await route.fetch();
     const body = (await response.text()).replace(/data-cover="[^"]*"/,
@@ -75,6 +75,7 @@ test("different session, missing emblem, long title, touch and interrupted motio
   await page.addInitScript(() => sessionStorage.setItem("gamebook.reader", '["other","old"]'));
   await page.goto(url, { waitUntil: "networkidle" });
   assert.equal(await page.locator(".stamp").innerText(), "C");
+  assert.equal(await page.locator(".rosette").textContent(), "C");
   assert.equal(await page.locator(".teaser").textContent(), "");
   for (const heading of await page.locator(".lettering h1").all()) {
     assert.equal(await heading.getAttribute("aria-label"), title);
@@ -92,4 +93,48 @@ test("different session, missing emblem, long title, touch and interrupted motio
   await page.reload();
   await page.locator(".ruby").tap();
   assert.equal(await page.locator("main").getAttribute("data-phase"), "title");
+});
+
+test("inside cover frames the whole image without a monogram or lettering", async t => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  const info = { title: "A Night at Sea", endpaper: "/preview/assets/cover.webp" };
+  await page.route(url, async route => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(/data-cover="[^"]*"/,
+      'data-cover="' + JSON.stringify(info).replaceAll('"', "&quot;") + '"');
+    await route.fulfill({ response, body });
+  });
+  for (const [width, height] of [[1366, 768], [1024, 768]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(url);
+    await page.locator(".ruby").click();
+    const art = page.locator(".endpaper .frame > img");
+    await art.waitFor();
+    assert.equal(await page.locator(".rosette").count(), 0);
+    assert.equal(await page.locator(".endpaper").textContent().then(text => text.trim()), "");
+    assert.ok(await art.evaluate(img => {
+      const rect = img.getBoundingClientRect();
+      const board = img.closest(".endpaper").getBoundingClientRect();
+      return Math.abs(rect.width / rect.height - img.naturalWidth / img.naturalHeight) < .002 &&
+        rect.height > board.height * .7 && rect.top > board.top && rect.bottom < board.bottom &&
+        rect.left > board.left && rect.right < board.right;
+    }));
+  }
+});
+
+test("a cached pre-cover script cannot hide the book; failed imports offer a reload", async t => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  page.setDefaultTimeout(7000);
+  await page.route("**/preview/assets/book.js", route =>
+    route.fulfill({ contentType: "text/javascript", body: "// stale player" }));
+  await page.route("**/opening.js", route => route.abort(), { times: 1 });
+  await page.goto(url);
+  const reload = page.getByRole("link", { name: "Reload the book" });
+  await reload.click();
+  await page.getByRole("button", { name: /^Open / }).waitFor();
+  assert.equal(await reload.isVisible(), false);
 });

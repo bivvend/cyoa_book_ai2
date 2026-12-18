@@ -1,0 +1,98 @@
+/* Reserve the bookmark's desk space before the cover opens. */
+body:has(.bookmark) {
+  min-width: 0;
+  padding-bottom: min(9vw, 11.25vh);
+}
+.book:has(.bookmark) { width: min(98vw, 122vh); }
+.bookmark {
+  position: absolute;
+  z-index: 2;
+  /* Bottom of the parchment stack in book.webp, above the gilt leather lip. */
+  top: 96.75%;
+  left: 81.6%;
+  width: 9%;
+  height: 11.16cqw;
+  border: none;
+  padding: 0 0 1.55cqw;
+  background: url("ribbon.svg") center / 100% 100% no-repeat;
+  color: #ffcf67;
+  font: 500 2.12cqw/1 var(--print);
+  text-shadow: 0 .11cqw .14cqw #1c1000;
+  filter: drop-shadow(.12cqw .46cqw .35cqw #090400e6);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.book:not([data-phase=title],[data-phase=reading],[data-phase=turning],
+          [data-phase=rules],[data-phase=returning]) .bookmark { display: none; }
+.bookmark:enabled:hover, .bookmark:focus-visible {
+  color: #ffebac;
+  filter: brightness(1.14) drop-shadow(.12cqw .5cqw .38cqw #080300);
+}
+.bookmark:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.bookmark:disabled { opacity: 1; cursor: default; }
+
+.rules {
+  right: 50%;
+  background-position-x: -6cqw;
+}
+.rules .ink {
+  padding: 1cqw 2.3cqw 2cqw 1.7cqw;
+  font: 400 max(17px, 1.87cqw)/1.28 var(--print);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-color: #98673599 #97623811;
+}
+.rules .ink:focus { outline: none; }
+.rules table:focus-visible { outline: 1px solid var(--wine); outline-offset: 2px; }
+.rules .ink:focus-visible { scrollbar-color: #845130 #97623818; }
+.rules :is(h1,h2,h3,h4,h5,h6) {
+  margin: 1em 0 .35em;
+  color: var(--wine);
+  font: italic 500 1.3em/1.06 var(--print);
+  text-wrap: balance;
+}
+.rules h1 {
+  color: var(--ink);
+  text-align: center;
+  font-size: 1.92em;
+  margin-bottom: .6em;
+}
+.rules h1::before, .rules h1::after {
+  content: "";
+  display: block;
+  height: .35em;
+  margin: .25em 0;
+  background: url("diamond.svg") center / auto 100% no-repeat,
+    linear-gradient(90deg, transparent, var(--rule) 12% 45%, transparent 45% 55%, var(--rule) 55% 88%, transparent)
+    center / 84% 1px no-repeat;
+}
+.rules h2 { font-size: 1.53em; border-top: 1px solid var(--pencil); padding-top: .5em; }
+.rules :is(p,ul,ol,pre,blockquote,table) { margin: 0 0 .78em; }
+.rules :is(ul,ol) { padding-left: 1.45em; }
+.rules li + li { margin-top: .38em; }
+.rules li::marker { color: var(--wine); }
+.rules blockquote { border-left: 2px solid var(--rule); padding-left: 1em; }
+.rules pre { white-space: pre-wrap; }
+.rules .ink > :first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+.rules table {
+  display: block;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  border-collapse: collapse;
+  overflow-wrap: normal;
+  font-size: .91em;
+}
+.rules :is(td,th) {
+  min-width: 4.7em;
+  padding: .36em .44em;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--pencil);
+}
+.rules th { background: #96511213; color: #521c0f; }

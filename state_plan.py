@@ -3,7 +3,7 @@ import json
 import re
 
 from gamebook.compiler import atomic_write
-from gamebook.definition import source_id, validate
+from gamebook.definition import browser_stamp, cache_browser_stamp, source_id, validate
 from gamebook.opening import Opening
 from gamebook.rulebook import reader_rules
 
@@ -163,6 +163,10 @@ def plan_state(root, folder, book, *, review_existing=False, author=None, model=
     if not review_existing or reviewed != prior:
         atomic_write(path, json.dumps(reviewed, indent=2, ensure_ascii=False) + "\n")
         print("Saved", path)
+        if rules:
+            # Separate browser metadata only: a rulebook edit before the first
+            # launch must not invalidate the unchanged story or its save ID.
+            cache_browser_stamp(folder, browser_stamp(book, outline["opening"], brief, source))
     for note in [*ambiguous, *review_notes, *remaining]:
         print(f"State review: {note}")
     usage.report()

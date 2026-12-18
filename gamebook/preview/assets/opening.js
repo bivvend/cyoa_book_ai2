@@ -1,4 +1,6 @@
-// These surfaces own no story state. The only action they can ask for is a read.
+import { setupBookmark } from "./rules.js";
+
+// The opening surfaces never submit a story action.
 const FLASH_MS = 250;
 const SWING_MS = 2400;
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -89,7 +91,7 @@ export async function openBook(spread, read) {
   const ruby = board.querySelector(".ruby");
   const leaf = surfaces.querySelector(".title-leaf");
   const begin = leaf.querySelector(".begin");
-  const stamp = board.querySelector(".stamp");
+  const bookmark = book.querySelector(".bookmark");
   // A held Enter key must not activate the newly focused title action.
   begin.addEventListener("keydown", event => {
     if (event.repeat) event.preventDefault();
@@ -97,11 +99,17 @@ export async function openBook(spread, read) {
   const lastWord = info.title.split(/\s+/).at(-1);
   const initial = (lastWord.match(/[\p{L}\p{N}]/u)?.[0] || "✧").toUpperCase();
   for (const seal of surfaces.querySelectorAll(".stamp,.rosette")) seal.textContent = initial;
-  if (info.emblem && !resume) {
+  // Keep each fallback in place unless its own artwork loads successfully.
+  for (const [selector, src] of [[".stamp", info.emblem], [".frame", info.endpaper]]) {
+    if (!src || (resume && selector === ".stamp")) continue;
+    const mount = board.querySelector(selector);
     const image = new Image();
     image.alt = "";
-    image.onload = () => stamp.replaceChildren(image);
-    image.src = info.emblem;
+    image.onload = () => {
+      mount.style.setProperty("--art-ratio", image.naturalWidth / image.naturalHeight);
+      mount.replaceChildren(image);
+    };
+    image.src = src;
   }
   ruby.setAttribute("aria-label", "Open " + info.title);
   begin.textContent = (info.progress ? "Continue" : "Begin") + " the adventure";
@@ -109,7 +117,7 @@ export async function openBook(spread, read) {
 
   // Keep the leaf outside the inert live spread; the renderer copies it into the turn.
   leaf.inert = true;
-  book.append(surfaces);
+  book.insertBefore(surfaces, bookmark);
   const fits = [...book.querySelectorAll(".lettering")].map(box => letter(box, info.title));
   const fit = () => fits.forEach(measure => measure());
   const observer = new ResizeObserver(fit);
@@ -117,7 +125,23 @@ export async function openBook(spread, read) {
   document.fonts.ready.then(fit);
   document.fonts.addEventListener("loadingdone", fit);
 
+  function putAwayTitle() {
+    observer.disconnect();
+    document.fonts.removeEventListener("loadingdone", fit);
+    board.remove();
+    shade.remove();
+    leaf.remove();
+  }
+
+  function restoreTitle() {
+    bookmark.before(board, leaf);
+    observer.observe(book);
+    document.fonts.addEventListener("loadingdone", fit);
+    fit();
+  }
+
   function titlePage() {
+    if (bookmark) bookmark.disabled = false;
     book.dataset.phase = "title";
     board.inert = true;
     shade.remove();
@@ -137,6 +161,7 @@ export async function openBook(spread, read) {
   });
 
   async function enter(skip) {
+    if (bookmark) bookmark.disabled = true;
     book.dataset.phase = skip ? "resuming" : "turning";
     leaf.inert = true;
     leaf.querySelector(".load-error").textContent = "";
@@ -148,11 +173,9 @@ export async function openBook(spread, read) {
       leaf.querySelector(".load-error").textContent = "Cannot reach the game.";
       return;
     }
-    observer.disconnect();
-    document.fonts.removeEventListener("loadingdone", fit);
-    board.remove();
-    shade.remove();
-    leaf.remove();
+    putAwayTitle();
+    begin.textContent = "Continue the adventure";
+    if (bookmark) bookmark.disabled = false;
     book.dataset.phase = "reading";
     spread.inert = false;
     spread.querySelector("h1").focus({ preventScroll: true });
@@ -161,5 +184,6 @@ export async function openBook(spread, read) {
   begin.addEventListener("click", event => {
     if (event.detail <= 1 && book.dataset.phase === "title") enter(false);
   });
+  if (bookmark) setupBookmark({ book, spread, bookmark, leaf, putAwayTitle, restoreTitle, titlePage });
   if (resume) await enter(true);
 }

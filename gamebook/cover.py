@@ -1,5 +1,6 @@
 """Optional presentation metadata. Never part of the manuscript or game state."""
 import json
+from pathlib import Path
 import re
 
 from .compiler import atomic_write
@@ -63,6 +64,32 @@ def generate_emblem(folder, author):
         return
     except (ImportError, OSError, RuntimeError, ValueError, KeyError) as exc:
         print(f"Warning: using the local cover monogram ({exc})")
+
+
+def endpaper_art(folder):
+    """Use the raw print cover, without the PDF's lettering or sheet artwork."""
+    if not folder:
+        return None
+    from front_matter import front_asset, load_plan
+    from illustrations import inspect_image
+
+    base = folder / "front_matter"
+    try:
+        image = base / "cover_art.png"
+        if image.is_file():
+            # A hand-supplied painting needs no generated print plan.
+            inspect_image(image.read_bytes())
+        elif (base / "plan.json").is_file():
+            root = Path(__file__).resolve().parents[1]
+            _, image, _ = front_asset(root, folder, load_plan(folder), "cover")
+        else:
+            return None
+        if image and image.resolve() == folder.resolve() / image.relative_to(folder):
+            return image
+    except (OSError, ValueError, SyntaxError, KeyError, TypeError, AttributeError, RuntimeError):
+        # Broken optional print assets must never prevent browser play.
+        pass
+    return None
 
 
 def presentation(folder, fallback):

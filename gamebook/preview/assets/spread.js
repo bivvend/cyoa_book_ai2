@@ -86,7 +86,7 @@ function scores(stats) {
   const row = element("dl", "scores");
   for (const [name, stat] of Object.entries(stats)) {
     const column = element("div", "score");
-    const value = element("dd", "hand", stat.current);
+    const value = element("dd", "hand", stat.current ?? "");
     if (stat.initial != null) value.append(element("small", "", `Initial ${stat.initial}`));
     column.append(element("dt", "label", name), value);
     row.append(column);

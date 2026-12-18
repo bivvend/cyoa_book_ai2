@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1024x1536",
+  "quality": "medium",
+  "prompt": "Black ink line drawing on white paper. Keep spare opening-specific ornament in the extreme edges and corner vignettes. Leave the centre white. No grey wash, parchment, text, numbers, grids, boxes or rules.\n\nText-free ornamental margins for a portrait, print-friendly medieval fantasy adventure sheet. Use fine charcoal-grey ink to draw narrow corner ornaments of rough-cut cell masonry, with a shallow stone runnel threading along the lower edge. Keep all ornament within the outer margins and leave the broad white interior entirely clear for writing. No figures, lettering, numerals, symbols, labels or ruled fields.",
+  "output_format": "png",
+  "n": 1
+}

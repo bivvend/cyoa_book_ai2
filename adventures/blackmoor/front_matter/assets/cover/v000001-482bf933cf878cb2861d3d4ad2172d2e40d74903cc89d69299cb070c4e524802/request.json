@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1024x1536",
+  "quality": "medium",
+  "prompt": "Dramatic painted full-colour paperback cover, portrait composition. Keep the focal subject in the middle or lower field, with calm space above for locally composed lettering. Artwork only; no letters, logos, frame, watermark, spine or book mock-up.\n\nText-free portrait cover illustration in the tradition of hand-painted medieval fantasy paperbacks. View the corridor from low inside a cold stone cell: rough-cut masonry fills the foreground, iron bars cut across a narrow strip of torchlight, and a shallow runnel in the flags catches the light before bending into darkness. A lone prisoner in a thin linen shirt and ragged trousers sits up against the wall, testing a bruised wrist. Beyond the bars the passage turns sharply out of sight. Use slate greys, muted earth colours and a single touch of amber. Keep the upper part of the composition dark and uncluttered. No lettering, numerals, emblems or inscriptions.",
+  "output_format": "png",
+  "n": 1
+}

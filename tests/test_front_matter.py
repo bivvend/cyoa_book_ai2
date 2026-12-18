@@ -69,6 +69,28 @@ class FrontTests(unittest.TestCase):
         self.assertEqual(plan["areas"][0]["entries"],possessions)
         return folder, book
 
+    def test_endpaper_uses_only_current_unlettered_cover_or_local_override(self):
+        from gamebook.cover import endpaper_art
+
+        folder, _ = self.fixture("Endpaper", False)
+        front = folder / "front_matter"
+        generate_front(self.root, folder, self.author, "sheet")
+        self.assertIsNone(endpaper_art(folder))
+        generate_front(self.root, folder, self.author, "cover")
+        self.assertEqual(endpaper_art(folder), next((front / "assets/cover").glob("*/image.png")))
+        path = front / "plan.json"
+        plan = json.loads(path.read_text())
+        plan["cover_prompt"] = "Changed subject"
+        path.write_text(json.dumps(plan))
+        self.assertIsNone(endpaper_art(folder))
+        override = front / "cover_art.png"
+        override.write_bytes(base64.b64decode(picture().text))
+        self.assertEqual(endpaper_art(folder), override)
+        path.unlink()
+        self.assertEqual(endpaper_art(folder), override)
+        override.write_bytes(b"not a PNG")
+        self.assertIsNone(endpaper_art(folder))
+
     def test_resume_edits_local_override_and_independent_cache(self):
         folder,book = self.fixture("Copper Harbour", True)
         base = folder / "front_matter"

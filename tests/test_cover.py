@@ -1,3 +1,4 @@
+import base64
 import io
 import json
 import tempfile
@@ -78,8 +79,14 @@ class CoverTests(unittest.TestCase):
             data = page.text.split('data-cover="')[1].split('"')[0]
             return json.loads(unescape(data))
 
+        art = self.folder / "front_matter/cover_art.png"
+        art.parent.mkdir()
+        art.write_bytes(base64.b64decode(png(100, 150).text))
         with TestClient(create_app(session, folder=self.folder)) as client:
             first = read(client)
+            self.assertRegex(first["endpaper"], r"^/api/illustrations/[a-f0-9]{32}$")
+            self.assertEqual(client.get(first["endpaper"]).content, art.read_bytes())
+            self.assertNotIn("emblem", first)
             self.assertEqual(first["title"], title)
             self.assertFalse(first["progress"])
             session.revision = 1

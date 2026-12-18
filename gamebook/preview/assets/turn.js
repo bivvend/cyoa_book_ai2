@@ -61,7 +61,8 @@ function paint({ front, back, roll, shadow, width }, t) {
 }
 
 // Operate on prepared DOM, never on game data. Resolution always means land now.
-export async function turnPage(sheet, reverse) {
+// Playing the same fold backwards returns the paper to the title without mirroring its ink.
+export async function turnPage(sheet, reverse, backward = false) {
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   if (motion.matches || document.hidden) return;
 
@@ -99,6 +100,11 @@ export async function turnPage(sheet, reverse) {
     for (const copy of front) {
       copy.querySelectorAll(".lines").forEach((list, i) => { list.scrollTop = offsets[i]; });
     }
+    // A reverse turn starts on the reader's actual line, not at the top.
+    const ink = reverse.querySelector(".ink");
+    if (ink?.scrollTop) {
+      for (const copy of back) copy.querySelector(".ink").scrollTop = ink.scrollTop;
+    }
     await new Promise((resolve, reject) => {
       const options = { signal: events.signal };
       window.addEventListener("resize", resolve, options);
@@ -112,14 +118,14 @@ export async function turnPage(sheet, reverse) {
           start ??= now;
           const t = (now - start) / TURN_MS;
           if (t >= 1) return resolve();
-          paint(leaf, t);
+          paint(leaf, backward ? 1 - t : t);
           frame = requestAnimationFrame(tick);
         } catch (error) {
           reject(error);
         }
       }
       // Let the initial composite paint before starting the elapsed-time clock.
-      paint(leaf, 0);
+      paint(leaf, backward ? 1 : 0);
       frame = requestAnimationFrame(() => {
         frame = requestAnimationFrame(tick);
       });
