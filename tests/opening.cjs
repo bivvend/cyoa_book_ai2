@@ -46,7 +46,8 @@ test("cover, title and first paper leaf are separate and read-only", async t => 
   assert.equal(await phase(), "turning");
   assert.equal(await page.locator(".turn .title-leaf").count(), 4);
   assert.equal(await page.locator(".turn .roll article").count(), 4);
-  assert.deepEqual(await page.locator(".spread .equipment li").allTextContents(), before.character.equipment);
+  const labels = before.character.items?.map(i => i.counted ? i.quantity + " " + i.label : i.label);
+  assert.deepEqual(await page.locator(".spread .equipment li").allTextContents(), labels ?? before.character.equipment);
   await page.locator(".book > .title-leaf .begin").evaluate(el => el.click());
   await page.clock.runFor(1000);
   assert.equal(await phase(), "reading");

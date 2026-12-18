@@ -2,7 +2,7 @@
 from copy import deepcopy
 
 from . import action_rules as config
-from .definition import check_slots, inventory, load_definition, owned
+from .definition import check_slots, equipped_ids, inventory, load_definition, owned
 from .opening import Score
 
 
@@ -35,7 +35,7 @@ class Sheet:
         rolled = {k: s.roll() for k, s in self.scores.items()}
         self.state = dict(flags=start["flags"].copy(), initial=rolled,
                           stats=rolled | start["quantities"], done=[],
-                          equipped=self.spec.get("start_equipped", {}).copy())
+                          equipped=deepcopy(self.spec.get("start_equipped", {})))
         self.stack = []
         self.enter(self.start)
 
@@ -56,9 +56,9 @@ class Sheet:
                 # Voluntary payments are guarded. Involuntary losses cannot create debt.
                 value = max(0, value)
             self.state["stats"][k] = value
-        for slot, item_id in list(self.state["equipped"].items()):
+        for slot, item_id in list(equipped_ids(self.state["equipped"])):
             if not owned(self.spec, self.state, item_id):
-                del self.state["equipped"][slot]
+                self.unequip(slot, item_id)
         if effect.get("once"):
             self.state["done"].append(key)
 
@@ -67,6 +67,14 @@ class Sheet:
 
     def exhausted(self):
         return any(self.state["stats"][k] <= 0 for k in self.scores.keys() & config.ZERO_ENDS_PLAY)
+
+    def unequip(self, slot, key):
+        slots = self.state["equipped"]
+        if slot == "armour":
+            slots[slot].remove(key)
+            if slots[slot]:
+                return
+        del slots[slot]
 
     def actions(self):
         if self._state is None or self.exhausted() or "item_types" not in self.spec:
@@ -83,11 +91,12 @@ class Sheet:
                                         food_target=key == config.FOOD_TARGET))
         target = config.FOOD_TARGET
         amount = config.FOOD_RECOVERY
+        worn = {key for _, key in equipped_ids(frame["equipped"])}
         for key, kind in self.spec["item_types"].items():
             if not owned(self.spec, frame, key):
                 continue
             if kind in ("weapon", "armour"):
-                action = "unequip" if frame["equipped"].get(kind) == key else "equip"
+                action = "unequip" if key in worn else "equip"
                 options.append(dict(action=action, id=key, slot=kind))
             elif kind == "food" and target in self.scores and type(amount) is int and amount > 0:
                 gain = min(amount, frame["initial"][target] - stats[target])
@@ -111,9 +120,13 @@ class Sheet:
                 effect["add"][key] = -1
             self.apply(effect, None)
         elif action == "equip":
-            self.state["equipped"][offer["slot"]] = key
+            slots = self.state["equipped"]
+            if offer["slot"] == "armour":
+                slots["armour"] = sorted([*slots.get("armour", []), key])
+            else:
+                slots["weapon"] = key
         else:
-            del self.state["equipped"][offer["slot"]]
+            self.unequip(offer["slot"], key)
 
     def options(self, passage, history):
         if self.exhausted():
@@ -190,12 +203,18 @@ class Sheet:
                          if k in self.spec["opening_balances"] or stats[k])
         result = dict(stats=values, equipment=equipment, notes=labels("notes") + ([notes] if notes else []))
         if "item_types" in self.spec:
-            result["equipped"] = frame.get("equipped", self.spec["start_equipped"]).copy()
+            result["equipped"] = deepcopy(frame.get("equipped", self.spec["start_equipped"]))
+            worn = {key for _, key in equipped_ids(result["equipped"])}
             result["items"] = [
-                dict(id=k, label=label, type=self.spec["item_types"][k], quantity=owned(self.spec, frame, k))
+                dict(id=k, label=label, type=self.spec["item_types"][k], quantity=owned(self.spec, frame, k),
+                     equipped=k in worn, counted=k in self.spec["counted_equipment"])
                 for k, label in inventory(self.spec).items()
                 if owned(self.spec, frame, k) or k in self.spec["opening_balances"]]
             result["actions"] = self.actions()
+            target = config.FOOD_TARGET
+            if target in self.scores and frame["initial"][target] is not None:
+                result["food_target"] = dict(label=self.scores[target].label, current=stats[target],
+                                             full=stats[target] >= frame["initial"][target])
         return result
 
     def display(self, notes):

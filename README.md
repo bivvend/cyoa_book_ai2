@@ -78,10 +78,10 @@ The [classifier](./item_plan.py) reads the reviewed equipment and balances in `b
 Optional author settings go in `items.json` beside the adventure brief. Use actual IDs, not labels. Both keys are optional:
 
 ```json
-{"types":{"walking_staff":"weapon","map":"plot"},"equipped":{"weapon":"walking_staff"}}
+{"types":{"walking_staff":"weapon","map":"plot"},"equipped":{"weapon":"walking_staff","armour":["coat","helm"]}}
 ```
 
-Types are `food`, `weapon`, `armour`, `currency`, `plot` or `none`. Only owned starting weapons and armour may start equipped. Slots otherwise start empty. A type never grants an item, changes a narrative requirement or awards a combat bonus.
+Types are `food`, `weapon`, `armour`, `currency`, `plot` or `none`. Use IDs of items actually owned at the opening. Both the weapon ID and the list of distinct armour IDs are optional. Without them, nothing starts equipped. A type never grants an item, changes a narrative requirement or awards a combat bonus.
 
 ## Play and check
 
@@ -115,6 +115,8 @@ python main.py --adventure $book --serve
 
 Scroll inside the left page to reach choices in longer passages. Click, tap, or use Tab and Enter to choose. On the right, **Character** shows current and initial scores, equipment and balances. Switch to **Notes** with a click, tap or the arrow keys on a tab. Each list scrolls independently. Turning a page keeps your selected tab and scroll positions; switching tabs never advances the story. Refreshing shows the current passage without making a move. If disconnected, **Retry** reads the current view without resubmitting your choice.
 
+**Character actions:** On the [Character tab](./docs/preview/sheet-armour.png), a burgundy sprig marks what you have equipped. Click a name or its gripping hand to equip it. The open hand takes it off without discarding it. You can carry one weapon ready and wear any number of different armour items. Choose a loaf to [preview the recovery](./docs/preview/sheet-food.png), or select an adjustable handwritten score to [deduct points](./docs/preview/sheet-reduce.png). Cancel or press Escape to leave it unchanged. Successful actions save your current position, replacing the previous save. The Rules spread is read-only.
+
 **Rules bookmark:** Adventures with `combat.json` have an [emerald ribbon](./docs/preview/rules-title.png) from the title page onwards. Select **Rules** to read the [shared rulebook](./rules.md) beside the [Adventure Sheet](./docs/preview/rules-open.png). Scroll the left page independently [to the end](./docs/preview/rules-end.png). Opening the rules before play leaves unrolled scores blank. **Return** always goes to the title; **Continue the adventure** restores your place.
 
 After editing the shared rulebook, restart the server and reopen the book. No regeneration is needed. Keep `build/browser-source.txt` with the adventure: it lets browser play distinguish a rulebook edit from a changed manuscript. For older builds without this file, serve once with the original rules before editing them.
@@ -127,7 +129,7 @@ All tabs and the interactive API docs share one session. If another tab moves fi
 
 ### Character actions in /docs
 
-Start with **GET /api/game**. `character.items` lists held IDs, labels, types and quantities, including tracked zero balances. `character.equipped` maps occupied slots to IDs. `character.actions` lists currently valid requests with deduction limits, destination slots or the actual capped recovery. Send **one** example at a time to **POST /api/action**, substituting the IDs and latest revision returned by your game:
+Start with **GET /api/game**. `character.items` lists held IDs, labels, types and quantities, including tracked zero balances. `character.equipped` contains an optional `weapon` ID and an optional sorted `armour` array. Each item also reports its own `equipped` status. `character.actions` lists currently valid requests with deduction limits, destination slots or the actual capped recovery. Send **one** example at a time to **POST /api/action**, substituting the IDs and latest revision returned by your game:
 
 ```json
 {"action":"reduce","id":"endurance","amount":4,"revision":0}
@@ -138,7 +140,7 @@ Start with **GET /api/game**. `character.items` lists held IDs, labels, types an
 
 Only reduction takes an amount. Each successful action saves the current position to `saves/progress.json` **replacing the previous save**, increments the revision once and returns the refreshed choices without replaying the passage. A stale revision returns 409. Ordinary browser reading and story choices remain in memory. Use `--serve --resume` to load a save; otherwise the loopback server starts fresh. Stop it with Ctrl+C.
 
-[Sheet rules](./gamebook/action_rules.py) use score IDs. Defaults allow lowering Endurance and Fortune to their minimum (zero if unspecified). At zero Endurance play ends; zero Fortune does not end play. Food restores up to four Endurance, never above the initial score. No target or no room means no consumption. Equipping replaces only the matching slot, and losing the last copy clears that slot. There are no browser action controls yet.
+[Sheet rules](./gamebook/action_rules.py) use score IDs. Defaults allow lowering Endurance and Fortune to their minimum (zero if unspecified). At zero Endurance play ends; zero Fortune does not end play. Food restores up to four Endurance, never above the initial score. No target or no room means no consumption. Switching weapons leaves armour alone. Losing the last copy of an equipped item removes only that item from the loadout.
 
 ## Publish a PDF
 
@@ -208,5 +210,6 @@ The finished edition is `build/gamebook-illustrated-front.pdf`; the standalone s
 - [Configuration](./config.py): model selection, plot review, art defaults, and optional cost estimates.
 - [Author prompts](./prompts/): editable instructions for planning, writing, and extraction.
 - `python main.py --help`: all command-line options.
+- `python tests/sheet_build.py`: build a disposable book with offline author responses and test the interactive sheet against the real local API. Requires the API dependencies, Chrome, Node.js and `playwright-core` (install with `npm install --no-save playwright-core`). Set `SHEET_SHOTS` to a directory to capture the three example views.
 - `python -m unittest discover -s tests -p test_items.py -v`: run the clean CLI pipeline with offline model responses, forced classification, action, save and API checks.
 - `python -m unittest discover -s tests -p test_adventure_build.py -v`: exercise fresh builds, both routes, statless play and explicit PDF export with deterministic model responses.

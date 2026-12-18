@@ -1,4 +1,5 @@
-import { renderNarrative, renderSpread, updateSheet } from "./spread.js";
+import { bindCharacter } from "./character.js";
+import { renderNarrative, renderSpread, updateSheet, updateChoices } from "./spread.js";
 import { turnPage } from "./turn.js";
 
 const live = location.pathname === "/play";
@@ -56,7 +57,7 @@ async function display(next, animate, titleLeaf) {
 
 function offline() {
   const page = spread.querySelector(".narrative");
-  for (const button of page.querySelectorAll(".choice")) button.disabled = true;
+  for (const button of spread.querySelectorAll(".choice, [data-control]")) button.disabled = true;
   if (page.querySelector(".failure")) return;
   const notice = document.createElement("div");
   notice.className = "failure";
@@ -75,33 +76,39 @@ function choose(id) {
 }
 
 // A read is also the recovery path after rejection, conflict or a lost reply.
-async function update(id) {
+async function update(id, command) {
   if (spread.inert) return;
   spread.inert = true;
   const bookmark = document.querySelector(".bookmark");
   if (bookmark) bookmark.disabled = true;
   try {
     let next;
-    if (id !== undefined) {
+    if (command || id !== undefined) {
       try {
-        next = await source.select(id, current.revision);
+        next = command ? await source.act(command, current.revision) : await source.select(id, current.revision);
       } catch {
         // The server may already have advanced. Reconcile without a turn.
       }
     }
-    if (next) await display(next, true);
-    else await display(await source.read(), false);
+    const animate = !!next && !command;
+    next ??= await source.read();
+    if (command && next.section === current.section) {
+      updateChoices(spread.querySelector(".narrative"), next, choose);
+      updateSheet(spread.querySelector(".sheet"), next.character);
+      current = next;
+    } else await display(next, animate);
   } catch {
     offline();
   } finally {
     spread.inert = false;
     if (bookmark) bookmark.disabled = false;
-    const focus = spread.querySelector(".failure button") ?? spread.querySelector("h1");
+    const focus = spread.querySelector(".failure button") ?? (command ? null : spread.querySelector("h1"));
     focus?.focus({ preventScroll: true });
   }
 }
 
 if (live) {
+  bindCharacter(spread, () => current, command => update(undefined, command));
   const { openBook } = await import("./opening.js");
   openBook(spread, async leaf => display(await source.read(), Boolean(leaf), leaf));
 } else {

@@ -30,3 +30,11 @@ export function select(id, revision) {
     body: JSON.stringify({ choice_id: id, revision }),
   }).then(checked);
 }
+
+export function act(command, revision) {
+  return request("/api/action", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...command, revision }),
+  }).then(checked);
+}

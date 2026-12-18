@@ -4,13 +4,13 @@ import json
 
 from pydantic import Field
 
-from gamebook.definition import ITEM_TYPES, inventory, validate
+from gamebook.definition import ITEM_TYPES, Loadout, inventory, validate
 from gamebook.opening import Strict
 
 
 class Setup(Strict):
     types: dict[str, str] = Field(default_factory=dict)
-    equipped: dict[str, str] = Field(default_factory=dict)
+    equipped: Loadout = Field(default_factory=dict)
 
 
 def unique(pairs):

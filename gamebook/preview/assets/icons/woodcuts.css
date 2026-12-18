@@ -1,0 +1,14 @@
+.ink-mark {
+ display:inline-block;
+ width:var(--ink-size,28px);
+ height:var(--ink-size,28px);
+ flex:none;
+ vertical-align:middle;
+ background:url("./woodcuts.png") no-repeat;
+ background-size:200% 200%;
+ pointer-events:none;
+}
+.ink-equip {background-position:0 0}
+.ink-unequip {background-position:100% 0}
+.ink-consume {background-position:0 100%}
+.ink-equipped {background-position:100% 100%;--ink-size:21px}

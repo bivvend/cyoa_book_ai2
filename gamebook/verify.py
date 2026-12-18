@@ -70,10 +70,18 @@ def verify_build(folder, expected=None):
                     wanted["flags"][key] = False
                 else:
                     wanted["stats"][key] -= 1
+            elif option["slot"] == "armour":
+                pieces = set(wanted["equipped"].pop("armour", []))
+                if action == "equip":
+                    pieces.add(key)
+                else:
+                    pieces.remove(key)
+                if pieces:
+                    wanted["equipped"]["armour"] = sorted(pieces)
             elif action == "equip":
-                wanted["equipped"][option["slot"]] = key
+                wanted["equipped"]["weapon"] = key
             else:
-                del wanted["equipped"][option["slot"]]
+                del wanted["equipped"]["weapon"]
             updated = session.action(action, key, 1 if action == "reduce" else None)
             if session.active.state != wanted or session.history:
                 raise ValueError(f"Unexpected changes for {action} {key}")

@@ -1,0 +1,106 @@
+/* Keep each woodcut in its own margin, on the same ruling as the handwriting. */
+.equipment:has(.item) { --line: max(44px, 3.85cqw); }
+.item-row, .score-action {
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 0;
+  font: inherit;
+  touch-action: manipulation;
+}
+.item-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: max(30px, 3.1cqw) minmax(0, 1fr) max(38px, 3.6cqw);
+  align-items: center;
+  text-align: left;
+  min-height: var(--line);
+}
+.item-name { grid-area: 1 / 2; overflow-wrap: anywhere; }
+.item-row .ink-mark {
+  grid-area: 1 / 3;
+  justify-self: center;
+  mix-blend-mode: multiply;
+  --ink-size: clamp(24px, 2.6cqw, 30px);
+}
+.item-row .ink-equipped { grid-column: 1; --ink-size: clamp(18px, 1.9cqw, 22px); }
+.score-action { min-width: 44px; min-height: 44px; }
+.score-action:enabled, button.item-row:enabled { cursor: pointer; }
+.item-row.full .ink-consume { opacity: .58; }
+.item-row:disabled .ink-mark:not(.ink-equipped) { visibility: hidden; }
+.item-row:enabled:is(:hover,:focus-visible), .score-action:enabled:is(:hover,:focus-visible) { color: var(--wine); }
+.item-row:enabled:hover .ink-mark { filter: brightness(.62); }
+:is(.item-row,.score-action,.sheet-prompt button,.sheet-prompt input):focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: -2px;
+}
+.control-tip:not(:empty) {
+  position: absolute;
+  z-index: 3;
+  right: 10%;
+  max-width: 36%;
+  padding: .22em .65em;
+  background: #faebcd;
+  border: 1px solid var(--rule);
+  color: var(--wine);
+  font: italic 500 max(16px, 1.55cqw) var(--print);
+  box-shadow: 0 2px 5px #30140040;
+  pointer-events: none;
+}
+.sheet-prompt h2::first-letter { text-transform: uppercase; }
+.sheet-prompt {
+  position: fixed;
+  inset: 50% auto auto calc(50% + 22cqw);
+  margin: 0;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  width: min(38cqw, 440px);
+  padding: 1.2em 1em .75em;
+  color: var(--ink);
+  background: #f4dfbb url("book.webp") 80% 50% / 330% auto;
+  border: 4px double #90663a;
+  box-shadow: inset 0 0 22px #96521138, 0 .45em 1.2em #39150366;
+  font: 500 clamp(17px, 1.95cqw, 24px)/1.3 var(--print);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.sheet-prompt::backdrop { background: #17090033; }
+.sheet-prompt h2 {
+  font: italic 500 1.45em/1.1 var(--print);
+  color: var(--wine);
+}
+.sheet-prompt h2::after {
+  content: "";
+  display: block;
+  height: .45em;
+  margin: .25em 0 .4em;
+  background: url("diamond.svg") center / auto 100% no-repeat,
+    linear-gradient(to right, transparent, var(--rule) 14% 44%, transparent 44% 56%, var(--rule) 56% 86%, transparent)
+    center / 88% 1px no-repeat;
+}
+.sheet-prompt input {
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  padding: .1em;
+  background: #fff6dd66;
+  color: var(--ink);
+  text-align: center;
+  font: 1.38em var(--script);
+  width: 3.3em;
+  appearance: textfield;
+}
+.sheet-prompt input::-webkit-inner-spin-button { appearance: none; }
+.sheet-prompt #prompt-result { margin: .45em 0 .25em; }
+.sheet-prompt button {
+  background: none;
+  border: 0;
+  color: var(--wine);
+  font: italic 500 1.08em var(--print);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  padding: .25em .65em;
+  min-height: 44px;
+  cursor: pointer;
+}
+.sheet-prompt button:disabled { opacity: .45; cursor: default; }
+.sheet-prompt button:enabled:hover { color: #450903; }

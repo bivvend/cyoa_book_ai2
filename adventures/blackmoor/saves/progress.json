@@ -1,22 +1,29 @@
 {
-  "current": "S03_start",
+  "current": "S03_cleaver",
   "history": [
     "S01_start",
-    "S01_shoes",
+    "S01_captors",
     "S01_stair",
     "S01_boot",
     "S01_slat",
     "S01_weapon",
     "S01_corridor",
     "S02_start",
-    "S02_crock",
     "S02_winch",
     "S02_free",
     "S02_evidence",
     "S02_gear",
-    "S02_daybook",
     "S02_wicket",
-    "S02_ribbon"
+    "S02_ribbon",
+    "S03_start",
+    "S03_cerd",
+    "S03_kitchen",
+    "S03_flour",
+    "S03_kitchen",
+    "S03_buy",
+    "S03_kitchen",
+    "S03_broth",
+    "S03_kitchen"
   ],
   "pending": null,
   "sheet": "sheet.md",
@@ -43,18 +50,18 @@
         "coil_of_rope": true,
         "daybook": false,
         "blue_ribbon": true,
-        "cleaver": false,
+        "cleaver": true,
         "spear": false,
         "hunting_knife": false,
         "iron_pin": false,
         "diggers_lamp": false,
         "wardens_sword": false,
-        "cart_men": false,
+        "cart_men": true,
         "buried_stair": true,
-        "cerds_aunt": true,
+        "cerds_aunt": false,
         "cart_goods": false,
-        "west_road_entry": true,
-        "maras_daybook_entry": true,
+        "west_road_entry": false,
+        "maras_daybook_entry": false,
         "lower_wicket_trail": true,
         "bess_witness": true,
         "well_court_route": true,
@@ -84,30 +91,41 @@
       },
       "initial": {
         "skill": 9,
-        "endurance": 16,
-        "fortune": 10
+        "endurance": 22,
+        "fortune": 8
       },
       "stats": {
         "skill": 9,
-        "endurance": 16,
-        "fortune": 10,
+        "endurance": 22,
+        "fortune": 8,
         "silver_crowns": 1,
-        "copper_pennies": 3,
-        "provisions": 0
+        "copper_pennies": 1,
+        "provisions": 1
       },
       "done": [
+        "S01_captors",
         "S01_stair",
         "S01_slat",
         "S01_weapon",
-        "S02_crock",
         "S02_free",
         "S02_gear",
-        "S02_daybook",
         "S02_wicket",
         "S02_ribbon",
-        "S03_start"
+        "S03_start",
+        [
+          "S03_kitchen",
+          "If Bess is still here, her food parcel is unsold and you have 2 copper pennies, buy it.",
+          "S03_buy"
+        ],
+        "S03_broth",
+        "S03_cleaver"
       ],
-      "equipped": {}
+      "equipped": {
+        "weapon": "cleaver",
+        "armour": [
+          "leather_jerkin"
+        ]
+      }
     },
     "back": [
       {
@@ -172,13 +190,13 @@
         },
         "initial": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10
+          "endurance": 22,
+          "fortune": 8
         },
         "stats": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10,
+          "endurance": 19,
+          "fortune": 8,
           "silver_crowns": 0,
           "copper_pennies": 0,
           "provisions": 0
@@ -213,7 +231,7 @@
           "iron_pin": false,
           "diggers_lamp": false,
           "wardens_sword": false,
-          "cart_men": false,
+          "cart_men": true,
           "buried_stair": false,
           "cerds_aunt": false,
           "cart_goods": false,
@@ -248,18 +266,20 @@
         },
         "initial": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10
+          "endurance": 22,
+          "fortune": 8
         },
         "stats": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10,
+          "endurance": 19,
+          "fortune": 8,
           "silver_crowns": 0,
           "copper_pennies": 0,
           "provisions": 0
         },
-        "done": [],
+        "done": [
+          "S01_captors"
+        ],
         "equipped": {}
       },
       {
@@ -289,7 +309,7 @@
           "iron_pin": false,
           "diggers_lamp": false,
           "wardens_sword": false,
-          "cart_men": false,
+          "cart_men": true,
           "buried_stair": true,
           "cerds_aunt": false,
           "cart_goods": false,
@@ -324,18 +344,19 @@
         },
         "initial": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10
+          "endurance": 22,
+          "fortune": 8
         },
         "stats": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10,
+          "endurance": 19,
+          "fortune": 8,
           "silver_crowns": 0,
           "copper_pennies": 0,
           "provisions": 0
         },
         "done": [
+          "S01_captors",
           "S01_stair"
         ],
         "equipped": {}
@@ -367,7 +388,7 @@
           "iron_pin": false,
           "diggers_lamp": false,
           "wardens_sword": false,
-          "cart_men": false,
+          "cart_men": true,
           "buried_stair": true,
           "cerds_aunt": false,
           "cart_goods": false,
@@ -402,18 +423,19 @@
         },
         "initial": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10
+          "endurance": 22,
+          "fortune": 8
         },
         "stats": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10,
+          "endurance": 19,
+          "fortune": 8,
           "silver_crowns": 0,
           "copper_pennies": 0,
           "provisions": 0
         },
         "done": [
+          "S01_captors",
           "S01_stair"
         ],
         "equipped": {}
@@ -445,7 +467,7 @@
           "iron_pin": false,
           "diggers_lamp": false,
           "wardens_sword": false,
-          "cart_men": false,
+          "cart_men": true,
           "buried_stair": true,
           "cerds_aunt": false,
           "cart_goods": false,
@@ -480,18 +502,19 @@
         },
         "initial": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10
+          "endurance": 22,
+          "fortune": 8
         },
         "stats": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10,
+          "endurance": 19,
+          "fortune": 8,
           "silver_crowns": 0,
           "copper_pennies": 0,
           "provisions": 0
         },
         "done": [
+          "S01_captors",
           "S01_stair",
           "S01_slat"
         ],
@@ -524,7 +547,7 @@
           "iron_pin": false,
           "diggers_lamp": false,
           "wardens_sword": false,
-          "cart_men": false,
+          "cart_men": true,
           "buried_stair": true,
           "cerds_aunt": false,
           "cart_goods": false,
@@ -559,23 +582,26 @@
         },
         "initial": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10
+          "endurance": 22,
+          "fortune": 8
         },
         "stats": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10,
+          "endurance": 19,
+          "fortune": 8,
           "silver_crowns": 0,
           "copper_pennies": 0,
           "provisions": 0
         },
         "done": [
+          "S01_captors",
           "S01_stair",
           "S01_slat",
           "S01_weapon"
         ],
-        "equipped": {}
+        "equipped": {
+          "weapon": "ash_slat"
+        }
       },
       {
         "flags": {
@@ -604,7 +630,7 @@
           "iron_pin": false,
           "diggers_lamp": false,
           "wardens_sword": false,
-          "cart_men": false,
+          "cart_men": true,
           "buried_stair": true,
           "cerds_aunt": false,
           "cart_goods": false,
@@ -639,23 +665,26 @@
         },
         "initial": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10
+          "endurance": 22,
+          "fortune": 8
         },
         "stats": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10,
+          "endurance": 19,
+          "fortune": 8,
           "silver_crowns": 0,
           "copper_pennies": 0,
           "provisions": 0
         },
         "done": [
+          "S01_captors",
           "S01_stair",
           "S01_slat",
           "S01_weapon"
         ],
-        "equipped": {}
+        "equipped": {
+          "weapon": "ash_slat"
+        }
       },
       {
         "flags": {
@@ -684,7 +713,7 @@
           "iron_pin": false,
           "diggers_lamp": false,
           "wardens_sword": false,
-          "cart_men": false,
+          "cart_men": true,
           "buried_stair": true,
           "cerds_aunt": false,
           "cart_goods": false,
@@ -719,23 +748,26 @@
         },
         "initial": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10
+          "endurance": 22,
+          "fortune": 8
         },
         "stats": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10,
+          "endurance": 19,
+          "fortune": 8,
           "silver_crowns": 0,
           "copper_pennies": 0,
           "provisions": 0
         },
         "done": [
+          "S01_captors",
           "S01_stair",
           "S01_slat",
           "S01_weapon"
         ],
-        "equipped": {}
+        "equipped": {
+          "weapon": "ash_slat"
+        }
       },
       {
         "flags": {
@@ -764,9 +796,9 @@
           "iron_pin": false,
           "diggers_lamp": false,
           "wardens_sword": false,
-          "cart_men": false,
+          "cart_men": true,
           "buried_stair": true,
-          "cerds_aunt": true,
+          "cerds_aunt": false,
           "cart_goods": false,
           "west_road_entry": false,
           "maras_daybook_entry": false,
@@ -799,24 +831,26 @@
         },
         "initial": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10
+          "endurance": 22,
+          "fortune": 8
         },
         "stats": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10,
+          "endurance": 19,
+          "fortune": 8,
           "silver_crowns": 0,
           "copper_pennies": 0,
           "provisions": 0
         },
         "done": [
+          "S01_captors",
           "S01_stair",
           "S01_slat",
-          "S01_weapon",
-          "S02_crock"
+          "S01_weapon"
         ],
-        "equipped": {}
+        "equipped": {
+          "weapon": "ash_slat"
+        }
       },
       {
         "flags": {
@@ -845,90 +879,9 @@
           "iron_pin": false,
           "diggers_lamp": false,
           "wardens_sword": false,
-          "cart_men": false,
+          "cart_men": true,
           "buried_stair": true,
-          "cerds_aunt": true,
-          "cart_goods": false,
-          "west_road_entry": false,
-          "maras_daybook_entry": false,
-          "lower_wicket_trail": false,
-          "bess_witness": false,
-          "well_court_route": false,
-          "pells_ferry": false,
-          "rowan": false,
-          "sentry_boundary": false,
-          "postern_hinge": false,
-          "avar_ritual": false,
-          "maras_location": false,
-          "finds_tally": false,
-          "avars_nail": false,
-          "inspection_directions": false,
-          "inspection_slit": false,
-          "sump_current": false,
-          "avar_carving": false,
-          "mason_inscription": false,
-          "teren": false,
-          "upper_bell_rope": false,
-          "inspection_rope_exit": false,
-          "bier_socket": false,
-          "broken_seal": false,
-          "pay_chest_slot": false,
-          "evidence_room_unlocked": false,
-          "diggers_lamp_burning": false,
-          "oath_bell_rung": false,
-          "iron_pin_seated": false
-        },
-        "initial": {
-          "skill": 9,
-          "endurance": 16,
-          "fortune": 10
-        },
-        "stats": {
-          "skill": 9,
-          "endurance": 16,
-          "fortune": 10,
-          "silver_crowns": 0,
-          "copper_pennies": 0,
-          "provisions": 0
-        },
-        "done": [
-          "S01_stair",
-          "S01_slat",
-          "S01_weapon",
-          "S02_crock"
-        ],
-        "equipped": {}
-      },
-      {
-        "flags": {
-          "linen_shirt": true,
-          "ragged_trousers": true,
-          "leather_shoes": true,
-          "road_with_mara": true,
-          "roadside_hospitality": true,
-          "bitter_drink": true,
-          "possessions_taken": true,
-          "prison_keys": true,
-          "ash_slat": true,
-          "evidence_room_key": false,
-          "turnkey_knife": false,
-          "short_sword": false,
-          "leather_jerkin": false,
-          "weathered_travelling_cloak": false,
-          "tinderbox": false,
-          "backpack": false,
-          "coil_of_rope": false,
-          "daybook": false,
-          "blue_ribbon": false,
-          "cleaver": false,
-          "spear": false,
-          "hunting_knife": false,
-          "iron_pin": false,
-          "diggers_lamp": false,
-          "wardens_sword": false,
-          "cart_men": false,
-          "buried_stair": true,
-          "cerds_aunt": true,
+          "cerds_aunt": false,
           "cart_goods": false,
           "west_road_entry": false,
           "maras_daybook_entry": false,
@@ -961,25 +914,27 @@
         },
         "initial": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10
+          "endurance": 22,
+          "fortune": 8
         },
         "stats": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10,
+          "endurance": 19,
+          "fortune": 8,
           "silver_crowns": 0,
           "copper_pennies": 0,
           "provisions": 0
         },
         "done": [
+          "S01_captors",
           "S01_stair",
           "S01_slat",
           "S01_weapon",
-          "S02_crock",
           "S02_free"
         ],
-        "equipped": {}
+        "equipped": {
+          "weapon": "ash_slat"
+        }
       },
       {
         "flags": {
@@ -1008,9 +963,9 @@
           "iron_pin": false,
           "diggers_lamp": false,
           "wardens_sword": false,
-          "cart_men": false,
+          "cart_men": true,
           "buried_stair": true,
-          "cerds_aunt": true,
+          "cerds_aunt": false,
           "cart_goods": false,
           "west_road_entry": false,
           "maras_daybook_entry": false,
@@ -1043,25 +998,27 @@
         },
         "initial": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10
+          "endurance": 22,
+          "fortune": 8
         },
         "stats": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10,
+          "endurance": 19,
+          "fortune": 8,
           "silver_crowns": 0,
           "copper_pennies": 0,
           "provisions": 0
         },
         "done": [
+          "S01_captors",
           "S01_stair",
           "S01_slat",
           "S01_weapon",
-          "S02_crock",
           "S02_free"
         ],
-        "equipped": {}
+        "equipped": {
+          "weapon": "ash_slat"
+        }
       },
       {
         "flags": {
@@ -1090,9 +1047,9 @@
           "iron_pin": false,
           "diggers_lamp": false,
           "wardens_sword": false,
-          "cart_men": false,
+          "cart_men": true,
           "buried_stair": true,
-          "cerds_aunt": true,
+          "cerds_aunt": false,
           "cart_goods": false,
           "west_road_entry": false,
           "maras_daybook_entry": false,
@@ -1125,26 +1082,31 @@
         },
         "initial": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10
+          "endurance": 22,
+          "fortune": 8
         },
         "stats": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10,
+          "endurance": 19,
+          "fortune": 8,
           "silver_crowns": 1,
           "copper_pennies": 3,
           "provisions": 1
         },
         "done": [
+          "S01_captors",
           "S01_stair",
           "S01_slat",
           "S01_weapon",
-          "S02_crock",
           "S02_free",
           "S02_gear"
         ],
-        "equipped": {}
+        "equipped": {
+          "weapon": "short_sword",
+          "armour": [
+            "leather_jerkin"
+          ]
+        }
       },
       {
         "flags": {
@@ -1173,96 +1135,12 @@
           "iron_pin": false,
           "diggers_lamp": false,
           "wardens_sword": false,
-          "cart_men": false,
+          "cart_men": true,
           "buried_stair": true,
-          "cerds_aunt": true,
+          "cerds_aunt": false,
           "cart_goods": false,
-          "west_road_entry": true,
-          "maras_daybook_entry": true,
-          "lower_wicket_trail": false,
-          "bess_witness": false,
-          "well_court_route": false,
-          "pells_ferry": false,
-          "rowan": false,
-          "sentry_boundary": false,
-          "postern_hinge": false,
-          "avar_ritual": false,
-          "maras_location": false,
-          "finds_tally": false,
-          "avars_nail": false,
-          "inspection_directions": false,
-          "inspection_slit": false,
-          "sump_current": false,
-          "avar_carving": false,
-          "mason_inscription": false,
-          "teren": false,
-          "upper_bell_rope": false,
-          "inspection_rope_exit": false,
-          "bier_socket": false,
-          "broken_seal": false,
-          "pay_chest_slot": false,
-          "evidence_room_unlocked": true,
-          "diggers_lamp_burning": false,
-          "oath_bell_rung": false,
-          "iron_pin_seated": false
-        },
-        "initial": {
-          "skill": 9,
-          "endurance": 16,
-          "fortune": 10
-        },
-        "stats": {
-          "skill": 9,
-          "endurance": 16,
-          "fortune": 10,
-          "silver_crowns": 1,
-          "copper_pennies": 3,
-          "provisions": 1
-        },
-        "done": [
-          "S01_stair",
-          "S01_slat",
-          "S01_weapon",
-          "S02_crock",
-          "S02_free",
-          "S02_gear",
-          "S02_daybook"
-        ],
-        "equipped": {}
-      },
-      {
-        "flags": {
-          "linen_shirt": true,
-          "ragged_trousers": true,
-          "leather_shoes": true,
-          "road_with_mara": true,
-          "roadside_hospitality": true,
-          "bitter_drink": true,
-          "possessions_taken": true,
-          "prison_keys": true,
-          "ash_slat": true,
-          "evidence_room_key": false,
-          "turnkey_knife": false,
-          "short_sword": true,
-          "leather_jerkin": true,
-          "weathered_travelling_cloak": true,
-          "tinderbox": true,
-          "backpack": true,
-          "coil_of_rope": true,
-          "daybook": false,
-          "blue_ribbon": false,
-          "cleaver": false,
-          "spear": false,
-          "hunting_knife": false,
-          "iron_pin": false,
-          "diggers_lamp": false,
-          "wardens_sword": false,
-          "cart_men": false,
-          "buried_stair": true,
-          "cerds_aunt": true,
-          "cart_goods": false,
-          "west_road_entry": true,
-          "maras_daybook_entry": true,
+          "west_road_entry": false,
+          "maras_daybook_entry": false,
           "lower_wicket_trail": true,
           "bess_witness": false,
           "well_court_route": false,
@@ -1292,28 +1170,32 @@
         },
         "initial": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10
+          "endurance": 22,
+          "fortune": 8
         },
         "stats": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10,
+          "endurance": 19,
+          "fortune": 8,
           "silver_crowns": 1,
           "copper_pennies": 3,
           "provisions": 1
         },
         "done": [
+          "S01_captors",
           "S01_stair",
           "S01_slat",
           "S01_weapon",
-          "S02_crock",
           "S02_free",
           "S02_gear",
-          "S02_daybook",
           "S02_wicket"
         ],
-        "equipped": {}
+        "equipped": {
+          "weapon": "short_sword",
+          "armour": [
+            "leather_jerkin"
+          ]
+        }
       },
       {
         "flags": {
@@ -1342,12 +1224,12 @@
           "iron_pin": false,
           "diggers_lamp": false,
           "wardens_sword": false,
-          "cart_men": false,
+          "cart_men": true,
           "buried_stair": true,
-          "cerds_aunt": true,
+          "cerds_aunt": false,
           "cart_goods": false,
-          "west_road_entry": true,
-          "maras_daybook_entry": true,
+          "west_road_entry": false,
+          "maras_daybook_entry": false,
           "lower_wicket_trail": true,
           "bess_witness": false,
           "well_court_route": false,
@@ -1377,29 +1259,874 @@
         },
         "initial": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10
+          "endurance": 22,
+          "fortune": 8
         },
         "stats": {
           "skill": 9,
-          "endurance": 16,
-          "fortune": 10,
+          "endurance": 19,
+          "fortune": 8,
           "silver_crowns": 1,
           "copper_pennies": 3,
           "provisions": 1
         },
         "done": [
+          "S01_captors",
           "S01_stair",
           "S01_slat",
           "S01_weapon",
-          "S02_crock",
           "S02_free",
           "S02_gear",
-          "S02_daybook",
           "S02_wicket",
           "S02_ribbon"
         ],
-        "equipped": {}
+        "equipped": {
+          "weapon": "short_sword",
+          "armour": [
+            "leather_jerkin"
+          ]
+        }
+      },
+      {
+        "flags": {
+          "linen_shirt": true,
+          "ragged_trousers": true,
+          "leather_shoes": true,
+          "road_with_mara": true,
+          "roadside_hospitality": true,
+          "bitter_drink": true,
+          "possessions_taken": true,
+          "prison_keys": true,
+          "ash_slat": true,
+          "evidence_room_key": false,
+          "turnkey_knife": false,
+          "short_sword": true,
+          "leather_jerkin": true,
+          "weathered_travelling_cloak": true,
+          "tinderbox": true,
+          "backpack": true,
+          "coil_of_rope": true,
+          "daybook": false,
+          "blue_ribbon": true,
+          "cleaver": false,
+          "spear": false,
+          "hunting_knife": false,
+          "iron_pin": false,
+          "diggers_lamp": false,
+          "wardens_sword": false,
+          "cart_men": true,
+          "buried_stair": true,
+          "cerds_aunt": false,
+          "cart_goods": false,
+          "west_road_entry": false,
+          "maras_daybook_entry": false,
+          "lower_wicket_trail": true,
+          "bess_witness": true,
+          "well_court_route": true,
+          "pells_ferry": false,
+          "rowan": false,
+          "sentry_boundary": false,
+          "postern_hinge": false,
+          "avar_ritual": false,
+          "maras_location": false,
+          "finds_tally": false,
+          "avars_nail": false,
+          "inspection_directions": false,
+          "inspection_slit": false,
+          "sump_current": false,
+          "avar_carving": false,
+          "mason_inscription": false,
+          "teren": false,
+          "upper_bell_rope": false,
+          "inspection_rope_exit": false,
+          "bier_socket": false,
+          "broken_seal": false,
+          "pay_chest_slot": false,
+          "evidence_room_unlocked": true,
+          "diggers_lamp_burning": false,
+          "oath_bell_rung": false,
+          "iron_pin_seated": false
+        },
+        "initial": {
+          "skill": 9,
+          "endurance": 22,
+          "fortune": 8
+        },
+        "stats": {
+          "skill": 9,
+          "endurance": 19,
+          "fortune": 8,
+          "silver_crowns": 1,
+          "copper_pennies": 3,
+          "provisions": 1
+        },
+        "done": [
+          "S01_captors",
+          "S01_stair",
+          "S01_slat",
+          "S01_weapon",
+          "S02_free",
+          "S02_gear",
+          "S02_wicket",
+          "S02_ribbon",
+          "S03_start"
+        ],
+        "equipped": {
+          "weapon": "short_sword",
+          "armour": [
+            "leather_jerkin"
+          ]
+        }
+      },
+      {
+        "flags": {
+          "linen_shirt": true,
+          "ragged_trousers": true,
+          "leather_shoes": true,
+          "road_with_mara": true,
+          "roadside_hospitality": true,
+          "bitter_drink": true,
+          "possessions_taken": true,
+          "prison_keys": true,
+          "ash_slat": true,
+          "evidence_room_key": false,
+          "turnkey_knife": false,
+          "short_sword": true,
+          "leather_jerkin": true,
+          "weathered_travelling_cloak": true,
+          "tinderbox": true,
+          "backpack": true,
+          "coil_of_rope": true,
+          "daybook": false,
+          "blue_ribbon": true,
+          "cleaver": false,
+          "spear": false,
+          "hunting_knife": false,
+          "iron_pin": false,
+          "diggers_lamp": false,
+          "wardens_sword": false,
+          "cart_men": true,
+          "buried_stair": true,
+          "cerds_aunt": false,
+          "cart_goods": false,
+          "west_road_entry": false,
+          "maras_daybook_entry": false,
+          "lower_wicket_trail": true,
+          "bess_witness": true,
+          "well_court_route": true,
+          "pells_ferry": false,
+          "rowan": false,
+          "sentry_boundary": false,
+          "postern_hinge": false,
+          "avar_ritual": false,
+          "maras_location": false,
+          "finds_tally": false,
+          "avars_nail": false,
+          "inspection_directions": false,
+          "inspection_slit": false,
+          "sump_current": false,
+          "avar_carving": false,
+          "mason_inscription": false,
+          "teren": false,
+          "upper_bell_rope": false,
+          "inspection_rope_exit": false,
+          "bier_socket": false,
+          "broken_seal": false,
+          "pay_chest_slot": false,
+          "evidence_room_unlocked": true,
+          "diggers_lamp_burning": false,
+          "oath_bell_rung": false,
+          "iron_pin_seated": false
+        },
+        "initial": {
+          "skill": 9,
+          "endurance": 22,
+          "fortune": 8
+        },
+        "stats": {
+          "skill": 9,
+          "endurance": 19,
+          "fortune": 8,
+          "silver_crowns": 1,
+          "copper_pennies": 3,
+          "provisions": 1
+        },
+        "done": [
+          "S01_captors",
+          "S01_stair",
+          "S01_slat",
+          "S01_weapon",
+          "S02_free",
+          "S02_gear",
+          "S02_wicket",
+          "S02_ribbon",
+          "S03_start"
+        ],
+        "equipped": {
+          "weapon": "short_sword",
+          "armour": [
+            "leather_jerkin"
+          ]
+        }
+      },
+      {
+        "flags": {
+          "linen_shirt": true,
+          "ragged_trousers": true,
+          "leather_shoes": true,
+          "road_with_mara": true,
+          "roadside_hospitality": true,
+          "bitter_drink": true,
+          "possessions_taken": true,
+          "prison_keys": true,
+          "ash_slat": true,
+          "evidence_room_key": false,
+          "turnkey_knife": false,
+          "short_sword": true,
+          "leather_jerkin": true,
+          "weathered_travelling_cloak": true,
+          "tinderbox": true,
+          "backpack": true,
+          "coil_of_rope": true,
+          "daybook": false,
+          "blue_ribbon": true,
+          "cleaver": false,
+          "spear": false,
+          "hunting_knife": false,
+          "iron_pin": false,
+          "diggers_lamp": false,
+          "wardens_sword": false,
+          "cart_men": true,
+          "buried_stair": true,
+          "cerds_aunt": false,
+          "cart_goods": false,
+          "west_road_entry": false,
+          "maras_daybook_entry": false,
+          "lower_wicket_trail": true,
+          "bess_witness": true,
+          "well_court_route": true,
+          "pells_ferry": false,
+          "rowan": false,
+          "sentry_boundary": false,
+          "postern_hinge": false,
+          "avar_ritual": false,
+          "maras_location": false,
+          "finds_tally": false,
+          "avars_nail": false,
+          "inspection_directions": false,
+          "inspection_slit": false,
+          "sump_current": false,
+          "avar_carving": false,
+          "mason_inscription": false,
+          "teren": false,
+          "upper_bell_rope": false,
+          "inspection_rope_exit": false,
+          "bier_socket": false,
+          "broken_seal": false,
+          "pay_chest_slot": false,
+          "evidence_room_unlocked": true,
+          "diggers_lamp_burning": false,
+          "oath_bell_rung": false,
+          "iron_pin_seated": false
+        },
+        "initial": {
+          "skill": 9,
+          "endurance": 22,
+          "fortune": 8
+        },
+        "stats": {
+          "skill": 9,
+          "endurance": 19,
+          "fortune": 8,
+          "silver_crowns": 1,
+          "copper_pennies": 3,
+          "provisions": 1
+        },
+        "done": [
+          "S01_captors",
+          "S01_stair",
+          "S01_slat",
+          "S01_weapon",
+          "S02_free",
+          "S02_gear",
+          "S02_wicket",
+          "S02_ribbon",
+          "S03_start"
+        ],
+        "equipped": {
+          "weapon": "short_sword",
+          "armour": [
+            "leather_jerkin"
+          ]
+        }
+      },
+      {
+        "flags": {
+          "linen_shirt": true,
+          "ragged_trousers": true,
+          "leather_shoes": true,
+          "road_with_mara": true,
+          "roadside_hospitality": true,
+          "bitter_drink": true,
+          "possessions_taken": true,
+          "prison_keys": true,
+          "ash_slat": true,
+          "evidence_room_key": false,
+          "turnkey_knife": false,
+          "short_sword": true,
+          "leather_jerkin": true,
+          "weathered_travelling_cloak": true,
+          "tinderbox": true,
+          "backpack": true,
+          "coil_of_rope": true,
+          "daybook": false,
+          "blue_ribbon": true,
+          "cleaver": false,
+          "spear": false,
+          "hunting_knife": false,
+          "iron_pin": false,
+          "diggers_lamp": false,
+          "wardens_sword": false,
+          "cart_men": true,
+          "buried_stair": true,
+          "cerds_aunt": false,
+          "cart_goods": false,
+          "west_road_entry": false,
+          "maras_daybook_entry": false,
+          "lower_wicket_trail": true,
+          "bess_witness": true,
+          "well_court_route": true,
+          "pells_ferry": false,
+          "rowan": false,
+          "sentry_boundary": false,
+          "postern_hinge": false,
+          "avar_ritual": false,
+          "maras_location": false,
+          "finds_tally": false,
+          "avars_nail": false,
+          "inspection_directions": false,
+          "inspection_slit": false,
+          "sump_current": false,
+          "avar_carving": false,
+          "mason_inscription": false,
+          "teren": false,
+          "upper_bell_rope": false,
+          "inspection_rope_exit": false,
+          "bier_socket": false,
+          "broken_seal": false,
+          "pay_chest_slot": false,
+          "evidence_room_unlocked": true,
+          "diggers_lamp_burning": false,
+          "oath_bell_rung": false,
+          "iron_pin_seated": false
+        },
+        "initial": {
+          "skill": 9,
+          "endurance": 22,
+          "fortune": 8
+        },
+        "stats": {
+          "skill": 9,
+          "endurance": 19,
+          "fortune": 8,
+          "silver_crowns": 1,
+          "copper_pennies": 3,
+          "provisions": 1
+        },
+        "done": [
+          "S01_captors",
+          "S01_stair",
+          "S01_slat",
+          "S01_weapon",
+          "S02_free",
+          "S02_gear",
+          "S02_wicket",
+          "S02_ribbon",
+          "S03_start"
+        ],
+        "equipped": {
+          "weapon": "short_sword",
+          "armour": [
+            "leather_jerkin"
+          ]
+        }
+      },
+      {
+        "flags": {
+          "linen_shirt": true,
+          "ragged_trousers": true,
+          "leather_shoes": true,
+          "road_with_mara": true,
+          "roadside_hospitality": true,
+          "bitter_drink": true,
+          "possessions_taken": true,
+          "prison_keys": true,
+          "ash_slat": true,
+          "evidence_room_key": false,
+          "turnkey_knife": false,
+          "short_sword": true,
+          "leather_jerkin": true,
+          "weathered_travelling_cloak": true,
+          "tinderbox": true,
+          "backpack": true,
+          "coil_of_rope": true,
+          "daybook": false,
+          "blue_ribbon": true,
+          "cleaver": false,
+          "spear": false,
+          "hunting_knife": false,
+          "iron_pin": false,
+          "diggers_lamp": false,
+          "wardens_sword": false,
+          "cart_men": true,
+          "buried_stair": true,
+          "cerds_aunt": false,
+          "cart_goods": false,
+          "west_road_entry": false,
+          "maras_daybook_entry": false,
+          "lower_wicket_trail": true,
+          "bess_witness": true,
+          "well_court_route": true,
+          "pells_ferry": false,
+          "rowan": false,
+          "sentry_boundary": false,
+          "postern_hinge": false,
+          "avar_ritual": false,
+          "maras_location": false,
+          "finds_tally": false,
+          "avars_nail": false,
+          "inspection_directions": false,
+          "inspection_slit": false,
+          "sump_current": false,
+          "avar_carving": false,
+          "mason_inscription": false,
+          "teren": false,
+          "upper_bell_rope": false,
+          "inspection_rope_exit": false,
+          "bier_socket": false,
+          "broken_seal": false,
+          "pay_chest_slot": false,
+          "evidence_room_unlocked": true,
+          "diggers_lamp_burning": false,
+          "oath_bell_rung": false,
+          "iron_pin_seated": false
+        },
+        "initial": {
+          "skill": 9,
+          "endurance": 22,
+          "fortune": 8
+        },
+        "stats": {
+          "skill": 9,
+          "endurance": 19,
+          "fortune": 8,
+          "silver_crowns": 1,
+          "copper_pennies": 3,
+          "provisions": 1
+        },
+        "done": [
+          "S01_captors",
+          "S01_stair",
+          "S01_slat",
+          "S01_weapon",
+          "S02_free",
+          "S02_gear",
+          "S02_wicket",
+          "S02_ribbon",
+          "S03_start"
+        ],
+        "equipped": {
+          "weapon": "short_sword",
+          "armour": [
+            "leather_jerkin"
+          ]
+        }
+      },
+      {
+        "flags": {
+          "linen_shirt": true,
+          "ragged_trousers": true,
+          "leather_shoes": true,
+          "road_with_mara": true,
+          "roadside_hospitality": true,
+          "bitter_drink": true,
+          "possessions_taken": true,
+          "prison_keys": true,
+          "ash_slat": true,
+          "evidence_room_key": false,
+          "turnkey_knife": false,
+          "short_sword": true,
+          "leather_jerkin": true,
+          "weathered_travelling_cloak": true,
+          "tinderbox": true,
+          "backpack": true,
+          "coil_of_rope": true,
+          "daybook": false,
+          "blue_ribbon": true,
+          "cleaver": false,
+          "spear": false,
+          "hunting_knife": false,
+          "iron_pin": false,
+          "diggers_lamp": false,
+          "wardens_sword": false,
+          "cart_men": true,
+          "buried_stair": true,
+          "cerds_aunt": false,
+          "cart_goods": false,
+          "west_road_entry": false,
+          "maras_daybook_entry": false,
+          "lower_wicket_trail": true,
+          "bess_witness": true,
+          "well_court_route": true,
+          "pells_ferry": false,
+          "rowan": false,
+          "sentry_boundary": false,
+          "postern_hinge": false,
+          "avar_ritual": false,
+          "maras_location": false,
+          "finds_tally": false,
+          "avars_nail": false,
+          "inspection_directions": false,
+          "inspection_slit": false,
+          "sump_current": false,
+          "avar_carving": false,
+          "mason_inscription": false,
+          "teren": false,
+          "upper_bell_rope": false,
+          "inspection_rope_exit": false,
+          "bier_socket": false,
+          "broken_seal": false,
+          "pay_chest_slot": false,
+          "evidence_room_unlocked": true,
+          "diggers_lamp_burning": false,
+          "oath_bell_rung": false,
+          "iron_pin_seated": false
+        },
+        "initial": {
+          "skill": 9,
+          "endurance": 22,
+          "fortune": 8
+        },
+        "stats": {
+          "skill": 9,
+          "endurance": 19,
+          "fortune": 8,
+          "silver_crowns": 1,
+          "copper_pennies": 1,
+          "provisions": 1
+        },
+        "done": [
+          "S01_captors",
+          "S01_stair",
+          "S01_slat",
+          "S01_weapon",
+          "S02_free",
+          "S02_gear",
+          "S02_wicket",
+          "S02_ribbon",
+          "S03_start",
+          [
+            "S03_kitchen",
+            "If Bess is still here, her food parcel is unsold and you have 2 copper pennies, buy it.",
+            "S03_buy"
+          ]
+        ],
+        "equipped": {
+          "weapon": "short_sword",
+          "armour": [
+            "leather_jerkin"
+          ]
+        }
+      },
+      {
+        "flags": {
+          "linen_shirt": true,
+          "ragged_trousers": true,
+          "leather_shoes": true,
+          "road_with_mara": true,
+          "roadside_hospitality": true,
+          "bitter_drink": true,
+          "possessions_taken": true,
+          "prison_keys": true,
+          "ash_slat": true,
+          "evidence_room_key": false,
+          "turnkey_knife": false,
+          "short_sword": true,
+          "leather_jerkin": true,
+          "weathered_travelling_cloak": true,
+          "tinderbox": true,
+          "backpack": true,
+          "coil_of_rope": true,
+          "daybook": false,
+          "blue_ribbon": true,
+          "cleaver": false,
+          "spear": false,
+          "hunting_knife": false,
+          "iron_pin": false,
+          "diggers_lamp": false,
+          "wardens_sword": false,
+          "cart_men": true,
+          "buried_stair": true,
+          "cerds_aunt": false,
+          "cart_goods": false,
+          "west_road_entry": false,
+          "maras_daybook_entry": false,
+          "lower_wicket_trail": true,
+          "bess_witness": true,
+          "well_court_route": true,
+          "pells_ferry": false,
+          "rowan": false,
+          "sentry_boundary": false,
+          "postern_hinge": false,
+          "avar_ritual": false,
+          "maras_location": false,
+          "finds_tally": false,
+          "avars_nail": false,
+          "inspection_directions": false,
+          "inspection_slit": false,
+          "sump_current": false,
+          "avar_carving": false,
+          "mason_inscription": false,
+          "teren": false,
+          "upper_bell_rope": false,
+          "inspection_rope_exit": false,
+          "bier_socket": false,
+          "broken_seal": false,
+          "pay_chest_slot": false,
+          "evidence_room_unlocked": true,
+          "diggers_lamp_burning": false,
+          "oath_bell_rung": false,
+          "iron_pin_seated": false
+        },
+        "initial": {
+          "skill": 9,
+          "endurance": 22,
+          "fortune": 8
+        },
+        "stats": {
+          "skill": 9,
+          "endurance": 19,
+          "fortune": 8,
+          "silver_crowns": 1,
+          "copper_pennies": 1,
+          "provisions": 1
+        },
+        "done": [
+          "S01_captors",
+          "S01_stair",
+          "S01_slat",
+          "S01_weapon",
+          "S02_free",
+          "S02_gear",
+          "S02_wicket",
+          "S02_ribbon",
+          "S03_start",
+          [
+            "S03_kitchen",
+            "If Bess is still here, her food parcel is unsold and you have 2 copper pennies, buy it.",
+            "S03_buy"
+          ]
+        ],
+        "equipped": {
+          "weapon": "short_sword",
+          "armour": [
+            "leather_jerkin"
+          ]
+        }
+      },
+      {
+        "flags": {
+          "linen_shirt": true,
+          "ragged_trousers": true,
+          "leather_shoes": true,
+          "road_with_mara": true,
+          "roadside_hospitality": true,
+          "bitter_drink": true,
+          "possessions_taken": true,
+          "prison_keys": true,
+          "ash_slat": true,
+          "evidence_room_key": false,
+          "turnkey_knife": false,
+          "short_sword": true,
+          "leather_jerkin": true,
+          "weathered_travelling_cloak": true,
+          "tinderbox": true,
+          "backpack": true,
+          "coil_of_rope": true,
+          "daybook": false,
+          "blue_ribbon": true,
+          "cleaver": false,
+          "spear": false,
+          "hunting_knife": false,
+          "iron_pin": false,
+          "diggers_lamp": false,
+          "wardens_sword": false,
+          "cart_men": true,
+          "buried_stair": true,
+          "cerds_aunt": false,
+          "cart_goods": false,
+          "west_road_entry": false,
+          "maras_daybook_entry": false,
+          "lower_wicket_trail": true,
+          "bess_witness": true,
+          "well_court_route": true,
+          "pells_ferry": false,
+          "rowan": false,
+          "sentry_boundary": false,
+          "postern_hinge": false,
+          "avar_ritual": false,
+          "maras_location": false,
+          "finds_tally": false,
+          "avars_nail": false,
+          "inspection_directions": false,
+          "inspection_slit": false,
+          "sump_current": false,
+          "avar_carving": false,
+          "mason_inscription": false,
+          "teren": false,
+          "upper_bell_rope": false,
+          "inspection_rope_exit": false,
+          "bier_socket": false,
+          "broken_seal": false,
+          "pay_chest_slot": false,
+          "evidence_room_unlocked": true,
+          "diggers_lamp_burning": false,
+          "oath_bell_rung": false,
+          "iron_pin_seated": false
+        },
+        "initial": {
+          "skill": 9,
+          "endurance": 22,
+          "fortune": 8
+        },
+        "stats": {
+          "skill": 9,
+          "endurance": 22,
+          "fortune": 8,
+          "silver_crowns": 1,
+          "copper_pennies": 1,
+          "provisions": 1
+        },
+        "done": [
+          "S01_captors",
+          "S01_stair",
+          "S01_slat",
+          "S01_weapon",
+          "S02_free",
+          "S02_gear",
+          "S02_wicket",
+          "S02_ribbon",
+          "S03_start",
+          [
+            "S03_kitchen",
+            "If Bess is still here, her food parcel is unsold and you have 2 copper pennies, buy it.",
+            "S03_buy"
+          ],
+          "S03_broth"
+        ],
+        "equipped": {
+          "weapon": "short_sword",
+          "armour": [
+            "leather_jerkin"
+          ]
+        }
+      },
+      {
+        "flags": {
+          "linen_shirt": true,
+          "ragged_trousers": true,
+          "leather_shoes": true,
+          "road_with_mara": true,
+          "roadside_hospitality": true,
+          "bitter_drink": true,
+          "possessions_taken": true,
+          "prison_keys": true,
+          "ash_slat": true,
+          "evidence_room_key": false,
+          "turnkey_knife": false,
+          "short_sword": true,
+          "leather_jerkin": true,
+          "weathered_travelling_cloak": true,
+          "tinderbox": true,
+          "backpack": true,
+          "coil_of_rope": true,
+          "daybook": false,
+          "blue_ribbon": true,
+          "cleaver": false,
+          "spear": false,
+          "hunting_knife": false,
+          "iron_pin": false,
+          "diggers_lamp": false,
+          "wardens_sword": false,
+          "cart_men": true,
+          "buried_stair": true,
+          "cerds_aunt": false,
+          "cart_goods": false,
+          "west_road_entry": false,
+          "maras_daybook_entry": false,
+          "lower_wicket_trail": true,
+          "bess_witness": true,
+          "well_court_route": true,
+          "pells_ferry": false,
+          "rowan": false,
+          "sentry_boundary": false,
+          "postern_hinge": false,
+          "avar_ritual": false,
+          "maras_location": false,
+          "finds_tally": false,
+          "avars_nail": false,
+          "inspection_directions": false,
+          "inspection_slit": false,
+          "sump_current": false,
+          "avar_carving": false,
+          "mason_inscription": false,
+          "teren": false,
+          "upper_bell_rope": false,
+          "inspection_rope_exit": false,
+          "bier_socket": false,
+          "broken_seal": false,
+          "pay_chest_slot": false,
+          "evidence_room_unlocked": true,
+          "diggers_lamp_burning": false,
+          "oath_bell_rung": false,
+          "iron_pin_seated": false
+        },
+        "initial": {
+          "skill": 9,
+          "endurance": 22,
+          "fortune": 8
+        },
+        "stats": {
+          "skill": 9,
+          "endurance": 22,
+          "fortune": 8,
+          "silver_crowns": 1,
+          "copper_pennies": 1,
+          "provisions": 1
+        },
+        "done": [
+          "S01_captors",
+          "S01_stair",
+          "S01_slat",
+          "S01_weapon",
+          "S02_free",
+          "S02_gear",
+          "S02_wicket",
+          "S02_ribbon",
+          "S03_start",
+          [
+            "S03_kitchen",
+            "If Bess is still here, her food parcel is unsold and you have 2 copper pennies, buy it.",
+            "S03_buy"
+          ],
+          "S03_broth"
+        ],
+        "equipped": {
+          "weapon": "short_sword",
+          "armour": [
+            "leather_jerkin"
+          ]
+        }
       }
     ]
   }

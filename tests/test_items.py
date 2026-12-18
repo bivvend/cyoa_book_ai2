@@ -311,7 +311,7 @@ class ItemTests(unittest.TestCase):
         game.action("equip","blade")
         game.action("equip","mail")
         view = game.action("equip","sword")
-        self.assertEqual(view["character"]["equipped"], {"weapon":"sword","armour":"mail"})
+        self.assertEqual(view["character"]["equipped"], {"weapon":"sword","armour":["mail"]})
         self.assertIn("Hunting knife", view["character"]["equipment"])
         resumed = self.load()
         self.assertTrue(resumed.load())
@@ -319,7 +319,7 @@ class ItemTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             resumed.action("unequip","blade")
         next_view = resumed.choose("S01_pier:2")
-        self.assertEqual(next_view["character"]["equipped"], {"armour":"mail"})
+        self.assertEqual(next_view["character"]["equipped"], {"armour":["mail"]})
         self.assertEqual(next_view["choices"][0]["id"], "S01_gate:1")
         self.assertTrue(resumed.back())
         self.assertEqual(resumed.view()["character"], view["character"])

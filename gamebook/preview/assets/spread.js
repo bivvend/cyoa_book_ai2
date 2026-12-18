@@ -1,3 +1,5 @@
+import { renderItems, control } from "./character.js";
+
 // Build detached surfaces; mounting a spread and handling navigation belong to the caller.
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -59,6 +61,16 @@ export function renderNarrative(view, onChoice, { plain = false } = {}) {
     paragraph.append(inline(text, plain));
     ink.append(paragraph);
   }
+  page.append(ink);
+  updateChoices(page, view, onChoice, plain);
+  return page;
+}
+
+export function updateChoices(page, view, onChoice, plain = false) {
+  const ink = page.querySelector(".ink");
+  const number = ink.querySelector("h1").textContent;
+  const offset = ink.scrollTop;
+  ink.querySelectorAll(".choices, .outcome").forEach(node => node.remove());
   const choices = element("div", "choices");
   for (const choice of view.ended ? [] : view.choices) {
     const button = element("button", "choice");
@@ -73,20 +85,25 @@ export function renderNarrative(view, onChoice, { plain = false } = {}) {
     });
     choices.append(button);
   }
-  if (view.pending) ink.append(element("p", "prose", "The current manuscript ends here."));
+  if (view.pending) ink.append(element("p", "prose outcome", "The current manuscript ends here."));
   if (!view.ended && !view.choices.length) {
-    ink.append(element("p", "prose", `No actions available in section ${number}.`));
+    ink.append(element("p", "prose outcome", `No actions available in section ${number}.`));
   }
   if (choices.childElementCount) ink.append(choices);
-  page.append(ink);
-  return page;
+  ink.scrollTop = offset;
 }
 
-function scores(stats) {
+function scores(stats, actions = []) {
   const row = element("dl", "scores");
   for (const [name, stat] of Object.entries(stats)) {
     const column = element("div", "score");
-    const value = element("dd", "hand", stat.current ?? "");
+    const value = element("dd", "hand");
+    const reduce = actions.find(a => a.action === "reduce" && a.label === name);
+    if (reduce) {
+      const button = control(reduce.id, "Reduce " + name, "score-action");
+      button.textContent = stat.current;
+      value.append(button);
+    } else value.textContent = stat.current ?? "";
     if (stat.initial != null) value.append(element("small", "", `Initial ${stat.initial}`));
     column.append(element("dt", "label", name), value);
     row.append(column);
@@ -112,9 +129,12 @@ function fill(lines, entries) {
   lines.scrollTop = offset;
 }
 
-export function updateSheet(sheet, { stats, equipment, notes }) {
-  sheet.querySelector(".scores").replaceWith(scores(stats));
-  fill(sheet.querySelector(".equipment"), equipment);
+export function updateSheet(sheet, character) {
+  const { stats, equipment, notes, actions, items } = character;
+  sheet.querySelector(".scores").replaceWith(scores(stats, actions));
+  const list = sheet.querySelector(".equipment");
+  if (items) renderItems(list, character);
+  else fill(list, equipment);
   fill(sheet.querySelector(".notes"), notes);
 }
 

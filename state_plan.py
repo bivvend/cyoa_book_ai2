@@ -3,7 +3,7 @@ import json
 import re
 
 from gamebook.compiler import atomic_write
-from gamebook.definition import browser_stamp, cache_browser_stamp, source_id, validate
+from gamebook.definition import browser_stamp, cache_browser_stamp, read_published, source_id, validate
 from gamebook.opening import Opening
 from gamebook.rulebook import reader_rules
 from item_plan import classify_items
@@ -69,7 +69,7 @@ def plan_state(root, folder, book, *, review_existing=False, force_items=False, 
         if saved["source"] == source:
             mechanics = validate(book, saved)
     if original is not None and not (force_items and mechanics is not None):
-        previous = json.loads(original)
+        previous = read_published(original)
         if not isinstance(previous, dict) or not previous.get("source"):
             raise ValueError(f"Incompatible {path}; use a fresh adventure directory.")
         if previous["source"] == source:

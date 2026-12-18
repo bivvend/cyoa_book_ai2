@@ -63,9 +63,33 @@ def owned(spec, frame, key):
     return frame["stats"][key]
 
 
+Loadout = dict[str, str | list[str]]
+
+
+def equipped_ids(loadout):
+    if "weapon" in loadout:
+        yield "weapon", loadout["weapon"]
+    for key in loadout.get("armour", []):
+        yield "armour", key
+
+
 def check_slots(spec, frame):
-    for slot, key in frame["equipped"].items():
-        if (slot not in ("weapon", "armour") or spec.get("item_types", {}).get(key) != slot
+    slots = frame["equipped"]
+    if not isinstance(slots, dict) or slots.keys() - {"weapon", "armour"}:
+        raise ValueError("Invalid equipment slots")
+    if "armour" in slots:
+        pieces = slots["armour"]
+        if isinstance(pieces, str):  # A previously saved single piece.
+            pieces = [pieces]
+        if (not isinstance(pieces, list) or not all(isinstance(k, str) for k in pieces)
+                or len(set(pieces)) != len(pieces)):
+            raise ValueError("Armour requires distinct item IDs")
+        if pieces:
+            slots["armour"] = sorted(pieces)
+        else:
+            del slots["armour"]
+    for slot, key in equipped_ids(slots):
+        if (not isinstance(key, str) or spec.get("item_types", {}).get(key) != slot
                 or owned(spec, frame, key) <= 0):
             raise ValueError(f"Invalid or unowned {slot}: {key}")
 
@@ -84,7 +108,7 @@ class Mechanics(Strict):
 class Definition(Mechanics):
     item_types: dict[str, ItemType]
     item_source: str
-    start_equipped: dict[str, str]
+    start_equipped: Loadout
 
 
 def source_id(book, opening, rules, brief):
@@ -189,12 +213,21 @@ def cache_browser_stamp(folder, stamp):
         print(f"Warning: cannot cache browser source check: {error}")
 
 
+def read_published(raw):
+    data = json.loads(raw)
+    # Accept an earlier single starting piece without rewriting the adventure.
+    slots = data.get("start_equipped") if isinstance(data, dict) else None
+    if isinstance(slots, dict) and isinstance(slots.get("armour"), str):
+        slots["armour"] = [slots["armour"]]
+    return data
+
+
 def load_definition(book, folder, *, browser=False):
     from .rulebook import reader_rules
     path = folder / "state.json"
     if not path.is_file():
         raise ValueError(f"Missing {path}; generate the adventure before playing or printing explicit state.")
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = read_published(path.read_bytes())
     if not isinstance(data, dict) or not data.get("source"):
         raise ValueError(f"Incompatible {path}; generate a new adventure from a brief.")
     opening = json.loads((folder / "outline.json").read_text(encoding="utf-8")).get("opening")

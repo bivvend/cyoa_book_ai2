@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="/preview/assets/book.css">
   <link rel="stylesheet" href="/preview/assets/opening.css">
   <link rel="stylesheet" href="/preview/assets/rules.css">
+  <link rel="stylesheet" href="/preview/assets/icons/woodcuts.css">
+  <link rel="stylesheet" href="/preview/assets/character.css">
   <script type="module" src="/preview/assets/book.js"></script>
 </head>
 <body>
@@ -37,6 +39,15 @@
   <main class="book" aria-label="Gamebook">
     <div class="binding"></div>
     <div class="pages"><noscript>Enable JavaScript to read the book.</noscript></div>
+    <dialog class="sheet-prompt" aria-labelledby="prompt-heading" aria-describedby="prompt-result">
+      <form>
+        <h2 id="prompt-heading"></h2>
+        <p class="stock"></p>
+        <label>Amount <input type="number" min="1" step="1" inputmode="numeric"></label>
+        <p id="prompt-result" aria-live="polite"></p>
+        <div><button type="submit"></button><button type="button">Cancel</button></div>
+      </form>
+    </dialog>
     <!-- rules -->
   </main>
   <div class="startup" role="alert">

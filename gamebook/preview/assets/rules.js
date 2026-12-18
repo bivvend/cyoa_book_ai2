@@ -40,6 +40,7 @@ export function setupBookmark({ book, spread, bookmark, leaf, putAwayTitle, rest
       tab: sheet.querySelector('[aria-selected="true"]'),
       lists: [...sheet.querySelectorAll(".lines")].map(list => [list, list.scrollTop]),
     };
+    for (const button of sheet.querySelectorAll("[data-control]")) button.disabled = true;
     await turn(fromTitle ? leaf : sheet);
     if (fromTitle) putAwayTitle();
     book.dataset.phase = "rules";
