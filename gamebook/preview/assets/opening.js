@@ -1,3 +1,4 @@
+import { read, submit, bookmarks } from "./live.js";
 import { setupBookmark } from "./rules.js";
 
 // The opening surfaces never submit a story action.
@@ -75,7 +76,7 @@ async function lift(book, board, shade) {
   }
 }
 
-export async function openBook(spread, read) {
+export async function openBook(spread, reader) {
   const book = spread.closest(".book");
   const info = JSON.parse(book.dataset.cover);
   const marker = info.session && info.adventure && JSON.stringify([info.adventure, info.session]);
@@ -84,14 +85,18 @@ export async function openBook(spread, read) {
   spread.inert = true;
 
   let resume = false;
-  try { resume = marker && sessionStorage.getItem(key) === marker; } catch { /* Storage is optional. */ }
+  try { resume = info.progress && marker && sessionStorage.getItem(key) === marker; } catch { /* Storage is optional. */ }
   const surfaces = document.querySelector("#opening").content.cloneNode(true);
   const board = surfaces.querySelector(".board");
   const shade = surfaces.querySelector(".cover-shadow");
   const ruby = board.querySelector(".ruby");
   const leaf = surfaces.querySelector(".title-leaf");
   const begin = leaf.querySelector(".begin");
-  const bookmark = book.querySelector(".bookmark");
+  const game = book.querySelector(".game-ribbon");
+  const ribbons = book.querySelectorAll(".bookmark,.game-ribbon");
+  function lock(value) {
+    for (const button of ribbons) button.disabled = value;
+  }
   // A held Enter key must not activate the newly focused title action.
   begin.addEventListener("keydown", event => {
     if (event.repeat) event.preventDefault();
@@ -112,12 +117,18 @@ export async function openBook(spread, read) {
     image.src = src;
   }
   ruby.setAttribute("aria-label", "Open " + info.title);
-  begin.textContent = (info.progress ? "Continue" : "Begin") + " the adventure";
+  function label(progress, problem) {
+    info.progress = progress;
+    info.problem = problem;
+    begin.textContent = (progress ? "Continue" : "Begin") + " the adventure";
+    leaf.querySelector(".load-error").textContent = problem ? problem + ". Open Game to load or begin again." : "";
+  }
+  label(info.progress, info.problem);
   leaf.querySelector(".teaser").textContent = info.teaser || "";
 
   // Keep the leaf outside the inert live spread; the renderer copies it into the turn.
   leaf.inert = true;
-  book.insertBefore(surfaces, bookmark);
+  book.insertBefore(surfaces, game);
   const fits = [...book.querySelectorAll(".lettering")].map(box => letter(box, info.title));
   const fit = () => fits.forEach(measure => measure());
   const observer = new ResizeObserver(fit);
@@ -134,14 +145,14 @@ export async function openBook(spread, read) {
   }
 
   function restoreTitle() {
-    bookmark.before(board, leaf);
+    game.before(board, leaf);
     observer.observe(book);
     document.fonts.addEventListener("loadingdone", fit);
     fit();
   }
 
   function titlePage() {
-    if (bookmark) bookmark.disabled = false;
+    lock(false);
     book.dataset.phase = "title";
     board.inert = true;
     shade.remove();
@@ -160,30 +171,60 @@ export async function openBook(spread, read) {
     }
   });
 
-  async function enter(skip) {
-    if (bookmark) bookmark.disabled = true;
-    book.dataset.phase = skip ? "resuming" : "turning";
-    leaf.inert = true;
-    leaf.querySelector(".load-error").textContent = "";
-    try {
-      await read(skip ? null : leaf);
-    } catch {
-      titlePage();
-      begin.textContent = "Retry";
-      leaf.querySelector(".load-error").textContent = "Cannot reach the game.";
-      return;
-    }
+  function reading() {
     putAwayTitle();
-    begin.textContent = "Continue the adventure";
-    if (bookmark) bookmark.disabled = false;
+    label(true);
+    lock(false);
     book.dataset.phase = "reading";
     spread.inert = false;
     spread.querySelector("h1").focus({ preventScroll: true });
     try { if (marker) sessionStorage.setItem(key, marker); } catch { /* Private browsing. */ }
   }
+
+  function reset() {
+    reader.clear();
+    label(false);
+    try { sessionStorage.removeItem(key); } catch { /* Private browsing. */ }
+  }
+
+  let uncertain = false;
+  async function enter(skip) {
+    if (info.problem) return game.click();
+    lock(true);
+    book.dataset.phase = skip ? "resuming" : "turning";
+    leaf.inert = true;
+    leaf.querySelector(".load-error").textContent = "";
+    try {
+      if (uncertain) await bookmarks();
+      let view = await read();
+      uncertain = false;
+      if (view.started === false) {
+        if (view.problem || skip || info.progress) {
+          label(false, view.problem);
+          return titlePage();
+        }
+        try {
+          view = await submit("begin", { revision: view.revision });
+        } catch (error) {
+          uncertain = true;
+          await bookmarks();
+          view = await read();
+          uncertain = false;
+          if (view.started === false) throw error;
+        }
+      }
+      await reader.display(view, !skip, skip ? null : leaf);
+      reading();
+    } catch (error) {
+      titlePage();
+      begin.textContent = "Retry";
+      leaf.querySelector(".load-error").textContent = error.message;
+    }
+  }
   begin.addEventListener("click", event => {
     if (event.detail <= 1 && book.dataset.phase === "title") enter(false);
   });
-  if (bookmark) setupBookmark({ book, spread, bookmark, leaf, putAwayTitle, restoreTitle, titlePage });
+  setupBookmark({ book, spread, game, leaf, lock, putAwayTitle, restoreTitle, titlePage,
+                  reader, reading, reset, label, title: info.title });
   if (resume) await enter(true);
 }

@@ -30,11 +30,11 @@
 .book:is([data-phase=closed],[data-phase=opening]) { transform: translateX(-25%); }
 .book:is([data-phase=closed],[data-phase=resuming]) :is(.binding,.pages,.title-leaf,.cover-shadow),
 .book[data-phase=resuming] .board { visibility: hidden; }
-.book[data-phase]:not([data-phase=reading],[data-phase=rules]) .binding { clip-path: inset(-8% -8% -8% 50%); }
+.book[data-phase]:not([data-phase=reading],[data-phase=game],[data-phase=rules]) .binding { clip-path: inset(-8% -8% -8% 50%); }
 .book[data-phase]:not([data-phase=reading]) .spread > .narrative,
-.book[data-phase]:not([data-phase=reading],[data-phase=turning],[data-phase=rules],[data-phase=returning]) .spread > .sheet,
+.book[data-phase]:not([data-phase=reading],[data-phase=turning],[data-phase=game],[data-phase=rules],[data-phase=returning]) .spread > .sheet,
 .book[data-phase=returning] > .title-leaf,
-.book[data-phase=returning] .spread > .rules { visibility: hidden; }
+.book[data-phase=returning] .spread > :is(.rules,.bookmarks) { visibility: hidden; }
 .book[data-phase=turning]:not(:has(.turn)) .spread > .sheet,
 .book[data-phase=turning]:has(.turn) > .title-leaf { visibility: hidden; }
 .book:is([data-phase=turning],[data-phase=returning]) .turn { z-index: 5; }

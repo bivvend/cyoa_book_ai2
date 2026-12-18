@@ -60,7 +60,7 @@ class SheetAuthor:
         elif instructions.startswith("Compile"):
             gear = {f"tool{i}": label for i,label in enumerate(STORES)}
             gear["helm"] = "Bronze helm"
-            value = dict(equipment=gear, entries={"S01_stores":{"flags":dict.fromkeys(gear, True)}},
+            value = dict(equipment=gear, entries={"S01_stores":{"flags":dict.fromkeys(gear, True), "once": True}},
                          choices=[dict(choice="S01_start:1", effect={"add":{"cakes":-1}}),
                                   dict(choice="S01_start:2", effect={"flags":{"sabre":False,"coat":False}})])
         elif instructions.startswith("Review the compiled"):
@@ -94,7 +94,12 @@ if __name__ == "__main__":
     with TemporaryDirectory() as directory:
         folder, book = build(Path(directory))
         session = GameSession(book, folder, browser=True, save_pending=False)
-        app = create_app(session, folder=folder)
+        app = create_app(session, folder=folder, save_root=Path(directory) / "saves")
+        if {"tests/opening.cjs", "tests/live_book.cjs"}.intersection(sys.argv):
+            # This suite intercepts all POSTs and tests an already running reader.
+            from fastapi.testclient import TestClient
+            with TestClient(app) as client:
+                client.post("/api/begin", json={"revision":session.revision}).raise_for_status()
         # Existing read-only browser suites target 8000. The mutating test
         # must only ever receive the URL of a disposable game.
         port = 8000 if sys.argv[1:] else 0

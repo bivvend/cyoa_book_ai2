@@ -55,7 +55,7 @@ async function display(next, animate, titleLeaf) {
   current = next;
 }
 
-function offline() {
+function offline(message = "Cannot reach the game.") {
   const page = spread.querySelector(".narrative");
   for (const button of spread.querySelectorAll(".choice, [data-control]")) button.disabled = true;
   if (page.querySelector(".failure")) return;
@@ -66,7 +66,7 @@ function offline() {
   retry.type = "button";
   retry.textContent = "Retry";
   retry.addEventListener("click", () => update());
-  notice.append("Cannot reach the game. ", retry);
+  notice.append(message + " ", retry);
   page.append(notice);
 }
 
@@ -79,29 +79,36 @@ function choose(id) {
 async function update(id, command) {
   if (spread.inert) return;
   spread.inert = true;
-  const bookmark = document.querySelector(".bookmark");
-  if (bookmark) bookmark.disabled = true;
+  const ribbons = document.querySelectorAll(".bookmark,.game-ribbon");
+  for (const button of ribbons) button.disabled = true;
   try {
-    let next;
+    let next, applied = false;
     if (command || id !== undefined) {
       try {
         next = command ? await source.act(command, current.revision) : await source.select(id, current.revision);
-      } catch {
-        // The server may already have advanced. Reconcile without a turn.
+        applied = true;
+      } catch (error) {
+        // A lost reply may represent a committed move. Refresh both resources.
+        [, next] = await Promise.all([source.bookmarks(), source.read()]);
+        if (next.revision === current.revision && (error.status >= 500 || error.status === 409)) {
+          offline(error.message);
+          return;
+        }
       }
     }
-    const animate = !!next && !command;
+    if (!next && live && spread.querySelector(".failure")) await source.bookmarks();
     next ??= await source.read();
-    if (command && next.section === current.section) {
+    if (next.started === false) return location.reload();
+    if (command && applied && next.section === current.section) {
       updateChoices(spread.querySelector(".narrative"), next, choose);
       updateSheet(spread.querySelector(".sheet"), next.character);
       current = next;
-    } else await display(next, animate);
+    } else await display(next, applied && !command);
   } catch {
     offline();
   } finally {
     spread.inert = false;
-    if (bookmark) bookmark.disabled = false;
+    for (const button of ribbons) button.disabled = false;
     const focus = spread.querySelector(".failure button") ?? (command ? null : spread.querySelector("h1"));
     focus?.focus({ preventScroll: true });
   }
@@ -110,7 +117,15 @@ async function update(id, command) {
 if (live) {
   bindCharacter(spread, () => current, command => update(undefined, command));
   const { openBook } = await import("./opening.js");
-  openBook(spread, async leaf => display(await source.read(), Boolean(leaf), leaf));
+  openBook(spread, {
+    display, current: () => current,
+    clear() {
+      current = null;
+      spread.querySelector(".narrative").replaceChildren();
+      spread.querySelector(".tab").click();
+      for (const list of spread.querySelectorAll(".lines")) list.scrollTop = 0;
+    },
+  });
 } else {
   update();
 }

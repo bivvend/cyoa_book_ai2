@@ -332,7 +332,7 @@ class ItemTests(unittest.TestCase):
         except ImportError:
             self.skipTest("Install requirements-api.txt")
         game = self.pier()
-        with TestClient(create_app(game, folder=self.folder)) as client:
+        with TestClient(create_app(game, folder=self.folder, save_root=self.root / "saves")) as client:
             view = client.get("/api/game").json()
             self.assertIn("/api/action", client.get("/openapi.json").json()["paths"])
             body = dict(action="consume", id="rye", revision=view["revision"])
@@ -343,14 +343,19 @@ class ItemTests(unittest.TestCase):
                 self.assertEqual(post(**params).status_code, 400)
             for params in [dict(slot="weapon"), dict(recovery=8), dict(amount=True), dict(revision="1")]:
                 self.assertEqual(post(**params).status_code, 422)
-            with patch("gamebook.session.atomic_write", side_effect=OSError):
+            with patch("gamebook.bookmarks.atomic_write", side_effect=OSError):
                 self.assertEqual(post().status_code, 500)
             self.assertEqual(client.get("/api/game").json(), view)
             self.assertFalse(game.save.exists())
             with ThreadPoolExecutor(2) as pool:
                 self.assertEqual(sorted(pool.map(lambda _:post().status_code,range(2))), [200,409])
             self.assertEqual(post().status_code,409)
-            self.assertEqual(game.revision, 2)
+            after = client.get("/api/game").json()
+            self.assertEqual(after["revision"], view["revision"] + 1)
+            self.assertIn("Rye loaves: 1", after["character"]["equipment"])
+        # Browser play no longer writes the terminal's save.
+        self.assertFalse(game.save.exists())
+        game.action("consume", "rye")
         output = []
         commands = iter(["y","q"])
         play(game.book, self.folder, ask=lambda _: next(commands), show=output.append)

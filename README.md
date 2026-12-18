@@ -91,7 +91,7 @@ Normal generation writes `state.json` after a partial or complete build. It uses
 
 **Breaking change:** Build new books in fresh directories. Old outlines, state files and saves are not imported. Play requires a matching definition. Saves belong to a specific build; start a new run after the source changes. The optional `--review-state` command reviews boolean rules without rewriting the story.
 
-In the terminal choose by number. **B** goes back, **N** edits your own notes, **S** saves, **L** loads, **R** restarts and **Q** quits. Progress and personal notes live in `saves/`, separate from the definition.
+In the terminal choose by number. **B** goes back, **N** edits your own notes, **S** saves, **L** loads, **R** restarts and **Q** quits. Terminal progress and personal notes live in the adventure's own `saves/` directory, separate from browser progress.
 
 | Command option | Result |
 |---|---|
@@ -111,11 +111,17 @@ python -m pip install -r requirements-api.txt
 python main.py --adventure $book --serve
 ```
 
-**Live book:** Open [http://127.0.0.1:8000/play](http://127.0.0.1:8000/play). Click, tap or keyboard-activate the ruby on the [closed cover](./docs/preview/closed-cover.png). The [title spread](./docs/preview/title-spread.png) waits for **Begin the adventure** or **Continue the adventure**. Neither action makes a move. Once reading, refreshing the same tab skips the opening for this server session. [Watch the opening](./docs/preview/book-opening.mp4).
+**Live book:** Open [http://127.0.0.1:8000/play](http://127.0.0.1:8000/play). Click, tap or keyboard-activate the ruby on the [closed cover](./docs/preview/closed-cover.png). The [title spread](./docs/preview/title-spread.png) waits for **Begin the adventure** or **Continue the adventure**. Begin rolls the character and saves the opening position once. Continue restores your last position without replaying it. Once reading, refreshing the same tab skips the opening for this server session. [Watch the opening](./docs/preview/book-opening.mp4).
 
 Scroll inside the left page to reach choices in longer passages. Click, tap, or use Tab and Enter to choose. On the right, **Character** shows current and initial scores, equipment and balances. Switch to **Notes** with a click, tap or the arrow keys on a tab. Each list scrolls independently. Turning a page keeps your selected tab and scroll positions; switching tabs never advances the story. Refreshing shows the current passage without making a move. If disconnected, **Retry** reads the current view without resubmitting your choice.
 
 **Character actions:** On the [Character tab](./docs/preview/sheet-armour.png), a burgundy sprig marks what you have equipped. Click a name or its gripping hand to equip it. The open hand takes it off without discarding it. You can carry one weapon ready and wear any number of different armour items. Choose a loaf to [preview the recovery](./docs/preview/sheet-food.png), or select an adjustable handwritten score to [deduct points](./docs/preview/sheet-reduce.png). Cancel or press Escape to leave it unchanged. Successful actions save your current position, replacing the previous save. The Rules spread is read-only.
+
+**Game bookmark:** The [royal-blue ribbon](./docs/preview/bookmarks-reading.png) opens [three manual bookmarks](./docs/preview/bookmarks-empty.png) beside a read-only Adventure Sheet. Choose **Save here** and name the bookmark. Each [saved row](./docs/preview/bookmarks-populated.png) shows its own page, local time and available scores. **Load** replaces current progress without changing that bookmark. **Erase** deletes just that row. **Return** takes you back to the title or your exact reading position. [Begin again](./docs/preview/bookmarks-restart.png) discards current progress only. You can still load a bookmark from the title before starting over.
+
+**Local progress:** Every successful choice and sheet action saves automatically, including endings. Close the browser or stop the server with Ctrl+C; run the same command again and choose **Continue the adventure**. No `--resume` flag is needed. The default directory is `saves/<adventure>/` at the project root, not inside the manuscript. Set `SAVE_ROOT` in [config.py](./config.py) to an absolute path or a project-relative directory. Back up `autosave.json` and `slot_01.json` through `slot_03.json` together. Keep the same adventure folder name. Browser saves are separate from terminal saves; there is no automatic migration. Use one server per adventure and save location.
+
+A damaged or incompatible bookmark is marked unavailable; other bookmarks still work. If current progress cannot be read, back up the file first, then use **Game** to load a healthy bookmark or confirm **Begin again**. Changing presentation artwork does not invalidate saves. Changing mechanics or passage links can.
 
 **Rules bookmark:** Adventures with `combat.json` have an [emerald ribbon](./docs/preview/rules-title.png) from the title page onwards. Select **Rules** to read the [shared rulebook](./rules.md) beside the [Adventure Sheet](./docs/preview/rules-open.png). Scroll the left page independently [to the end](./docs/preview/rules-end.png). Opening the rules before play leaves unrolled scores blank. **Return** always goes to the title; **Continue the adventure** restores your place.
 
@@ -125,7 +131,7 @@ All tabs and the interactive API docs share one session. If another tab moves fi
 
 **Open-book preview:** Go to [http://127.0.0.1:8000/preview](http://127.0.0.1:8000/preview). From section 17, follow the miner for a longer text-only passage or ask the innkeeper to see the sheet change. Click or tap a choice, or use Tab and Enter. Each choice [turns the page](./docs/preview/innkeeper-turn.mp4) from right to left, including the return to section 17. The sheet updates when the page lands. Enable reduced motion on your device to skip the animation. This is a fixed sample regardless of the adventure you serve: it never reads or advances the game, or writes a save. All artwork and fonts are local; no frontend build is required.
 
-**Inspect the session:** Open [interactive API docs](http://127.0.0.1:8000/docs). Execute **GET /api/game**, copy a visible choice's `id` and the view's `revision`, then execute **POST /api/choice** with `{"choice_id":"S01_start:2","revision":0}`, substituting your actual values. Read the new passage and Adventure Sheet in the response. A stale revision returns HTTP 409; refresh the view before submitting again. Unavailable choices return HTTP 400.
+**Inspect the session:** Open [interactive API docs](http://127.0.0.1:8000/docs). Execute **GET /api/game**. If `started` is false and there is no storage problem, send **POST /api/begin** with the returned `revision` as the only JSON field. From the active view, copy a visible choice's `id` and the view's `revision`, then execute **POST /api/choice** with `{"choice_id":"S01_start:2","revision":0}`, substituting your actual values. Read the new passage and Adventure Sheet in the response. A stale revision returns HTTP 409; refresh the view before submitting again. Unavailable choices return HTTP 400.
 
 ### Character actions in /docs
 
@@ -138,7 +144,20 @@ Start with **GET /api/game**. `character.items` lists held IDs, labels, types an
 {"action":"unequip","id":"hunting_knife","revision":3}
 ```
 
-Only reduction takes an amount. Each successful action saves the current position to `saves/progress.json` **replacing the previous save**, increments the revision once and returns the refreshed choices without replaying the passage. A stale revision returns 409. Ordinary browser reading and story choices remain in memory. Use `--serve --resume` to load a save; otherwise the loopback server starts fresh. Stop it with Ctrl+C.
+Only reduction takes an amount. Each successful move increments the revision once and returns the refreshed view. Revisions are live concurrency tokens, not page numbers or saved move counts. Always copy the latest value.
+
+### Bookmarks in /docs
+
+**GET /api/bookmarks** returns `continuation`, any storage `problem`, the current `revision` and three manual slots. For each bookmark POST, send that revision, the integer `slot` (1 to 3) and its exact `token`, including for an empty slot.
+
+| POST | Additional JSON fields |
+| --- | --- |
+| `/api/bookmarks/save` | `"name": "At the gate"` (1 to 48 characters); add `"replace": true` to overwrite |
+| `/api/bookmarks/load` | `"confirm": true`; returns the restored game view |
+| `/api/bookmarks/erase` | `"confirm": true`; returns the updated list |
+| `/api/restart` | Send **only** `revision` and `"confirm": true`. Returns to the unstarted title. |
+
+After a conflict or a lost reply, read both the game and bookmarks again before deciding what to do. Do not automatically repeat a write.
 
 [Sheet rules](./gamebook/action_rules.py) use score IDs. Defaults allow lowering Endurance and Fortune to their minimum (zero if unspecified). At zero Endurance play ends; zero Fortune does not end play. Food restores up to four Endurance, never above the initial score. No target or no room means no consumption. Switching weapons leaves armour alone. Losing the last copy of an equipped item removes only that item from the loadout.
 
@@ -210,6 +229,8 @@ The finished edition is `build/gamebook-illustrated-front.pdf`; the standalone s
 - [Configuration](./config.py): model selection, plot review, art defaults, and optional cost estimates.
 - [Author prompts](./prompts/): editable instructions for planning, writing, and extraction.
 - `python main.py --help`: all command-line options.
+- `python -B -m unittest discover -s tests -p test_bookmarks.py`: check save compatibility, rollback, stale requests, branching and restart in temporary storage.
+- `python -B tests/sheet_build.py tests/bookmarks.cjs`: test the Game ribbon in Chrome with a disposable local server. Set `SHEET_SHOTS` to capture the four bookmark screenshots.
 - `python tests/sheet_build.py`: build a disposable book with offline author responses and test the interactive sheet against the real local API. Requires the API dependencies, Chrome, Node.js and `playwright-core` (install with `npm install --no-save playwright-core`). Set `SHEET_SHOTS` to a directory to capture the three example views.
 - `python -m unittest discover -s tests -p test_items.py -v`: run the clean CLI pipeline with offline model responses, forced classification, action, save and API checks.
 - `python -m unittest discover -s tests -p test_adventure_build.py -v`: exercise fresh builds, both routes, statless play and explicit PDF export with deterministic model responses.

@@ -40,7 +40,7 @@ def main():
     parser.add_argument("--pdf-quality", choices=("draft","digital","print","original"))
     parser.add_argument("--pdf-image-report", action="store_true")
     parser.add_argument("--pdf-lossless-interiors", action="store_true")
-    parser.add_argument("--resume", action="store_true", help="start the local API from an existing save")
+    parser.add_argument("--resume", action="store_true", help="accepted for compatibility; --serve detects progress automatically")
     args = parser.parse_args()
     if (args.brief or args.no_art) and (args.art or args.offline or args.memory_only or args.refresh_memory):
         parser.error("--brief and --no-art are generation options")

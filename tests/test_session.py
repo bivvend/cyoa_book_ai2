@@ -73,7 +73,7 @@ class SessionTests(unittest.TestCase):
         session.choose("S01_start:2")
         session.write_save()
         saved = session.save.read_bytes()
-        with TestClient(create_app(session)) as client:
+        with TestClient(create_app(session, save_root=self.folder / 'browser')) as client:
             before = client.get("/api/game").json()
             page = client.get("/preview")
             self.assertEqual(page.status_code, 200)
@@ -100,31 +100,36 @@ class SessionTests(unittest.TestCase):
         from gamebook.api import create_app
 
         session = GameSession(self.book, self.folder)
-        with TestClient(create_app(session)) as client:
-            initial = client.get("/api/game").json()
+        with TestClient(create_app(session, save_root=self.folder / 'browser')) as client:
+            title = client.get("/api/game").json()
+            self.assertFalse(title["started"])
+            initial = client.post("/api/begin", json={"revision": title["revision"]}).json()
+            rev = initial["revision"]
             def send(cid, revision):
                 return client.post("/api/choice", json=dict(choice_id=cid, revision=revision))
             self.assertEqual(initial["paragraphs"], ["A **locked** door.", "There is a hook."])
-            self.assertEqual(send("S01_start:1", 0).status_code, 400)
+            self.assertEqual(send("S01_start:1", rev).status_code, 400)
             self.assertEqual(client.get("/api/game").json(), initial)
             with ThreadPoolExecutor(2) as pool:
-                codes = sorted(pool.map(lambda _: send("S01_start:2", 0).status_code, range(2)))
+                codes = sorted(pool.map(lambda _: send("S01_start:2", rev).status_code, range(2)))
             self.assertEqual(codes, [200, 409])
             gained = client.get("/api/game").json()
             self.assertEqual(gained, client.get("/api/game").json())
             self.assertEqual(gained["character"]["stats"], {})
             self.assertEqual(gained["character"]["equipment"], ["Brass key", "Copper: 1"])
             self.assertEqual(gained["character"]["notes"], ["Found at the hook"])
-            self.assertEqual(gained["revision"], 1)
-            self.assertEqual(send("S01_hook:1", 1).json()["revision"], 2)
+            self.assertEqual(gained["revision"], rev + 1)
+            item = client.get("/api/bookmarks").json()["slots"][0]
+            body = dict(revision=rev + 1, slot=1, token=item["token"], name="Hook")
+            saved = client.post("/api/bookmarks/save", json=body).json()["slots"][0]
+            self.assertEqual(saved["stats"], {})
+            self.assertEqual(send("S01_hook:1", rev + 1).json()["revision"], rev + 2)
             self.assertFalse(session.save.exists())
 
-        session.write_save()
-        saved = session.save.read_bytes()
         resumed = GameSession(self.book, self.folder, save_pending=False)
-        self.assertTrue(resumed.load())
-        with TestClient(create_app(resumed)) as client:
+        with TestClient(create_app(resumed, save_root=self.folder / 'browser')) as client:
             before = client.get("/api/game").json()
             self.assertEqual(before["character"], gained["character"])
+            self.assertEqual(before["choices"], gained["choices"])
             self.assertEqual(before, client.get("/api/game").json())
-        self.assertEqual(session.save.read_bytes(), saved)
+        self.assertFalse(session.save.exists())

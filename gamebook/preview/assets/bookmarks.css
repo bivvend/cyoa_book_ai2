@@ -1,0 +1,73 @@
+/* Same stitched silk as Rules; only the dye changes. */
+.book .game-ribbon {
+  left: 71.1%;
+  background-image: url("ribbon.svg#blue");
+}
+.book[data-phase=reading] .spread > .bookmarks { visibility: hidden; }
+.bookmarks {
+  right: 50%;
+  background-position-x: -6cqw;
+  text-align: center;
+}
+.bookmarks .ink {
+  display: flex;
+  flex-direction: column;
+  padding: 0 2.6cqw .6cqw 1.6cqw;
+  font: 500 max(15px, 1.68cqw)/1.15 var(--print);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.bookmarks .ink > * { flex-shrink: 0; }
+.bookmarks .ink:focus { outline: none; }
+.bookmarks .ink:focus-visible { scrollbar-color: #845130 #97623818; }
+.bookmarks .title { font-size: max(24px, 3.65cqw); }
+.book-name { font: italic 500 1.14em/1.12 var(--print); margin: .1em 0 .32em; }
+.slot { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
+.slot h3 { font: 600 1.38em/1.06 var(--print); }
+.bookmarks .divider {
+  margin: .28em 0 .42em;
+  height: .65em;
+  filter: sepia(1) saturate(2.9);
+  --rule: #976221aa;
+}
+.bookmarks .final-rule {
+  background-image: url("sprig.svg");
+  background-size: auto 100%;
+  margin: .45em .7em .18em;
+}
+.slot-name {
+  font: 1.32em/1.16 var(--script);
+  -webkit-text-stroke: .012em;
+  margin: .04em 0;
+}
+.bookmarks button {
+  border: 0;
+  padding: .15em .52em;
+  color: var(--wine);
+  background: none;
+  cursor: pointer;
+  font: italic 600 1.13em/1.1 var(--print);
+  text-decoration: underline;
+  text-underline-offset: .14em;
+  min-height: 32px;
+  touch-action: manipulation;
+}
+.bookmarks button:hover { color: #450903; }
+.bookmarks button:focus-visible { outline: 2px solid var(--wine); }
+.bookmarks .ink > button { align-self: center; font-size: 1.26em; }
+.slot-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; }
+.slot-actions button + button::before {
+  content: "·";
+  display: inline-block;
+  margin-left: -.73em;
+  width: .73em;
+  color: var(--ink);
+}
+.bookmarks .warning { color: var(--wine); }
+.book .bookmark-prompt { left: calc(50% - 22cqw); }
+.bookmark-prompt input { width: 90%; font-size: 1.08em; margin-bottom: .4em; }
+.bookmark-prompt p { margin: .3em .3em .55em; }
+@media (max-width: 680px) {
+  .book .bookmark-prompt { left: 50%; width: min(92vw, 360px); }
+  .bookmarks .title { height: auto; }
+}

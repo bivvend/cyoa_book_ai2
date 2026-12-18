@@ -1,5 +1,5 @@
 """Shared navigation, state transitions and session saves."""
-from copy import deepcopy
+from copy import copy, deepcopy
 import json
 import re
 
@@ -15,6 +15,8 @@ class GameSession:
     def __init__(self, book, folder, *, save_pending=True, browser=False):
         self.book = book
         self.scenes = {scene.id: scene for scene in book.scenes}
+        self.folder = folder
+        self.saved_notes = None
         self.save = folder / "saves/progress.json"
         self.sheet = folder / "saves/sheet.md"
         self.active = Sheet(book, folder, browser=browser)
@@ -29,6 +31,8 @@ class GameSession:
         return self.book.passages[self.current]
 
     def notes(self):
+        if self.saved_notes is not None:
+            return self.saved_notes
         return self.sheet.read_text(encoding="utf-8") if self.sheet.exists() else ""
 
     def options(self):
@@ -54,9 +58,8 @@ class GameSession:
             pending=self.pending is not None,
         )
 
-    def action(self, action, key, amount=None):
-        # Sheet actions do not push a navigation frame. Commit only once the
-        # same save used by the terminal has been atomically replaced.
+    def action(self, action, key, amount=None, *, persist=True):
+        # The API commits a detached candidate; terminal actions save here.
         if not self.active.initialized:
             raise ValueError("Read the game before acting")
         before = self.active.state
@@ -64,7 +67,8 @@ class GameSession:
         try:
             self.active.act(action, key, amount)
             view = self.view()
-            self.write_save()
+            if persist:
+                self.write_save()
         except Exception:
             self.active.state = before
             raise
@@ -107,25 +111,45 @@ class GameSession:
         self.current, self.history, self.pending = self.book.start, [], None
         self.revision += 1
 
-    def write_save(self):
+    def fork(self, *, blank=False):
+        """Share the immutable book and rules, never the mutable current frame."""
+        other = copy(self)
+        other.active = copy(self.active)
+        other.save_pending = False
+        if blank:
+            other.current, other.pending, other.saved_notes = self.book.start, None, None
+            other.history, other.active.stack, other.active.state = [], [], None
+        else:
+            other.history = self.history.copy()
+            other.active.stack = self.active.stack.copy()
+            other.active.state = deepcopy(self.active.state)
+        return other
+
+    def snapshot(self):
         data = dict(current=self.current, history=self.history, pending=self.pending, sheet="sheet.md")
         data["automatic"] = dict(source=self.active.spec["source"], state=self.active.state, back=self.active.stack)
-        atomic_write(self.save, json.dumps(data, indent=2) + "\n")
+        return data
+
+    def write_save(self):
+        atomic_write(self.save, json.dumps(self.snapshot(), indent=2) + "\n")
+
+    def restore(self, data):
+        here, past, target = data["current"], data["history"], data["pending"]
+        passages = self.book.passages
+        if (not isinstance(here, str) or here not in passages or not isinstance(past, list)
+                or not all(isinstance(p, str) and p in passages for p in past)):
+            raise ValueError
+        if target is not None and (not isinstance(target, str) or
+                target not in [c.target for c in passages[here].choices] or
+                target not in passages and target not in self.book.continuations):
+            raise ValueError
+        self.active.restore(data["automatic"], len(past) + int(target is not None))
+        self.current, self.history, self.pending = here, past, target
 
     def load(self, show=print):
         try:
             data = json.loads(self.save.read_bytes().decode("utf-8"))
-            here, past, target = data["current"], data["history"], data["pending"]
-            passages = self.book.passages
-            if (not isinstance(here, str) or here not in passages or not isinstance(past, list)
-                    or not all(isinstance(p, str) and p in passages for p in past)):
-                raise ValueError
-            if target is not None and (not isinstance(target, str) or
-                    target not in [c.target for c in passages[here].choices] or
-                    target not in passages and target not in self.book.continuations):
-                raise ValueError
-            self.active.restore(data["automatic"], len(past) + int(target is not None))
-            self.current, self.history, self.pending = here, past, target
+            self.restore(data)
             self.revision += 1
             return True
         except FileNotFoundError:

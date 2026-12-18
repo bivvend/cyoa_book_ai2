@@ -1,5 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 124" preserveAspectRatio="none">
+  <style>#blue:target ~ .fabric { filter: url(#dye); }</style>
+  <g id="blue"/>
   <defs>
+    <filter id="dye" color-interpolation-filters="sRGB">
+      <feColorMatrix values="1 .04 0 0 0   0 .2 .76 0 0   0 1.65 0 0 0   0 0 0 1 0"/>
+    </filter>
     <linearGradient id="silk">
       <stop stop-color="#00180e"/>
       <stop offset=".03" stop-color="#064d28"/>
@@ -27,13 +32,17 @@
     <path id="cloth" d="M0 0H100V124L50 94 0 124Z"/>
     <path id="seam" d="M5 0V115L50 88 95 115V0"/>
   </defs>
-  <use href="#cloth" fill="url(#silk)"/>
-  <use href="#cloth" fill="url(#weave)"/>
+  <g class="fabric">
+    <use href="#cloth" fill="url(#silk)"/>
+    <use href="#cloth" fill="url(#weave)"/>
+  </g>
   <g fill="none" stroke-linejoin="round">
     <use href="#seam" stroke="#311801" stroke-width="2.6"/>
     <use href="#seam" stroke="#c28a2c" stroke-width="1.55"/>
     <use href="#seam" stroke="#ffe192" stroke-width="1.1" stroke-dasharray="3.2 2.3"/>
   </g>
-  <use href="#cloth" fill="url(#fold)"/>
-  <path d="M0 13Q48 9 100 13V15Q48 11 0 15Z" fill="#50dc73" opacity=".16"/>
+  <g class="fabric">
+    <use href="#cloth" fill="url(#fold)"/>
+    <path d="M0 13Q48 9 100 13V15Q48 11 0 15Z" fill="#50dc73" opacity=".16"/>
+  </g>
 </svg>

@@ -3,7 +3,10 @@ async function request(path, options = {}) {
   const response = await fetch(path, {
     ...options, cache: "no-store", redirect: "error", signal: AbortSignal.timeout(10000),
   });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  if (!response.ok) {
+    const detail = (await response.json().catch(() => null))?.detail;
+    throw Object.assign(new Error(typeof detail === "string" ? detail : `HTTP ${response.status}`), { status: response.status });
+  }
   return response.json();
 }
 
@@ -20,21 +23,23 @@ function checked(view) {
 }
 
 export function read() {
-  return request("/api/game").then(checked);
+  return request("/api/game").then(view => view.started === false ? view : checked(view));
+}
+
+export function bookmarks() {
+  return request("/api/bookmarks");
+}
+
+export function submit(path, body) {
+  return request("/api/" + path, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
 }
 
 export function select(id, revision) {
-  return request("/api/choice", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ choice_id: id, revision }),
-  }).then(checked);
+  return submit("choice", { choice_id: id, revision }).then(checked);
 }
 
 export function act(command, revision) {
-  return request("/api/action", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...command, revision }),
-  }).then(checked);
+  return submit("action", { ...command, revision }).then(checked);
 }

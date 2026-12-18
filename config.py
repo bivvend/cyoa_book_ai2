@@ -1,3 +1,5 @@
+SAVE_ROOT = "saves"  # Absolute path or relative to the project root (browser only).
+
 OPENAI_MODEL = "gpt-6.2-sol"
 
 # Optional prices per million tokens, keyed by exact model ID.

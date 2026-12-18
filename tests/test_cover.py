@@ -67,7 +67,8 @@ class CoverTests(unittest.TestCase):
             self.skipTest("Install requirements-api.txt for HTTP tests")
         from gamebook.api import create_app
 
-        session = Mock(revision=0)
+        session = Mock(revision=0, folder=self.folder)
+        session.active.initialized = False
         session.book.title = "folder"
         title = 'A "Bell" & <script> — Dawn'
         self.path.write_text(json.dumps({"title": title, "motif": "secret motif"}))
@@ -82,19 +83,19 @@ class CoverTests(unittest.TestCase):
         art = self.folder / "front_matter/cover_art.png"
         art.parent.mkdir()
         art.write_bytes(base64.b64decode(png(100, 150).text))
-        with TestClient(create_app(session, folder=self.folder)) as client:
+        with TestClient(create_app(session, folder=self.folder, save_root=self.folder / "browser")) as client:
             first = read(client)
             self.assertRegex(first["endpaper"], r"^/api/illustrations/[a-f0-9]{32}$")
             self.assertEqual(client.get(first["endpaper"]).content, art.read_bytes())
             self.assertNotIn("emblem", first)
             self.assertEqual(first["title"], title)
             self.assertFalse(first["progress"])
-            session.revision = 1
+            session.active.initialized = True
             second = read(client)
             self.assertTrue(second["progress"])
             self.assertEqual(first["session"], second["session"])
             self.assertNotIn("data-cover=", client.get("/preview").text)
-        with TestClient(create_app(session, folder=self.folder)) as client:
+        with TestClient(create_app(session, folder=self.folder, save_root=self.folder / "browser")) as client:
             self.assertNotEqual(first["session"], read(client)["session"])
         session.choose.assert_not_called()
         session.view.assert_not_called()

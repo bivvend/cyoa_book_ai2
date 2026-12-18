@@ -1,10 +1,10 @@
 /* Reserve the bookmark's desk space before the cover opens. */
-body:has(.bookmark) {
+body:has(:is(.bookmark,.game-ribbon)) {
   min-width: 0;
   padding-bottom: min(9vw, 11.25vh);
 }
-.book:has(.bookmark) { width: min(98vw, 122vh); }
-.bookmark {
+.book:has(:is(.bookmark,.game-ribbon)) { width: min(98vw, 122vh); }
+:is(.bookmark,.game-ribbon) {
   position: absolute;
   z-index: 2;
   /* Bottom of the parchment stack in book.webp, above the gilt leather lip. */
@@ -23,17 +23,17 @@ body:has(.bookmark) {
   touch-action: manipulation;
 }
 .book:not([data-phase=title],[data-phase=reading],[data-phase=turning],
-          [data-phase=rules],[data-phase=returning]) .bookmark { display: none; }
-.bookmark:enabled:hover, .bookmark:focus-visible {
+          [data-phase=rules],[data-phase=game],[data-phase=returning]) :is(.bookmark,.game-ribbon) { display: none; }
+:is(.bookmark,.game-ribbon):enabled:hover, :is(.bookmark,.game-ribbon):focus-visible {
   color: #ffebac;
   filter: brightness(1.14) drop-shadow(.12cqw .5cqw .38cqw #080300);
 }
-.bookmark:focus-visible {
+:is(.bookmark,.game-ribbon):focus-visible {
   outline: none;
   text-decoration: underline;
   text-underline-offset: .18em;
 }
-.bookmark:disabled { opacity: 1; cursor: default; }
+:is(.bookmark,.game-ribbon):disabled { opacity: 1; cursor: default; }
 
 .rules {
   right: 50%;

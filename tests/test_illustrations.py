@@ -95,11 +95,12 @@ class ArtTests(unittest.TestCase):
         (self.folder / "outline.json").write_text(json.dumps({"opening": EMPTY, "scenes": [{"id": "S01"}]}))
         plan_state(self.root, self.folder, self.book, author=ScriptedAuthor(), model="test")
         session = GameSession(self.book, self.folder, save_pending=False)
-        with TestClient(create_app(session, folder=self.folder)) as client:
-            first = client.get("/api/game").json()
+        with TestClient(create_app(session, folder=self.folder, save_root=self.root / "saves")) as client:
+            title = client.get("/api/game").json()
+            first = client.post("/api/begin", json={"revision": title["revision"]}).json()
             self.assertEqual(client.get("/play").status_code, 200)
             self.assertEqual(client.get("/api/game").json(), first)
-            self.assertEqual(first["revision"], 0)
+            self.assertGreater(first["revision"], title["revision"])
             url = first["illustration"]
             self.assertTrue(url.startswith("/api/illustrations/"))
             image = client.get(url)
@@ -108,14 +109,14 @@ class ArtTests(unittest.TestCase):
             for name in ("request.json", "plan.json", "S01_side", "state.json", "../scenes/S01.md"):
                 self.assertEqual(client.get("/api/illustrations/" + name).status_code, 404)
 
-            choice = dict(choice_id="S01_start:2", revision=0)
+            choice = dict(choice_id="S01_start:2", revision=first["revision"])
             side = client.post("/api/choice", json=choice).json()
             self.assertEqual(side["section"], "S01_side")
             self.assertNotEqual(side["illustration"], url)
             self.assertEqual(client.get(side["illustration"]).status_code, 200)
             self.assertEqual(client.post("/api/choice", json=choice).status_code, 409)
             self.assertEqual(client.get("/api/game").json(), side)
-            ending = client.post("/api/choice", json=dict(choice_id="S01_side:1", revision=1)).json()
+            ending = client.post("/api/choice", json=dict(choice_id="S01_side:1", revision=side["revision"])).json()
             self.assertTrue(ending["ended"])
             self.assertIsNone(ending["illustration"])
             self.assertFalse(ending["choices"])

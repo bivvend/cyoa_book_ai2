@@ -40,7 +40,7 @@ class BookmarkTests(unittest.TestCase):
         return GameSession(self.book, self.folder, browser=True, save_pending=False)
 
     def page(self):
-        with TestClient(create_app(self.open(), folder=self.folder)) as client:
+        with TestClient(create_app(self.open(), folder=self.folder, save_root=self.folder.parent.parent / "saves")) as client:
             return client.get("/play").text.split('<template id="rules">')[1].split('</template>')[0]
 
     def test_optional_source_and_safe_markdown(self):
@@ -65,20 +65,21 @@ class BookmarkTests(unittest.TestCase):
                 self.assertIn("unavailable", self.page())
         session = self.open()
         (self.folder / "combat.json").unlink()
-        with TestClient(create_app(session, folder=self.folder)) as client:
+        with TestClient(create_app(session, folder=self.folder, save_root=self.folder.parent.parent / "saves")) as client:
             self.assertNotIn('class="bookmark"', client.get("/play").text)
             self.assertEqual(client.get("/api/sheet").status_code, 404)
 
     def test_no_roll_effect_revision_or_save_change(self):
         session = self.open()
-        with TestClient(create_app(session, folder=self.folder)) as client:
+        with TestClient(create_app(session, folder=self.folder, save_root=self.folder.parent.parent / "saves")) as client:
+            revision = session.revision
             with patch("gamebook.opening.Score.roll", side_effect=AssertionError("rolled")):
                 client.get("/play")
                 sheet = client.get("/api/sheet").json()
                 self.assertIsNone(sheet["stats"]["Resonance"]["current"])
                 self.assertIn("Waxed cord", sheet["equipment"])
                 self.assertIsNone(session.active._state)
-                self.assertEqual(session.revision, 0)
+                self.assertEqual(session.revision, revision)
                 self.assertFalse(session.save.exists())
             view = session.choose(session.options()[0][0])
             session.write_save()
@@ -99,11 +100,11 @@ class BookmarkTests(unittest.TestCase):
         resumed = self.open()
         self.assertTrue(resumed.load())
         with self.assertLogs("gamebook.api", level="WARNING"):
-            app = create_app(resumed, folder=self.folder)
+            app = create_app(resumed, folder=self.folder, save_root=self.folder.parent.parent / "saves")
         with TestClient(app) as client:
             self.assertIn("unavailable", client.get("/play").text)
             self.assertEqual(client.get("/api/sheet").json(), view["character"])
-            self.assertEqual(client.get("/api/game").json(), view)
+            self.assertEqual(client.get("/api/game").json(), dict(view, revision=resumed.revision, started=True))
         self.assertEqual(session.save.read_bytes(), saved)
 
     def test_only_the_rulebook_can_change(self):
