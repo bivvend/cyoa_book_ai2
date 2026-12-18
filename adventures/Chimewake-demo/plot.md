@@ -1,0 +1,1 @@
+A keeper can ring the weather bell or tether a cloud.

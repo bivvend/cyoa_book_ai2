@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nAt the back of a row of old charcoal bins, Cerd leans his weight against a narrow grille to ease it open. He is a young turnkey with a narrow, clean-shaven face and short dark hair; white dust streaks the flannel bound around his injured boot. On the low wall between Cerd and the viewer sits a small wrapped oatcake. Pale light from the court reaches his face and the packet, but the stair behind the grille remains almost entirely black.",
+  "output_format": "png",
+  "n": 1
+}

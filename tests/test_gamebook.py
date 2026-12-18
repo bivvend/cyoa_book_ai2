@@ -9,6 +9,9 @@ import unittest
 
 from gamebook.compiler import compile_book, export
 from gamebook.player import play
+from replay_build import EMPTY
+from state_plan import plan_state
+from test_generation import ScriptedAuthor
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,15 +30,23 @@ class GamebookTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        self.folder = self.root / "adventures" / "tooth"
+        self.folder = self.root / "adventures" / "winter"
         self.scenes = self.folder / "scenes"
         self.scenes.mkdir(parents=True)
         self.scene("S01", OPENING)
+        (self.folder / "brief.md").write_text("A winter journey.")
+        shutil.copytree(ROOT / "prompts", self.root / "prompts")
 
     def scene(self, sid, value):
         (self.scenes / (sid + ".md")).write_bytes(value.encode())
 
+    def prepare(self):
+        (self.folder / "outline.json").write_text(json.dumps(dict(opening=EMPTY, scenes=[{"id": "S01"}, {"id": "S02"}])))
+        book, _ = compile_book(self.folder)
+        plan_state(self.root, self.folder, book, model="test", author=ScriptedAuthor())
+
     def play(self, commands, debug=False):
+        self.prepare()
         book, findings = compile_book(self.folder)
         self.assertFalse([f for f in findings if f.severity == "error"])
         out = []
@@ -115,8 +126,8 @@ class GamebookTests(unittest.TestCase):
         export(compile_book(self.folder)[0], self.folder)
         self.assertEqual(save.read_bytes(), before)
         self.assertEqual((self.scenes / "S01.md").read_bytes(), OPENING.encode())
-        out = self.play(["y", "b", "n", "", "r", "y", "q"])
-        for token in ["Newly written.", "Flames lean sideways.", "five coins", "Before the fire."]:
+        out = self.play(["y", "2", "3", "b", "n", "", "r", "y", "q"])
+        for token in ["incompatible", "Newly written.", "Flames lean sideways.", "five coins", "Before the fire."]:
             self.assertIn(token, out)
         self.assertEqual(save.read_bytes(), before)
         for malformed in [b"bad json", b'{"current":[]}', b'{"current":"S99_old","history":[],"pending":null}']:
@@ -124,19 +135,20 @@ class GamebookTests(unittest.TestCase):
             self.assertIn("position unchanged", self.play(["y", "q"]))
 
     def test_offline_cli_without_generation_modules_or_network(self):
-        # Independent CLI processes, relocated entry point, no site packages.
+        # Independent CLI processes, no authoring modules or network.
+        self.prepare()
         shutil.copy(ROOT / "main.py", self.root)
         shutil.copytree(ROOT / "gamebook", self.root / "gamebook")
         guard = ("import sys,runpy\n"
                  "def guard(event,args):\n"
                  " if event.startswith('socket.') or (event=='import' and args[0] in "
-                 "('config','ai','openai','generation','pydantic')): raise AssertionError(event)\n"
+                 "('config','ai','openai','generation')): raise AssertionError(event)\n"
                  "sys.addaudithook(guard)\nrunpy.run_path('main.py',run_name='__main__')")
         env = {k:v for k,v in os.environ.items() if k not in ("OPENAI_API_KEY", "OPENAI_MODEL")}
         env["PYTHONIOENCODING"] = "utf-8"
 
         def cli(*args):
-            return subprocess.run([sys.executable, "-B", "-S", "-c", guard, "--adventure", "tooth", *args],
+            return subprocess.run([sys.executable, "-B", "-c", guard, "--adventure", "winter", *args],
                                   cwd=self.root, input="q\n", encoding="utf-8", env=env, capture_output=True)
 
         for action in ("--check", "--play", "--compile", "--graph"):

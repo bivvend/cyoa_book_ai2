@@ -50,15 +50,12 @@ def play(book, folder, debug=False, ask=input, show=print):
                     show(f"[{p.id} {p.file}:{p.line}]")
                 show(p.body)
                 options = session.options()
-                if active:
-                    for line in active.display(session.notes()):
-                        show(line)
-                    if not options and not p.ending:
-                        show("No available choices here. Use the navigation controls below.")
+                for line in active.display(session.notes()):
+                    show(line)
+                if not options and not p.ending:
+                    show("No available choices here. Use the navigation controls below.")
                 for i, (_, _, label) in enumerate(options, 1):
                     show(f"{i}. {label}")
-                if session.pickups():
-                    show("T record an optional pickup")
                 help_line = ("Number to choose · " if options else "") + (
                     "B back (keeps notes) · N notes · S save · L load · R restart · Q quit")
             show(help_line)
@@ -74,11 +71,6 @@ def play(book, folder, debug=False, ask=input, show=print):
                     entering = session.passage.scene != p.scene
                     break
                 if not session.pending:
-                    if cmd == "t" and session.pickups():
-                        for action_id, _, label in session.pickups():
-                            if ask(f"{label}? [y/N] ").strip().lower() in ("y", "yes"):
-                                session.choose(action_id)
-                        break
                     if cmd == "n":
                         edit_notes()
                         break

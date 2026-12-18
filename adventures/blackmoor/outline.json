@@ -1,0 +1,89 @@
+{
+  "opening": {
+    "notes": [
+      {"label": "You are travelling a lonely road with your sister, Mara.", "id": "road_with_mara"},
+      {"label": "You and Mara accept hospitality at a roadside dwelling.", "id": "roadside_hospitality"},
+      {"label": "The drink tastes unusually bitter.", "id": "bitter_drink"},
+      {"label": "Your possessions have been taken.", "id": "possessions_taken"}
+    ],
+    "quantities": [
+      {"amount": 0, "id": "silver_crowns", "label": "Silver crowns"},
+      {"amount": 0, "id": "copper_pennies", "label": "Copper pennies"},
+      {"amount": 0, "id": "provisions", "label": "Provisions"}
+    ],
+    "situation": "You wake alone with one cheek against cold stone. Your wrists are bruised, and one foot is so numb you have to look to see whether your shoe is still on. You earn your bread as a sword for hire, but your belt is gone. Somewhere overhead a bell breaks off in mid-stroke. Boots run past your cell; farther off, someone screams. The last thing you remember clearly is Mara pushing away her cup.",
+    "private": [],
+    "stats": [
+      {"initial": 9, "maximum": "initial", "id": "skill", "label": "SKILL", "minimum": null},
+      {"initial": "2d6+12", "maximum": "initial", "id": "endurance", "label": "ENDURANCE", "minimum": null},
+      {"initial": "1d6+6", "maximum": "initial", "id": "fortune", "label": "FORTUNE", "minimum": 0}
+    ],
+    "equipment": [
+      {"label": "Thin linen shirt", "id": "linen_shirt"},
+      {"label": "Pair of ragged trousers", "id": "ragged_trousers"},
+      {"label": "Pair of worn leather shoes", "id": "leather_shoes"}
+    ]
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "description": "Give the cold and the passing boots time to register. The dying prisoner next door remembers a stair the diggers uncover and frets more about his missing shoes than their treasure. A slat from the sleeping board puts the dropped keys within reach without a fight.",
+      "title": "The Cell and the Runnel"
+    },
+    {
+      "id": "S02",
+      "description": "Pinned under a grille, Cerd wants water before he wants freedom. Kindness here can open the evidence room and matter again much later; grabbing for his belt while he has his knife invites a poor bargain of a fight. Only part of your gear remains under the bench. The daybook ties Osric to Hadran, and Mara’s ribbon at the lower wicket makes the white footprints personal even if you never see the book.",
+      "title": "The Turnkey and the Lower Wicket"
+    },
+    {
+      "id": "S03",
+      "description": "Bess wants her flour out of the smoke and a child in the yard kept warm. Her barley broth restores 6 ENDURANCE while the hearth is still tended, and her parcel costs 2 copper pennies or a cloak. The dry store offers a little salvage; the hungry hound at the delivery hatch cares more about food and room to back away than about keeping watch.",
+      "title": "The Hearth and the Dry Store"
+    },
+    {
+      "id": "S04",
+      "description": "Pell is stripping buckles from a corpse and thinking about a horse and a ferryman. One silver crown buys back your hunting knife and buys the watchword Rowan; trying to take the knife by force gets you no word at all. A sound spear on the rack gives even a penniless fugitive a reason to look in.",
+      "title": "The Barracks"
+    },
+    {
+      "id": "S05",
+      "description": "A dead sentry still keeps people off the grass, though the covered walk lies outside his beat. The outer gate and broken postern make escape a real prospect now that you know Mara is below. The split frame of the great bell shows what it would cost to summon help that way.",
+      "title": "The Yard and the Gatehouse"
+    },
+    {
+      "id": "S06",
+      "description": "From cover you hear Hadran admit what Avar wants from Mara: one living breath. The iron pin on the finds table and the ledger in your hands give each of you something the other wants. Hadran’s offer to work the winding cradle is less reassuring once you see the broken brake and how close he stands to the way out.",
+      "title": "The Well Court"
+    },
+    {
+      "id": "S07",
+      "description": "The timber stair passes a dead digger still hauling his load; the flooded detour offers firmer footing with a rope, but something in the water wears the foreman’s boots. Grit streaming beneath a gleaming chest warns against diving for it. If Cerd has reason to help, the inspection stair offers a quieter descent; the chapel offers another way below without his help.",
+      "title": "The Broken Excavation"
+    },
+    {
+      "id": "S08",
+      "description": "The chapel stair and the dig meet among the wardens’ graves. The carvings show how the dead company turned its back on Avar, and a mason’s words hint at what held him in stone. The crypt knight still expects relief from a warden named Teren; noticing the name and approaching in darkness can earn the sword without a fight. Its edge gives +1 to your attack total against Avar and the undead bound to him.",
+      "title": "The Wardens’ Crypt"
+    },
+    {
+      "id": "S09",
+      "description": "A sealed provision and a dry niche offer a last quiet pause before the old hall. Below, a chain wight strains to tear down the oath bell; above, a ledge brings its rope within reach. Ringing the bell stills the oath-bound dead, and Mara’s answering kick against stone restores 1 FORTUNE. The half-torn support makes bringing the bell down a very different risk.",
+      "title": "The Oath Bell"
+    },
+    {
+      "id": "S10",
+      "description": "The Ash Herald holds the stair with Avar’s broken seal between his teeth. The bell cannot release him from his master, but the wardens’ sword can bite here before the last confrontation. The swing of the stair door marks the point beyond which there is no retreat; the lower landing offers a breath and a chance to eat.",
+      "title": "The Herald’s Stair"
+    },
+    {
+      "id": "S11",
+      "description": "Mara has one hand free and can show you which catch to lift. The bell can clear her return by the stair; a rope and firsthand knowledge of the inspection ledge offer another way out. Avar’s offer of silver for a single breath sounds different when you see him move the bier one-handed. The iron pin and the silencing of his company can each weaken him if you stay to face him.",
+      "title": "The Bier and the Living Breath"
+    },
+    {
+      "id": "S12",
+      "description": "The road at dawn gives each escape its own reckoning: the ledger can expose the roadside trade, Hadran’s silver can buy silence, and Mara can reach daylight while Blackmoor remains unsealed. A victory below leaves a final choice between pinning Avar and sealing the bier, with 6 silver crowns within reach, or dropping the payroll chest into the closing slot and burying the strongroom. Bringing Mara out with proof intact gives the fullest ending; fatal gambles and defeat end the journey beneath the hill.",
+      "title": "What You Take Out"
+    }
+  ]
+}

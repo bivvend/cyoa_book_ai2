@@ -1,0 +1,89 @@
+{
+  "source": "d4c7075cec0eba80d195dbb90cfaa99a29abbdc5faafbbea80a87ae54ff8ba53",
+  "opening_balances": [
+    "chips",
+    "beads"
+  ],
+  "start": {
+    "stats": [
+      {
+        "id": "resonance",
+        "label": "Resonance",
+        "initial": "1d6+2",
+        "minimum": 0,
+        "maximum": "initial"
+      }
+    ],
+    "flags": {
+      "cord": true,
+      "striker": false,
+      "inscription": false
+    },
+    "quantities": {
+      "chips": 6,
+      "beads": 3
+    }
+  },
+  "equipment": {
+    "cord": "Waxed cord",
+    "striker": "Glass striker"
+  },
+  "notes": {
+    "inscription": "The bell calls the rain by its childhood name."
+  },
+  "counted_equipment": {
+    "chips": "Sun chips",
+    "beads": "Tide beads"
+  },
+  "entries": {
+    "S01_rim": {
+      "flags": {
+        "inscription": true
+      },
+      "once": true
+    }
+  },
+  "choices": [
+    {
+      "quantities": {
+        "chips": {
+          "min": 2
+        }
+      },
+      "passage": "S01_start",
+      "label": "Buy the glass striker for two sun chips and climb the steps.",
+      "target": "S01_loft",
+      "effect": {
+        "flags": {
+          "striker": true
+        },
+        "add": {
+          "chips": -2
+        }
+      },
+      "once": true
+    },
+    {
+      "flags": {
+        "striker": true
+      },
+      "passage": "S01_loft",
+      "label": "If you have the glass striker, sound the bell with it.",
+      "target": "S01_ring",
+      "display": "Sound the bell with the glass striker."
+    },
+    {
+      "flags": {
+        "cord": true
+      },
+      "passage": "S01_loft",
+      "label": "Lash the loose cloud to the weather vane with your cord.",
+      "target": "S01_tie",
+      "effect": {
+        "flags": {
+          "cord": false
+        }
+      }
+    }
+  ]
+}

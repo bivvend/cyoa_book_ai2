@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nFloor-level reader’s-eye view from inside a damp fortress cell. At the bottom of the image, one bruised wrist presses against the cold flags beside a worn leather shoe and a ragged trouser cuff. The empty space between the hand and the leaning sleeping board makes the cell feel bare. Let the faint light from the barred door rake across the floor and come to rest on a small, black gap in the crumbling side wall. The bars and the edge of the frame leave the corridor mostly unseen.",
+  "output_format": "png",
+  "n": 1
+}

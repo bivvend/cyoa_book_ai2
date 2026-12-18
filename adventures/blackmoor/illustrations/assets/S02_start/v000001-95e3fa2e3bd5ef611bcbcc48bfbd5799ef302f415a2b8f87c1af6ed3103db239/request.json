@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nLook around a close stone bend at Cerd, a young turnkey with a narrow, clean-shaven face and short dark hair. He sits against the wall with one boot trapped beneath a fallen iron grille. One hand rests on the plain knife across his lap; he looks up at the viewer rather than at the blade. A broken oil lamp lies beside his darkened sleeve, and the grille’s lifting chain rises into shadow. A light over a stout plank door farther down the passage throws a pale edge across Cerd’s face and picks out the gap between the grille and the wall.",
+  "output_format": "png",
+  "n": 1
+}

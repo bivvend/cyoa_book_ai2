@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nA wide, quiet view from the bend in a rutted road at first light. In the foreground Mara, travel-worn and loose-haired, stops and turns her face into the wind with her eyes closed. Behind her, the road curves up through gorse to Blackmoor, its raised gate small beneath the dark gatehouse arch. The fortress and road are still grey; the sky is nearly white. Leave generous open space in front of Mara so the image feels like a pause in the open air.",
+  "output_format": "png",
+  "n": 1
+}

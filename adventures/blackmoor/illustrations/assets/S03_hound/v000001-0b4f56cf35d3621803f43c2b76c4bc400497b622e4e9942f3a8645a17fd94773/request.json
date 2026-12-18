@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nLow reader’s-eye view between two refuse bins in a narrow delivery recess. A lean brindled hound, ribs showing under its coat, springs away from the low wooden hatch it has backed against. Its bared teeth and forward forepaws catch the light from the open yard; shadow stripes from the bins close in on either side. Show just the toe of the reader’s worn shoe at the bottom edge. Keep the hound’s silhouette clear and the hatch shut behind it.",
+  "output_format": "png",
+  "n": 1
+}

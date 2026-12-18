@@ -1,0 +1,124 @@
+{
+  "entries": [
+    {
+      "source_passage": "S11_start",
+      "category": "character",
+      "description": "At the lamplit arch, Mara is alive in a shallow stone cradle, with one wrist trapped under an iron bar. She can lift the upper catch with her free hand but tells you she cannot lift both catches herself. She points out the lower catch beneath the rim, within reach without approaching the head of the bier.",
+      "name": "Mara and the cradle catches"
+    },
+    {
+      "source_passage": "S11_start",
+      "category": "character",
+      "description": "You meet a barefoot man on the bier, grey to the soles, whose lips part before his chest moves. He tells you to leave Mara's hand where it is and offers to bargain for yours. The passage does not reveal his name in dialogue.",
+      "name": "The man on the bier"
+    },
+    {
+      "source_passage": "S11_bier",
+      "category": "knowledge",
+      "description": "If you look from the arch, you see Avar drag the stone bier sideways by the width of his palm without lifting his head. It looks as though another pull would bring it across the arch.",
+      "name": "The bier can block the arch"
+    },
+    {
+      "source_passage": "S11_bier",
+      "category": "knowledge",
+      "description": "Looking at the bier reveals a square hole through Avar's breastbone and a matching recess in the stone beneath him. A fresh white gouge shows where someone worked a tool under the head of a piece of iron. You see the marks; you do not acquire the iron here.",
+      "name": "Square hole and fresh pry mark"
+    },
+    {
+      "source_passage": "S11_bargain",
+      "category": "knowledge",
+      "description": "If you ask Avar what he offers, he says, “One breath only.” He asks you to put your mouth to his and give him what he asks of Mara; he promises you your sister and a chest of silver. This is his claim, not a reward you receive.",
+      "name": "Avar's offer of silver and Mara"
+    },
+    {
+      "source_passage": "S11_bargain",
+      "category": "knowledge",
+      "description": "During the bargain, the lamp flame tips towards Avar's open mouth. His fingers briefly become transparent, then harden and scrape the bier. Mara says, “Ask him to breathe out.” Avar keeps his mouth open; he is not shown breathing out.",
+      "name": "Mara's warning about the breath"
+    },
+    {
+      "source_passage": "S11_breath",
+      "category": "event",
+      "description": "Only on the terminal branch where you give Avar the breath, you can no longer draw air. His hand warms, he sits up and breathes through his nose, and Mara is left lifting the upper catch with no hand at the lower one. The story ends without either promised reward being delivered.",
+      "name": "Giving Avar the breath"
+    },
+    {
+      "source_passage": "S11_cradle",
+      "category": "knowledge",
+      "description": "At the cradle, Mara shows you the hidden iron tongue beneath the rim. She can hold the upper catch long enough for you to lift the lower one. Once she is loose, the two steps back to the arch are clear.",
+      "name": "The hidden iron tongue"
+    },
+    {
+      "source_passage": "S11_cradle",
+      "category": "location",
+      "description": "Beyond the arch, the landing opens onto the stair, and a high slit above the bench looks little wider than a crack. The stair rescue is offered if you rang the oath bell. The slit rescue is offered only if you have the coil of rope and came down the inspection stair behind the charcoal bins.",
+      "name": "Two ways out from the cradle"
+    },
+    {
+      "source_passage": "S11_listen",
+      "category": "knowledge",
+      "description": "If you have not rung the oath bell and look back up the stair, you hear spear-butts strike in pairs, with a second pair answering from farther up. You could slip past the open hall to the upper walk alone while both ranks face away, but the company would stand between you and the exit if you brought Mara. From behind the arch post, which hides the cradle from Avar's head, Mara signals for you to go.",
+      "name": "The company's paired spear beats"
+    },
+    {
+      "source_passage": "S11_ring",
+      "category": "event",
+      "description": "If you return to ring the oath bell, you cross behind both ranks when they strike their spears. From the upper walk, pull the burial cloth clear of the clapper and use the proper rope; you need not stand under the bell. At its note the company halts and the men drop or lay down their spears. No one picks them up on your return.",
+      "name": "Ringing the oath bell from the upper walk"
+    },
+    {
+      "source_passage": "S11_ring",
+      "category": "keyword",
+      "description": "After the bell sounds, a heel strikes twice quickly and once after a pause. You recognize Mara's knock for when she wants you to open a door and her hands are full. Recover 1 FORTUNE, up to your initial score.",
+      "name": "Mara's door knock and FORTUNE"
+    },
+    {
+      "source_passage": "S11_stair_rescue",
+      "category": "event",
+      "description": "If you rang the oath bell and choose the stair rescue, lift the lower catch while Mara lifts the upper one. You clear the arch before the scraping bier stops you. Mara passes among the fallen spears and the empty-handed soldiers without being challenged. You can leave Blackmoor with her, leaving Avar below.",
+      "name": "Rescue by the stair"
+    },
+    {
+      "source_passage": "S11_rope_rescue",
+      "category": "event",
+      "description": "If you have the coil of rope and came down the inspection stair behind the charcoal bins, you can set up the slit exit before freeing Mara. From the old rail, loop the rope over the shoulder of rock where the inspection passage turns left and test that it holds. After freeing Mara, tell her, “Left when you’re through.” She reaches the steps towards the charcoal bins, and you can follow her out through the inspection grille, leaving Avar below.",
+      "name": "Rescue through the high slit"
+    },
+    {
+      "source_passage": "S11_rope_rescue",
+      "category": "object",
+      "description": "On the slit rescue route, the rope stays hanging above the landing. You cannot shake its loop loose from the inspection-passage side, so you leave it behind on this exit.",
+      "name": "Coil of rope left at the slit"
+    },
+    {
+      "source_passage": "S11_stand",
+      "category": "knowledge",
+      "description": "If you stay to face Avar, you can see the square hole in his breast, the socket behind it, and a pale tool gouge beside the hole even if you did not examine the bier before. Avar draws the bier toward the arch. You can still step back, but not once he rises. If you already have the square-headed iron pin, you can ask Mara to rattle the catch while you fit it.",
+      "name": "The socket seen while facing Avar"
+    },
+    {
+      "source_passage": "S11_pin",
+      "category": "event",
+      "description": "If you use the square-headed iron pin while Mara distracts Avar, it seats in the old socket and stays there. When Avar rises, something shaped like his shoulders rises with him, strains, and sinks back into the bier. His body keeps coming.",
+      "name": "The square-headed iron pin stays in the bier"
+    },
+    {
+      "source_passage": "S11_avar",
+      "category": "character",
+      "description": "The combat heading identifies him as AVAR OF THE ASH. If you face him as he rises, he heaves the bier across the arch, closing the way back to the stair. There is no escape from this fight. His base scores are SKILL 12 / ENDURANCE 15. If you rang the oath bell or set the iron pin, use SKILL 10 / ENDURANCE 12; if you did both, use SKILL 9 / ENDURANCE 9. If you fight with the warden’s sword, add 1 to your attack total.",
+      "name": "AVAR OF THE ASH"
+    },
+    {
+      "source_passage": "S11_victory",
+      "category": "event",
+      "description": "If you win, Avar's grey breast splits at the square hole, ash spills from his mouth, and the lamp flame straightens. You and Mara release the bar together, then shift the bier just enough to reopen a gap at the arch.",
+      "name": "Freeing Mara after defeating Avar"
+    },
+    {
+      "source_passage": "S11_victory",
+      "category": "knowledge",
+      "description": "As you turn to let Mara through after winning, you see the ash on the flags creep back towards the stone. The next choice is to look for a way to close the burial chamber before leaving; neither closure nor Avar's permanent destruction is confirmed here.",
+      "name": "Ash creeping back towards the bier"
+    }
+  ]
+}

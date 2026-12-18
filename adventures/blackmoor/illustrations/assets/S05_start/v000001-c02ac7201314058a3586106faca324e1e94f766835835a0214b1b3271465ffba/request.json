@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nWide reader’s-eye view from beneath dripping barracks eaves, across a wet strip of fortress grass. Under the gatehouse lamp a dead sentry turns back towards his post with a spear at his shoulder; light makes the hollow where one cheek should be just visible, without gore. At the edge of the grass lies a dropped bundle of linen. The servant who dropped it is safely under the covered arches, getting to her feet. Beyond the sentry, the outer gate bars frame a pale glimpse of the road bending between banks of gorse.",
+  "output_format": "png",
+  "n": 1
+}

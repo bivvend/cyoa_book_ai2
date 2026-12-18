@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view just beyond a broad plank stair door in a passage barely wide enough for two. The Ash Herald steps across the narrow way back to the door, holding his blade low. His herald’s coat has worn through across the breast where a chain once hung. A jagged half-seal clenched between his teeth catches a sliver of light beside the notch in his exposed jawbone. Farther down, a wash of lamplight marks the lower landing, visible only in a narrow gap beyond him.",
+  "output_format": "png",
+  "n": 1
+}

@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nReader’s-eye view across the corner of a plank bunk in a long fortress barracks. Pell, a lean deserter in a worn work coat, comes low around the bunk with a hunting knife held close to his ribs. A crescent nick is visible in the horn grip where his fingers leave it exposed. Light from the watch fire catches his drawn face and the edge of the blade. Receding bunk posts fall into solid shadow, leaving clear space around Pell’s moving silhouette.",
+  "output_format": "png",
+  "n": 1
+}

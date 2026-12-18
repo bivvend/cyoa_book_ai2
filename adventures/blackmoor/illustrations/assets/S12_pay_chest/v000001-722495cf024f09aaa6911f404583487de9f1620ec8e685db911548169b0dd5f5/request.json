@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nFrom the bend of a stone stair, look past Mara’s loose-haired profile and her good hand spread against the wall. Far below, the burial arch folds inward into blackness. At the last edge of lamplight, the far end of a stone bier tips up among falling blocks. Dust sweeps across the lowest steps, but the upper treads at Mara’s feet remain solid and clear. Place the collapsing arch low in the frame, with the pale dust pulling the eye back up towards her.",
+  "output_format": "png",
+  "n": 1
+}

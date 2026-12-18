@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nLook down from a pale stone ledge into an underground sump. A small brass pay chest lies just beneath the still-looking surface, lodged against an old drain grate. A fine stream of grit curves beneath the chest and disappears between the bars, where a scrap of sacking is pulled tight enough to show its weave. Use a narrow band of reflected light to pick out the chest and the movement below it. Keep the ledge dry and continuous towards a breach at the edge of the composition.",
+  "output_format": "png",
+  "n": 1
+}

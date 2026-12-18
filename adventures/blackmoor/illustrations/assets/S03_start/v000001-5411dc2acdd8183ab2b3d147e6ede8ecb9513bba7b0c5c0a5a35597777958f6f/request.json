@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nInside a fortress kitchen, Bess, a sturdy woman with her sleeves rolled and flour in the creases of her forearms, hauls a heavy sack onto a two-wheeled handcart. Seen from the reader’s side of the cart, only the toe of a worn leather shoe enters the foreground to brace one wheel. The broad hearth gives a low glow, while smoke pools under the hood and hides the stair behind her. Keep the wheel, the sagging sack and Bess’s straining hands distinct against the lit flags.",
+  "output_format": "png",
+  "n": 1
+}

@@ -104,7 +104,7 @@ def rule_blocks(markdown):
     return blocks
 
 
-def sections(book, order, refs, front=None, rule_text=None):
+def sections(book, order, refs, front=None, rule_text=None, paper=None):
     if front:
         yield "@cover", []
         blocks = [Block(f'<p class="heading">{escape(front.plan["title"])}</p>'),
@@ -118,7 +118,8 @@ def sections(book, order, refs, front=None, rule_text=None):
         for label, target in destinations:
             blocks.append(Block(f'<p class="choice">{label}&nbsp;{refs.get(target, 1)}.</p>', target, 10))
         yield "@intro", blocks
-        yield "@sheet", []
+        if not paper:
+            yield "@sheet", []
     else:
         cover = [Block(f'<p class="cover">{escape(book.title)}</p>', gap=95),
                      Block("<p>Keep an Adventure Sheet for your money, possessions, knowledge and keywords. "
@@ -126,7 +127,14 @@ def sections(book, order, refs, front=None, rule_text=None):
                      turn("Begin the adventure.", book.start, refs, True)]
         if rule_text:
             cover.insert(-1, turn("Read the rules.", "@rules", refs, False))
+        if paper:
+            cover[-1] = turn("Prepare your Adventure Sheet.", "@sheet", refs, True)
         yield None, cover
+    if paper:
+        setup = [Block('<p class="heading">Adventure Sheet</p>')]
+        setup.extend(Block(f"<p>{escape(line)}</p>", gap=10) for line in paper.setup())
+        setup.append(turn("Begin the adventure.", book.start, refs, True))
+        yield "@sheet", setup
     if rule_text:
         yield "@rules", rule_blocks(rule_text)
     first_in_scene = {}
@@ -142,7 +150,10 @@ def sections(book, order, refs, front=None, rule_text=None):
         preamble = preambles.get(pid, "")
         preamble = re.sub(r"(?m)^#\s+(?:" + re.escape(p.scene) + r"\s+[—–-]\s+)?", "", preamble)
         blocks = prose(preamble) + prose(p.body)
-        blocks.extend(turn(c.label, c.target, refs, i == 0) for i, c in enumerate(p.choices))
+        if paper:
+            blocks.extend(Block(f"<p><i>{escape(line)}</i></p>", gap=8) for line in paper.entry(pid))
+        blocks.extend(turn(paper.choice(pid, c) if paper else c.label, c.target, refs, i == 0)
+                      for i, c in enumerate(p.choices))
         yield pid, blocks
     for target in book.continuations:
         yield target, [Block('<p class="heading">End of this instalment</p>'),
@@ -151,7 +162,7 @@ def sections(book, order, refs, front=None, rule_text=None):
                        turn("Begin again.", book.start, refs, True)]
 
 
-def layout(book, order, refs, writer=None, art=None, front=None, rule_text=None):
+def layout(book, order, refs, writer=None, art=None, front=None, rule_text=None, paper=None):
     pictures = []
     starts, links, rules = {}, [], []
     page = 0
@@ -169,7 +180,7 @@ def layout(book, order, refs, writer=None, art=None, front=None, rule_text=None)
         page += 1
         if writer:
             device = writer.begin_page(PAGE)
-            if front and pid in ("@cover", "@sheet"):
+            if front and (pid == "@cover" or pid == "@sheet" and not paper):
                 return
             if page > 1:
                 small((front.plan.get("running_title") or front.plan["title"]) if front else book.title, 25, "running")
@@ -181,7 +192,7 @@ def layout(book, order, refs, writer=None, art=None, front=None, rule_text=None)
                 small(f"Continued on page {page + 1}.", 590, "running")
             writer.end_page()
 
-    for pid, blocks in sections(book, order, refs, front, rule_text):
+    for pid, blocks in sections(book, order, refs, front, rule_text, paper):
         new_page()
         if pid is not None:
             starts[pid] = page
@@ -239,16 +250,20 @@ def layout(book, order, refs, writer=None, art=None, front=None, rule_text=None)
 
 
 def export_pdf(book, folder, seed, *, art=None, front=None, quality=None, image_report=False,
-               lossless=False, mono=False):
+               lossless=False, mono=False, pdf_state="standard"):
     from .pdf_images import ImageExport
     images = ImageExport(quality or "digital", lossless)
     order = sorted(set(book.passages) - {book.start})
     random.Random(seed).shuffle(order)
     order.insert(0, book.start)
     rule_text = reader_rules(folder)
+    paper = None
+    if pdf_state == "explicit":
+        from .paper import Paper
+        paper = Paper(book, folder)
     refs = {}
     for _ in range(12):
-        starts, _, _, _ = layout(book, order, refs, art=art, front=front, rule_text=rule_text)
+        starts, _, _, _ = layout(book, order, refs, art=art, front=front, rule_text=rule_text, paper=paper)
         if starts == refs:
             break
         refs = starts
@@ -256,12 +271,14 @@ def export_pdf(book, folder, seed, *, art=None, front=None, quality=None, image_
         raise ValueError("PDF page references did not stabilise")
     stream = io.BytesIO()
     writer = pdf.DocumentWriter(stream)
-    starts, links, rules, pictures = layout(book, order, refs, writer, art, front, rule_text)
+    starts, links, rules, pictures = layout(book, order, refs, writer, art, front, rule_text, paper)
     writer.close()
     if starts != refs:
         raise ValueError("Final PDF layout differs from measured page references")
 
     edition = "gamebook" + ("-illustrated" if art is not None else "") + ("-front" if front else "")
+    if paper:
+        edition += "-explicit"
     path = folder / "build" / (edition + ("-" + quality if quality else "") + ".pdf")
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
@@ -278,7 +295,8 @@ def export_pdf(book, folder, seed, *, art=None, front=None, quality=None, image_
                         images.record_original(front.artwork, "cover")
                 with cover_doc as cover:
                     document[starts["@cover"]-1].show_pdf_page(PAGE, cover, 0)
-                images.insert(document[starts["@sheet"]-1], PAGE, front.sheet, "sheet")
+                if not paper:
+                    images.insert(document[starts["@sheet"]-1], PAGE, front.sheet, "sheet")
             for page, rect, image in pictures:
                 images.insert(document[page-1], rect, image, "interior", mono=mono, background="white")
             for page, y in rules:

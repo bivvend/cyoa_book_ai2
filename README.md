@@ -6,7 +6,7 @@ Writing, editorial review, and art generation use the OpenAI API. **Reading, che
 
 ## Quick start
 
-Use Python 3.10 or later. The commands below use PowerShell from the repository root. If you already have a manuscript, skip the API setup and go straight to [Play and check](#play-and-check).
+Use Python 3.10 or later. The commands below use PowerShell from the repository root. If you already have a current build, install the dependencies and skip the API key setup.
 
 ```powershell
 python -m venv .venv
@@ -51,19 +51,21 @@ Use the same `$book` value in the commands below. Each adventure has its own dir
 
 **Decide on plot review before generating the outline.** On a fresh adventure, add `--review-plot` to your first command for one editorial pass. The original draft and edit report are saved beside the revised plot. Review is off by default; it will not rewrite a plot underneath existing scenes.
 
-Each scene is written in one request, then gets an independent prose note and a structured memory of route-specific discoveries. A fresh run through one scene therefore normally takes five requests: plot, outline, manuscript, note, and memory. Reported usage goes to `usage.jsonl`; optional price estimates use your own rates in [config.py](./config.py).
+Each scene is written in one request, then gets an independent prose note and a structured memory of route-specific discoveries. After writing, the generator compiles the written scenes into mechanics and reviews boolean rules once. A fresh one-scene book normally uses seven requests: plot, outline, manuscript, note, memory, state and review. Reported usage goes to `usage.jsonl`; optional price estimates use your own rates in [config.py](./config.py).
 
 Rerun a command after an interruption to pick up missing work. Existing manuscripts, including hand edits, are reused. After editing a scene, run `--refresh-memory S01` with its ID to rebuild only its note and memory; `--memory-only` fills missing records without writing fiction. Both use the API when extraction is needed. The default `--context-mode compact` gives the writer older notes and the previous scene; `--context-mode full` supplies all previous scenes instead.
 
-**Optional paper rules:** Before writing the plot, add `combat.json` to the adventure directory, for example `{"target_fights": 6}`. This enables the shared [reader rulebook](./rules.md) and its printed score sheet fields. The number guides the author, not the player. Readers handle dice, equipment, and scores on paper.
+**Optional paper rules:** Before writing the plot, add `combat.json` to the adventure directory, for example `{"target_fights": 6}`. This enables the shared [reader rulebook](./rules.md) and its printed score sheet fields. The number guides the author, not the player. Setup dice are rolled once per interactive run. Readers resolve fights and in-story dice tests themselves.
 
 ## Play and check
 
-The terminal reader uses the current UTF-8 Markdown in `scenes/`, not a compiled file. Choose by number. **B** goes back, **N** opens your Adventure Sheet, **S** saves, **L** loads, **R** restarts, and **Q** quits. Without terminal metadata, all printed choices stay visible and the reader decides which apply. Progress and notes live in `saves/`.
+The build has one data flow: **brief → plot → outline with opening → Markdown scenes → parsed choices → reviewed state**. The opening in `outline.json` describes the situation before the first action, including any fixed or rolled scores, limits, possessions, balances, notes and private facts. Empty inventories and statless books are supported. No combat file is needed.
 
-Play never calls a model. Without a state file, choices and the Adventure Sheet work manually. To generate annotations from the written passages, use `python main.py --adventure $book --plan-state`. It plans and reviews once, and leaves existing metadata untouched. To review the current annotations without regenerating them, use `python main.py --adventure $book --review-state`. The reviewer can add, correct or remove individual boolean checks or assignments, not edit prose, labels, destinations or numbers. The patch checks its expected values before applying; a failed review leaves the previous file intact.
+Normal generation writes `state.json` after a partial or complete build. It uses the parsed passage and choice IDs to bind sparse conditions, numeric thresholds, one-off grants, costs and discoveries. Starting items are granted once. Both readers and the explicit PDF use the same definition. The terminal and browser never call the model. State is reused while its inputs match; after editing the manuscript or extending it, rerun the generation command for the desired stage. A failed compilation does not replace the last valid definition. Review diagnostics identify ambiguous mechanics for the author.
 
-An adventure-local `state.json` enables an automatic sheet and filters the numbered menu. It declares starting flags and quantities, equipment and note labels, entry effects, and exact passage/choice-label/target mappings. Choice requirements may combine expected flags, visits and optional `any_of` alternatives; an optional `display` label changes only the terminal menu. Effects set or clear flags and add signed quantities; `once` prevents repeat grants. Unmapped outcomes (including dice) remain manual. When **T** is shown, use it to explicitly record a pickup offered in the prose. Back undoes automatic changes, not your typed notes. Older saves open in manual mode; restart for a fresh automatic sheet. This metadata is not used by PDF export.
+**Breaking change:** Build new books in fresh directories. Old outlines, state files and saves are not imported. Play requires a matching definition. Saves belong to a specific build; start a new run after the source changes. The optional `--review-state` command reviews boolean rules without rewriting the story.
+
+In the terminal choose by number. **B** goes back, **N** edits your own notes, **S** saves, **L** loads, **R** restarts and **Q** quits. Progress and personal notes live in `saves/`, separate from the definition.
 
 | Command option | Result |
 |---|---|
@@ -72,7 +74,7 @@ An adventure-local `state.json` enables an automatic sheet and filters the numbe
 | `--compile` | Export the passages and ordered choices to `build/gamebook.json` |
 | `--graph` | Export the links to `build/gamebook.dot` (Graphviz format) |
 
-These four actions need only Python. To edit a branch, keep its passage heading stable (for example, `## S01_start`) and put choices at the end as `- Follow the path. -> S01_path`. A standalone **The End** in bold Markdown closes that passage, not the whole scene.
+These commands work offline. To edit a branch, keep its passage heading stable (for example, `## S01_start`) and put choices at the end as `- Follow the path. -> S01_path`. A standalone **The End** in bold Markdown closes that passage, not the whole scene.
 
 ## Play in a browser
 
@@ -102,7 +104,15 @@ python -m pip install "PyMuPDF>=1.24" "Pillow>=10"
 python main.py --adventure $book --pdf
 ```
 
-Open `adventures/<name>/build/gamebook.pdf`. Each printed choice is also a clickable link. The exporter shuffles passages reproducibly (`--seed 47` by default), keeps the opening first in the story, and recalculates page references when the layout changes. No separate compile step is needed.
+The default `--pdf-state standard` exports the authored manuscript to `adventures/<name>/build/gamebook.pdf` without adding mechanics. For a self-contained paper game, use:
+
+```powershell
+python main.py --adventure $book --pdf --pdf-state explicit
+```
+
+This produces `build/gamebook-explicit.pdf` with a setup sheet, the actual roll rules, separate amounts, arrival instructions, branch costs and requirements. Pencil marks called seals track visits, private conditions and one-time events. It never reads a player's save or rolls dice. With `--front-matter`, the generated setup replaces the decorative sheet in this edition only.
+
+In either edition, each printed choice is also a clickable link. The exporter shuffles passages reproducibly (`--seed 47` by default), keeps the opening first in the story, and recalculates page references when the layout changes. No separate compile step is needed.
 
 Digital quality is the default. Use `--pdf-quality draft` for a small proof, `--pdf-quality print` for higher resolution, or `--pdf-quality original` to keep source image resolution and encoding. An explicit profile adds its name to the output filename. Use `--pdf-lossless-interiors` for fine line work or `--pdf-image-report` to inspect embedded image sizes.
 
@@ -135,4 +145,4 @@ The finished edition is `build/gamebook-illustrated-front.pdf`; the standalone s
 - [Configuration](./config.py): model selection, plot review, art defaults, and optional cost estimates.
 - [Author prompts](./prompts/): editable instructions for planning, writing, and extraction.
 - `python main.py --help`: all command-line options.
-- `python -m unittest discover -s tests -v`: run the offline test suite after installing dependencies.
+- `python -m unittest discover -s tests -p test_adventure_build.py -v`: exercise fresh builds, both routes, statless play and explicit PDF export with deterministic model responses.

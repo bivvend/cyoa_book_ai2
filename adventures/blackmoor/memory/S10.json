@@ -1,0 +1,82 @@
+{
+  "entries": [
+    {
+      "source_passage": "S10_start",
+      "category": "location",
+      "description": "The door opens away from the reader into the narrow lower stair, with its hinge pins on the far side. Once someone passes the end of the door, a person behind it can cut off retreat with one step. Before lifting the latch, the reader can eat any provisions they carry.",
+      "name": "Door to the lower stair"
+    },
+    {
+      "source_passage": "S10_start",
+      "category": "knowledge",
+      "description": "The clicking stops when the reader pauses short of the latch. A boot is visible through the split in the lowest plank, and a man says, in a thick voice as though his mouth is occupied, “You may speak from there.” His identity and the source of the clicking are not yet established.",
+      "name": "Clicking behind the door"
+    },
+    {
+      "source_passage": "S10_mara",
+      "category": "character",
+      "description": "On the route where the reader calls to their sister Mara through the planks, Mara does not answer. The guard whispers, “Keep your voice down. She’s got one hand loose already.” The reader hears a blade drawn a short length at a time as he moves away; they do not see Mara or confirm what he says.",
+      "name": "Mara"
+    },
+    {
+      "source_passage": "S10_oath",
+      "category": "knowledge",
+      "description": "Only if asked whose door he guards does the man call it his lord’s door and say, “The company may turn their backs on him. I swore to stand by his body when there was no breath left in it.” He does not name his lord or confirm that the company has turned away.",
+      "name": "The guard’s oath"
+    },
+    {
+      "source_passage": "S10_oath",
+      "category": "knowledge",
+      "description": "During the conversation about whose door he guards, the reader hears a heel drag along the stone below the guard, then stamp once. The guard turns toward the sound but keeps his boot at the door. The reader does not see whose heel it is.",
+      "name": "Heel drag and single stamp"
+    },
+    {
+      "source_passage": "S10_herald",
+      "category": "character",
+      "description": "Beyond the door the reader encounters the Ash Herald (SKILL 8 / ENDURANCE 9). He gives ground until the reader clears the door, then closes off retreat to keep anyone from reaching the lamplight. There is no escape from the fight; only a win leads to the lower landing.",
+      "name": "Ash Herald"
+    },
+    {
+      "source_passage": "S10_herald",
+      "category": "object",
+      "description": "The reader sees the herald holding a broken seal between his teeth. Its jagged edge has worn a notch in his jawbone, and his coat is worn through where a chain once hung against his breast. The reader does not acquire the seal here.",
+      "name": "Broken seal"
+    },
+    {
+      "source_passage": "S10_herald",
+      "category": "world_fact",
+      "description": "The herald is bound to Avar. If the reader fights him with the warden’s sword, they add 1 to their attack total.",
+      "name": "Avar and the warden’s sword"
+    },
+    {
+      "source_passage": "S10_landing",
+      "category": "event",
+      "description": "After a win, the herald lies across the stair and the clicking ceases. The broken seal spins down the steps and comes to rest face up, revealing a tower outline with half the tower lost at the break. The reader sees it on the stone; no pickup is recorded.",
+      "name": "Broken seal falls to the landing"
+    },
+    {
+      "source_passage": "S10_landing",
+      "category": "location",
+      "description": "The dry lower landing has a low stone bench where the reader can eat any remaining provisions. A high slit opens onto darkness; the lamplit arch is at the foot of the last two steps.",
+      "name": "Lower landing"
+    },
+    {
+      "source_passage": "S10_landing",
+      "category": "knowledge",
+      "description": "From the landing, the reader hears someone beyond the lamplit arch working a piece of iron back and forth against stone, pausing every few strokes to draw breath. They do not see the person or what the iron is being used for.",
+      "name": "Iron scraping beyond the arch"
+    },
+    {
+      "source_passage": "S10_ledge",
+      "category": "location",
+      "description": "If the reader came down the inspection stair behind the charcoal bins, they can look up from the landing and recognize that the lip turns left just behind the slit, despite looking like a shelf that ends in solid rock. From the lip it is a climb back to the charcoal bins and the open grille. The lip cannot be reached from the landing with bare hands, but the old iron rail at the top of the steps is high enough to give the reader a cast at it with a rope. No climb is made here.",
+      "name": "Inspection-stair lip and return route"
+    },
+    {
+      "source_passage": "S10_ledge",
+      "category": "knowledge",
+      "description": "While examining the lip from below, the reader hears the scraping stop, a woman breathe out between her teeth, and the iron start up again. The woman is not seen or identified.",
+      "name": "Woman beyond the arch"
+    }
+  ]
+}

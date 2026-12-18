@@ -1,0 +1,196 @@
+{
+  "entries": [
+    {
+      "source_passage": "S02_start",
+      "category": "character",
+      "description": "The young man pinned by one leg under the fallen grille introduces himself as Cerd and says he turns the keys here. He notices the keys in your hand, keeps a knife across his lap, and asks whether there is water in the old man's crock.",
+      "name": "Cerd"
+    },
+    {
+      "source_passage": "S02_start",
+      "category": "object",
+      "description": "The iron grille has fallen out of its upper runners, but its lifting chain still runs through a ceiling ring to a winch beside the cells. The gap at the wall lets you pass beyond Cerd's knife reach without freeing him.",
+      "name": "Fallen grille"
+    },
+    {
+      "source_passage": "S02_start",
+      "category": "object",
+      "description": "A broken lamp lies beside Cerd, and oil is soaking into his sleeve.",
+      "name": "Broken lamp"
+    },
+    {
+      "source_passage": "S02_crock",
+      "category": "knowledge",
+      "description": "If you go back for water, the middle key opens the old man's cell. He is lying with his face toward the gap in the mortar, and you feel no pulse at his throat.",
+      "name": "Old man in the cell"
+    },
+    {
+      "source_passage": "S02_crock",
+      "category": "event",
+      "description": "On the water route, you bring the crock, which contains a little water, and set it within Cerd's reach. He puts his knife across his thigh and drinks with both hands.",
+      "name": "Water for Cerd"
+    },
+    {
+      "source_passage": "S02_crock",
+      "category": "character",
+      "description": "After drinking, Cerd says his aunt Bess is up in the kitchens. If you cannot free him, he asks you to tell her where he is, but only once she has someone to mind the hearth. He warns that otherwise she will come straight down and let the place burn.",
+      "name": "Bess"
+    },
+    {
+      "source_passage": "S02_door",
+      "category": "location",
+      "description": "If asked about the plank door, Cerd says the room holds what comes off the carts: packs, belts, and anything they do not take for themselves.",
+      "name": "Evidence room"
+    },
+    {
+      "source_passage": "S02_door",
+      "category": "object",
+      "description": "While asking about the plank door, you can see a small black key on a leather thong at Cerd's waist. It is unlike any of the three on your ring. Cerd notices your look, shifts his knife into his palm, and says he can open the door if he is standing, but not while pinned.",
+      "name": "Black evidence-room key"
+    },
+    {
+      "source_passage": "S02_winch",
+      "category": "knowledge",
+      "description": "At the winch you find a tooth missing from the axle, but the chain is sound. Taking up the slack raises the grille a finger's breadth, and the handle holds when wedged against the stone jamb. Cerd says he needs one more turn. You can give it, threaten to lower the grille, or leave the handle wedged and go.",
+      "name": "Winch and wedge"
+    },
+    {
+      "source_passage": "S02_winch",
+      "category": "knowledge",
+      "description": "From the winch you can see the small black key at Cerd's belt. The keys from the runnel are all too broad for the plank-door lock.",
+      "name": "Plank-door lock"
+    },
+    {
+      "source_passage": "S02_free",
+      "category": "event",
+      "description": "If you give the winch another turn, Cerd pulls his boot clear. He can bear weight on the injured leg with support from the wall. He unlocks the plank door for you, leaves it open, and keeps the black key on its thong.",
+      "name": "Freeing Cerd"
+    },
+    {
+      "source_passage": "S02_free",
+      "category": "knowledge",
+      "description": "After you free him, Cerd tells you to look in the daybook. He says they entered you straight off the cart and that anyone who came with you will be listed there too.",
+      "name": "Cerd's daybook tip"
+    },
+    {
+      "source_passage": "S02_free",
+      "category": "event",
+      "description": "Once freed, Cerd sets off limping for the kitchen and waves off help. He says Bess will not leave so much as a sack of flour to burn if she thinks she can drag it out.",
+      "name": "Cerd heads for the kitchen"
+    },
+    {
+      "source_passage": "S02_threat",
+      "category": "event",
+      "description": "If you threaten to lower the grille, Cerd takes the black key off its thong and slides it across the flags for you to pick up. He remains pinned under the wedged grille and picks up his knife again. You can use the key on the plank door or keep it and go on.",
+      "name": "Black key surrendered"
+    },
+    {
+      "source_passage": "S02_grab",
+      "category": "event",
+      "description": "If you reach for Cerd's belt, he points his knife toward your hand and reminds you that you can walk past. You can still back away; pressing the attempt leads to a fight, not immediate possession of the key.",
+      "name": "Reaching for Cerd's key"
+    },
+    {
+      "source_passage": "S02_fight",
+      "category": "event",
+      "description": "If you press the attempt to take the belt, the encounter is listed as CERD THE TURNKEY - SKILL 5 / ENDURANCE 4. You may attempt escape at the beginning of any round, including the first.",
+      "name": "Fight with Cerd"
+    },
+    {
+      "source_passage": "S02_victory",
+      "category": "event",
+      "description": "If you win the fight, Cerd stops moving. You take the black evidence-room key from its thong and his plain turnkey's knife as an ordinary weapon. It is not your hunting knife. You can unlock the plank door or continue without opening it.",
+      "name": "Key and turnkey's knife taken"
+    },
+    {
+      "source_passage": "S02_escape",
+      "category": "event",
+      "description": "If you successfully escape the fight, you fall back toward the cells. Cerd does not follow; his knife and fastened belt stay with him. You can then pass through the gap beyond his reach and continue toward the stairs.",
+      "name": "Escape past Cerd"
+    },
+    {
+      "source_passage": "S02_evidence",
+      "category": "object",
+      "description": "Inside the evidence room, you recognize your backpack by the patch you sewed over thorn-hedge damage. It is under the bench beside your sword and bundled gear. You see no sign of Mara's things. Finding the gear does not itself recover it.",
+      "name": "Personal gear under the bench"
+    },
+    {
+      "source_passage": "S02_evidence",
+      "category": "object",
+      "description": "The daybook lies open on a sloping desk. Sand has been tipped over the bottom of the page, with most of it on the floor. You can brush it aside to read the entry.",
+      "name": "Sanded daybook"
+    },
+    {
+      "source_passage": "S02_gear",
+      "category": "event",
+      "description": "If you take your gear, you recover your short sword, leather jerkin, weathered travelling cloak, tinderbox, backpack, and coil of rope. The short sword is an ordinary weapon and still has its familiar nick near the point.",
+      "name": "Personal gear recovered"
+    },
+    {
+      "source_passage": "S02_gear",
+      "category": "knowledge",
+      "description": "If you recover and check the pack, you find 1 silver crown, 3 copper pennies and 1 provision. One of the two food wrappings holds only crumbs, and the hunting-knife loop is empty.",
+      "name": "Remaining pack contents"
+    },
+    {
+      "source_passage": "S02_daybook",
+      "category": "knowledge",
+      "description": "If you brush the sand aside and read the daybook, the goods-and-payments page records: “Osric, west road house. Two fit for the dig. Paid four crowns by order of Hadran.” Your name and Mara's appear beneath the entry.",
+      "name": "Osric and Hadran's payment entry"
+    },
+    {
+      "source_passage": "S02_daybook",
+      "category": "knowledge",
+      "description": "On reading the page, you find Mara's cell number crossed out with no replacement. In sharply sloping handwriting the margin reads: “Woman taken through lower gate. Not by ours.” The note does not identify who took the woman.",
+      "name": "Lower gate marginal note"
+    },
+    {
+      "source_passage": "S02_ledger",
+      "category": "event",
+      "description": "After reading the entry, you can take the daybook itself if it is still on the desk. The plain calfskin book is small enough to carry in one hand and retains the names and payment record.",
+      "name": "Daybook taken"
+    },
+    {
+      "source_passage": "S02_wicket",
+      "category": "location",
+      "description": "At the junction, the broad stair rises to bars with a watch fire beyond. You see the legs of an upended bench, and someone on the far side drags it hard against the bars.",
+      "name": "Broad stair and watch fire"
+    },
+    {
+      "source_passage": "S02_wicket",
+      "category": "location",
+      "description": "The narrow stair smells of woodsmoke and onions. Its treads are worn at one edge by people making room for tray carriers coming down. This stair leads onward to the kitchens whether or not you take the ribbon.",
+      "name": "Narrow kitchen stair"
+    },
+    {
+      "source_passage": "S02_wicket",
+      "category": "location",
+      "description": "Opposite the two stairs, an iron wicket stands ajar and unlatched over a descending flight. It shifts in the draught, and the text notes that you can find it again. Neither choice here takes you down it.",
+      "name": "Lower wicket"
+    },
+    {
+      "source_passage": "S02_wicket",
+      "category": "object",
+      "description": "A scrap of blue ribbon is caught on the wicket latch. You recognize it as Mara's by the two little black stitches she put in herself where it began to fray. You can leave it there or stop to free it before going upstairs.",
+      "name": "Mara's blue ribbon"
+    },
+    {
+      "source_passage": "S02_wicket",
+      "category": "knowledge",
+      "description": "One end of the ribbon trails across a white footprint. Another print lies on the first step below the wicket, and a third lies beyond it: bare heels and toes in pale dust. The tracks are not identified as Mara's.",
+      "name": "Bare footprints in pale dust"
+    },
+    {
+      "source_passage": "S02_ribbon",
+      "category": "event",
+      "description": "If you choose to free the ribbon, you lift the latch a little. The ribbon comes away with a fresh tear between the stitches, and you tuck it inside your shirt before taking the kitchen stair.",
+      "name": "Mara's ribbon recovered"
+    },
+    {
+      "source_passage": "S02_ribbon",
+      "category": "knowledge",
+      "description": "After freeing the ribbon, you hear someone call for a hand with the flour from the narrow stair, but hear no voice below the wicket. The people still working upstairs might have seen Mara pass; no sighting is confirmed here.",
+      "name": "Voices from the kitchen stair"
+    }
+  ]
+}

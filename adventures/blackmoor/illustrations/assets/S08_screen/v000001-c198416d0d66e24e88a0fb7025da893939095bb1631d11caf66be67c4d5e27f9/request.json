@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nPeer through a gap in a thick stone screen into a narrow burial recess. A long sword lies on a slab, its plain grip bound in dark wire and its fuller catching a slender line of light. Beyond the slab a dead knight in rusted mail turns his ear towards the opening. Bone shows at the joints of his fingers as he levels a spear across the sword. Use the black near edge of the screen to frame the knight and the weapon; there is no lamp inside the recess.",
+  "output_format": "png",
+  "n": 1
+}

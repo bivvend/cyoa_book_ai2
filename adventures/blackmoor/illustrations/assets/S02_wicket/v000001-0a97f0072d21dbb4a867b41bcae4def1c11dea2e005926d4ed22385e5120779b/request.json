@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nClose reader’s-eye view of an iron wicket standing ajar at the top of a stair descending into darkness. Focus on a narrow ribbon snagged on the latch, with two small dark stitches at its frayed end. The loose end trails across a chalk-white bare footprint on the flags. Two more prints catch the little light on successive treads before the stone disappears into black. Frame the latch to one side so that the footprints draw the eye past it and down.",
+  "output_format": "png",
+  "n": 1
+}

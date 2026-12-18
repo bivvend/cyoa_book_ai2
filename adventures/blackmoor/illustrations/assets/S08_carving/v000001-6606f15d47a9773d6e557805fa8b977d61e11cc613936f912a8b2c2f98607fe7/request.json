@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nAn oblique view of a crypt wall, with low grazing light revealing a shallow relief across three courses of fitted stone. At one end a seated lord has a sword across his knees and a seal on a chain. In the middle course he lies fallen, but the arrow-pierced ranks still face him. Give the clearest light to the last course, where two wardens pull a bell rope between open doors and the company turns away from its lord. Render every figure as worn carving, not as a living scene; let the bordering graves fade into shadow.",
+  "output_format": "png",
+  "n": 1
+}

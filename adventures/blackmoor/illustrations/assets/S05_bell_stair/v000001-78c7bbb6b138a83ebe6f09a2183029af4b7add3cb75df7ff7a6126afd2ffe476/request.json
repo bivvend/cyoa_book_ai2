@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nLook steeply upward from the foot of a gatehouse stair. A great bell hangs above an open-sided landing, its thick crossbeam split lengthwise. A loosened masonry block hangs from a bent iron tie directly above the stairs. The idle bell rope ends at the empty landing. Light from below catches the frayed wood inside the split and the underside of the hanging stone, while the bell’s bulk reads as a single dark shape high overhead.",
+  "output_format": "png",
+  "n": 1
+}

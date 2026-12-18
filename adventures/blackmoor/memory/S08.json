@@ -1,0 +1,136 @@
+{
+  "entries": [
+    {
+      "source_passage": "S08_start",
+      "category": "location",
+      "description": "The crypt junction connects the chapel stair, the narrow passage, the screened recess and the descending steps under a low arch. A high slit admits faint light by the arch.",
+      "name": "Wardens’ Crypt junction"
+    },
+    {
+      "source_passage": "S08_start",
+      "category": "knowledge",
+      "description": "At the junction, a bare heel has left a white crescent on a dark flagstone. The print points toward the descending steps under the low arch.",
+      "name": "White heel crescent"
+    },
+    {
+      "source_passage": "S08_carving",
+      "category": "character",
+      "description": "The wall carving beside the chapel stair names the sword-bearing lord Avar of the Ash. The mason gives his company the same face and distinguishes Avar by the seal he wears on a chain.",
+      "name": "Avar of the Ash"
+    },
+    {
+      "source_passage": "S08_carving",
+      "category": "knowledge",
+      "description": "In the carving, Avar’s company still faces him after he falls, even though some men are pierced by arrows and one holds his own severed head. The company first turns its back on Avar in the final course, where two wardens pull a bell rope between two open doors. The carving does not explain how the bell works.",
+      "name": "The bell and Avar’s company"
+    },
+    {
+      "source_passage": "S08_mason",
+      "category": "knowledge",
+      "description": "Following the carving’s lettering to the nearest grave reveals the inscription: “For my friend, who keeps the lower stair. We set the king’s pay above him, and iron through ash below. May no man call him from his post for silver.” It does not name the friend.",
+      "name": "Lower-stair grave inscription"
+    },
+    {
+      "source_passage": "S08_mason",
+      "category": "knowledge",
+      "description": "The foot of the grave bears a later tally of five strokes. The fifth is scarcely more than a scratch.",
+      "name": "Five-stroke grave tally"
+    },
+    {
+      "source_passage": "S08_lintel",
+      "category": "keyword",
+      "description": "From the crypt side of the low lintel, brush dust out of the cuts to read “Teren,” with “At the second watch” in smaller letters below. Reading the name unlocks the option to answer the knight from the dark; the inscription does not identify the knight as Teren.",
+      "name": "Teren"
+    },
+    {
+      "source_passage": "S08_lintel",
+      "category": "location",
+      "description": "The stone beside the lintel inscription is polished by hands. From the narrow passage, one can stoop under the lintel and follow the wall to the screened recess without crossing the foot of the chapel stair.",
+      "name": "Wall route to the screen"
+    },
+    {
+      "source_passage": "S08_screen",
+      "category": "object",
+      "description": "Through the screen’s gap, one can see a long sword on a slab, with a dark wire-bound grip and a fuller kept free of rust. Seeing it does not give possession. The sword is unguarded if the knight has already been defeated or sent off watch.",
+      "name": "Sword on the slab"
+    },
+    {
+      "source_passage": "S08_screen",
+      "category": "character",
+      "description": "If still on watch, an unnamed knight in rusted mail, with bone showing at his fingers, guards the sword with a spear. From behind the screen he asks, “Relief?” and says, “No light past the screen. Give me your name from there.”",
+      "name": "Crypt knight on watch"
+    },
+    {
+      "source_passage": "S08_douse",
+      "category": "event",
+      "description": "If the knight is still on watch and the lintel name has been read, a burning light can be snuffed out behind the screen before answering. The recess goes completely dark, but faint light from the lower-arch slit still shows the junction.",
+      "name": "Dousing the light for relief"
+    },
+    {
+      "source_passage": "S08_relief",
+      "category": "event",
+      "description": "With the knight still on watch, the lintel read and no burning light, saying “Teren” from behind the screen makes him accept the relief and leave the sword unguarded. He says, “I thought they’d forgotten the second watch.”",
+      "name": "Relieving the crypt knight"
+    },
+    {
+      "source_passage": "S08_relief",
+      "category": "knowledge",
+      "description": "Only in the relief exchange, as he leaves, the knight warns, “Don’t let them put a light by the sword. They see it from below.” The scene neither identifies “they” nor confirms the warning.",
+      "name": "Warning about light by the sword"
+    },
+    {
+      "source_passage": "S08_knight",
+      "category": "event",
+      "description": "Reaching for the sword while the knight is on watch starts a fight: CRYPT KNIGHT - SKILL 9 / ENDURANCE 9. The gap in the screen is too narrow for him to sweep his spear through. Escape may be attempted at the beginning of any round.",
+      "name": "Fight at the slab"
+    },
+    {
+      "source_passage": "S08_knight_escape",
+      "category": "event",
+      "description": "A successful escape through the screen returns the reader to the junction without the sword. The knight does not pursue and resumes his post at the slab.",
+      "name": "Escape from the crypt knight"
+    },
+    {
+      "source_passage": "S08_knight_down",
+      "category": "event",
+      "description": "If the reader wins the fight, the knight collapses and does not move again. His spear comes to rest against the slab, and the reader can approach the now-unguarded sword.",
+      "name": "Defeating the crypt knight"
+    },
+    {
+      "source_passage": "S08_slab",
+      "category": "knowledge",
+      "description": "The slab’s sword-length groove bears the wardens’ mark at the hilt end: a bell between two open doors, matching the motif in the wall carving. If the sword is still on the slab, its guard displays the same mark.",
+      "name": "Wardens’ mark"
+    },
+    {
+      "source_passage": "S08_sword",
+      "category": "event",
+      "description": "After defeating the knight or relieving him, the reader can take the warden’s sword if it is still on the slab. Its guard has a nick just below the bell. Taking it leaves both the lower arch and the junction available.",
+      "name": "Taking the warden’s sword"
+    },
+    {
+      "source_passage": "S08_sword",
+      "category": "object",
+      "description": "When fighting with the warden’s sword, add 1 to the attack total against Avar and undead bound to him. It gives no bonus against anyone else, including a dead warden who keeps his own oath.",
+      "name": "Warden’s sword bonus"
+    },
+    {
+      "source_passage": "S08_lower_arch",
+      "category": "knowledge",
+      "description": "At the lower arch, the heel crescent becomes a line of bare prints. At the head of the steps, a shoe smaller than the reader’s has dragged sideways across the prints, scraping the stone as its wearer braced against the descent. The tracks do not identify either wearer.",
+      "name": "Crossed tracks on the lower stair"
+    },
+    {
+      "source_passage": "S08_lower_arch",
+      "category": "location",
+      "description": "The steps descend to a dry recess at the turn of the wall. A narrow walk branches along the upper stonework below the light slit, while the broader stair continues down. The reader can descend to the recess to look over both ways or return to the junction.",
+      "name": "Two ways below the lower arch"
+    },
+    {
+      "source_passage": "S08_lower_arch",
+      "category": "knowledge",
+      "description": "From somewhere below both ways comes the scrape of a chain drawn taut, then a dull note that dies almost at once. After a pause the chain scrapes again. Neither the source nor a second note is established here.",
+      "name": "Chain scrape and dull note"
+    }
+  ]
+}

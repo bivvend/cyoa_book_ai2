@@ -1,0 +1,136 @@
+{
+  "entries": [
+    {
+      "source_passage": "S06_start",
+      "category": "location",
+      "description": "From behind the pier, the reader can see a low door at the foot of the wet timber stair. Hadran gathers papers at the finds table with his back to the stair, leaving the reader a choice between approaching him and waiting unseen.",
+      "name": "Well Court stair and dig door"
+    },
+    {
+      "source_passage": "S06_start",
+      "category": "character",
+      "description": "The lantern-bearing spearman calls the man in the mud-stiff coat Hadran. The spearman says his brother is still below and objects to barring him in. The other spearman leaves his spear against the well curb and slips away unnoticed; the lantern-bearer later leaves towards the chapel.",
+      "name": "Hadran and the two spearmen"
+    },
+    {
+      "source_passage": "S06_start",
+      "category": "knowledge",
+      "description": "From hiding, the reader hears Hadran say he heard Avar tell the woman what he wants: “One breath out of her mouth. Then he’ll have flesh enough to come up those steps.” Hadran says the spearman’s brother is not Avar’s target. The reader identifies the woman as Mara by inference here.",
+      "name": "Avar wants one breath"
+    },
+    {
+      "source_passage": "S06_start",
+      "category": "knowledge",
+      "description": "Before heading towards the chapel, the lantern-bearing spearman tells Hadran, “You said we were digging for a king’s pay.” This establishes what the men were told, not who the pay belonged to.",
+      "name": "A king’s pay"
+    },
+    {
+      "source_passage": "S06_questions",
+      "category": "knowledge",
+      "description": "If the reader steps out and asks for Mara by name, Hadran says she is past the old stair in the lord’s burial hall and was on her feet when Avar took her through. He says the stair is sound as far as the door and warns the reader to watch their footing below it.",
+      "name": "Mara’s reported whereabouts"
+    },
+    {
+      "source_passage": "S06_questions",
+      "category": "object",
+      "description": "While questioning Hadran, the reader can see a long, square-headed iron pin on the finds table, with grey stone caught beneath its head. It lies on a slate tally reading “one pay chest, three burial lamps, one iron pin drawn from breast of stone man”. Seeing the pin does not put it in the reader’s possession.",
+      "name": "Iron pin and slate tally"
+    },
+    {
+      "source_passage": "S06_questions",
+      "category": "knowledge",
+      "description": "Asked about the silver, Hadran says the diggers found one chest, that it took six men to shift it off the stair, and that there was a seal on the wall behind it.",
+      "name": "Wall seal behind the pay chest"
+    },
+    {
+      "source_passage": "S06_questions",
+      "category": "knowledge",
+      "description": "In the same conversation, Hadran says one of his men brought up the iron pin expecting the coffin to hold rings and did not come up a second time. The man’s fate is unconfirmed, as is whether he is the spearman’s brother.",
+      "name": "Digger who did not return"
+    },
+    {
+      "source_passage": "S06_pin_question",
+      "category": "knowledge",
+      "description": "If asked why he is keeping the pin, Hadran says Avar comes as far as the foot of the stair looking for it and calls it “his nail”. Hadran keeps it as leverage in case Avar comes farther; this does not establish what the pin does.",
+      "name": "Avar’s nail"
+    },
+    {
+      "source_passage": "S06_daybook",
+      "category": "knowledge",
+      "description": "If carrying the calfskin daybook, the reader can show Hadran the west road house entry, which names Osric and records four crowns and two names. The reader says “Four crowns for the two of us”; Hadran says the payment was for hands at the dig and denies telling Osric what to put in his ale.",
+      "name": "West road house daybook entry"
+    },
+    {
+      "source_passage": "S06_daybook",
+      "category": "event",
+      "description": "After seeing the entry, Hadran offers 2 silver crowns for the book and promises to walk the reader through the gate, saying the sergeant knows his face. The reader may propose taking the iron pin instead; neither the pin nor the crowns have changed hands at the offer.",
+      "name": "Hadran’s offer for the daybook"
+    },
+    {
+      "source_passage": "S06_barter",
+      "category": "event",
+      "description": "If the reader barters for the iron, Hadran hands over the iron pin and takes the daybook, with no crowns paid. He then tells the reader to see the cradle if they mean to reach Mara “before he starts”. The reader can inspect it or continue to the stair with the pin.",
+      "name": "Daybook exchanged for the iron pin"
+    },
+    {
+      "source_passage": "S06_payment",
+      "category": "event",
+      "description": "If the reader accepts payment, Hadran takes the daybook and pays 2 silver crowns. He singes a corner of the calfskin over the lantern but puts the book inside his coat rather than burning it. He offers to escort the reader as far as the gate; the reader can instead keep the crowns and go down after Mara.",
+      "name": "Daybook sold for 2 silver crowns"
+    },
+    {
+      "source_passage": "S06_safe_conduct",
+      "category": "event",
+      "description": "Only if the reader accepts the escort does Hadran see them out of Blackmoor without Mara. He lights his own face for the sergeant, who works the winding bar, and stays inside with the daybook. At the next town the reader can name the roadside-house man and the man who pays him, but the two crowns carry no mark showing whose hands they passed through. This route ends there.",
+      "name": "Safe conduct out of Blackmoor"
+    },
+    {
+      "source_passage": "S06_bluff",
+      "category": "event",
+      "description": "A reader who has read the daybook can claim that Hadran’s patron already knows what Osric charges and under whose order the payment goes. It is a bluff, not confirmation that the information has left Blackmoor. Test SKILL to determine whether Hadran believes it.",
+      "name": "Daybook bluff"
+    },
+    {
+      "source_passage": "S06_bluff_success",
+      "category": "event",
+      "description": "On a successful SKILL test, Hadran steps away from the pin and lets the reader take it rather than draw steel. The reader can still leave it on the table; the successful bluff itself transfers neither the pin nor the daybook.",
+      "name": "Successful bluff opens access to the pin"
+    },
+    {
+      "source_passage": "S06_take_pin",
+      "category": "object",
+      "description": "If the reader chooses to take the iron pin after the bluff, they acquire it without handing over the daybook. In hand it is heavier than it looks, black except for the grey stone under its head and a bright crescent left by the digger’s tool. Hadran suggests inspecting the winding cradle as a quicker route to the burial hall.",
+      "name": "Iron pin taken after the bluff"
+    },
+    {
+      "source_passage": "S06_bluff_failure",
+      "category": "event",
+      "description": "On a failed SKILL test, Hadran locks the pin in a shallow oak chest under the table, puts the key down the neck of his shirt, and leaves by the arch with the lantern. He does not bar the dig door; lamplight remains visible beneath it and the reader can take the stair.",
+      "name": "Pin locked away after the failed bluff"
+    },
+    {
+      "source_passage": "S06_wait",
+      "category": "event",
+      "description": "If the reader waits behind the pier, Hadran wraps the long iron piece in a rag and carries it away inside his coat, taking the lantern towards the covered walk. A stripe of yellow remains under the door. The knock behind the reader at the stair is the well bucket striking the curb.",
+      "name": "Hadran carries off the wrapped iron"
+    },
+    {
+      "source_passage": "S06_leave",
+      "category": "knowledge",
+      "description": "On choosing the stair after speaking with Hadran, the reader can see fine white dust in the grain of the lowest tread by the light beneath the dig door. Rain has already washed it out of the boot tracks on the flags above.",
+      "name": "White dust on the lowest tread"
+    },
+    {
+      "source_passage": "S06_cradle",
+      "category": "location",
+      "description": "After acquiring the iron pin, the reader can inspect a separate shaft behind the finds table. Hadran says its winding cradle goes straight to the lower gallery and offers to lower the reader in exchange for the pin. The drum’s catching tooth is broken at the tip; Hadran’s raw palms are rope burns. He controls the bare oak brake lever from the arch side, and once the cradle passes the sill there is no foothold back onto it.",
+      "name": "Winding cradle to the lower gallery"
+    },
+    {
+      "source_passage": "S06_drop",
+      "category": "event",
+      "description": "If the reader gives Hadran the pin and boards the cradle, he pockets the pin and releases the brake. The reader scrambles back onto the flags and loses 3 ENDURANCE. Hadran leaves with the pin and lantern. The rope runs off the drum and the wrecked cradle wedges across the shaft, blocking that route to the lower gallery; the timber stair remains open.",
+      "name": "Cradle drop and loss of the iron pin"
+    }
+  ]
+}

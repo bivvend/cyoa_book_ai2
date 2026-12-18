@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nView from a lamplit burial-chamber arch. Mara, a travel-worn woman with loose hair and a tired, alert face, lies in a shallow stone cradle with one wrist caught under an iron bar. Her free hand points beneath the rim as she looks directly towards the viewer. The lamp lights her face and fingers. On a separate bier behind her lies a barefoot man grey to the soles, in a burial coat, his head still against the stone and his lips just parted. Keep Mara the clear focus and the figure on the bier in softer shadow.",
+  "output_format": "png",
+  "n": 1
+}

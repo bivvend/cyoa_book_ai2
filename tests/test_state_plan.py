@@ -23,14 +23,19 @@ class StatePlanTests(unittest.TestCase):
             (base/"prompts").mkdir()
             for name in ("state.md", "state_review.md"):
                 (base/"prompts"/name).write_bytes((root/"prompts"/name).read_bytes())
+            from replay_build import EMPTY
+            opening = dict(EMPTY, equipment=[{"id": "cup", "label": "Cup"}],
+                           quantities=[{"id": "silver", "label": "Silver", "amount": 0}])
+            (folder/"brief.md").write_text("A cup and no silver.")
+            (folder/"outline.json").write_text(json.dumps(dict(opening=opening, scenes=[{"id":"S01"}])))
             choice = dict(passage="S01_start", target="S01_end", label="wrong", display="Give the man a drink from the cup.",
                           flags={"cup":True})
-            spec = dict(start=dict(flags={"cup":True}, quantities={}), equipment={"cup":"Cup"}, notes={}, entries={}, choices=[choice])
+            spec = dict(choices=[choice])
             with patch("ai.Author.generate") as generate, patch.dict("os.environ", OPENAI_API_KEY="mock"), patch("gamebook.cli.play") as play:
                 generate.return_value = Reply(json.dumps(spec))
                 offline(base, "test", "play")
                 generate.assert_not_called()
-                with self.assertRaisesRegex(ValueError,"Missing or ambiguous"):
+                with self.assertRaisesRegex(ValueError,"Invalid parsed choice"):
                     plan_state(base, folder, compile_book(folder)[0])
                 self.assertFalse((folder/"state.json").exists())
                 spec["choices"] = [dict(choice="S01_start:1", display=choice["display"], flags={"cup":True})]
@@ -48,8 +53,10 @@ class StatePlanTests(unittest.TestCase):
                 self.assertEqual(review_input["evidence"][0]["ids"], ["S01_start:1"])
                 self.assertIn("not-an-id", review_input["ambiguous"][0])
                 saved = (folder/"state.json").read_bytes()
-                self.assertEqual(len(json.loads(saved)["choices"]), 1)
-                self.assertTrue(any("numeric requirements" in item for item in review_input["ambiguous"]))
+                self.assertEqual(len(json.loads(saved)["choices"]), 2)
+                from gamebook.session import GameSession
+                session = GameSession(compile_book(folder)[0], folder)
+                self.assertEqual(session.view()["choices"], [{"id": "S01_start:1", "text": choice["display"]}])
                 offline(base,"test","play")
                 self.assertEqual(generate.call_count,3)
                 self.assertEqual(play.call_count,3)

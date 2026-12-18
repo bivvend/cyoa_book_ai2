@@ -1,0 +1,166 @@
+{
+  "entries": [
+    {
+      "source_passage": "S05_start",
+      "category": "location",
+      "description": "From the barracks eaves, the grass offers a shortcut to the gatehouse. The longer covered walk stays on paving. Through the outer gate's bars, the road can be seen bending downhill between banks of gorse.",
+      "name": "Yard routes"
+    },
+    {
+      "source_passage": "S05_start",
+      "category": "character",
+      "description": "The unnamed sentry at the gatehouse has lost his cheek from the teeth to the hinge of his jaw. He levels his spear at a servant carrying linen and says, “Off the grass.” She drops the linen and runs; he follows only as far as the paving and ignores her once she is under the arches.",
+      "name": "Dead sentry"
+    },
+    {
+      "source_passage": "S05_sentry",
+      "category": "event",
+      "description": "Crossing the grass and continuing after “Off the grass” triggers combat with the dead sentry: SKILL 7 / ENDURANCE 9. Escape can be attempted at the beginning of any round, including the first.",
+      "name": "Dead sentry combat"
+    },
+    {
+      "source_passage": "S05_sentry_down",
+      "category": "event",
+      "description": "Only if the reader defeats the sentry does the direct route across the grass between gatehouse and chapel become clear. The gatehouse, chapel side door and far arch into the well court are then options.",
+      "name": "Grass shortcut opened"
+    },
+    {
+      "source_passage": "S05_sentry_escape",
+      "category": "knowledge",
+      "description": "On a successful escape, the reader reaches the paving and shelters behind a pillar. The sentry returns toward his post and nudges a corner of the dropped linen off the turf rather than pursuing under the covered walk.",
+      "name": "Sentry breaks off at the paving"
+    },
+    {
+      "source_passage": "S05_walk",
+      "category": "location",
+      "description": "The paved walk skirts the grass and branches at the chapel. One arm follows the curtain wall back to the gatehouse; the other continues through the last arch toward the old well.",
+      "name": "Covered walk junction"
+    },
+    {
+      "source_passage": "S05_walk",
+      "category": "object",
+      "description": "A peg holds the knotted end of a slack washing line that runs through the last arch. The reader hears a bucket knock twice against stone in that direction and can follow the line toward the well court.",
+      "name": "Washing line and two bucket knocks"
+    },
+    {
+      "source_passage": "S05_chapel",
+      "category": "knowledge",
+      "description": "Through a gap in the low chapel shutters, the reader can see a wooden rood lying face down across two benches and a tread worn white descending out of sight beneath the chapel floor. Looking in does not establish where the stair leads.",
+      "name": "Stair beneath the chapel"
+    },
+    {
+      "source_passage": "S05_chapel",
+      "category": "knowledge",
+      "description": "The chapel side door stands a thumb's width open. Fresh mud on its sill bears square heel marks from heavy boots; the reader does not see who made them.",
+      "name": "Square heel marks at the chapel"
+    },
+    {
+      "source_passage": "S05_chapel",
+      "category": "knowledge",
+      "description": "From the chapel the reader hears an unidentified man in the well court call, “Leave the bucket. I want a light, not water.” He may be worth asking where the digging goes, but this call does not answer that question.",
+      "name": "A light, not water"
+    },
+    {
+      "source_passage": "S05_gatehouse",
+      "category": "character",
+      "description": "The watchman at the winding bar wears a sergeant's knot; no name is given. He says, “Stay this side of the lamp,” and asks, “Have you the word?” The bell stair and the inner-wall passage to the broken arch are both accessible without passing the lamp.",
+      "name": "Gatehouse sergeant"
+    },
+    {
+      "source_passage": "S05_word",
+      "category": "keyword",
+      "description": "“Rowan” is the watchword the reader can give only if Pell already told them it. On hearing it, the sergeant raises the gate enough to pass under. The reader can still ask him to lower it and return to the covered walk instead of leaving without Mara.",
+      "name": "Rowan"
+    },
+    {
+      "source_passage": "S05_word",
+      "category": "knowledge",
+      "description": "In the watchword conversation, a hoof scrapes on stone in the stable alley, but the sergeant's lamp reaches no farther than the doorposts. He tells the reader to keep to the middle of the road until past the bend and says he will drop the gate after passage and will not lift it for a return. The reader hears this before choosing whether to leave.",
+      "name": "Road warning and no readmission"
+    },
+    {
+      "source_passage": "S05_word",
+      "category": "knowledge",
+      "description": "While the gate is raised on the watchword route, the reader can see rain running downhill in the wheel ruts, but Mara's last clear marks go the other way, down the steps below the wicket. The reader can notice this and still stay inside Blackmoor.",
+      "name": "Mara's tracks below the wicket"
+    },
+    {
+      "source_passage": "S05_price",
+      "category": "knowledge",
+      "description": "Only if asked the price of getting out, the sergeant offers passage for 1 silver crown left on the stool. He will not ask the reader's name or let them back in, and he refuses pennies, saying he already has a pocket full. A few drops of oil are visible below the lamp's wick. Asking costs nothing; the reader can decline.",
+      "name": "Sergeant's price"
+    },
+    {
+      "source_passage": "S05_bribe",
+      "category": "event",
+      "description": "If the reader has and pays 1 silver crown, the sergeant takes it from the stool and slips it into his sleeve. He raises the gate and lowers it behind the reader. This spends the crown and leaves Blackmoor without Mara on the road-ending branch.",
+      "name": "Silver crown paid"
+    },
+    {
+      "source_passage": "S05_postern",
+      "category": "location",
+      "description": "The broken postern opens onto a sheer drop into the dry moat, with an edge-up threshold slab and broken coping stones below. An iron hinge strap holds when tested. A coil of rope would allow a descent clear of the slab, but the knot cannot be loosened from below and the ditch leads away from the fortress. The reader can inspect it and turn back.",
+      "name": "Broken postern and hinge strap"
+    },
+    {
+      "source_passage": "S05_rope_down",
+      "category": "event",
+      "description": "If the reader has and uses the coil of rope, it stays tied to the hinge strap after descent. The reader follows the dry moat to a low bank and reaches the road without passing the gate, leaving Blackmoor without Mara on the road-ending branch.",
+      "name": "Rope left at the postern"
+    },
+    {
+      "source_passage": "S05_bell_stair",
+      "category": "knowledge",
+      "description": "From the foot of the stair the reader can see the split bell beam and a displaced stone hanging from an iron tie above the stair. The draught moves the rope an inch and the stone grates. The rope ends on the landing under the beam. The reader recalls the half-stroke heard in the cell and considers whether a pull might carry beyond the walls, but can leave without testing it.",
+      "name": "Unsafe bell frame and remembered half-stroke"
+    },
+    {
+      "source_passage": "S05_bell_fall",
+      "category": "event",
+      "description": "Only on the terminal branch where the reader climbs and hauls on the bell rope, the beam splits open and the stone swings down, taking the landing with it. The bell falls and strikes the wall once; the reader never hears the stroke. No rescue is shown.",
+      "name": "Bell collapse ending"
+    },
+    {
+      "source_passage": "S05_road",
+      "category": "knowledge",
+      "description": "On the road-ending branch after leaving without Mara, no one follows. Much later the reader hears one watchman call to another to leave his post and hears no answer. The next town can be reached by daylight if the reader keeps walking.",
+      "name": "Unanswered watchman call"
+    },
+    {
+      "source_passage": "S05_road",
+      "category": "knowledge",
+      "description": "On the road branch the reader can take a carried daybook to the reeve or go on with an oral account. The scene recalls what the reader saw at the wicket and Bess's account of the man who took Mara down; it does not newly confirm her account.",
+      "name": "Evidence to take to town"
+    },
+    {
+      "source_passage": "S05_road_book",
+      "category": "knowledge",
+      "description": "If the reader carries the daybook to the reeve on this ending branch, the reeve asks them to begin again when they mention the sentry. The reader opens the west road house entry: “Osric, four crowns, two fit for the dig.” The reeve reads both names aloud, but the passage does not supply the pair. The daybook's marginal note for Mara tells where she goes, not how to bring her back.",
+      "name": "Daybook shown to the reeve"
+    },
+    {
+      "source_passage": "S05_road_book",
+      "category": "event",
+      "description": "In the daybook ending only, the reeve has men on the road to Osric's house by the time the market opens. This gets the missing travellers a hearing, but does not show Mara being recovered.",
+      "name": "Reeve sends men to Osric's house"
+    },
+    {
+      "source_passage": "S05_road_word",
+      "category": "event",
+      "description": "In the oral-report ending only, the reader tells the morning watch about the roadside house and the bitter ale. A watchman with a cousin who carts wool on that road asks how far the house is from the milestone and goes for the reeve. While waiting, the reader plans to mention the cup, the ribbon and what Bess saw, but rehearses the account beginning with Mara's name. The reeve's response is not shown.",
+      "name": "Oral report at the town gate"
+    },
+    {
+      "source_passage": "S05_well_arch",
+      "category": "location",
+      "description": "The last arch has a deep pier that conceals the reader. A lantern lights the well curb; the washing line is tied to the windlass, and muddy boot tracks lead to a timber stair sunk into the court. The reader can approach behind the piers along the wall without crossing the lantern light, or draw back.",
+      "name": "Well-court approach"
+    },
+    {
+      "source_passage": "S05_well_arch",
+      "category": "knowledge",
+      "description": "From the arch the reader hears one unidentified man ask leave to go down. Another slaps the wood between them and says, “You touch that door and I’ll put you down the well myself.” Neither is looking toward the reader. The reader may stay hidden and listen further, but this exchange does not identify the men or reveal what is behind the door.",
+      "name": "Threat at the well-court door"
+    }
+  ]
+}

@@ -82,13 +82,9 @@ export function renderNarrative(view, onChoice, { plain = false } = {}) {
   return page;
 }
 
-const scoreNames = ["SKILL", "ENDURANCE", "FORTUNE"];
-
 function scores(stats) {
   const row = element("dl", "scores");
-  for (const name of scoreNames) {
-    const stat = stats[name];
-    if (!stat) continue;
+  for (const [name, stat] of Object.entries(stats)) {
     const column = element("div", "score");
     const value = element("dd", "hand", stat.current);
     if (stat.initial != null) value.append(element("small", "", `Initial ${stat.initial}`));
@@ -117,13 +113,8 @@ function fill(lines, entries) {
 }
 
 export function updateSheet(sheet, { stats, equipment, notes }) {
-  // Older adventures expose unlabelled quantities alongside the three scores.
-  // Counted equipment already arrives as labelled, formatted inventory lines.
-  const balances = Object.entries(stats)
-    .filter(([name]) => !scoreNames.includes(name))
-    .map(([name, stat]) => `${name}: ${stat.current}`);
   sheet.querySelector(".scores").replaceWith(scores(stats));
-  fill(sheet.querySelector(".equipment"), [...equipment, ...balances]);
+  fill(sheet.querySelector(".equipment"), equipment);
   fill(sheet.querySelector(".notes"), notes);
 }
 

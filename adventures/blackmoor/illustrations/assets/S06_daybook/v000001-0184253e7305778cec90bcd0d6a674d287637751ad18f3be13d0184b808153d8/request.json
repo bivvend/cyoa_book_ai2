@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nA close reader’s-eye view across a rough finds table in a wet well court. Hadran, a bailiff in a mud-stiff coat with raw, rope-scored palms, leans over the open calfskin daybook. Two silver crowns sit side by side in the pool of lantern light. His other hand closes over a long black iron pin, leaving its square head visible near his wrist. The reader’s hand holds the edge of the open page in the foreground. Treat the page as ruled texture with no readable writing; let the damp court behind Hadran go dark.",
+  "output_format": "png",
+  "n": 1
+}

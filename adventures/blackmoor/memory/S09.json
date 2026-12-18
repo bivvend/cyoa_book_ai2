@@ -1,0 +1,112 @@
+{
+  "entries": [
+    {
+      "source_passage": "S09_start",
+      "category": "location",
+      "description": "The dry watch niche at the stair turn overlooks the steps below. A narrow upper walk leads to a stone rail over the bell chamber; the broad stair passes the chamber door and lets the reader descend without entering.",
+      "name": "Watch niche and stair routes"
+    },
+    {
+      "source_passage": "S09_start",
+      "category": "object",
+      "description": "A packet sealed in waxed linen rests on the recessed shelf if it has not already been taken. The reader can open it here.",
+      "name": "Waxed-linen packet"
+    },
+    {
+      "source_passage": "S09_packet",
+      "category": "object",
+      "description": "Opening the packet yields two hard oat biscuits and a twist of dried pears, together worth 1 provision. The reader can eat in the niche, where they can see someone coming up the stair before being seen.",
+      "name": "1 provision"
+    },
+    {
+      "source_passage": "S09_upper",
+      "category": "object",
+      "description": "From the upper walk, the reader can reach the burial cloth packed against the oath bell's clapper and the slack bell rope without going beneath the bell. If it has not already rung, the reader can clear the cloth and ring it from here, bypassing the chamber-floor encounter.",
+      "name": "Oath bell: upper-walk access"
+    },
+    {
+      "source_passage": "S09_upper",
+      "category": "knowledge",
+      "description": "From the stone rail, the reader can see a relief of two wardens pulling a rope between open doors, with soldiers below laying down their weapons. The relief suggests an effect of ringing the bell but does not itself confirm it.",
+      "name": "Wardens and disarming soldiers"
+    },
+    {
+      "source_passage": "S09_upper",
+      "category": "knowledge",
+      "description": "If the figure below is still pulling the chain, the reader can see the far iron support shift and shed mortar while the near support holds. The chain lifts the bell sideways rather than ringing it.",
+      "name": "Strain on the bell supports"
+    },
+    {
+      "source_passage": "S09_threshold",
+      "category": "knowledge",
+      "description": "From the sill, the reader can independently see two carved wardens ringing a bell between open doors, with soldiers below setting spear and sword on the ground.",
+      "name": "Wardens and disarming soldiers"
+    },
+    {
+      "source_passage": "S09_threshold",
+      "category": "character",
+      "description": "If the wight is still hauling the chain, the reader sees a man in blackened rings with a missing finger and hears him say, “Down. Lord Avar says down.” This is the wight's claim, not an encounter with Lord Avar or confirmation that Avar gave the order. There is no cover from the sill to the wall steps. If the wight has fallen or the bell has rung, nothing moves to bar those steps.",
+      "name": "Chain wight and Lord Avar's reported order"
+    },
+    {
+      "source_passage": "S09_threshold",
+      "category": "knowledge",
+      "description": "The near fixing is held by an oak key in a shallow recess beside the door. From the threshold it appears that knocking the key free during a pull might drop the bell toward the wight, but the chain slackens after each pull and the bell swings back toward the recess, which leaves almost no room to dodge.",
+      "name": "Oak key and bell swing"
+    },
+    {
+      "source_passage": "S09_wight",
+      "category": "event",
+      "description": "Trying to reach the wall steps while the wight still holds the chain triggers combat: CHAIN WIGHT - SKILL 9 / ENDURANCE 12. Victory opens the way to the wall steps. The reader may attempt escape at the beginning of any round; success leads back to the watch niche.",
+      "name": "Chain wight encounter"
+    },
+    {
+      "source_passage": "S09_escape",
+      "category": "event",
+      "description": "On a successful escape, the hook catches on the sill long enough for the reader to reach the niche. The wight resumes hauling on the bell, and more mortar falls; escaping does not clear the chamber.",
+      "name": "Retreat to the watch niche"
+    },
+    {
+      "source_passage": "S09_wight_down",
+      "category": "event",
+      "description": "If the reader wins the fight, the wight drops its hook and collapses, and the bell settles. The reader can climb to the rope, return to the niche, or descend with the bell still muffled.",
+      "name": "Chain wight defeated"
+    },
+    {
+      "source_passage": "S09_floor_rope",
+      "category": "object",
+      "description": "After defeating the wight, the reader can take the wall steps to a shelf level with the bell's lip. A loose end of the hand-tucked burial cloth hangs beside the rope. There is room to stand clear while pulling it free, and the reader can ring the bell here if it has not already rung.",
+      "name": "Oath bell: wall-step access"
+    },
+    {
+      "source_passage": "S09_fall",
+      "category": "event",
+      "description": "Driving out the oak key while the wight pulls leads to a terminal ending. The wight lets go, the bell swings back on the last bent iron and crushes the reader against the recess wall, and the burial cloth stays in place. This does not occur on a continuing route.",
+      "name": "Fatal bell fall"
+    },
+    {
+      "source_passage": "S09_ring",
+      "category": "event",
+      "description": "Clearing the burial cloth and ringing the oath bell lets the reader recover 1 FORTUNE, up to their initial score. If the wight still holds the chain, it releases it, lays down the hook and does not straighten. Grey soldiers visible through the opening beneath the relief turn away from the lower stair and lay their weapons on the flags; they do not take them up again.",
+      "name": "The oath bell rings"
+    },
+    {
+      "source_passage": "S09_ring",
+      "category": "knowledge",
+      "description": "After ringing the bell, the reader hears a heel strike stone farther down: twice close together, then once after a pause. The reader recognizes the pattern as Mara's knock when her hands are full, but does not see Mara or confirm who made the sound.",
+      "name": "Mara's knock pattern"
+    },
+    {
+      "source_passage": "S09_descent",
+      "category": "knowledge",
+      "description": "Through a narrow opening at the broad stair's turn, the reader can see spears on the hall flags if the bell rang, some still rocking. If the bell was left muffled, the reader instead hears spear-butts strike the floor in pairs as the company wheels out of sight.",
+      "name": "Hall below the broad stair"
+    },
+    {
+      "source_passage": "S09_descent",
+      "category": "knowledge",
+      "description": "Whether or not the bell rang, the reader hears something hard click against a man's teeth on the far side of the broad stair door. The sound does not identify the man or the object. The last few steps bring the latch within reach.",
+      "name": "Click beyond the broad stair door"
+    }
+  ]
+}

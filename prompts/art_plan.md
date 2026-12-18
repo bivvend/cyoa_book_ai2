@@ -7,3 +7,7 @@ For each selection, give a short reason for the editor and an image-ready descri
 Prefer newly written material for additional placements where suitable. Repeat short consistent visual descriptions of recurring people, clothing and props; prefer a reader's-eye viewpoint when the protagonist's appearance is undefined. Return only new placements.
 
 The combats against opponents would be very good candidates for pictures. 
+
+One of the images should be from the opening/first scene ## S01_start so that the reader has a picture on the first page. 
+
+If there are multiple pictures of the same opponent or character, make sure their physical descriptions match well. 

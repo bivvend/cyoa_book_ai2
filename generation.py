@@ -5,6 +5,7 @@ import re
 import tempfile
 
 
+from gamebook.opening import Opening
 from memory import SceneMemory
 from usage import Usage
 from gamebook.rulebook import reader_rules, target_fights
@@ -35,8 +36,9 @@ def save(path, value, *, replace=False):
 
 def parse_outline(value):
     data = json.loads(value)
-    if not isinstance(data, dict) or set(data) != {"scenes"}:
-        raise ValueError("Outline must contain only a scenes array")
+    if not isinstance(data, dict) or set(data) != {"opening", "scenes"}:
+        raise ValueError("outline.json requires an opening and scenes; build a new adventure from a brief")
+    Opening.model_validate(data["opening"])
     scenes = data["scenes"]
     if not isinstance(scenes, list) or not scenes:
         raise ValueError("Outline needs at least one scene")
@@ -94,7 +96,7 @@ def run(root, adventure, until, model, author, *, context_mode="compact", memory
         bypass_review=False, reviewer=None, reviewer_rates=None):
     if (not re.fullmatch(r"[\w-]+(?:[ .][\w-]+)*", adventure)
             or PureWindowsPath(adventure).is_reserved()):
-        raise ValueError("Use a simple adventure directory name, such as tooth")
+        raise ValueError("Use a simple adventure directory name")
     if until not in (None, "all", "plot", "outline") and not re.fullmatch(r"S[0-9]+", until):
         raise ValueError("Use --until plot, outline, all, or an outlined scene ID such as S04")
     folder = root / "adventures" / adventure
@@ -269,14 +271,17 @@ def run(root, adventure, until, model, author, *, context_mode="compact", memory
                 save(path, request("scene", writer_input(folder, sid, context_mode), sid))
                 print(f"Saved {path}")
             extract(sid)
-        if requested == ids:
+        if requested:
             from gamebook.compiler import compile_book
-            _, findings = compile_book(folder)
+            from state_plan import plan_state
+            book, findings = compile_book(folder)
             for finding in findings:
                 print(f"Manuscript review: {finding}")
+            if any(f.severity == "error" for f in findings):
+                raise ValueError("Fix manuscript errors before compiling mechanics.")
+            plan_state(root, folder, book, author=author, model=model, rates=rates)
     finally:
         if review_usage.rows:
             print(f"Plot review ({review_usage.model}):")
             review_usage.report()
         usage.report()
-

@@ -1,4 +1,4 @@
-﻿import json
+import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import tempfile
@@ -7,6 +7,8 @@ import unittest
 from gamebook.compiler import compile_book
 from gamebook.player import play
 from gamebook.session import GameSession
+from gamebook.definition import source_id
+from replay_build import EMPTY
 
 
 class SessionTests(unittest.TestCase):
@@ -21,13 +23,18 @@ class SessionTests(unittest.TestCase):
             "- Search the hook. -> S01_hook\n"
             "## S01_hook\nYou find a key.\n- Look again. -> S01_hook\n- Return. -> S01_start\n"
             "## S01_end\nYou step through.\n\n**The End**\n", encoding="utf-8")
-        metadata = dict(start=dict(quantities={"Copper": 0}), equipment={"key": "Brass key"}, notes={"key": "Found at the hook"},
-                        entries={"S01_hook": {"flags": {"key": True}, "add": {"Copper": 1}, "once": True}},
+        (self.folder / "brief.md").write_text("A locked door.")
+        opening = dict(EMPTY, quantities=[dict(id="Copper", label="Copper", amount=0)])
+        (self.folder / "outline.json").write_text(json.dumps(dict(opening=opening, scenes=[{"id":"S01"}])))
+        self.book, errors = compile_book(self.folder)
+        self.assertFalse(errors)
+        metadata = dict(source=source_id(self.book, opening, None, "A locked door."), opening_balances=["Copper"],
+                        start=dict(stats=[], flags={"key": False, "hook": False}, quantities={"Copper": 0}),
+                        counted_equipment={"Copper": "Copper"}, equipment={"key": "Brass key"}, notes={"hook": "Found at the hook"},
+                        entries={"S01_hook": {"flags": {"key": True, "hook": True}, "add": {"Copper": 1}, "once": True}},
                         choices=[dict(passage="S01_start", label="If you have the key, unlock the door.",
                                       target="S01_end", flags={"key": True}, display="Unlock the door.")])
         (self.folder / "state.json").write_text(json.dumps(metadata), encoding="utf-8")
-        self.book, errors = compile_book(self.folder)
-        self.assertFalse(errors)
 
     def test_terminal_and_session_route(self):
         frames, lines = [], []
@@ -50,24 +57,10 @@ class SessionTests(unittest.TestCase):
         self.assertTrue(view["ended"])
         self.assertIn("**The End**", view["paragraphs"])
 
-    def test_sheet_resource_identity_and_zero_balances(self):
-        path = self.folder / "state.json"
-        data = json.loads(path.read_text(encoding="utf-8"))
-        data["start"] = dict(flags={"food": True, "hidden": True},
-                             quantities={"crowns": 3, "pennies": 8, "food": 2})
-        data["equipment"]["food"] = "Rations"
-        data["counted_equipment"] = {"crowns": "Silver crowns", "pennies": "Copper pennies",
-                                     "food": "Days’ rations"}
-        data["entries"]["S01_hook"]["add"] = {"crowns": -3}
-        path.write_text(json.dumps(data), encoding="utf-8")
+    def test_explicit_zero_for_tracked_balances(self):
         session = GameSession(self.book, self.folder)
-        before = session.view()["character"]
-        self.assertCountEqual(before["equipment"], ["Days’ rations: 2", "Silver crowns: 3", "Copper pennies: 8"])
-        self.assertEqual(set(before["stats"]), {"SKILL", "ENDURANCE", "FORTUNE"})
-        after = session.choose("S01_start:2")["character"]
-        self.assertCountEqual(after["equipment"], ["Brass key", "Days’ rations: 2", "Silver crowns: 0", "Copper pennies: 8"])
-        self.assertIn("Silver crowns: 0", session.active.display("")[1])
-        self.assertNotIn("hidden", json.dumps(after))
+        self.assertEqual(session.view()["character"]["equipment"], ["Copper: 0"])
+        self.assertNotIn("Copper", session.view()["character"]["stats"])
 
     def test_book_preview_is_local_and_isolated(self):
         try:
@@ -119,8 +112,8 @@ class SessionTests(unittest.TestCase):
             self.assertEqual(codes, [200, 409])
             gained = client.get("/api/game").json()
             self.assertEqual(gained, client.get("/api/game").json())
-            self.assertEqual(gained["character"]["stats"]["Copper"], {"current": 1})
-            self.assertEqual(gained["character"]["equipment"], ["Brass key"])
+            self.assertEqual(gained["character"]["stats"], {})
+            self.assertEqual(gained["character"]["equipment"], ["Brass key", "Copper: 1"])
             self.assertEqual(gained["character"]["notes"], ["Found at the hook"])
             self.assertEqual(gained["revision"], 1)
             self.assertEqual(send("S01_hook:1", 1).json()["revision"], 2)

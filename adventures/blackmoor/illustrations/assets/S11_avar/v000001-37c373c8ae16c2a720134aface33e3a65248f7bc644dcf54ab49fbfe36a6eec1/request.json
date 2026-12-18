@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nLow reader’s-eye view inside the burial chamber as Avar of the Ash rises, barefoot and grey to the soles, in a hanging burial coat. One hand stays on the edge of the massive stone bier he has just dragged across the arch. Side light from a small oil lamp cuts across his open mouth and the pale edges of his knuckles. Mara, loose-haired and travel-worn, holds very still in the shallow cradle beyond him. Let Avar’s body and the dark bulk of the bier hide the socket and most of the arch. Show no foreground weapon.",
+  "output_format": "png",
+  "n": 1
+}

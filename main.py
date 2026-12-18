@@ -31,11 +31,14 @@ def main():
         actions.add_argument("--" + name, dest="offline", action="store_const", const=name)
     parser.add_argument("--debug", action="store_true", help="show player source locations")
     parser.add_argument("--seed", type=int, help="PDF passage shuffle seed (default: 47)")
+    parser.add_argument("--pdf-state", choices=("standard", "explicit"), help="include compiled sheet and instructions (default: standard)")
     parser.add_argument("--pdf-quality", choices=("draft","digital","print","original"))
     parser.add_argument("--pdf-image-report", action="store_true")
     parser.add_argument("--pdf-lossless-interiors", action="store_true")
     parser.add_argument("--resume", action="store_true", help="start the local API from an existing save")
     args = parser.parse_args()
+    if args.pdf_state and args.offline != "pdf":
+        parser.error("--pdf-state requires --pdf")
     if args.resume and args.offline != "serve":
         parser.error("--resume requires --serve")
     if (args.pdf_quality or args.pdf_image_report or args.pdf_lossless_interiors) and args.offline != "pdf":
@@ -93,7 +96,7 @@ def main():
         if args.offline:
             from gamebook.cli import offline
             offline(root, args.adventure, args.offline, args.debug, args.seed if args.seed is not None else 47, args.illustrated, args.front_matter,
-                    args.pdf_quality, args.pdf_image_report, args.pdf_lossless_interiors, args.resume)
+                    args.pdf_quality, args.pdf_image_report, args.pdf_lossless_interiors, args.resume, args.pdf_state or "standard")
             return
         from ai import Author
         from config import MODEL_RATES, OPENAI_MODEL, PLOT_REVIEW_ENABLED, PLOT_REVIEW_MODEL

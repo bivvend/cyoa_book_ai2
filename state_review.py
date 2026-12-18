@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import Field
 
-from state_plan import Strict
+from gamebook.opening import Strict
 
 
 class Change(Strict):
@@ -36,7 +36,6 @@ def findings(spec, book):
     rules = {choice_key(rule): rule for rule in spec.get("choices", [])}
     effects = [*entries.values(), *(r.get("effect", {}) for r in rules.values())]
     sources = {k for e in [initial, *(e.get("flags", {}) for e in effects)] for k, v in e.items() if v}
-    sources.update(flag for flags in spec.get("optional_pickups", {}).values() for flag in flags)
     for pid, passage in book.passages.items():
         blocked = []
         assigned = entries.get(pid, {}).get("flags", {})
@@ -126,7 +125,7 @@ def apply_review(spec, raw, book, choices):
             continue
         if op.value is None:
             del container[field][op.flag]
-            if op.alternative is not None and not (container.get("flags") or container.get("visited")):
+            if op.alternative is not None and not (container.get("flags") or container.get("visited") or container.get("quantities")):
                 raise ValueError("Removing the last check of an alternative would make it unconditional")
         else:
             container.setdefault(field, {})[op.flag] = op.value

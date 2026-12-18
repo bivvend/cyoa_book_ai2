@@ -1,0 +1,154 @@
+{
+  "entries": [
+    {
+      "source_passage": "S12_start",
+      "category": "character",
+      "description": "Before either exit route, Mara tries to close her injured hand. Her fingers curl halfway and stop, and she presses them into her palm with her other hand.",
+      "name": "Mara’s injured hand"
+    },
+    {
+      "source_passage": "S12_start",
+      "category": "event",
+      "description": "Bringing Mara out by the stair or inspection passage without fighting Avar leads to the covered walk and the unsealed route. Defeating Avar and remaining in the bier chamber lets you inspect what the diggers broke.",
+      "name": "Two ways out of Blackmoor"
+    },
+    {
+      "source_passage": "S12_old_seal",
+      "category": "knowledge",
+      "description": "After defeating Avar, you can see ash creep across the floor without a draught and climb the bier toward the split in his breast.",
+      "name": "Ash moving toward Avar"
+    },
+    {
+      "source_passage": "S12_old_seal",
+      "category": "object",
+      "description": "Holding the lamp low reveals a thin slab beneath the bier, scored with a bell between two open doors. Its square hole matches the wound in Avar’s breast. One edge is still joined to bedrock; the rest has been dragged crooked. If you have the square-headed iron pin or have already set it in its socket, you can fasten Avar to the bier and shift it until the broken edges meet.",
+      "name": "The old seal"
+    },
+    {
+      "source_passage": "S12_old_seal",
+      "category": "object",
+      "description": "The old pay chest rests on a stone shelf beside the arch, with a carrying ring at one end and the other end over a deep slot. The diggers chipped away the lip below it, exposing cuts behind the chamber’s supporting stones. Instead of repairing the seal, you can send Mara upstairs and pull the chest into the slot from the stair side, bringing the arch down inward.",
+      "name": "The old pay chest"
+    },
+    {
+      "source_passage": "S12_iron",
+      "category": "event",
+      "description": "If the pin is already in the socket, you settle Avar’s remains around it; otherwise, you drive it through the old wound into the socket. Ash gathers beneath the square head, and you briefly hear what sounds like a man breathing hard through his nose. With Mara bracing the bier, you slide it back until the carved line closes and the ash on the flags goes still. The pin stays in the stone.",
+      "name": "Avar fastened and the seal closed"
+    },
+    {
+      "source_passage": "S12_iron",
+      "category": "object",
+      "description": "After closing the seal, Mara’s lamp reveals a split leather purse on the stair side of the arch. You count exactly 6 silver crowns, which you can take or leave. They are separate from the great chest, which still overhangs the slot on the chamber side.",
+      "name": "Split leather purse"
+    },
+    {
+      "source_passage": "S12_purse",
+      "category": "event",
+      "description": "If you choose to take the money, you collect 6 silver crowns before continuing up to daylight. The torn purse stays behind, and the old pay chest does not move.",
+      "name": "Taking the 6 silver crowns"
+    },
+    {
+      "source_passage": "S12_pay_chest",
+      "category": "event",
+      "description": "If you choose the chest instead of repairing the seal, Mara waits beyond the turn and calls down before you pull its ring. The chest falls, the arch and roof collapse, and the stairs hold. The bier, chest and everything within the strongroom are buried; no opening remains visible from the turn. This route continues to daylight without showing the old seal repaired.",
+      "name": "The strongroom buried"
+    },
+    {
+      "source_passage": "S12_closed_road",
+      "category": "location",
+      "description": "After either closing the seal or burying the strongroom, you reach the gatehouse as the sky begins to grey. The sergeant is gone, the winding bar is lashed back, and the raised gate is high enough to walk under. A single watchman’s glove lies palm up in a wheel rut.",
+      "name": "Blackmoor gatehouse, closed route"
+    },
+    {
+      "source_passage": "S12_closed_road",
+      "category": "event",
+      "description": "Beyond the bend, Mara asks whether you have to pass the roadside house. You tell her it is not on the way to town. She says, “I’d rather come back with somebody who can shut it.” No return is arranged in this passage.",
+      "name": "Mara wants the roadside house shut"
+    },
+    {
+      "source_passage": "S12_closed_road",
+      "category": "object",
+      "description": "On the closed route, you can take the calfskin daybook to the reeve only if you still carry it. If you no longer have it or never took it, you can give your account without it.",
+      "name": "Calfskin daybook, closed-route choice"
+    },
+    {
+      "source_passage": "S12_closed_daybook",
+      "category": "event",
+      "description": "In this ending, you hand the calfskin daybook to the reeve at his door. He stops eating when he reaches the first page of names. There are entries above yours; one is marked “too weak to dig” but records the same payment as the others.",
+      "name": "Daybook handed to the reeve"
+    },
+    {
+      "source_passage": "S12_closed_daybook",
+      "category": "knowledge",
+      "description": "In the conversation at the reeve’s door in this ending, you tell him, “Osric keeps the house” and “Hadran pays for the people who stop there.” You and Mara also give your account of what Hadran’s men are looking for under Blackmoor and what they open to reach it; the passage does not repeat those details.",
+      "name": "Osric and Hadran named to the reeve"
+    },
+    {
+      "source_passage": "S12_closed_daybook",
+      "category": "event",
+      "description": "In this ending, the reeve sends two men to the west road to bring Osric in and let no one touch his barrels. He sends for the families named in the daybook without first requiring proof of what lies beneath Blackmoor. Neither Osric’s capture nor the barrel contents are shown.",
+      "name": "Orders for Osric, the barrels and the families"
+    },
+    {
+      "source_passage": "S12_closed_word",
+      "category": "event",
+      "description": "In this ending without the daybook, Mara tells the reeve in the market porch how she wakes in a cell and what the barefoot man wants from her. You tell him about the king’s pay and the stair beneath Blackmoor. After asking you to repeat the account of the roadside house, he posts one man at the turning to warn travellers off while he looks into it.",
+      "name": "Testimony at the market porch"
+    },
+    {
+      "source_passage": "S12_closed_word",
+      "category": "object",
+      "description": "In this ending, if you previously gave the daybook to Hadran, it remains in his hands while the reeve looks for someone willing to swear who pays for the carts. The passage does not show what Hadran does with it. If you never took the book, you likewise have no record to offer when the reeve asks about the other prisoners.",
+      "name": "The daybook missing from the testimony"
+    },
+    {
+      "source_passage": "S12_closed_word",
+      "category": "event",
+      "description": "In this ending, Mara rinses white dust from her wrist at the horse trough, revealing a dark band where the iron held it. Her fingers open all the way in the water, and she takes your offered hand with that hand.",
+      "name": "Mara’s hand at the horse trough"
+    },
+    {
+      "source_passage": "S12_unsealed",
+      "category": "location",
+      "description": "On the covered-walk escape without fighting Avar, you find the winding bar lashed back, the gate open and the sergeant’s stool kicked over. No one stops you for a word or a coin. Why the watch left is unknown.",
+      "name": "Blackmoor gatehouse, unsealed route"
+    },
+    {
+      "source_passage": "S12_unsealed",
+      "category": "world_fact",
+      "description": "On the retreat without fighting Avar, no footsteps follow. Avar has no living breath to carry him out of the burial chamber, but the seal is still broken.",
+      "name": "Avar left behind with the seal broken"
+    },
+    {
+      "source_passage": "S12_unsealed",
+      "category": "event",
+      "description": "At dawn you meet two wool carters headed for the west road house. When one asks whether the keeper will be up, Mara says, “He’ll be up. Don’t drink anything he gives you.” If you still carry the calfskin daybook, you can show them the house entry; otherwise you can tell them what happens when people stop there.",
+      "name": "Mara’s warning to the wool carters"
+    },
+    {
+      "source_passage": "S12_unsealed_daybook",
+      "category": "event",
+      "description": "In this ending, the elder carter reads the house entry and, after reaching the price, rereads it aloud to the other man. The amount is not given here. They turn their horses and take you and Mara to town on the sacks. The reeve keeps the book open on his knee while sending men to Osric’s house.",
+      "name": "Daybook shown to the carters and the reeve"
+    },
+    {
+      "source_passage": "S12_unsealed_daybook",
+      "category": "event",
+      "description": "In this ending, when the reeve asks about sending his men on to Blackmoor, you answer, “Not down the stairs. Keep people off the hill.” Mara asks the carters to spread that warning. One says he can reach every team between town and the river by nightfall; you see their carts take the fork away from Blackmoor, not the warning’s full delivery.",
+      "name": "Warning to keep off Blackmoor hill"
+    },
+    {
+      "source_passage": "S12_unsealed_word",
+      "category": "event",
+      "description": "In this ending without the daybook, the younger carter looks at Mara’s wrist marks. The elder says the housekeeper lets them water their horses; you point out that the next town has water. He turns his team and repeats the warning to a woman driving geese at the next milestone. When she asks whose word it is, Mara gives her name and yours and says where the morning watch can find you.",
+      "name": "The roadside warning passed by word of mouth"
+    },
+    {
+      "source_passage": "S12_unsealed_word",
+      "category": "keyword",
+      "description": "In this ending, a smith strikes iron in town and pauses while a horse shifts its feet. You catch yourself expecting the second strike at exactly the same interval before you stop listening for it. This is an expectation, not a confirmed signal from the smith.",
+      "name": "The expected second strike"
+    }
+  ]
+}

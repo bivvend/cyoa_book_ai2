@@ -4,6 +4,8 @@ from dataclasses import dataclass
 import re
 from time import sleep
 
+from gamebook.opening import Opening
+
 
 @dataclass
 class Reply:
@@ -22,14 +24,17 @@ SCENE = {
     "required": ["id", "title", "description"],
     "additionalProperties": False,
 }
+opening_schema = Opening.model_json_schema()
+outline_defs = opening_schema.pop("$defs")
 OUTLINE = {
     "type": "json_schema",
     "name": "outline",
     "strict": True,
     "schema": {
         "type": "object",
-        "properties": {"scenes": {"type": "array", "items": SCENE}},
-        "required": ["scenes"],
+        "$defs": outline_defs,
+        "properties": {"scenes": {"type": "array", "items": SCENE}, "opening": opening_schema},
+        "required": ["opening", "scenes"],
         "additionalProperties": False,
     },
 }

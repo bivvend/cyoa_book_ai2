@@ -1,0 +1,106 @@
+{
+  "entries": [
+    {
+      "source_passage": "S01_start",
+      "category": "character",
+      "description": "The protagonist is a sword for hire. They wake in a stone cell with bruises around their wrists and a numb left foot. Both shoes are still on, but their belt is gone and the short sword they instinctively reach for is not at hand.",
+      "name": "The imprisoned sword for hire"
+    },
+    {
+      "source_passage": "S01_start",
+      "category": "character",
+      "description": "Mara is the protagonist’s sister. In their last recollection before waking in the cell, she pushes her cup away in a low house off a lonely road and asks, “Is yours bitter too?” The protagonist remembers the wet ring from the cup but not getting up. Neither poisoning nor Mara’s present whereabouts is confirmed.",
+      "name": "Mara"
+    },
+    {
+      "source_passage": "S01_start",
+      "category": "event",
+      "description": "A bell overhead breaks off halfway through a stroke. Boots run past the cell; farther down there is a scream, then a fall, with no jingle of mail afterward. The protagonist hears these sounds but does not see who falls or what causes the disturbance.",
+      "name": "Interrupted bell and corridor disturbance"
+    },
+    {
+      "source_passage": "S01_start",
+      "category": "character",
+      "description": "An unnamed man speaks through a gap in the mortar beside the protagonist’s cell, asking, “Have you still got your shoes?” The protagonist can answer him and ask about his shoes, or ask who brings people here.",
+      "name": "The neighboring prisoner"
+    },
+    {
+      "source_passage": "S01_shoes",
+      "category": "knowledge",
+      "description": "If asked about his shoes, the prisoner says one came off in the mud and he was not allowed to go back for it. He wrapped the other foot in sacking, then put it down “where there’s no step.” The protagonist can see a bare heel through the gap, but does not learn which shoe was lost.",
+      "name": "The prisoner’s missing shoe and misstep"
+    },
+    {
+      "source_passage": "S01_captors",
+      "category": "knowledge",
+      "description": "If asked who brings people here, the prisoner says, “The men with the keys aren’t the men with the cart.” He also says one cart man whistled the same bit of tune over and over all the way up the hill. These are his observations; no captor is named.",
+      "name": "Cart men, key holders, and the repeated whistle"
+    },
+    {
+      "source_passage": "S01_captors",
+      "category": "knowledge",
+      "description": "In the conversation about the captors, the prisoner says they do not ask prisoners their trade: they look at their hands and see whether they can lift a stone. He says the prisoners found a stair for them and wishes they had left the stones alone.",
+      "name": "How the captors assess prisoners"
+    },
+    {
+      "source_passage": "S01_stair",
+      "category": "knowledge",
+      "description": "After either opening conversation, asking about the stair yields the prisoner’s account: people looking for something under the fortress made prisoners shift stones until they found a stair “going down the wrong way.” It looks unused from the top, but below the first turn the steps are worn hollow and worn right through in places. The protagonist has not seen the stair or learned what the searchers want.",
+      "name": "The stair under the fortress"
+    },
+    {
+      "source_passage": "S01_stair",
+      "category": "object",
+      "description": "Through the gap, the protagonist can make out a little earthenware water crock by the neighboring prisoner’s door. It is on the corridor side of his reach and well beyond the protagonist’s. The crock is seen, not acquired.",
+      "name": "Earthenware water crock"
+    },
+    {
+      "source_passage": "S01_stair",
+      "category": "event",
+      "description": "On either route into the stair conversation, the prisoner says, “If you find my shoe, shake the mud out.” The protagonist makes no promise and receives no answer about which foot it belongs to. The prisoner’s heel does not move again in this passage; his death is not confirmed.",
+      "name": "Request to shake the mud out"
+    },
+    {
+      "source_passage": "S01_stair",
+      "category": "event",
+      "description": "A man carrying a lamp and a ring of keys keeps looking over his shoulder. Iron strikes stone out of sight around the bend, the lamp goes out, and the keys hit the flags, skip once, and drop into the shallow runnel outside the protagonist’s cell. The man’s fate is not shown.",
+      "name": "Keys dropped into the runnel"
+    },
+    {
+      "source_passage": "S01_boot",
+      "category": "event",
+      "description": "By staying quiet and watching, the protagonist sees a boot stop beside the key ring, turn, grind its heel on the grit, and move on without touching the keys. Around the bend, something heavy scrapes up and falls hard, followed by a man drawing breath through his teeth. The boot does not return during the passage.",
+      "name": "The boot that leaves the keys"
+    },
+    {
+      "source_passage": "S01_slat",
+      "category": "object",
+      "description": "The protagonist pulls a long split slat from the sleeping board and uses its hooked splinter to draw the key ring within reach. The long slat cracks under their elbow after they unlock the cell. It is distinct from the shorter ash piece still in the board.",
+      "name": "Long hooked slat"
+    },
+    {
+      "source_passage": "S01_slat",
+      "category": "event",
+      "description": "The protagonist pulls exactly three keys through the bars. The broadest fits their cell lock and slides the bolt back. No other lock is tested in this scene.",
+      "name": "Three keys recovered and the cell unlocked"
+    },
+    {
+      "source_passage": "S01_weapon",
+      "category": "object",
+      "description": "If the protagonist chooses to take the sharp ash slat as an ordinary weapon, they snap the shorter, sound piece off the sleeping board and carry it out. It is scarcely longer than a kitchen knife, with smooth wood at the thick end for a grip. The other route continues into the corridor without it.",
+      "name": "Sharp ash slat"
+    },
+    {
+      "source_passage": "S01_corridor",
+      "category": "object",
+      "description": "On entering the corridor with or without the ash slat, the protagonist sees that the old man’s cell door is still shut and that his water crock is upright just inside the bars. The crock is not taken.",
+      "name": "Earthenware water crock"
+    },
+    {
+      "source_passage": "S01_corridor",
+      "category": "character",
+      "description": "An unseen man beyond the bend makes another unsuccessful effort accompanied by iron scraping stone. He says, “If you’re coming, leave the lamp. It’s broken.” The protagonist hears the warning but has not yet seen or identified the speaker, or confirmed that the lamp is broken.",
+      "name": "The man around the bend"
+    }
+  ]
+}

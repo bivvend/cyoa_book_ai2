@@ -1,0 +1,118 @@
+{
+  "entries": [
+    {
+      "source_passage": "S04_start",
+      "category": "character",
+      "description": "On entering from the drying room, you meet an unnamed man who drops a brass buckle stripped from a dead man's boot into his sack. Turning hurts him, and he clamps his elbow to his side. He says you're not the watch and asks where you're bound, but stands clear of the way to the yard.",
+      "name": "Man stripping the dead man's boot"
+    },
+    {
+      "source_passage": "S04_start",
+      "category": "object",
+      "description": "You recognize the hunting knife at the man's belt by the crescent cut in its horn grip. You made the mark years ago while prising the shoe off a lame mule. Recognizing the knife does not recover it.",
+      "name": "Hunting knife"
+    },
+    {
+      "source_passage": "S04_start",
+      "category": "object",
+      "description": "A sound spear stands in the rack just inside the barracks door. You can take it or leave it there.",
+      "name": "Spear in the rack"
+    },
+    {
+      "source_passage": "S04_spear",
+      "category": "object",
+      "description": "If you choose to take the spear while it is still in the rack, you acquire an ordinary weapon with a straight shaft and a head pinned through the wood.",
+      "name": "Spear"
+    },
+    {
+      "source_passage": "S04_knife",
+      "category": "character",
+      "description": "If you confront the man about the knife, he gives his name as Pell and identifies you as 'the one off the cart.' He claims he took the knife off a peg with three belts and a pair of wet stockings, and denies bringing you here.",
+      "name": "Pell"
+    },
+    {
+      "source_passage": "S04_knife",
+      "category": "knowledge",
+      "description": "In the knife conversation, Pell offers both the hunting knife and the gate word for 1 silver crown. He won't take pennies, saying the ferryman won't take them. The offer alone reveals no gate word.",
+      "name": "Pell's bargain"
+    },
+    {
+      "source_passage": "S04_ferry",
+      "category": "object",
+      "description": "If you ask why Pell needs a ferryman, he says there is an unsaddled bay mare in the stable that he intends to take. Through the low shutter you can see the stable eaves across a narrow alley and hear the mare stamp hard enough to shake the boards; you do not see or acquire the mare here.",
+      "name": "Bay mare"
+    },
+    {
+      "source_passage": "S04_ferry",
+      "category": "knowledge",
+      "description": "When asked why he needs a ferryman, Pell says that if he gets the mare to the river, a man with a flat boat will take him and the horse across without asking whose horse it is. According to Pell, the ferryman takes his silver before he puts the plank down. No crossing is confirmed.",
+      "name": "Silver before the plank"
+    },
+    {
+      "source_passage": "S04_ferry",
+      "category": "knowledge",
+      "description": "In the ferry conversation, Pell says the gate is the other way and predicts that speaking the gate word will make the watch come out to look at you. He wants to get the mare out then. Neither the watch's response nor Pell's success is confirmed here.",
+      "name": "Pell's planned diversion"
+    },
+    {
+      "source_passage": "S04_buy",
+      "category": "event",
+      "description": "If you have 1 silver crown and choose to buy, you give it to Pell and recover your hunting knife, an ordinary weapon. There is a fresh nick in the edge.",
+      "name": "Buying back the hunting knife"
+    },
+    {
+      "source_passage": "S04_buy",
+      "category": "keyword",
+      "description": "If you pay Pell, he tells you the exact gate word: Rowan. He says to use it if the gate watch calls, not to shout it halfway across the yard.",
+      "name": "Rowan"
+    },
+    {
+      "source_passage": "S04_buy",
+      "category": "event",
+      "description": "After the sale, Pell takes the crown and his sack out through the low shutter, and you hear him land in the alley. This does not establish that he gets the mare or reaches the ferry.",
+      "name": "Pell leaves after the sale"
+    },
+    {
+      "source_passage": "S04_back_away",
+      "category": "event",
+      "description": "If you reach for the knife but then back away rather than fight, Pell retains it. He lowers the point once you've given him room but keeps the knife drawn. You can still continue to the yard.",
+      "name": "Leaving the knife with Pell"
+    },
+    {
+      "source_passage": "S04_fight",
+      "category": "character",
+      "description": "If you go around the bunk to fight for the knife, the encounter identifies him as PELL THE DESERTER — SKILL 7 / ENDURANCE 6. You may attempt to escape at the beginning of any round, including the first.",
+      "name": "Pell the Deserter"
+    },
+    {
+      "source_passage": "S04_victory",
+      "category": "event",
+      "description": "If you defeat Pell, he falls and you recover your hunting knife, an ordinary weapon, without paying. This route continues toward the yard but does not reveal the gate word. Beyond the shutter, the mare stamps again.",
+      "name": "Recovering the hunting knife after combat"
+    },
+    {
+      "source_passage": "S04_escape",
+      "category": "event",
+      "description": "If you successfully escape the fight, you fall back through the drying room to the guard stair, where bars and a wedged bench stop you from going farther. Pell does not follow. When you return, the low shutter is wide open and Pell and the knife are gone. You can still cross the barracks to the yard door.",
+      "name": "Escaping the fight"
+    },
+    {
+      "source_passage": "S04_yard_door",
+      "category": "location",
+      "description": "From the yard door you see a lamp in the gatehouse across the open ground and can make out the gate's ironwork. The gate is the first apparent way out since waking on the cell floor, but it has not been passed.",
+      "name": "Gatehouse"
+    },
+    {
+      "source_passage": "S04_yard_door",
+      "category": "location",
+      "description": "From the yard door, a covered walk on your right runs along the wall toward a chapel with narrow windows. You can step outside beneath the eaves.",
+      "name": "Covered walk and chapel"
+    },
+    {
+      "source_passage": "S04_yard_door",
+      "category": "location",
+      "description": "From the yard door you hear a man somewhere beyond the covered walk call for a light at the old well. No one answers. The well court is the first indicated way down, but you have not inspected it or descended.",
+      "name": "Old well and well court"
+    }
+  ]
+}

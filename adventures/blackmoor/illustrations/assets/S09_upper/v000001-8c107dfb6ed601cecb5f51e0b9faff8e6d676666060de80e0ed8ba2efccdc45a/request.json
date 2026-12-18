@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2.5-flare",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Original monochrome pen-and-ink illustration for a British fantasy paperback. Fine, assured line work, varied line weight, areas of solid black and carefully spaced cross-hatching. White paper, clear silhouettes and one strong focal point. Use the light to direct attention. Keep fine detail legible when reduced to the width of a paperback page. Landscape composition with a little breathing room at the edges. No lettering, captions, labels, watermarks, page furniture or decorative frame.\n\nFrom behind a stone rail on an upper walk, look across the shoulder of a squat bronze oath bell and down into a deep chamber. Thick burial cloth folds over the lip and pads the clapper. A proper rope hangs slack within reach on this side of the rail, distinct from the taut chain angling to the floor. Below, a gaunt wight in blackened mail braces one foot against a pier and hauls on the chain. Weak side light picks out the cloth, the chain and a few grains of mortar falling from the far bell support.",
+  "output_format": "png",
+  "n": 1
+}

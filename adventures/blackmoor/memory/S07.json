@@ -1,0 +1,232 @@
+{
+  "entries": [
+    {
+      "source_passage": "S07_start",
+      "category": "location",
+      "description": "Lifting the swollen low door by its latch opens it onto a shelf lamp and a second flight of timber steps. Chalk arrows point around the first turn. Outside, the covered walk runs past the charcoal bins to the chapel's open side door.",
+      "name": "Timber stair entrance"
+    },
+    {
+      "source_passage": "S07_start",
+      "category": "knowledge",
+      "description": "From the low door you can hear wood strike wood, a long breath that catches, then a scrape and the load coming down in exactly the same place. You hear the pattern before you can see who is below.",
+      "name": "Repeating load below the stair"
+    },
+    {
+      "source_passage": "S07_start",
+      "category": "event",
+      "description": "If you freed Cerd and left on good terms, you can follow tapping behind the charcoal bins to him. If instead you gave him water, left him pinned without threatening or fighting him, and told Bess where he was, you can answer Bess calling from the covered walk.",
+      "name": "Two ways to receive Cerd's help"
+    },
+    {
+      "source_passage": "S07_cerd",
+      "category": "character",
+      "description": "On the route where you freed Cerd and left on good terms, you find him tapping at a narrow iron grille behind the last charcoal bin. He limps through it with white dust streaking the flannel around his boot. He says Bess has the little one to see to and that he had best get them both to the gate; their arrival is not shown.",
+      "name": "Cerd at the grille"
+    },
+    {
+      "source_passage": "S07_cerd",
+      "category": "knowledge",
+      "description": "Cerd unlatches the grille from his side and says he uses this route when the kitchen stair is full of smoke. He tells you to go left at the cracked step and says the right-hand flight goes down to the water, or does for the first three steps.",
+      "name": "Cerd's inspection-stair directions"
+    },
+    {
+      "source_passage": "S07_cerd",
+      "category": "event",
+      "description": "Cerd leaves a wrapped oatcake on the wall as an offer. Seeing what it costs him to come back up on his bad foot lets you recover 1 FORTUNE, up to your initial score, whether or not you take the oatcake.",
+      "name": "Cerd's return"
+    },
+    {
+      "source_passage": "S07_oatcake",
+      "category": "object",
+      "description": "If you take the wrapped oatcake Cerd left on the wall, you gain 1 provision. It is still warm from being carried against his shirt.",
+      "name": "Cerd's oatcake"
+    },
+    {
+      "source_passage": "S07_bess",
+      "category": "character",
+      "description": "If you gave Cerd water, left him pinned without threatening or fighting him, and told Bess where he was, you can meet Bess under the arches. She reports that they get the iron off him and that he asks whether you are still going down. She says he sent her before letting her look at his foot, and that his boot is still on. She turns back toward the service wing.",
+      "name": "Bess's report on Cerd"
+    },
+    {
+      "source_passage": "S07_bess",
+      "category": "knowledge",
+      "description": "In the conversation under the arches, Bess relays Cerd's directions: the grille is behind the last charcoal bin, the smallest key on his ring fits it, and you must go left at the cracked step, not right. She repeats, “Left, mind.”",
+      "name": "Inspection-stair directions relayed by Bess"
+    },
+    {
+      "source_passage": "S07_unlock",
+      "category": "event",
+      "description": "On Bess's route, you can shift the last bin and use the smallest prison key to open the grille. The key turns stiffly and sheds a flake of rust; you leave the grille ajar.",
+      "name": "Opening the grille with the smallest prison key"
+    },
+    {
+      "source_passage": "S07_inspection",
+      "category": "location",
+      "description": "Taking the left flight at the cracked step confirms that the other flight has no rail and ends in a fresh break. Farther down, the inspection stair runs along the rock face.",
+      "name": "Broken right-hand flight"
+    },
+    {
+      "source_passage": "S07_inspection",
+      "category": "location",
+      "description": "A slit in the masonry overlooks a landing with a broad stair door. There is a straight drop to the landing, but the lip at the slit is wide enough to stand on and would look like another shadow from below.",
+      "name": "Concealed overlook above the stair door"
+    },
+    {
+      "source_passage": "S07_inspection",
+      "category": "knowledge",
+      "description": "A few paces past the slit, a narrow opening leads into the old stone passage. A name is carved into its low stone lintel, but from the inspection stair you see only the bottoms of the letters.",
+      "name": "Unread name on the lintel"
+    },
+    {
+      "source_passage": "S07_gangway",
+      "category": "character",
+      "description": "At the lamp post, a man in a digger's apron lifts a loaded handbarrow, takes one step, sets it down and walks back without it; by the time he bends again it is back at his feet. His open mouth gives a dry rattle. If you approach, he swings a handle across the boards in front of your knees, then resumes the loop.",
+      "name": "Digger on the gangway"
+    },
+    {
+      "source_passage": "S07_gangway",
+      "category": "keyword",
+      "description": "A chalk arrow points away from the digger's lamp into a side cut marked SUMP. The cut offers a detour before you have to pass the digger.",
+      "name": "SUMP"
+    },
+    {
+      "source_passage": "S07_slip",
+      "category": "event",
+      "description": "If you have not tried the empty-barrow trick before and pass its SKILL test, the barrow wedges between the wall and post. You can slip behind the digger while he pulls upward on the shafts; he does not turn. This gets you to the far side without fighting him.",
+      "name": "Passing the digger with the empty barrow"
+    },
+    {
+      "source_passage": "S07_clipped",
+      "category": "event",
+      "description": "If you fail the empty-barrow SKILL test, the loaded barrow catches your hip and you lose 2 ENDURANCE. You remain on the near side, the empty barrow falls out of reach, and the digger holds his shafts crosswise and watches for another try.",
+      "name": "Failed barrow trick"
+    },
+    {
+      "source_passage": "S07_digger",
+      "category": "character",
+      "description": "The fight identifies the opponent as HOLLOW DIGGER - SKILL 8 / ENDURANCE 6. He swings the loaded barrow by its shafts. Winning lets you pass; you may attempt escape at the beginning of any round.",
+      "name": "HOLLOW DIGGER"
+    },
+    {
+      "source_passage": "S07_digger_down",
+      "category": "event",
+      "description": "If you defeat the Hollow Digger, he drops across the shafts and the loaded barrow stays where it falls instead of returning to him. You can step around it to the far side.",
+      "name": "The digger's loop stops on victory"
+    },
+    {
+      "source_passage": "S07_digger_escape",
+      "category": "event",
+      "description": "If you escape the fight, you retreat to the head of the timber steps. The digger resumes the same wooden knock and does not follow, but still holds the gangway. The sump cut branches off before his reach.",
+      "name": "Retreat from the Hollow Digger"
+    },
+    {
+      "source_passage": "S07_digger_lamp",
+      "category": "object",
+      "description": "On the far side, a closed tin with a dented lid sits beside the lamp. Someone scratched “Leave me half” on it. Seeing the tin does not give you its contents.",
+      "name": "Tin marked Leave me half"
+    },
+    {
+      "source_passage": "S07_digger_lamp",
+      "category": "knowledge",
+      "description": "From the flagstones beyond the lamp post you can see a breach in the dressed stone. A boot track in the clay runs up to the breach and stops.",
+      "name": "Boot track at the breach"
+    },
+    {
+      "source_passage": "S07_tin",
+      "category": "event",
+      "description": "If you open the tin, you get 1 provision: a heel of bread and a twist of salt beef, still dry. There is room for twice as much in the tin, which you leave empty on the post.",
+      "name": "Taking the food from the tin"
+    },
+    {
+      "source_passage": "S07_lamp",
+      "category": "object",
+      "description": "If the burning digger’s lamp is still on the far gangway post, you can take it from its hook. Its handle is cool enough to hold, and a little horn window shields the wick from draughts. This is not the lamp on the shelf at the top of the timber stair.",
+      "name": "digger’s lamp"
+    },
+    {
+      "source_passage": "S07_sump",
+      "category": "location",
+      "description": "The cut slopes to a pool where excavators broke into an old drain. A strip of sound stone skirts the pool and widens into a pale ledge across it. At its narrowest it takes only the edge of a shoe, with wet clay and no handhold at hand height. An old iron ring is set in the near wall. You can see a bubble near the wall and a glint of brass farther out, but cannot yet identify the brass from here.",
+      "name": "Sump crossing and brass glint"
+    },
+    {
+      "source_passage": "S07_handline",
+      "category": "event",
+      "description": "If you have the coil of rope, you can pass it through the iron ring, hold both ends, and cross above the water without a SKILL test. From the far ledge you pull one end free, keeping the rope.",
+      "name": "Crossing with a recoverable handline"
+    },
+    {
+      "source_passage": "S07_shelf",
+      "category": "event",
+      "description": "If you have not already tried the shelf unaided, you can test SKILL to edge across without a rope. Success reaches the broad ledge; failure sends you into the pool.",
+      "name": "Unaided sump crossing"
+    },
+    {
+      "source_passage": "S07_water",
+      "category": "character",
+      "description": "Failing the unaided crossing costs 2 ENDURANCE and leaves you waist-deep. SUMP DEAD - SKILL 8 / ENDURANCE 9 rises between you and the broad ledge, wearing square-heeled boots with the straps still buckled. Winning allows you onto the ledge. You may try to escape at the beginning of any round via a low stone lip behind you.",
+      "name": "SUMP DEAD"
+    },
+    {
+      "source_passage": "S07_sump_down",
+      "category": "event",
+      "description": "If you defeat the Sump Dead, the square heels lift as he goes under; one strikes the shelf from below, then the water carries both boots out of sight. You haul yourself onto the broad ledge.",
+      "name": "Defeating the Sump Dead"
+    },
+    {
+      "source_passage": "S07_sump_escape",
+      "category": "event",
+      "description": "If you escape the Sump Dead, you reach the timber stair along the low stone lip. It stays in the pool with its wet sleeves resting on the edge where you climbed out. You can return to try the high shelf if you have a rope, or take the chapel route.",
+      "name": "Retreat from the Sump Dead"
+    },
+    {
+      "source_passage": "S07_lower_shelf",
+      "category": "object",
+      "description": "From the broad ledge you can identify the brass glint as a small pay chest lodged against a drain grate. Grit streams under it between the bars, and a scrap of sacking below it is pulled tight enough to show its weave. You cannot lift the chest from the ledge; getting both hands under it would mean submerging your head. You can leave it and reach the breach without entering the water.",
+      "name": "Submerged brass pay chest"
+    },
+    {
+      "source_passage": "S07_probe",
+      "category": "knowledge",
+      "description": "You can test the current from the ledge by dropping a chip of shale just short of the chest. It turns underwater, rattles against the grate, and stays there shivering even though the surface scarcely moves. This warning is available without entering the pool or ending the route.",
+      "name": "Hidden current at the grate"
+    },
+    {
+      "source_passage": "S07_chest",
+      "category": "event",
+      "description": "On this terminal branch only, trying to lift the pay chest exposes another inch of grate and the current pins you against the iron. Letting go does not free you enough to reach the air. The branch ends there; the chest is not acquired and its contents are not revealed.",
+      "name": "Terminal attempt to lift the pay chest"
+    },
+    {
+      "source_passage": "S07_breach",
+      "category": "location",
+      "description": "The diggers broke through a fitted wall, not a natural crack. Beyond it, long, close-set flagstones in the old passage feel firm underfoot. You can reach the breach from either the gangway or the sump.",
+      "name": "Breach into the old stone passage"
+    },
+    {
+      "source_passage": "S07_breach",
+      "category": "knowledge",
+      "description": "At the breach there is a shallow wall grave at shoulder height. Its cover sits crooked with a finger's width of darkness showing; the occupant, if any, is not seen. Farther down the passage you hear a single scrape like a boot drawn into place on a flagstone, without seeing its source.",
+      "name": "Crooked grave cover and single scrape"
+    },
+    {
+      "source_passage": "S07_chapel",
+      "category": "knowledge",
+      "description": "On returning by the chapel side door, you leave square heel marks on the sill undisturbed. The marks are visible, but this route does not identify who left them.",
+      "name": "Square heel marks at the chapel"
+    },
+    {
+      "source_passage": "S07_chapel",
+      "category": "location",
+      "description": "Inside the chapel, the wooden rood lies face down across the benches, and candle grease has hardened in long drops at the end of one bench. The stair beneath the floor leads into the crypt; it is broad enough for two abreast, with treads worn hollow at the middle.",
+      "name": "Chapel route to the crypt"
+    },
+    {
+      "source_passage": "S07_chapel",
+      "category": "knowledge",
+      "description": "Halfway down the chapel stair, you can see a pinch of pale dust left in a wall joint where a passing foot has not quite brushed it away. The passage does not establish whose foot it was.",
+      "name": "Pale dust on the chapel stair"
+    }
+  ]
+}

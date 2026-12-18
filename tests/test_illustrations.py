@@ -88,6 +88,12 @@ class ArtTests(unittest.TestCase):
         self.plan(2, ["S01_start", "S01_side"])
         self.generate()
         files = pdf_art(self.root, self.folder, self.book)
+        from replay_build import EMPTY
+        from state_plan import plan_state
+        from test_generation import ScriptedAuthor
+        (self.folder / "brief.md").write_text("A river crossing.")
+        (self.folder / "outline.json").write_text(json.dumps({"opening": EMPTY, "scenes": [{"id": "S01"}]}))
+        plan_state(self.root, self.folder, self.book, author=ScriptedAuthor(), model="test")
         session = GameSession(self.book, self.folder, save_pending=False)
         with TestClient(create_app(session, folder=self.folder)) as client:
             first = client.get("/api/game").json()

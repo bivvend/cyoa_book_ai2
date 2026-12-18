@@ -7,12 +7,13 @@ import tempfile
 import unittest
 
 from ai import Reply
+from replay_build import EMPTY as OPENING
 from generation import run, writer_input
 from usage import estimate
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTLINE = json.dumps({"scenes": [
+OUTLINE = json.dumps({"opening": OPENING, "scenes": [
     {"id": f"S{i:02d}", "title": f"Place {i}", "description": f"Opportunity {i}"}
     for i in range(1, 6)
 ]})
@@ -23,7 +24,7 @@ MEMORY = json.dumps({"entries": [
     dict(name="Sketch", category="object", description="Bought, not heard.", source_passage="S01_shop")
 ]})
 EMPTY = '{"entries":[]}'
-SCRIPT = [PLOT, OUTLINE, "## S01_talk\r\nFirst manuscript\n## S01_shop", "First note", MEMORY,
+SCRIPT = [PLOT, OUTLINE, "## S01_start\n- Talk. -> S01_talk\n## S01_talk\r\nFirst manuscript\n## S01_shop", "First note", MEMORY,
           "Second manuscript\r\nLast line.", "Second note", EMPTY, "Third manuscript", "Third note", EMPTY]
 
 
@@ -32,8 +33,12 @@ class ScriptedAuthor:
         self.script = list(SCRIPT)
         self.calls = []
         self.instructions = []
+        self.mechanics = []
 
     def generate(self, model, instructions, prompt, *, structured, on_poll=None):
+        if instructions.startswith(("Compile the actual", "Review the compiled")):
+            self.mechanics.append(json.loads(prompt))
+            return Reply('{"changes":[],"ambiguous":[]}' if "proposed_state" in self.mechanics[-1] else '{}')
         self.instructions.append(instructions)
         self.calls.append((prompt, structured))
         item = self.script.pop(0)
@@ -49,20 +54,21 @@ class GenerationTests(unittest.TestCase):
         self.root = Path(temp.name)
         shutil.copytree(ROOT / "prompts", self.root / "prompts")
         shutil.copy(ROOT / "example_brief.md", self.root)
-        self.folder = self.root / "adventures" / "tooth"
+        self.folder = self.root / "adventures" / "harbour"
         self.author = ScriptedAuthor()
 
     def generate(self, until="S03", **options):
         with redirect_stdout(io.StringIO()):
-            run(self.root, "tooth", until, "fake-model", self.author, **options)
+            run(self.root, "harbour", until, "fake-model", self.author, **options)
 
     def test_full_run_and_context(self):
         self.generate()
         ids = ["S01", "S02", "S03"]
-        expected = {"brief.md", "plot.md", "outline.json", "usage.jsonl"} | {
+        expected = {"brief.md", "plot.md", "outline.json", "usage.jsonl", "state.json"} | {
             f"{folder}/{sid}.md" for sid in ids for folder in ["scenes", "scene_notes"]} | {f"memory/{sid}.json" for sid in ids}
         self.assertEqual(expected, {p.relative_to(self.folder).as_posix()
                                     for p in self.folder.rglob("*") if p.is_file()})
+        self.assertEqual(len(self.author.mechanics), 2)
         self.assertEqual([flag for _, flag in self.author.calls], [False, "outline"] + [False, False, "memory"] * 3)
         prompts = [prompt for prompt, _ in self.author.calls]
         for content in [PLOT, OUTLINE, SCRIPT[3], SCRIPT[5],
@@ -106,7 +112,7 @@ class GenerationTests(unittest.TestCase):
         self.generate("S01")
 
     def test_invalid_outline_not_cached(self):
-        self.author.script[1] = '{"scenes":[]}'
+        self.author.script[1] = json.dumps({"opening": OPENING, "scenes": []})
         with self.assertRaisesRegex(ValueError, "at least one scene"):
             self.generate()
         self.assertTrue((self.folder / "plot.md").exists())
@@ -215,7 +221,7 @@ class GenerationTests(unittest.TestCase):
         from gamebook.player import play
 
         ids = ["S01", "S02", "S03", "S04", "S17"]
-        self.author.script[1] = json.dumps({"scenes": [
+        self.author.script[1] = json.dumps({"opening": OPENING, "scenes": [
             {"id": sid, "title": sid, "description": "A situation"} for sid in ids]})
         for i in range(3):
             self.author.script[2 + 3*i] = f"## {ids[i]}_start\n- Continue. -> {ids[i+1]}_start"
@@ -224,7 +230,7 @@ class GenerationTests(unittest.TestCase):
         self.assertIn("none yet", " ".join(ending_report(book)))
         self.assertEqual(book.continuations, ["S04_start"])
         originals = {p: p.read_bytes() for p in self.folder.rglob("*")
-                     if p.is_file() and p.name != "usage.jsonl"}
+                     if p.is_file() and p.name not in ("usage.jsonl", "state.json")}
 
         fourth = ("## S04_start\nThe cracked support shifts.\n- Reach under it. -> S04_fall\n"
                   "- Step back. -> S04_safe\n## S04_fall\nYou pocket the silver buckle. The roof falls.\n"
@@ -273,8 +279,8 @@ class GenerationTests(unittest.TestCase):
         path = self.folder / "scenes/S17.md"
         dangling = final.replace("She smiles.\n**The End**", "She smiles.\n- Next. -> S18_start")
         path.write_bytes(dangling.encode())
-        with redirect_stdout(io.StringIO()) as log:
-            run(self.root, "tooth", "all", "fake", self.author)
+        with redirect_stdout(io.StringIO()) as log, self.assertRaisesRegex(ValueError, "manuscript errors"):
+            run(self.root, "harbour", "all", "fake", self.author)
         self.assertIn("Broken target: S18_start", log.getvalue())
         self.assertEqual(path.read_bytes(), dangling.encode())
 
@@ -283,7 +289,7 @@ class GenerationTests(unittest.TestCase):
         from contextlib import redirect_stderr
         from unittest.mock import patch
         for args in [["--until", "S04"], ["--play"], ["--memory-only"]]:
-            with patch("sys.argv", ["main.py", "--adventure", "tooth", "--complete", *args]), \
+            with patch("sys.argv", ["main.py", "--adventure", "harbour", "--complete", *args]), \
                     patch("ai.Author") as author, redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
                 main.main()
             author.assert_not_called()

@@ -1,0 +1,184 @@
+{
+  "entries": [
+    {
+      "source_passage": "S03_start",
+      "category": "location",
+      "description": "The narrow stair comes up beside a hearth broad enough to stand in. Smoke can hide the stair from above while the flagstones remain visible at floor level.",
+      "name": "Kitchen hearth and stair"
+    },
+    {
+      "source_passage": "S03_start",
+      "category": "character",
+      "description": "The player meets a flour-dusted woman struggling to load a handcart and braces its wheel for her. She introduces herself as Bess after answering the player's questions about their kin.",
+      "name": "Bess"
+    },
+    {
+      "source_passage": "S03_start",
+      "category": "knowledge",
+      "description": "When the player asks about their kin with a blue ribbon in her hair, Bess says she saw the woman hold on to the lower wicket until a barefoot man bent her fingers back. He left white marks where he walked; Bess initially thought he had been in her flour, but the marks are not identified.",
+      "name": "Blue-ribbon woman's captor"
+    },
+    {
+      "source_passage": "S03_start",
+      "category": "knowledge",
+      "description": "Bess says the barefoot man took the woman down and that there is nowhere to go that way but under Blackmoor. She points to a way down from the old well court and advises asking someone who has been on the dig; she says all she knows of it is the mud they bring to her door.",
+      "name": "Way under Blackmoor"
+    },
+    {
+      "source_passage": "S03_cerd",
+      "category": "event",
+      "description": "If the player freed Cerd and asks Bess about him, she points him out on the outer doorstep. His injured leg is stretched into the cold air, with flannel wound tight around his boot. He tells Bess who lifted the grille off him, then gets up to check whether the yard is clear for the cart, following her advice to take the wall.",
+      "name": "Cerd reaches the kitchen doorstep"
+    },
+    {
+      "source_passage": "S03_cerd",
+      "category": "knowledge",
+      "description": "After Cerd speaks for the player, Bess offers hot barley broth and says, “Take it before I go, mind.” The offer does not itself restore ENDURANCE.",
+      "name": "Cerd speaks for a bowl of broth"
+    },
+    {
+      "source_passage": "S03_kitchen",
+      "category": "object",
+      "description": "A cleaver lies on the chopping block beside the stair under the hearth wall. Seeing it does not add it to the player's equipment.",
+      "name": "Cleaver on the block"
+    },
+    {
+      "source_passage": "S03_kitchen",
+      "category": "location",
+      "description": "The dry store opens off the flour bins. Its flaking green door leads to the old delivery bay, with the yard door beside it. Nails can be heard clicking on stone just beyond the yard sill before the player sees what makes the sound.",
+      "name": "Dry store and yard doors"
+    },
+    {
+      "source_passage": "S03_kitchen",
+      "category": "knowledge",
+      "description": "Bess says the passage opposite the hearth goes past the watch's drying room into the barracks and is quicker than crossing the yard.",
+      "name": "Bess's barracks shortcut"
+    },
+    {
+      "source_passage": "S03_flour",
+      "category": "event",
+      "description": "If Bess is still at the hearth and the remaining sacks have not been moved, the player can help load them. Afterward she takes the green door's key off a nail, unlocks the door from the kitchen side, and hangs the key back up. The player gains access to the delivery bay through the dry store, not possession of the key.",
+      "name": "Flour help unlocks the green door"
+    },
+    {
+      "source_passage": "S03_flour",
+      "category": "knowledge",
+      "description": "After the sacks are loaded, Bess invites the player to look through the delivery bay but warns against opening the hatch onto the yard: the dog will not let her near it. She also offers broth.",
+      "name": "Bess's warning about the yard hatch"
+    },
+    {
+      "source_passage": "S03_flour",
+      "category": "knowledge",
+      "description": "While loading the sacks, Bess says Millward swears he sells by the same measure as his father, then remarks, “His father had a bigger thumb on the scale.” This is Bess's account, not a verified measurement.",
+      "name": "Millward's measure"
+    },
+    {
+      "source_passage": "S03_word",
+      "category": "event",
+      "description": "If the player gave Cerd water, left him pinned without threatening or fighting him, and Bess is still present and has not heard where he is, the player can tell her where the grille and his crock are. She banks the fire, leaves the pot warm, and goes to the yard door to call for help. She says she will get a bar and somebody with two good legs to lean on it; this passage does not confirm a rescue.",
+      "name": "Bess calls for help for pinned Cerd"
+    },
+    {
+      "source_passage": "S03_broth",
+      "category": "event",
+      "description": "If Bess is still at the hearth, the player has not had the broth, and either Cerd spoke for them or they helped load the flour, they can eat barley broth with onions and a little salt pork. It restores 6 ENDURANCE, up to the initial score. It is eaten on the spot and yields no provision.",
+      "name": "Hot barley broth"
+    },
+    {
+      "source_passage": "S03_buy",
+      "category": "event",
+      "description": "If Bess is still present, her last parcel is unsold, and the player has 2 copper pennies, they can pay her that amount for hard cheese and two barley cakes, worth 1 provision. Bess puts the pennies into a clay jar with a little hen scratched under its rim.",
+      "name": "Buy Bess's last food parcel"
+    },
+    {
+      "source_passage": "S03_trade",
+      "category": "event",
+      "description": "If Bess is still present, her last parcel is unsold, and the player has the weathered travelling cloak, they can give her the cloak in exchange for cheese and barley cakes, worth 1 provision. The cloak changes hands.",
+      "name": "Trade the weathered travelling cloak"
+    },
+    {
+      "source_passage": "S03_trade",
+      "category": "knowledge",
+      "description": "When offered the cloak, Bess says it will go twice round “the little one in the yard.” She says the child's blanket is still on a line over the well and she will not send her for it. This does not establish why she refuses or whether the child later wears the cloak.",
+      "name": "Child's blanket over the well"
+    },
+    {
+      "source_passage": "S03_cleaver",
+      "category": "event",
+      "description": "If the cleaver is still on the block, the player can take it as an ordinary weapon. It has a short, heavy blade.",
+      "name": "Acquire the cleaver"
+    },
+    {
+      "source_passage": "S03_store",
+      "category": "object",
+      "description": "A lidded basket hangs among the dry-store shelves on a cord greased for its last handspan to deter rats. Rat marks are visible underneath. The row of stone jars below it each bears the same little hen scratched into the clay.",
+      "name": "Hanging basket and hen-marked jars"
+    },
+    {
+      "source_passage": "S03_basket",
+      "category": "event",
+      "description": "If the hanging basket has not been emptied, the player can lower it and take a cloth-wrapped roll stuffed with dried apple, worth 1 provision. The rats have damaged the wicker but not penetrated it.",
+      "name": "Dried-apple roll"
+    },
+    {
+      "source_passage": "S03_yard",
+      "category": "character",
+      "description": "A thin brindled hound guards the old delivery hatch in a recess beyond two refuse bins. It rises and watches the player's hands. The player can back into the kitchen; pressing between the bins to reach the hatch leaves the hound no room to retreat.",
+      "name": "Yard hound"
+    },
+    {
+      "source_passage": "S03_feed",
+      "category": "event",
+      "description": "If the hound still guards the hatch and the player has 1 provision, they can throw it past the bins. The hound takes the food and bolts along the wall, clearing the hatch without a fight. The player can enter the bay or return to the kitchen.",
+      "name": "Clear the hatch with food"
+    },
+    {
+      "source_passage": "S03_hound",
+      "category": "event",
+      "description": "If the hound still guards the hatch, pressing between the bins to drive it off starts a fight: YARD HOUND - SKILL 6 / ENDURANCE 6. The player may attempt escape at the beginning of any round; neither victory nor escape is assumed.",
+      "name": "Yard hound encounter"
+    },
+    {
+      "source_passage": "S03_hound_victory",
+      "category": "event",
+      "description": "If the player wins the fight, the hound lies still at the bins and no longer guards the hatch. On this route the player finds that the hatch has no lock on the yard side, only a little wooden turn-button above the sill. They can lift the hatch and enter the bay or return to the kitchen.",
+      "name": "Hound defeated and hatch fastening"
+    },
+    {
+      "source_passage": "S03_hound_escape",
+      "category": "event",
+      "description": "If the player successfully escapes the fight, they retreat into the kitchen. The hound stops at the edge of the recess and returns to guard the hatch; escape alone does not clear it.",
+      "name": "Hound resumes guarding the hatch"
+    },
+    {
+      "source_passage": "S03_bay",
+      "category": "location",
+      "description": "The cramped delivery bay has a low yard hatch, the green door to the dry store, and a crooked wooden till with a split hasp and a chewed corner. The unlocked green door allows access without opening the hatch. The yard route is available if the hound has gone or been killed.",
+      "name": "Old delivery bay"
+    },
+    {
+      "source_passage": "S03_till",
+      "category": "event",
+      "description": "If the player has not searched the broken till, they can lift its apparently empty tray by the broken corner and take 4 copper pennies stuck together with old grease beneath it. This can be found from either available route into the bay.",
+      "name": "Coins beneath the till tray"
+    },
+    {
+      "source_passage": "S03_cart",
+      "category": "event",
+      "description": "After helping load the flour, the player can help Bess get the cart over the threshold while she is still there. An unnamed child gets up from a step across the yard and joins her. Bess takes the cart along the wall with the child walking in its lee, leaving the hearth and pot unattended and ending the opportunities that require Bess to be present.",
+      "name": "Bess leaves with the cart and child"
+    },
+    {
+      "source_passage": "S03_passage",
+      "category": "location",
+      "description": "Taking the service passage behind the hearth leads through the watch's drying room, hung with dripping socks. From there the player sees the watch fire and an upended bench wedged against the bars above the prison stair. The passage brings the player around behind both and continues to the barracks.",
+      "name": "Service approach to the barracks"
+    },
+    {
+      "source_passage": "S03_passage",
+      "category": "knowledge",
+      "description": "Before entering the barracks, the player hears a buckle being worked loose and an unseen man mutter, “You could have oiled them once in your life.” No one answers; the speaker and any intended listener are not identified here.",
+      "name": "Unseen man at the barracks"
+    }
+  ]
+}
