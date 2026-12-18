@@ -6,9 +6,33 @@
   <title>Gamebook</title>
   <link rel="icon" href="/preview/assets/diamond.svg">
   <link rel="stylesheet" href="/preview/assets/book.css">
+  <link rel="stylesheet" href="/preview/assets/opening.css">
   <script type="module" src="/preview/assets/book.js"></script>
 </head>
 <body>
+  <template id="opening">
+    <div class="board">
+      <div class="leather">
+        <div class="lettering"><h1></h1></div>
+        <div class="stamp" aria-hidden="true"></div>
+        <button type="button" class="ruby"></button>
+      </div>
+      <div class="endpaper" aria-hidden="true">
+        <div class="frame"><span class="rosette"></span></div>
+      </div>
+      <div class="board-edge"></div>
+    </div>
+    <div class="cover-shadow"></div>
+    <section class="page title-leaf">
+      <div class="imprint">A GAMEBOOK</div>
+      <div class="fleur"></div>
+      <div class="lettering"><h1></h1></div>
+      <div class="fleur"></div>
+      <div class="teaser"></div>
+      <button type="button" class="begin"></button>
+      <div class="load-error" role="alert"></div>
+    </section>
+  </template>
   <main class="book" aria-label="Gamebook">
     <div class="binding"></div>
     <div class="pages"><noscript>Enable JavaScript to read the book.</noscript></div>

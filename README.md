@@ -51,7 +51,7 @@ Use the same `$book` value in the commands below. Each adventure has its own dir
 
 **Decide on plot review before generating the outline.** On a fresh adventure, add `--review-plot` to your first command for one editorial pass. The original draft and edit report are saved beside the revised plot. Review is off by default; it will not rewrite a plot underneath existing scenes.
 
-Each scene is written in one request, then gets an independent prose note and a structured memory of route-specific discoveries. After writing, the generator compiles the written scenes into mechanics and reviews boolean rules once. A fresh one-scene book normally uses seven requests: plot, outline, manuscript, note, memory, state and review. Reported usage goes to `usage.jsonl`; optional price estimates use your own rates in [config.py](./config.py).
+Each scene is written in one request, then gets an independent prose note and a structured memory of route-specific discoveries. After writing, the generator compiles the written scenes into mechanics and reviews boolean rules once. A fresh one-scene book normally uses seven text requests: plot, outline, manuscript, note, memory, state and review. By default, the first manuscript build also requests one paid [browser emblem](#browser-cover). Set `EMBLEM_ENABLED = False` in [config.py](./config.py) to skip it. Reported usage goes to `usage.jsonl`; optional price estimates use your own rates in [config.py](./config.py).
 
 Rerun a command after an interruption to pick up missing work. Existing manuscripts, including hand edits, are reused. After editing a scene, run `--refresh-memory S01` with its ID to rebuild only its note and memory; `--memory-only` fills missing records without writing fiction. Both use the API when extraction is needed. The default `--context-mode compact` gives the writer older notes and the previous scene; `--context-mode full` supplies all previous scenes instead.
 
@@ -85,7 +85,9 @@ python -m pip install -r requirements-api.txt
 python main.py --adventure $book --serve
 ```
 
-**Live book:** Open [http://127.0.0.1:8000/play](http://127.0.0.1:8000/play). Scroll inside the left page to reach choices in longer passages. Click, tap, or use Tab and Enter to choose. On the right, **Character** shows current and initial scores, equipment and balances. Switch to **Notes** with a click, tap or the arrow keys on a tab. Each list scrolls independently. Turning a page keeps your selected tab and scroll positions; switching tabs never advances the story. Refreshing shows the current passage without making a move. If disconnected, **Retry** reads the current view without resubmitting your choice.
+**Live book:** Open [http://127.0.0.1:8000/play](http://127.0.0.1:8000/play). Click, tap or keyboard-activate the ruby on the [closed cover](./docs/preview/closed-cover.png). The [title spread](./docs/preview/title-spread.png) waits for **Begin the adventure** or **Continue the adventure**. Neither action makes a move. Once reading, refreshing the same tab skips the opening for this server session. [Watch the opening](./docs/preview/book-opening.mp4).
+
+Scroll inside the left page to reach choices in longer passages. Click, tap, or use Tab and Enter to choose. On the right, **Character** shows current and initial scores, equipment and balances. Switch to **Notes** with a click, tap or the arrow keys on a tab. Each list scrolls independently. Turning a page keeps your selected tab and scroll positions; switching tabs never advances the story. Refreshing shows the current passage without making a move. If disconnected, **Retry** reads the current view without resubmitting your choice.
 
 All tabs and the interactive API docs share one session. If another tab moves first, the book refreshes instead of applying an outdated choice.
 
@@ -115,6 +117,22 @@ This produces `build/gamebook-explicit.pdf` with a setup sheet, the actual roll 
 In either edition, each printed choice is also a clickable link. The exporter shuffles passages reproducibly (`--seed 47` by default), keeps the opening first in the story, and recalculates page references when the layout changes. No separate compile step is needed.
 
 Digital quality is the default. Use `--pdf-quality draft` for a small proof, `--pdf-quality print` for higher resolution, or `--pdf-quality original` to keep source image resolution and encoding. An explicit profile adds its name to the output filename. Use `--pdf-lossless-interiors` for fine line work or `--pdf-image-report` to inspect embedded image sizes.
+
+### Browser cover
+
+The outline planner chooses the book title and a spoiler-free object from your brief. To review or change them before any image request, stop at `--until outline`, then edit `illustrations/cover.json` in the adventure directory. For example:
+
+```json
+{
+  "title": "The Silent Harbour",
+  "motif": "a weathered ship’s bell",
+  "teaser": "The tide has turned."
+}
+```
+
+The teaser is optional. A title in the print front plan takes precedence; absent both, the reader uses the brief’s first top-level heading or the adventure name. To supply your own transparent PNG, place it in `illustrations/` and add `"image": "bell.png"` to the cover plan. Restart the server after editing.
+
+The first manuscript build requests one square transparent emblem using the configured image model and quality, independently of interior slots. It caches the attempt under `illustrations/emblems/` by motif, including failures, so extending the book does not automatically retry a potentially charged request. A new motif can incur a new charge. Disable generation with `EMBLEM_ENABLED = False` or `ART_COUNT = 0`. Missing artwork uses a gilt monogram. Opening, refreshing and playing never call a model.
 
 ### Optional illustrations, cover, and Adventure Sheet
 

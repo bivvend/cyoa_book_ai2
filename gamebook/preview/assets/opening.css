@@ -1,0 +1,242 @@
+@font-face {
+  font-family: Vibes;
+  src: url("GreatVibes.ttf") format("truetype");
+  font-display: swap;
+}
+
+/* The same spread, translated half a board while closed. The binding and
+   reader are concealed in the initial HTML, even before modules load. */
+.book[data-phase] { --ornamental: Vibes, Garamond, serif; }
+.book noscript { visibility: visible; color: white; }
+.book:is([data-phase=closed],[data-phase=opening]) { transform: translateX(-25%); }
+.book:is([data-phase=closed],[data-phase=resuming]) :is(.binding,.pages,.title-leaf,.cover-shadow),
+.book[data-phase=resuming] .board { visibility: hidden; }
+.book[data-phase]:not([data-phase=reading]) .binding { clip-path: inset(-8% -8% -8% 50%); }
+.book[data-phase]:not([data-phase=reading]) .spread > .narrative,
+.book[data-phase]:not([data-phase=reading]):not([data-phase=turning]) .spread > .sheet { display: none; }
+.book[data-phase=turning]:not(:has(.turn)) .spread > .sheet,
+.book[data-phase=turning]:has(.turn) > .title-leaf { visibility: hidden; }
+.book[data-phase=turning] .turn { z-index: 5; }
+.book[data-phase=turning] .curl { visibility: hidden; }
+.book[data-phase=opening], [data-phase=opening] .board { will-change: transform; }
+
+.board, .cover-shadow {
+  position: absolute;
+  inset: 0 0 0 50%;
+  transform-origin: left center;
+  pointer-events: none;
+}
+.board {
+  z-index: 3;
+  transform-style: preserve-3d;
+  transform: perspective(650cqw) rotateY(-180deg);
+}
+:is([data-phase=closed],[data-phase=opening]) .board { transform: perspective(650cqw) rotateY(0deg); }
+.cover-shadow {
+  z-index: 2;
+  border-radius: 4%;
+  background: linear-gradient(to right, #311301cc, #351602a6 85%, #230b00a8);
+  box-shadow: 1cqw .6cqw 1.8cqw #19090085;
+}
+.leather, .endpaper, .board-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 4.7% / 3.5%;
+  backface-visibility: hidden;
+  box-shadow: 0 .65cqw 1.3cqw #0d0401c9, 0 .16cqw .38cqw #130300;
+}
+.leather {
+  /* The second layer leaves a visible control even if the texture is missing. */
+  background: url("cover.webp") center / 100% 100% no-repeat,
+    radial-gradient(circle at 50.6% 77.8%, #ffac82, #a1080d 5%, #560107 8%, #da9b41 8.5%, #4a120a 10%);
+  transform: translateZ(.18cqw);
+}
+.board-edge {
+  left: 100%;
+  width: .36cqw;
+  background: linear-gradient(to right, #451703, #ac5927 28%, #613015 62%, #351103);
+  transform: translateX(-50%) rotateY(90deg);
+  backface-visibility: visible;
+  box-shadow: none;
+}
+.endpaper {
+  transform: rotateY(180deg) translateZ(.18cqw);
+  background: url("book.webp") left / 200% 100% no-repeat;
+}
+.frame {
+  position: absolute;
+  inset: 7% 5.8% 9% 15%;
+  display: grid;
+  place-items: center;
+  border: .22cqw double #a06726;
+  outline: 1px solid #b48745;
+  outline-offset: .38cqw;
+  background: radial-gradient(closest-side, #f6d69f1a, #d7a35412 92%, #a15d1d15);
+  box-shadow: inset 0 0 .75cqw #9b53182e;
+}
+.rosette, .stamp {
+  display: grid;
+  place-items: center;
+  font: 9.5cqw/1 var(--ornamental);
+  text-indent: -.06em;
+}
+.rosette {
+  background: url("rosette.svg") center / contain no-repeat;
+  color: #6e271b;
+  width: 86%;
+  aspect-ratio: 1;
+  font: italic 500 7.2cqw/1 var(--print);
+  padding-top: .12em;
+  mix-blend-mode: multiply;
+}
+
+.lettering {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.lettering h1 {
+  width: 100%;
+  flex: none;
+  font: 400 4cqw/.99 var(--ornamental);
+  text-wrap: balance;
+}
+.lettering span { display: block; }
+.lettering span:nth-child(2) {
+  font-size: .59em;
+  line-height: .96;
+  position: relative;
+}
+.lettering span:nth-child(2)::before, .lettering span:nth-child(2)::after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 19%;
+  margin: 0 6%;
+  height: .12cqw;
+  background: linear-gradient(90deg, transparent, currentColor 80%, transparent);
+}
+.lettering span:nth-child(2)::after { transform: rotate(180deg); }
+.leather .lettering { inset: 11.2% 11% 63.5% 13%; }
+.leather h1, .stamp {
+  color: #eabe69;
+  background: linear-gradient(155deg, #b65b0c 9%, #edaf48 26%, #b7690e 42%, #ffcc69 58%, #bf6a18 72%, #ffdd91 88%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: .012em #e9a437b5;
+  filter: drop-shadow(0 -.04cqw .02cqw #ffd476) drop-shadow(.08cqw .18cqw .075cqw #170600);
+}
+.leather h1 {
+  /* The font's overhanging capitals and descenders extend beyond its line box. */
+  padding: .23em .38em;
+  margin: -.23em -.38em;
+  box-sizing: content-box;
+}
+.stamp {
+  position: absolute;
+  inset: 38.8% 28% 34.2% 30%;
+  font-size: 13cqw;
+  filter: drop-shadow(.1cqw .17cqw .08cqw #160600);
+}
+.stamp img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: sepia(.18) brightness(.89);
+}
+.ruby {
+  pointer-events: auto;
+  position: absolute;
+  left: 50.6%;
+  top: 77.8%;
+  width: 23%;
+  aspect-ratio: 1;
+  transform: translate(-50%,-50%);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ruby::before, .ruby::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+}
+.ruby::before {
+  inset: 10%;
+  background: radial-gradient(circle, #fff9ca, #ff833afa 18%, #ff260dab 58%, transparent 70%);
+  box-shadow: 0 0 2.6cqw .5cqw #ff340493;
+}
+.ruby::after {
+  inset: 3% 18% 33% 18%;
+  background: radial-gradient(closest-side, white, #fffebbb5 25%, transparent);
+  clip-path: polygon(46% 44%, 50% 0, 54% 44%, 100% 50%, 54% 54%, 50% 100%, 46% 54%, 0 50%);
+}
+.ruby:focus-visible { outline: .14cqw solid #ffe49d; outline-offset: .3cqw; }
+.ruby:is(:hover,:focus-visible)::before { opacity: .39; }
+@media (prefers-reduced-motion: no-preference) {
+  .ruby::after { animation: glint 5s ease-in-out infinite; }
+  [data-phase=opening] .ruby::before, [data-phase=opening] .ruby::after {
+    animation: flare 580ms ease-out both;
+  }
+  @keyframes glint { 0%, 20%, 100% { opacity: 0; } 11% { opacity: .65; } }
+  @keyframes flare { 0%, 100% { opacity: 0; } 40% { opacity: 1; } }
+}
+
+.title-leaf {
+  left: 50%;
+  background-position-x: -50cqw;
+  text-align: center;
+  color: #341d10;
+}
+.imprint, .fleur, .teaser, .begin, .load-error {
+  position: absolute;
+  left: 52%;
+  transform: translateX(-50%);
+}
+.imprint {
+  top: 15%;
+  font-size: 1.32cqw;
+  font-weight: 500;
+  letter-spacing: .28em;
+}
+.fleur {
+  top: 23%;
+  width: 73%;
+  height: 1cqw;
+  background: url("diamond.svg") center / auto 100% no-repeat,
+    linear-gradient(to right, transparent, #845629 22% 45%, transparent 45% 55%, #845629 55% 78%, transparent)
+    center / 100% 1px no-repeat;
+}
+.title-leaf .lettering { inset: 29.5% 9% 42.5% 13%; }
+.title-leaf h1 { font: italic 500 4cqw/1.12 var(--print); }
+.title-leaf .lettering span:nth-child(2)::before,
+.title-leaf .lettering span:nth-child(2)::after { content: none; }
+.lettering + .fleur { top: 62%; }
+.teaser, .load-error {
+  top: 68%;
+  width: 88%;
+  font: italic 1.88cqw/1.2 var(--print);
+  text-wrap: balance;
+}
+.begin {
+  top: 81%;
+  min-height: 44px;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  font: italic 500 2.15cqw/1.2 var(--print);
+  color: var(--wine);
+  text-decoration: underline .055em;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.begin:hover, .begin:focus-visible { color: #510a0a; text-decoration-thickness: .1em; }
+.begin:focus-visible { outline: 1px solid var(--wine); outline-offset: .2cqw; }
+.load-error { top: 91%; color: var(--wine); }

@@ -33,8 +33,13 @@ OUTLINE = {
     "schema": {
         "type": "object",
         "$defs": outline_defs,
-        "properties": {"scenes": {"type": "array", "items": SCENE}, "opening": opening_schema},
-        "required": ["opening", "scenes"],
+        "properties": {
+            "scenes": {"type": "array", "items": SCENE}, "opening": opening_schema,
+            "cover": {"type": "object", "additionalProperties": False,
+                      "properties": {"title": {"type": "string"}, "motif": {"type": "string"}},
+                      "required": ["title", "motif"]},
+        },
+        "required": ["opening", "scenes", "cover"],
         "additionalProperties": False,
     },
 }

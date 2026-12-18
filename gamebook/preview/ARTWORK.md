@@ -7,6 +7,12 @@ The preview only serves the files in [assets](./assets/) and the preview HTML. E
 - [Oooh Baby](./assets/OoohBaby.ttf): [Oooh Baby Project Authors](https://github.com/googlefonts/oooh-baby), [SIL OFL 1.1](./assets/OoohBaby-LICENSE.txt).
 - [Inn interior](./assets/inn.webp): a scaled WebP of the project's existing generated opening illustration from [the local illustration archive](../../adventures/tooth_combat/illustrations/assets/S01_start/). No runtime access to any adventure directory is needed.
 
+## Browser opening
+
+- [Great Vibes](./assets/GreatVibes.ttf) by the [Great Vibes Pro Project Authors](https://github.com/googlefonts/great-vibes), [SIL OFL 1.1](./assets/GreatVibes-LICENSE.txt), is bundled for the gilt lettering. The title page uses EB Garamond Italic.
+- [Blank binding](./assets/cover.webp) is a reusable WebP of an unlettered oxblood binding generated from the supplied reference with Imagegen. The bezel and tooling are part of the texture. The [portcullis](../../adventures/blackmoor/illustrations/emblem.png) is a separate transparent Imagegen engraving for that adventure only. The endpaper [rosette](./assets/rosette.svg) is original SVG geometry.
+- Adjust the board timing and measured title fit in [opening.js](./assets/opening.js), the lettering areas and ruby glint in [opening.css](./assets/opening.css) and the shared paper animation in [turn.js](./assets/turn.js). The [outline instructions](../../prompts/outline.md) choose the subject; [cover.py](../cover.py) handles the image prompt, cache and author overrides.
+
 ## New artwork
 
 These four original assets were generated with the built-in imagegen tool and packaged as WebP. The supplied reference is not included in the preview.

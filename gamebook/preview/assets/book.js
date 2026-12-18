@@ -24,14 +24,16 @@ async function ready(narrative) {
   }
 }
 
-async function display(next, animate) {
+async function display(next, animate, titleLeaf) {
   const previous = spread.querySelector(".sheet");
+  // Only the title turn uncovers a different sheet. Populate it before any frame.
+  if (titleLeaf) updateSheet(previous, next.character);
   let narrative;
   try {
     narrative = renderNarrative(next, choose);
     if (animate) {
       await ready(narrative);
-      await turnPage(previous, narrative);
+      await turnPage(titleLeaf ?? previous, narrative);
     }
   } catch (error) {
     // A successful move is already committed on the server. Land it even if
@@ -44,7 +46,7 @@ async function display(next, animate) {
 
   spread.querySelector(".narrative").replaceWith(narrative);
   // Keep the old sheet mounted through the last frame, including its tab and scrollports.
-  if (next.character !== current?.character) updateSheet(previous, next.character);
+  if (!titleLeaf && next.character !== current?.character) updateSheet(previous, next.character);
   current = next;
 }
 
@@ -92,4 +94,9 @@ async function update(id) {
   }
 }
 
-update();
+if (live) {
+  const { openBook } = await import("./opening.js");
+  openBook(spread, async leaf => display(await source.read(), Boolean(leaf), leaf));
+} else {
+  update();
+}

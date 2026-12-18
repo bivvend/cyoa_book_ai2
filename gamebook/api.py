@@ -1,13 +1,16 @@
 """Loopback API for one shared game session; no browser-supplied state."""
+from html import escape
+import json
 from pathlib import Path
 from threading import Lock
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict
 
+from .cover import presentation
 from .session import GameSession, UnavailableChoice
 
 
@@ -35,6 +38,13 @@ def create_app(session, *, folder=None):
     images = published_art(folder, session.book)
     keys = {pid: uuid4().hex for pid in images}
     files = {keys[pid]: path for pid, path in images.items()}
+    cover, emblem = presentation(folder, session.book.title)
+    cover["session"] = uuid4().hex
+    cover["adventure"] = folder.name if folder else session.book.title
+    if emblem:
+        key = uuid4().hex
+        files[key] = emblem
+        cover["emblem"] = f"/api/illustrations/{key}"
 
     def player_view(view):
         key = keys.get(view["section"])
@@ -53,7 +63,12 @@ def create_app(session, *, folder=None):
 
     @app.get("/play", include_in_schema=False)
     def live_book():
-        return FileResponse(preview / "index.html", headers={
+        with lock:
+            data = json.dumps(dict(cover, progress=session.revision > 0))
+        html = (preview / "index.html").read_text(encoding="utf-8")
+        html = html.replace('<main ', f'<main data-phase="closed" data-cover="{escape(data)}" ')
+        return HTMLResponse(html, headers={
+            "Cache-Control": "no-store",
             "Content-Security-Policy": "default-src 'self'; object-src 'none'; base-uri 'none'",
         })
 

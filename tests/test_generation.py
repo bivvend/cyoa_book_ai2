@@ -61,6 +61,20 @@ class GenerationTests(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             run(self.root, "harbour", until, "fake-model", self.author, **options)
 
+    def test_outline_separates_cover_from_mechanics_and_build_generates_once(self):
+        from unittest.mock import Mock
+        from test_illustrations import png
+        cover = {"title": "The Harbour", "motif": "a ship's wheel"}
+        self.author.script[1] = json.dumps(dict(json.loads(OUTLINE), cover=cover))
+        self.author.image = Mock(return_value=png(64, 64))
+        self.generate("outline")
+        self.author.image.assert_not_called()
+        self.assertEqual(json.loads((self.folder / "illustrations/cover.json").read_text()), cover)
+        self.assertEqual(json.loads((self.folder / "outline.json").read_text()), json.loads(OUTLINE))
+        self.generate("S01")
+        self.generate("S02")
+        self.author.image.assert_called_once()
+
     def test_full_run_and_context(self):
         self.generate()
         ids = ["S01", "S02", "S03"]

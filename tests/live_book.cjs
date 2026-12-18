@@ -25,7 +25,7 @@ test("live book submits once, lands once and only reads to recover", async t => 
   await page.route("**/api/**", async route => {
     const request = route.request();
     const path = new URL(request.url()).pathname;
-    if (path === view.illustration) return route.fulfill({ status: 404 });
+    if (path.startsWith("/api/illustrations/")) return route.fulfill({ status: 404 });
     requests.push([path, request.postDataJSON()]);
     if (path === "/api/choice") {
       if (result === "stale") return route.fulfill({ status: 409 });
@@ -46,6 +46,8 @@ test("live book submits once, lands once and only reads to recover", async t => 
   const read = () => page.locator(".spread:not([inert]) > article h1").waitFor();
   const posts = () => requests.filter(([path]) => path === "/api/choice").map(([, body]) => body);
   await page.goto("http://127.0.0.1:8000/play");
+  await page.getByRole("button", { name: /^Open / }).tap();
+  await page.locator(".begin").click();
   await retry.waitFor();
   offline = false;
   await retry.click();

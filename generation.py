@@ -6,6 +6,7 @@ import tempfile
 
 
 from gamebook.opening import Opening
+from gamebook.cover import generate_emblem, plan_cover
 from memory import SceneMemory
 from usage import Usage
 from gamebook.rulebook import reader_rules, target_fights
@@ -253,7 +254,12 @@ def run(root, adventure, until, model, author, *, context_mode="compact", memory
             else:
                 value = request(kind, blocks(plan))
                 if kind == "outline":
+                    outline = json.loads(value)
+                    cover = outline.pop("cover", None) if isinstance(outline, dict) else None
+                    if cover is not None:
+                        value = json.dumps(outline, ensure_ascii=False, indent=2)
                     parse_outline(value)
+                    plan_cover(folder, cover)
                 save(path, value)
                 print(f"Saved {path}")
             if kind == "plot":
@@ -280,6 +286,7 @@ def run(root, adventure, until, model, author, *, context_mode="compact", memory
             if any(f.severity == "error" for f in findings):
                 raise ValueError("Fix manuscript errors before compiling mechanics.")
             plan_state(root, folder, book, author=author, model=model, rates=rates)
+            generate_emblem(folder, author)
     finally:
         if review_usage.rows:
             print(f"Plot review ({review_usage.model}):")

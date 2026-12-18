@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -150 300 300" fill="none" stroke="#8e5524" stroke-width=".85">
+  <defs>
+    <ellipse id="petal" cy="-87" rx="24" ry="59"/>
+    <g id="quarter">
+      <use href="#petal" transform="rotate(0)"/>
+      <use href="#petal" transform="rotate(11.25)"/>
+      <use href="#petal" transform="rotate(22.5)"/>
+      <use href="#petal" transform="rotate(33.75)"/>
+      <use href="#petal" transform="rotate(45)"/>
+      <use href="#petal" transform="rotate(56.25)"/>
+      <use href="#petal" transform="rotate(67.5)"/>
+      <use href="#petal" transform="rotate(78.75)"/>
+    </g>
+  </defs>
+  <use href="#quarter"/>
+  <use href="#quarter" transform="rotate(90)"/>
+  <use href="#quarter" transform="rotate(180)"/>
+  <use href="#quarter" transform="rotate(270)"/>
+</svg>

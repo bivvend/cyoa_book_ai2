@@ -42,7 +42,10 @@ function paint({ front, back, roll, shadow, width }, t) {
       projected - scale * (depth + a * radius), true);
   }
   band(back.at(-1), -width, depth - HALF_PI * radius + 1.5, 1, 2 * depth, false);
-  // Outside the bend, the flat front is identical to the underlying sheet.
+  // Only the title leaf differs from the sheet revealed behind it.
+  if (front.length === arcs.length) {
+    band(front.at(-1), depth + HALF_PI * radius - 1.5, width * 2, 1, 0, true);
+  }
   roll.style.setProperty("--light", `linear-gradient(${90 + angle * 180 / Math.PI}deg,
       transparent ${depth - 2.4 * radius}px, #5a301219 ${depth - 1.5 * radius}px,
       #fff9df72 ${depth - .75 * radius}px, #592d1280 ${depth}px)`);
@@ -67,7 +70,7 @@ export async function turnPage(sheet, reverse) {
   layer.className = "turn";
   layer.inert = true;
   layer.setAttribute("aria-hidden", "true");
-  const front = arcs.slice(1).map(() => {
+  const front = arcs.slice(sheet.classList.contains("title-leaf") ? 0 : 1).map(() => {
     const copy = sheet.cloneNode(true);
     copy.querySelector(".curl")?.remove();
     for (const node of copy.querySelectorAll("[id]")) {
